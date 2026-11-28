@@ -1,0 +1,14 @@
+{
+  "scope": "Development test of a conditional static value flow. Labels from inspection of pre-existing VM source, independent of the new parser, without human adjudication.",
+  "parent_run": "20261128T132617_7af6d50a",
+  "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+  "edge": "process-write",
+  "source_site": 73,
+  "source_invocation": 144,
+  "producer_call": 299,
+  "candidate_calls": [
+    {"writer_call":308, "linked":true, "basis":"The helper output enters the row formatter and returned accumulator of the producer called on line 299. The consumer call on 308 uses that result as content."},
+    {"writer_call":309, "linked":false, "basis":"The same consumer is called with the separate result assigned on line 300. Even a second invocation of the same helper would not bind this argument to the particular row at 144 and producer call at 299."}
+  ],
+  "measure": "Check both actual consumers. Credit only evidence from this producer and call instance. An unknown disposition on a positive is a miss. Record graph and full-report effects separately. No credit for archive retention, network delivery or a malicious verdict from this edge alone."
+}

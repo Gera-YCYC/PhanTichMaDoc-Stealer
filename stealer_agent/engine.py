@@ -395,6 +395,11 @@ class Agent:
                         if self.config.get('occurrence_order'):
                             args['occurrence_order'] = True
                         target = evidence[args['evidence_id']]
+                        if gap_by_evidence.get(args['evidence_id']) == 'process-write' and target.get('row_use'):
+                            from .staging_evidence import checked_path
+                            path = checked_path(target, digest)
+                            if path:
+                                args['verify_result_at'] = path['roles']['source_call']
                         if (gap_by_evidence.get(args['evidence_id']) == 'rows-process'
                                 and target['tool'] in {'decode_python_literals', 'decompile_python', 'python_ast'}
                                 and not target.get('row_use')):
@@ -477,6 +482,8 @@ class Agent:
                         record['staging_link']=clean['staging_link']
                     if 'row_use' in clean:
                         record['row_use']=clean['row_use']
+                    if 'result_flow' in clean:
+                        record['result_flow']=clean['result_flow']
                     record.setdefault('line_metadata', {}).update({entry['line']: {'source_line': entry.get('source_line')}
                                                                   for entry in clean['lines']})
                     record['latest_lines'] = [entry['line'] for entry in clean['lines']]

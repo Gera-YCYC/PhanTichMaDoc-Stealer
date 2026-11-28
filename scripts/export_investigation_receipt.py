@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lab_web.cases import ROOT, case, directory, read
+from lab_web.cases import ROOT, case, directory, read, records_for
 from eval.stability import claim_key
 from scripts.report_experiment_receipt import config_digest
 from stealer_agent.journal import canonical, dump_json, verify_journal
@@ -275,7 +275,6 @@ def export(run):
             }
     argument_file = ROOT / "evidence/local" / f"argument-web-{run}.json"
     if argument_file.is_file():
-        from lab_web.cases import records_for
         clicks = read(argument_file)
         proof = argument_clicks(view, events, records_for(run), clicks)
         if qid := clicks.get("question"):
@@ -355,6 +354,52 @@ def export(run):
                          "errors": [], "external": []}:
                 raise ValueError("Browser role evidence differs from the terminal journal")
             browser["role_lines_browser"] = proof
+    edge = next((e for e in stored["edges"] if e.get("result_flow")), None)
+    if edge:
+        flow = edge["result_flow"]
+        eid = flow["refs"][0]["eid"]
+        proof = records_for(run)[eid]["result_flow"]
+        observed, = (e for e in events if e["event"] == "observation"
+                     and e["model_visible"].get("result_flow", {}).get("proof_id") == proof["proof_id"])
+        step = observed["step"]
+        timeline = {e["event"]: e for e in events if e.get("step") == step}
+        chronology = [timeline[k]["sequence"] for k in
+                      ("hypothesis_open", "action_dispatched", "observation", "hypothesis_result")]
+        if (timeline["hypothesis_open"]["edge"] != edge["id"]
+                or timeline["action_dispatched"]["action"] != "search_evidence"
+                or timeline["action_dispatched"]["arguments"]["verify_result_at"] != flow["roles"]["producer_call"]
+                or timeline["hypothesis_result"]["status"] != "supported"
+                or chronology != sorted(chronology)):
+            raise ValueError("Thiếu bước mở giả thuyết hoặc kết quả từ VM.")
+        result = {k:proof[k] for k in ("proof_id","rows_sha256","output_sha256","backend","roles","ranges","calls","row_id","path_id")}
+        result["step"] = step
+        replay_path = ROOT / "evidence/local" / f"recheck-flow-{run}.json"
+        if replay_path.is_file():
+            replay = read(replay_path)
+            if (replay["run"] != run or replay["step"] != step
+                    or replay["original_id"] != proof["proof_id"]
+                    or replay["original_output"] != proof["output_sha256"]
+                    or replay["rows_sha256"] != proof["rows_sha256"]
+                    or replay["fresh_id"] == replay["original_id"]):
+                raise ValueError("Lần đọc lại trong VM không khớp với nguồn của lượt gốc.")
+            result["vm_recheck"] = replay
+        web = ROOT / "evidence/local" / f"processed-write-web-{run}.json"
+        if web.is_file():
+            clicks = read(web)
+            spans = [(r["eid"],r["line"],r["end"]) for r in flow["refs"]]
+            claim, = (c for c in view["claims"] + view["rejected_claims"]
+                      if c["id"] in view["transfer_proposed_claim_ids"] and
+                      [(r["eid"],r["line"],r["end"]) for r in c["refs"]] == spans)
+            kept = claim["id"] in view["transfer_evidence_claim_ids"]
+            question, = (q for q in questions if q["id"] == clicks["journal"])
+            screens = [{"width":w,"ranges":proof["ranges"],"calls":proof["calls"],
+                        "claim":claim["id"],"retained":kept} for w in (390,1360)]
+            if (clicks != {"run":run,"journal":question["id"],"screens":screens,"errors":[],"external":[]}
+                    or question["topic"] != edge["id"] or question["source_refs"] != len(spans)
+                    or question["status"] != "answered" or question["search_calls"]):
+                raise ValueError("Sai lệch giữa chứng cứ trên web, câu hỏi và hồ sơ VM.")
+            result["web"] = clicks
+        browser["processed_write"] = result
     return {
         **({"termination": view["termination"]} if view["termination"] else {}),
         **({"component_assessment": view["component_assessment"]} if view.get("component_assessment") else {}),

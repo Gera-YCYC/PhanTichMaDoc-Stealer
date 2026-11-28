@@ -104,6 +104,18 @@ def candidates(evidence, digest):
     proposals = []
     graph = ledger(evidence, digest)
     for edge in graph["edges"]:
+        processed = edge.get("result_flow")
+        if processed:
+            rec = evidence[processed["refs"][0]["eid"]]
+            refs = [reference(rec, r["line"], r["end"]) for r in processed["refs"]]
+            if all(refs):
+                proposals.append({
+                    "route": "transformed_value_to_write", "kind":"behavior", "value":"",
+                    "text": "When a row is processed, text derived from the transformation result is formatted "
+                            "into the accumulator. On the path that returns this accumulator and enters the write, "
+                            "the caller passes it as the writer's content argument.",
+                    "evidence":refs,
+                })
         argument = edge.get("argument_check")
         if argument:
             rec = evidence[argument["refs"][0]["eid"]]

@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Mỗi quan hệ trên bản đồ cần chỉ ra dữ liệu từ **lần gọi cụ thể nào** đi tới **đối số nào**, đồng thời cho phép mở một lời gọi gần đó để kiểm đối chứng. Người trình diễn cần truy từ quan hệ đã xác minh đến quyết định giữ hoặc loại câu tương ứng trong báo cáo. Nhóm đã kiểm được tình huống này trên Python. Nghiệm thu toàn đồ án còn cần đánh giá độ phủ, verdict và khả năng lặp lại trên mẫu giữ riêng của cả hai định dạng. [Phép kiểm trên hai lệnh ghi](TU_XU_LY_DEN_GHI_TEP.md)
+
 Mục tiêu của bản đồ là cho phép truy từ một giả thuyết đến từng lần kiểm trong VM, kể cả lần khớp từ khóa nhưng vẫn thiếu chứng cứ. Người vận hành mở được đúng những dòng đã thấy tại bước đó. Với tệp đối chứng Windows, người chấm còn có thể kiểm riêng danh tính binary, chức năng Qwen suy ra và verdict cuối. Các phép đo tệp đã biết nằm ngoài tập chấm khả năng tổng quát hóa. [Quy trình và tiêu chí đối chiếu](DOI_CHIEU_THANH_PHAN_WINDOWS.md)
 
 Mục tiêu đánh giá hai lớp là dùng cùng mã trung tính cho model, giữ ràng buộc SHA-256 của tệp ở VM và tính mọi lần bỏ ngỏ vào mẫu số verdict. Khi được hỏi vì sao chưa thể kết luận, agent cần truy lại đúng câu đã dùng và chỉ ra vai trò còn thiếu chứng cứ. Người demo mở được các nguồn này ngay trong trình duyệt. [Cách kiểm lại từng lượt](DOI_CHIEU_TEN_MAU.md)

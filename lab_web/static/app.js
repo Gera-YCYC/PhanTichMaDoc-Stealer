@@ -421,6 +421,32 @@ function map(panel) {
       detail.append(section);
     }
     const path = item.path_check;
+    if (item.result_flow) {
+      const flow = item.result_flow, sites = flow.roles;
+      const box = el("section", undefined, "card");
+      box.id = "processed-write";
+      box.append(el("h3", "Giá trị nào đi vào lệnh ghi?"),
+        el("p", "Khi vòng lặp xử lý một hàng ở dòng " + sites.invocation + ", giá trị từ thao tác dòng " + sites.operation +
+          " đi vào chuỗi kết quả. Trên nhánh trả chuỗi ở dòng " + sites.producer_return +
+          " và thực hiện ghi, dòng " + sites.write + " nhận chuỗi qua tham số của hàm ghi."));
+      for (const candidate of flow.calls) {
+        const pair = el("details");
+        pair.dataset.call = candidate.call;
+        pair.append(el("summary", "Lời gọi dòng " + candidate.call + " dùng kết quả gán ở dòng " + candidate.definition +
+          (candidate.same_binding ? " · khớp lần gọi đang xét." : " · lấy từ lần gọi khác.")));
+        refs(pair, [candidate.definition, candidate.call].map(line => ({...flow.refs[0], line, end: line})));
+        box.append(pair);
+      }
+      for (const claim of [...record.claims, ...record.rejected_claims]) {
+        if (!record.transfer_proposed_claim_ids.includes(claim.id)
+            || claim.refs.length !== flow.refs.length || !flow.refs.every((r, i) =>
+              ["eid", "line", "end"].every(k => claim.refs[i][k] === r[k]))) continue;
+        const retained = record.transfer_evidence_claim_ids.includes(claim.id);
+        box.append(button("Xem " + claim.id + (retained ? " · được giữ trong báo cáo" : " · bị loại khi duyệt báo cáo"),
+          () => openReportClaim(record.run, claim.id)));
+      }
+      detail.append(box);
+    }
     if (item.argument_check) {
       const a = item.argument_check;
       detail.append(el("p", "Trường " + a.column + " là cột thứ " + (a.index + 1) + " trong kết quả truy vấn (chỉ số " + a.index + ") và" +
@@ -465,7 +491,7 @@ function map(panel) {
           () => openReportClaim(record.run, claim.id)));
       }
       if (links.childElementCount) detail.append(el("small", "Nhận định trích cùng vị trí nguồn"), links);
-      refs(detail, sites, !item.trail && !item.argument_check);
+      refs(detail, sites, !item.trail && !item.argument_check && !item.result_flow);
     } else if (item.leads?.length) {
       detail.append(
         el(

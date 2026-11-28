@@ -6,7 +6,9 @@ from functools import lru_cache
 from pathlib import Path
 from hashlib import sha256
 from vm_tools.code_search import structural_features
-from stealer_agent.investigation import CODE, excerpt, ledger
+from stealer_agent.investigation import CODE, checked_argument, excerpt, ledger
+from stealer_agent.result_evidence import checked_flow
+from stealer_agent.staging_evidence import checked_path
 from stealer_agent.journal import verify_journal
 from stealer_agent.operation_context import valid_operations
 from stealer_agent.operation_assertions import render
@@ -91,6 +93,8 @@ def absorb(records, obs):
         rec["staging_link"] = obs["staging_link"]
     if "row_use" in obs:
         rec["row_use"] = obs["row_use"]
+    if "result_flow" in obs:
+        rec["result_flow"] = obs["result_flow"]
     for f in obs.get("operation_facts", []):
         if f not in facts:
             facts.append(f)
@@ -448,6 +452,25 @@ def cited_windows(records, graph, claims):
     return windows
 
 
+def checked_writer_locations(records, graph, digest):
+    """Open the siblings only after rebinding the terminal edge to the VM observations."""
+    locations = []
+    for edge in graph["edges"]:
+        flow = edge.get("result_flow")
+        if not flow:
+            continue
+        base = flow["refs"][0]
+        rec = records[base["eid"]]
+        verified = checked_flow(rec, checked_argument(rec, digest), checked_path(rec, digest))
+        if (edge["id"] != "process-write" or edge["status"] != "supported"
+                or verified != flow or edge["refs"] != flow["refs"]):
+            raise ValueError("Đường nối trên bản đồ khác chứng cứ VM đã ghi.")
+        for call in verified["calls"]:
+            locations.append({"refs": [{**base, "line": n, "end": n}
+                                       for n in (call["definition"], call["call"])]})
+    return locations
+
+
 def display_claim(c, records, *, rejected=False):
     refs = []
     for ref in c.get("evidence", []):
@@ -568,7 +591,7 @@ def case(run):
     fields = [f for rec in records.values() for f in rec["reader_fields"]]
     other_sends = [s for rec in records.values() for s in rec["other_send_sites"]]
     catch_sites = [s for rec in records.values() for s in rec["catch_sites"]]
-    role_points = []
+    role_points = checked_writer_locations(records, graph, r["sample_sha256"])
     if analysis.get("component_assessment"):
         role_points.append({"refs": analysis["component_assessment"]["refs"]})
     link_sources = [s for rec in records.values() for s in rec.get("link_sources", [])]

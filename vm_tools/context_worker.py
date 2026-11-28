@@ -59,6 +59,17 @@ else:
                 result.update(lines=[rows[n] for n in sorted(rows)], row_use=proof)
         except (KeyError, ValueError, TypeError, SyntaxError, RecursionError):
             result['row_use_status'] = 'unavailable'
+    if request.get('verify_result_at'):
+        from .result_flow import find_witness as result_flow
+        try:
+            proof = result_flow(request['record'], operations['facts'], visible, request['verify_result_at'])
+            if proof:
+                numbers = {n for a,b in proof['ranges'] for n in range(a,b+1)}
+                numbers.update(n for c in proof['calls'] for n in (c['definition'], c['call']))
+                rows.update({n: request['record']['lines'][n-1] for n in numbers})
+                result.update(lines=[rows[n] for n in sorted(rows)], result_flow=proof)
+        except (KeyError, ValueError, TypeError, SyntaxError, RecursionError):
+            result['result_flow_status'] = 'unavailable'
     from .archive_link import find_witness
     try:
         witness=find_witness(request['record'],operations['facts'],visible)

@@ -8,6 +8,7 @@ from .operation_assertions import APIS
 from .operation_context import valid_operations
 from .search_queries import query_options
 from .staging_evidence import checked_path
+from .result_evidence import checked_flow
 
 # Each node describes a static operation. Its presence does not classify a sample.
 STAGES = {
@@ -338,6 +339,15 @@ def ledger(evidence, digest):
                     ref = {**check["refs"][0], "line": n, "end": n, "text": excerpt(record["line_map"][n])}
                     nodes[stage].update(status="supported", refs=[ref])
             break
+    for rec in evidence.values():
+        if not rec.get("result_flow"):
+            continue
+        result = checked_flow(rec, checked_argument(rec, digest), checked_path(rec, digest))
+        if result:
+            edge = next(e for e in edges if e["id"] == "process-write")
+            edge.update(status="supported", result_flow=result, refs=result["refs"])
+            edge.pop("leads", None)
+            break
     return {
         "method": "static-link-ledger/2",
         "nodes": list(nodes.values()),
@@ -377,6 +387,18 @@ def options(graph, used, *, focus=None, tool=None, record=None):
         )
 
     edges.sort(key=order)
+    if record and record.get("row_use") and record.get("staging_link") and not record.get("result_flow"):
+        candidate = next((e for e in edges if e["id"] == "process-write"), None)
+        if candidate:
+            sites = record["staging_link"]["roles"]
+            needles = []
+            for n in (sites["source_call"], sites["writer_call"]):
+                expr = record["line_map"].get(n, "").split("=", 1)[-1].strip()
+                found = re.match(r"([A-Za-z_]\w{2,60})\s*\(", expr)
+                if found and found[1].casefold() not in used:
+                    needles.append(found[1])
+            if needles:
+                return candidate["id"], list(dict.fromkeys(needles))
     found = {n["id"] for n in graph["nodes"] if n["status"] == "supported"}
     for edge in edges:
         pair = edge["id"].split("-")

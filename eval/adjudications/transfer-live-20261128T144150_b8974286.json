@@ -1,0 +1,224 @@
+{
+  "run": "20261128T144150_b8974286",
+  "inherit": "20261128T132617_7af6d50a",
+  "claims": {
+    "C2": {
+      "signature": "365748931ac3e894672f8661e0355824aa0ff0b123e086c852fce30722b8821e",
+      "lines": [
+        10,
+        276,
+        278,
+        279
+      ],
+      "atoms": [
+        [
+          "PY24-A18",
+          "correct"
+        ]
+      ],
+      "reason": "The archive constructor uses ZIP and the temporary staging directory."
+    },
+    "C3": {
+      "signature": "e26193c637475349b375574f2e648438b0d8b8e4e65a8d14434f1398f05a5cdd",
+      "lines": [
+        83,
+        84,
+        106
+      ],
+      "atoms": [
+        [
+          "PY24-A27",
+          "correct"
+        ]
+      ],
+      "reason": "The configured hostname is bound to the constructor. This is a static IOC."
+    },
+    "C4": {
+      "signature": "c6e1e9a2595f2673d8b98fb395fb6a505dcdeff57ffca72a33d741f5ccad813d",
+      "lines": [
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "atoms": [
+        [
+          "PY24-A33",
+          "correct"
+        ]
+      ],
+      "reason": "The cited database call has the autofill SELECT and non-null predicate."
+    },
+    "C5": {
+      "signature": "483e09ee462ce959cf9c34e1eecb09614722f382634736a7a029f12016b56c65",
+      "lines": [
+        270,
+        271,
+        272,
+        273
+      ],
+      "atoms": [
+        [
+          "temporary-filename-writer",
+          "correct"
+        ]
+      ],
+      "reason": "The helper opens the filename-based temporary path and writes. The sentence does not identify the formatting of each item in A36."
+    },
+    "C6": {
+      "signature": "911d553eb6b96bd201a8db04b8626c924f2172df07328f52d392436bba93e4bc",
+      "lines": [
+        69,
+        73,
+        75,
+        135,
+        140,
+        142,
+        143,
+        144
+      ],
+      "atoms": [
+        [
+          "PY24-A09",
+          "correct"
+        ],
+        [
+          "login-data-as-table",
+          "incorrect"
+        ]
+      ],
+      "reason": "The selected result is passed to the helper. The claim describes Login Data as the SQLite table. Line 135 identifies the database file and 142 names the table. Score the mistaken table identity once across C6 and C7."
+    },
+    "C7": {
+      "signature": "9039e2e0964b3589b8b70d1413e733ac396680eee3b0f5dc5bb1f5d446bd6065",
+      "lines": [
+        9,
+        135,
+        140,
+        142
+      ],
+      "atoms": [
+        [
+          "login-query-columns",
+          "correct"
+        ],
+        [
+          "login-data-as-table",
+          "incorrect"
+        ]
+      ],
+      "reason": "The named columns and SQLite call are visible. The asserted table name conflicts with the SELECT. The narrow field list alone does not count as the complete A07."
+    },
+    "C8": {
+      "signature": "1ed894191d84e2aed9fe426a213ea02a9c56e23ee72693feb4c881305139792b",
+      "lines": [
+        116,
+        122,
+        123,
+        124
+      ],
+      "atoms": [
+        [
+          "PY24-A15",
+          "correct"
+        ]
+      ],
+      "reason": "The named pattern and guarded text write occur in the writer. The claim describes its positive branch."
+    },
+    "C9": {
+      "signature": "2c248ce4c83112c478564554551454d29e0def2f5e4cf365832a207fdb389d01",
+      "lines": [
+        116,
+        127,
+        128,
+        129
+      ],
+      "atoms": [
+        [
+          "PY24-A30",
+          "correct"
+        ]
+      ],
+      "reason": "The condition and append target identify the combined Autofill file."
+    },
+    "C10": {
+      "signature": "be068c42cd77ab841dedb3519b7a16514f2c63c5f9db30e84ada3b9460133206",
+      "lines": [
+        24,
+        27,
+        28,
+        29,
+        30
+      ],
+      "atoms": [
+        [
+          "browser-path-table",
+          "correct"
+        ]
+      ],
+      "reason": "The dictionary entries use the configured environment-derived base and literal directory components."
+    },
+    "C11": {
+      "signature": "1b7737ba95236f8afb35e12a09e1ad9d385190dab3bb0aa6d514af1fe5b264d2",
+      "lines": [
+        6,
+        9,
+        15,
+        16,
+        17
+      ],
+      "atoms": [
+        [
+          "imported-network-database-mail-libraries",
+          "correct"
+        ]
+      ],
+      "reason": "The imports support the listed module categories. The sentence claims imports, with no observed HTTP request."
+    },
+    "C26": {
+      "signature": "3f51ee0d38782c9d4d3ccebad1dc2e26c5d3a7e689c547072dac50b7435b64fc",
+      "lines": [
+        10,
+        139
+      ],
+      "atoms": [
+        [
+          "login-copy-expression",
+          "correct"
+        ]
+      ],
+      "reason": "The copy takes this source expression and temporary destination. The quote does not include the path definition needed for A05."
+    },
+    "C27": {
+      "signature": "630f745a6816ac4420dd6096956d7f7565147b2177057c630a0c97ce97ef905b",
+      "lines": [
+        17,
+        97,
+        98
+      ],
+      "atoms": [
+        [
+          "mime-payload-read-expression",
+          "correct"
+        ]
+      ],
+      "reason": "The setter consumes a read result. The path-opening site required for A19 is absent from this sentence."
+    },
+    "C28": {
+      "signature": "fe14877b73f6cccd03534a8f42d603f19c12258ae1e5992ccc99c91a011257a3",
+      "lines": [
+        96,
+        98
+      ],
+      "atoms": [
+        [
+          "read-attachment-path",
+          "correct"
+        ]
+      ],
+      "reason": "The same handle is read. This claim does not state where the bytes are put."
+    }
+  }
+}

@@ -362,6 +362,13 @@ def answer(data, cfg, key):
                     f"Dòng {proof['roles']['argument']} truyền trường này vào đối số thứ {proof['position'] + 1}. "
                     f"Dòng {proof['roles']['operation']} dùng dữ liệu từ tham số đó trong lời gọi xử lý. "
                     "Kết quả ghi nhận quan hệ tĩnh trong mã.")
+        if item.get("result_flow"):
+            flow = item["result_flow"]
+            s = flow["roles"]
+            refs = flow["refs"]
+            text = (f"Kết quả ở lần gọi dòng {s['invocation']} đi vào chuỗi được trả ở dòng {s['producer_return']}. "
+                    f"Dòng {s['writer_call']} truyền đúng giá trị đó vào hàm ghi. Nếu nhánh này chạy, "
+                    f"dòng {s['write']} ghi chuỗi đã định dạng. Sự tồn tại và nội dung tệp lúc nén còn cần kiểm tra.")
         if field is not None:
             line = field["refs"][-1]["line"]
             text = f"Dòng {line} dùng chỉ số {field['column']}. "
