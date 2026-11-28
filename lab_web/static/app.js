@@ -1,4 +1,5 @@
 import { renderGuardAudit } from "./guard-audit.js";
+import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, txt, cls) => {
@@ -133,6 +134,7 @@ async function check() {
 function refs(where, rows, canLabel = false, windows = record?.cited_windows) {
   for (const a of rows) {
     const d = el("div", undefined, "ref");
+    if (canLabel && a.query) d.append(el("p", "Từ khóa đang chấm · " + a.query));
     d.append(
       el(
         "small",
@@ -161,6 +163,8 @@ function refs(where, rows, canLabel = false, windows = record?.cited_windows) {
     }
     if (canLabel) {
       const sel = el("select");
+      sel.setAttribute("aria-label", "Nhận xét cho dòng " + a.line);
+      sel.add(new Option("Chọn nhận xét sau khi xem nguồn", ""));
       for (const [v, t] of [
         ["supports", "Hỗ trợ nhận định"],
         ["name_only", "Chỉ là tên / khai báo"],
@@ -170,6 +174,7 @@ function refs(where, rows, canLabel = false, windows = record?.cited_windows) {
       d.append(
         sel,
         button("Lưu nhận xét", async () => {
+          if (!sel.value) throw Error("Chọn nhận xét cho dòng đang chấm.");
           await api("label", {
             run: record.run,
             fact: a.fact,
@@ -177,6 +182,7 @@ function refs(where, rows, canLabel = false, windows = record?.cited_windows) {
           });
           $("#banner").textContent =
             "Đã ghi nhãn và nguồn vào nhật ký phản hồi cục bộ.";
+          document.querySelector("#train-feedback")?.dispatchEvent(new Event("label-saved"));
         }),
       );
     }
@@ -1739,6 +1745,8 @@ async function render() {
     const train = await api("training");
     if (version !== renderVersion) return;
     panel.append(el("h2", "Huấn luyện bộ xếp hạng chứng cứ"));
+    renderRankerStudy(panel, train.call_study, el, api, init.history_only);
+    renderFeedbackTraining(panel, train.feedback, el, api, init.history_only, record?.sha);
     const receipt = el("details", undefined, "card");
     receipt.append(el("summary", "Xem cách train và kết quả trước/sau"));
     const fmt = (n) => n.toLocaleString("vi", {maximumFractionDigits: 4});

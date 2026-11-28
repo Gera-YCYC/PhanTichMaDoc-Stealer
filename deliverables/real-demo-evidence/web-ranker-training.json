@@ -1,0 +1,86 @@
+{
+  "training": {
+    "run": "25ff793e56a241acb689cf0dd7e12fd7",
+    "started_at": "2026-11-28T18:11:12.859055+00:00",
+    "seconds": 0.2832,
+    "epochs": 300,
+    "fit": {
+      "epochs": 300,
+      "learning_rate": 0.3,
+      "l2": 0.01
+    },
+    "cpu": true,
+    "qwen_weights_updated": false,
+    "candidate_deployed": false,
+    "matches_published": true,
+    "plan_sha256": "09480f9a6f3eb6b26884df2e7f8be04698622fcf259fdfa70716837b486e24c3",
+    "original_corpus_sha256": "688a894a07060601925c7d9571d6f2672b372f22d811889400fda76349149905",
+    "public_corpus_sha256": "a32b3d023d1c13f1a5baceeaa704a1f4a19d16e13c1e32c1e2d599c349e5f7eb",
+    "numeric_rows_sha256": "f78aaa46d4c5c5f198734ab3b00bfa21e78784e533e7a1fa16293b2e6aee6ea2",
+    "trainer_sha256": "7c0c603897d243dbadde725615967e76ebd9d3d7f79d957aa7cfda85b920e8b1",
+    "experiment_code_sha256": "42b092ed371c13ed3e64039db37b32b6c4c7f5ca199c87e01ce7f1612d76731e",
+    "model_sha256": "d4265e86b5469422774f7193449eb1b363e153e56971d488c4d5a2a4e57b18ff",
+    "loss_sha256": "39778ea86bb067644b706a11d08056c7129d51b50cd0721b24f3408706dde52e",
+    "loss_start": 0.6931471805599467,
+    "loss_end": 0.3034851237294265,
+    "test": {
+      "queries": 29,
+      "answerable": 28,
+      "unanswerable": 1,
+      "scores": {
+        "source_order": {
+          "hits": 9,
+          "top1_all": 0.3103448275862069,
+          "top1_answerable": 0.32142857142857145,
+          "mrr_all": 0.6011494252873562
+        },
+        "deployed": {
+          "hits": 24,
+          "top1_all": 0.8275862068965517,
+          "top1_answerable": 0.8571428571428571,
+          "mrr_all": 0.8804597701149426
+        },
+        "candidate": {
+          "hits": 24,
+          "top1_all": 0.8275862068965517,
+          "top1_answerable": 0.8571428571428571,
+          "mrr_all": 0.896551724137931
+        }
+      },
+      "rescued": 0,
+      "regressed": 0
+    },
+    "deployed_sha256": "030347e4b6d2662df8d68a5424918b835115d2738eb35e1ebb9575216a3d09fd"
+  },
+  "browser": {
+    "training": "25ff793e56a241acb689cf0dd7e12fd7",
+    "source_run": "20261128T164505_9cc9f2a2",
+    "widths": [
+      {
+        "width": 1360,
+        "review_query": "AsyncProcessResponse",
+        "review_line": 340,
+        "review_output_sha256": "165f7fcbe76a394cd590a08879e0701daf42844fc6f6396a6f57a8a1c79fa96e"
+      },
+      {
+        "width": 390,
+        "review_query": "AsyncProcessResponse",
+        "review_line": 340,
+        "review_output_sha256": "165f7fcbe76a394cd590a08879e0701daf42844fc6f6396a6f57a8a1c79fa96e"
+      }
+    ],
+    "posts": [
+      "/api/train-ranker"
+    ],
+    "errors": [],
+    "checkpoint": "030347e4b6d2662df8d68a5424918b835115d2738eb35e1ebb9575216a3d09fd",
+    "feedback_counts": {
+      "train": 0,
+      "validation": 0,
+      "test": 0,
+      "unassigned": 0
+    },
+    "reviewable_anchors": 6,
+    "anchors": 6
+  }
+}

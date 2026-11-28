@@ -75,6 +75,8 @@ Với một số chương trình Python, VM kiểm tra thêm hàm tạo bản n�
 
 ## Huấn luyện từ nhận xét
 
+Để train trực tiếp, bấm **Gán nhãn → Train lại 300 bước trên CPU**. Để dùng phản hồi của nhóm, chọn lượt đã có nguồn, đọc từ khóa, mở dòng được dẫn, tự chọn nhãn rồi bấm **Train từ nhãn đã lưu** khi có dữ liệu train. [Hướng dẫn chi tiết và cách kiểm điểm trên hai tệp giữ riêng](HUAN_LUYEN_TRUY_VAN.md)
+
 Trên web, vào **Gán nhãn → Xem cách train và kết quả trước/sau**. Trang đọc biên bản train thật, đối chiếu hash corpus, mã train và checkpoint dùng cho VM. Bộ xếp hạng được cập nhật 300 lần. Tập test có năm vị trí thuộc một nhóm truy vấn. Một kết quả đứng đầu đúng trên tập này chưa đủ để suy ra recall của cả báo cáo. [Mã train, loss và cách chia tập](../training/RANKER_EXPERIMENT.md)
 
 Nhãn do người vận hành nhập được lưu cục bộ dưới `evidence/local/web-feedback/` với mã lượt, dòng, hash và phiên bản schema. Nhãn ở trang **Gán nhãn** có thêm 13 đặc trưng tính từ cửa sổ nguồn mà VM thực sự trả về. Một nguồn thiếu hàng lân cận sẽ không trở thành ví dụ huấn luyện. Nhãn ở thẻ thao tác phục vụ đối chiếu mệnh đề đó.

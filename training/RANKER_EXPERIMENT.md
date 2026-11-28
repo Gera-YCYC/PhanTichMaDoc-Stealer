@@ -1,5 +1,7 @@
 # Thực nghiệm train bộ xếp hạng chứng cứ
 
+Để tái lập ngay trên web, bấm **Gán nhãn → Train lại 300 bước trên CPU**. Phép kiểm bổ sung dùng 29 truy vấn giữ riêng và công bố cả trường hợp xếp đầu sai. [Dữ liệu, trọng số, loss và các dòng lời gọi dùng để đối chiếu](../docs/HUAN_LUYEN_TRUY_VAN.md)
+
 Trong web cục bộ, mở **Gán nhãn → Xem cách train và kết quả trước/sau** để đọc số bước, loss đầu/cuối và tỷ lệ chọn trúng vị trí đầu trên từng tập. Màn hình kiểm lại SHA-256 của mã train, corpus, checkpoint và bản trọng số trong mã công cụ VM.
 
 Demo web hiện chạy Qwen3 8B bằng Ollama. Qwen dùng trọng số đã tải. Thành phần nhóm đã trực tiếp train là bộ xếp hạng chứng cứ dùng trong truy vấn mã. Trên web, **Gán nhãn** lưu nhận xét sau khi người dùng kiểm tra nguồn. Git có mã train, đặc trưng, cách chia dữ liệu và bước CI tái tạo checkpoint. [Cách dùng nhãn mới](../docs/WEB_DIEU_TRA.md#huấn-luyện-từ-nhận-xét)

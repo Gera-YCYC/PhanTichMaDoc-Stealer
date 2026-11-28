@@ -1,0 +1,62 @@
+{
+  "task": "Retrieve lines with a syntactic call of the queried name within an entire clean source file.",
+  "sources": [
+    {
+      "id": "json-strings",
+      "split": "train",
+      "language": "csharp",
+      "package": "Newtonsoft.Json 13.0.3",
+      "url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/StringUtils.cs",
+      "sha256": "540b9d609c568bc93e5105b2cbbca4f607574a39ae544a7f14394ccdb4632581",
+      "bytes": 12615
+    },
+    {
+      "id": "packaging-version",
+      "split": "train",
+      "language": "python",
+      "package": "packaging trong pip 24.0",
+      "url": "https://files.pythonhosted.org/packages/8a/6a/19e9fe04fca059ccf770861c7d5721ab4c2aebc539889e97c7977528a53b/pip-24.0-py3-none-any.whl",
+      "sha256": "fdf2d136b16bc5870755fca8f2f93d8fcb3a24cf0dff1b12c5516be91272728f",
+      "bytes": 14665,
+      "wheel_sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+      "member": "pip/_vendor/packaging/version.py"
+    },
+    {
+      "id": "system-version",
+      "split": "test",
+      "language": "csharp",
+      "package": ".NET 8.0.0",
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/5535e31a712343a63f5d7d796cd874e563e5ac14/src/libraries/System.Private.CoreLib/src/System/Version.cs",
+      "sha256": "7a16c918d4ac0983fd8267f876fa9ab726c357087f080a99e52e1bcbf23aaa53",
+      "bytes": 16404
+    },
+    {
+      "id": "idna-core",
+      "split": "test",
+      "language": "python",
+      "package": "idna trong pip 24.0",
+      "url": "https://files.pythonhosted.org/packages/8a/6a/19e9fe04fca059ccf770861c7d5721ab4c2aebc539889e97c7977528a53b/pip-24.0-py3-none-any.whl",
+      "sha256": "d49c5c8702b39310529fb47fa02135da806edde56ec74573771a2598869ddb83",
+      "bytes": 12950,
+      "wheel_sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+      "member": "pip/_vendor/idna/core.py"
+    }
+  ],
+  "queries": "ASCII names of declared methods/functions, length >=3, with at least two case-insensitive matching lines. Include names with zero calls.",
+  "positive": "Exact-case terminal callee name in call syntax at the identifier line. A name match is not type resolution or runtime execution.",
+  "ranking": "Frozen VM weights versus first occurrence versus one candidate trained on original train rows plus both new train files. Production probability rounding (6 decimals), source line for ties.",
+  "fit": {
+    "epochs": 300,
+    "learning_rate": 0.3,
+    "l2": 0.01
+  },
+  "metrics": [
+    "top1_all",
+    "top1_answerable",
+    "mrr_all",
+    "rescued",
+    "regressed",
+    "unanswerable"
+  ],
+  "limits": "Four clean source files, fixed by package and language before scoring. Distinct vendored Python libraries share a pip wheel. Measurements are about retrieving syntactic calls only."
+}

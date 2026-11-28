@@ -696,7 +696,7 @@ def case(run):
         "link_sources": link_sources,
         "catch_sites": catch_sites,
         "cited_windows": cited_windows(records, graph, claims + rejected + fields + catch_sites + role_points + other_sends
-                                      + analysis.get("send_recovery", {}).get("sites", [])),
+                                      + analysis.get("send_recovery", {}).get("sites", []) + [{"refs":anchors}]),
         "graph_origin": "terminal" if frozen_graph is not None else "reconstructed",
         "claims": claims,
         "rejected_claims": rejected,

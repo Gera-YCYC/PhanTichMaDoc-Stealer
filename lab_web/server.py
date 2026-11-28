@@ -294,6 +294,8 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/claim-review",
                 "/api/dotnet-supplement",
                 "/api/field-review",
+                "/api/train-ranker",
+                "/api/train-feedback",
             ):
                 return self.reply(
                     409, {"error": "Chế độ xem lịch sử. Mở Start-Web.ps1 để dùng lab."}
@@ -338,13 +340,24 @@ class Handler(BaseHTTPRequestHandler):
                 from .review import label
 
                 return self.reply(200, label(data))
+            if p in ("/api/train-ranker", "/api/train-feedback"):
+                from .ranker_study import train_candidate, train_feedback
+                if data:
+                    raise ValueError("Thực nghiệm dùng cấu hình đã chốt.")
+                reserve("train-ranker")
+                try:
+                    return self.reply(200, train_candidate() if p == "/api/train-ranker" else train_feedback())
+                finally:
+                    with LOCK:
+                        JOB.update(active=False)
         else:
-            if p in ("/", "/app.js", "/guard-audit.js", "/styles.css"):
+            if p in ("/", "/app.js", "/guard-audit.js", "/ranker-study.js", "/styles.css"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
                     "app.js": "application/javascript",
                     "guard-audit.js": "application/javascript",
+                    "ranker-study.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]
                 return self.reply(200, (STATIC / name).read_bytes(), mime)
@@ -371,7 +384,11 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/yara":
                 return self.reply(200, yara_history())
             if p == "/api/training":
-                return self.reply(200, training_record())
+                from .ranker_study import public_study, feedback_status
+                return self.reply(200, {**training_record(), "call_study":public_study(), "feedback":feedback_status()})
+            if p == "/api/ranker-feedback":
+                from .ranker_study import feedback_status
+                return self.reply(200, feedback_status())
             if p == "/api/evaluation":
                 from eval.argument_review import review as argument_review
                 from eval.cross_format import published as cross_format

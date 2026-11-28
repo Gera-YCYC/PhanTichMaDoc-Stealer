@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 29/11/2026
 
+Web đã train lại bộ xếp hạng trên CPU với 341 vị trí. Khi chấm 29 truy vấn giữ riêng, thứ tự dòng đạt 9/29 ở vị trí đầu, ranker trong VM và ứng viên mới cùng đạt 24/29. Cả hai đưa lời gọi vào phần đọc được ở 28/29 truy vấn. Nhóm giữ bản hiện hành. Việc đo trên nhãn người đọc và nghiệm thu báo cáo toàn mẫu còn mở. [Biên bản, dữ liệu và thao tác trên web](HUAN_LUYEN_TRUY_VAN.md)
+
 Web đã chạy trên tệp nguồn Rich 13.4.2 lấy nguyên từ gói phát hành. Sau hai lượt trả báo cáo rỗng, bản cuối đã ghi đúng bốn phép gán hằng chuỗi ở dòng chứng cứ số 2. Verdict vẫn là `inconclusive`. Bộ chấm giữ nguyên cả hai lượt trước và không tính lượt cuối là nhận đúng tệp lành. [Ba biên bản và cách mở dòng nguồn](DOI_CHIEU_URL_PYTHON.md#ba-lần-bấm-chạy-trên-tệp-rich)
 
 Tab **Đánh giá** có đối chiếu 40 báo cáo 7B với 20 tệp trong VM. Đọc lại bằng Qwen3 8B hai cách đều giữ 12/12 câu gán gửi thiếu căn cứ. Khi kiểm thêm loại dẫn chứng và cấu trúc toàn mô-đun, cả 12 câu bị loại, cùng sáu câu mô tả đúng hằng chuỗi đã gắn nhãn hành vi. Các phép đo toàn đồ án vẫn dùng bảng ba mẫu và nhãn đối chiếu riêng. [Cách tái kiểm, mã nguồn và giới hạn](DOI_CHIEU_URL_PYTHON.md)

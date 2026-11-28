@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 2353,
-    "sha256": "f2d6411ddde89dbe952489c98c4d39c36b2415d819bff3cfb56c9fb744245e25"
+    "bytes": 2733,
+    "sha256": "fddf804b495fc7cc929e4ec102bc7aea32dbcdbac5984c8496ba1f5a3d56ac37"
   },
   {
     "path": ".gitignore",
@@ -1670,6 +1670,11 @@
     "sha256": "697622ab6f2dbfd071cab3c539dc5ec69218ecb70735c6b1d126ebddf177938a"
   },
   {
+    "path": "deliverables/real-demo-evidence/web-ranker-training.json",
+    "bytes": 2957,
+    "sha256": "155685ae1f696866db9a9a843d04504f931d3b130004a887936e78e1e0e3b270"
+  },
+  {
     "path": "deliverables/real-demo-evidence/web-stability-python.json",
     "bytes": 2572,
     "sha256": "9a49e73822547b33fe003bfc4f4f360b2b3337eb06daeefe370de8ca84928f64"
@@ -1821,8 +1826,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 34026,
-    "sha256": "bfa3d6448a912dddbb09aae161f9385ea9b476f4654d2650b88c4158cc921d19"
+    "bytes": 34547,
+    "sha256": "52510a2869cf5abb63b0162f20b282c4963c1480a3405832a82920a3ccce5a19"
   },
   {
     "path": "docs/DATASET.md",
@@ -1893,6 +1898,11 @@
     "path": "docs/EVIDENCE_CARDS.md",
     "bytes": 18178,
     "sha256": "ed2c7780635bfd796def7ed5699694ff951bb50700dffe54481ad127d2b50ff3"
+  },
+  {
+    "path": "docs/HUAN_LUYEN_TRUY_VAN.md",
+    "bytes": 8547,
+    "sha256": "dab8be7a4f54524116dbe2e55856f76cfcc489aa996ca99e759c2acd9528fc69"
   },
   {
     "path": "docs/KIEM_DIEM_GUI.md",
@@ -1986,8 +1996,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 25912,
-    "sha256": "50c32187054c8d7757b58e3f6d3c6d9c5586a48de5ba1613da089dd06491786d"
+    "bytes": 26296,
+    "sha256": "05ab124de2b817cdb602e6be5c62ad5f1f6a09356a393edf8e7040284faff4c0"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2096,8 +2106,8 @@
   },
   {
     "path": "docs/STATUS.md",
-    "bytes": 57191,
-    "sha256": "ecde04d3f126ef0637a41fddc12b441dc0501181da5a33423161e090225b478c"
+    "bytes": 57685,
+    "sha256": "ba8c74cac7721d79c24e98d2d1425d47722476282afbaaa1cdd652484d8e7d8f"
   },
   {
     "path": "docs/SYNTAX_CONTEXT.md",
@@ -2136,8 +2146,8 @@
   },
   {
     "path": "docs/WEB_DIEU_TRA.md",
-    "bytes": 28221,
-    "sha256": "a3721ec65892fd082909687c325ee61fb2378ccac685a93d26674c23ab056ebf"
+    "bytes": 28622,
+    "sha256": "de7036509234eb7bcaee2fcf09ac34d84c4b1b9b13ee8d891b229c601f38af54"
   },
   {
     "path": "docs/YARA_REAL_CORPUS.md",
@@ -3036,8 +3046,8 @@
   },
   {
     "path": "lab_web/cases.py",
-    "bytes": 33307,
-    "sha256": "b803f196d23156519f8df0cf50c39b9bf43ab0bcd84444002a52a404ba81aaa4"
+    "bytes": 33328,
+    "sha256": "b91ab2a8a2c05478e29bf43104133b4ff5fb72f83603a3bae93cbf88ccf839f9"
   },
   {
     "path": "lab_web/claim_review.py",
@@ -3055,19 +3065,24 @@
     "sha256": "fa9a46615c5ee7fd140010645e5032214da4ba01bced0a7de87b1b699f5d6e1a"
   },
   {
+    "path": "lab_web/ranker_study.py",
+    "bytes": 5097,
+    "sha256": "c1c4a9cb476d116d7ee558bd8a13094f70b5dd70a3cb42a598c9dbf187fbdb1e"
+  },
+  {
     "path": "lab_web/review.py",
     "bytes": 21534,
     "sha256": "0ee455565ff981769c3197cfc8d05f0fd53348ab7dc20e3788012739f64c6551"
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 25036,
-    "sha256": "7f018bd15280c9dad3a6fef441b4b3d38a03dc1d2caa81762dca1d639671ea65"
+    "bytes": 26022,
+    "sha256": "3d076419972dc97943084e0ba89b1e2ed14eb35685f37c075f446c937ce7e5ef"
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 116622,
-    "sha256": "a230ee242fe64ff5e06a010cd1fc02e1c62e145bde414666836f300e639bec8e"
+    "bytes": 117291,
+    "sha256": "71404525444ba71f92cef322400dfdba70ef9744d6a56761dc5b65f19d877ec8"
   },
   {
     "path": "lab_web/static/guard-audit.js",
@@ -3078,6 +3093,11 @@
     "path": "lab_web/static/index.html",
     "bytes": 2174,
     "sha256": "5312f30773aaa11f94670557496406ea55b2ce69a69e624f5d48f97434f6fe92"
+  },
+  {
+    "path": "lab_web/static/ranker-study.js",
+    "bytes": 7663,
+    "sha256": "8064943769328e56376614b3d24c5dab5ee2ca6e75e65ccaf03557c21d7f8357"
   },
   {
     "path": "lab_web/static/styles.css",
@@ -3101,8 +3121,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 18536,
-    "sha256": "681684b2cb309f9f880f29099f080e8301ade3f8f46eb318f7997dfaef383a32"
+    "bytes": 18912,
+    "sha256": "ba0b0bb80d2157d17996c1420d7e1824f965efd41e83b16189bad0c78815a859"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3665,6 +3685,11 @@
     "sha256": "f5956bea3d74e7adffe6cf43d845989b6b248b6abd3251653160425ff36f6fec"
   },
   {
+    "path": "scripts/verify_web_training.mjs",
+    "bytes": 5151,
+    "sha256": "ce3d9fce937494a5baba249196b27ed66690d1ff1290537ba878534460194dec"
+  },
+  {
     "path": "scripts/wait_lab_ready.py",
     "bytes": 1087,
     "sha256": "bb3b15080ffb6923ad6048ea6aa7b4bd289b92d04059616e602456fad5a3cac0"
@@ -3918,6 +3943,11 @@
     "path": "tests/test_atomic_units.py",
     "bytes": 6289,
     "sha256": "f78375ae95f6498f2f36b7b4f5bd7628775fbaba5ebdd3daa81a74f2a432efd0"
+  },
+  {
+    "path": "tests/test_call_ranking.py",
+    "bytes": 2005,
+    "sha256": "a724fa3616d81669a69f78d9e3471f26cd040e2fb0dbf1773c766ae2b39ca34c"
   },
   {
     "path": "tests/test_carchive_index.py",
@@ -4231,8 +4261,8 @@
   },
   {
     "path": "tests/test_web_feedback.py",
-    "bytes": 2011,
-    "sha256": "f3b32098324ff9b3c170089c0faf8d161908f1a3d031dea3162fd44c3d528e62"
+    "bytes": 5080,
+    "sha256": "96597cbc0ffbab483ad0b71fac7f4855dc983d3e594acd2d4bff296c71d3a63c"
   },
   {
     "path": "tests/test_web_report_quality.py",
@@ -4251,13 +4281,33 @@
   },
   {
     "path": "training/build_web_dataset.py",
-    "bytes": 3639,
-    "sha256": "5cf1e77bc07d2c470f7f9bf5a77f08b2b19a678895ea9396d5420948adacf451"
+    "bytes": 5486,
+    "sha256": "3c3cc093d1d5c97cd15909786bf11ee2edca9fa4c910fcae88fa38a29d88a92f"
+  },
+  {
+    "path": "training/call_ranking.py",
+    "bytes": 10770,
+    "sha256": "42b092ed371c13ed3e64039db37b32b6c4c7f5ca199c87e01ce7f1612d76731e"
+  },
+  {
+    "path": "training/call_windows.py",
+    "bytes": 3684,
+    "sha256": "6c45dceb8db419c0b56243a546536f93bf2f2274cd2f10beda3c8680c3566baf"
   },
   {
     "path": "training/configs/qlora.example.json",
     "bytes": 680,
     "sha256": "476170a4f9e6820609d1cf149c7f8ce70bc8510edda5e8063a7e936c439d7caa"
+  },
+  {
+    "path": "training/corpus/call-ranking-plan.json",
+    "bytes": 2943,
+    "sha256": "09480f9a6f3eb6b26884df2e7f8be04698622fcf259fdfa70716837b486e24c3"
+  },
+  {
+    "path": "training/corpus/call-ranking-rows.json",
+    "bytes": 189430,
+    "sha256": "a32b3d023d1c13f1a5baceeaa704a1f4a19d16e13c1e32c1e2d599c349e5f7eb"
   },
   {
     "path": "training/corpus/code-reference-v1.json",
@@ -4305,6 +4355,16 @@
     "sha256": "f3d0ea6ade9d6c47a1fe0a6986c880c66a6a8597266c8e1c4f9de3c54ebb9a45"
   },
   {
+    "path": "training/experiments/call-ranking/receipt.json",
+    "bytes": 42500,
+    "sha256": "853dafd79c08c9922ea0401d4f74e4a4de511abcd57b5e11b23bf84d521ffc36"
+  },
+  {
+    "path": "training/experiments/call-ranking/windows.json",
+    "bytes": 29547,
+    "sha256": "ef591dbab39d86e7e2e2e4d53d15bfd210abb4adf7f33d5de6dcfebf4c5f2eed"
+  },
+  {
     "path": "training/MODEL_CARD.md",
     "bytes": 2256,
     "sha256": "166f82ebc921c2b3f5d0e7e8d6f97baf47c1e44aa94b976debccf13f6afa00ea"
@@ -4316,8 +4376,8 @@
   },
   {
     "path": "training/RANKER_EXPERIMENT.md",
-    "bytes": 11792,
-    "sha256": "24e7aa490a96937b51d0b8820b6176510e85d5c446d20728341df2d87fe97754"
+    "bytes": 12116,
+    "sha256": "a39081beba9ae657443e1b487adf50127fcc4103a24f5eb914bb5f691ac1ed25"
   },
   {
     "path": "training/README.md",
@@ -4346,8 +4406,8 @@
   },
   {
     "path": "training/train_web_ranker.py",
-    "bytes": 1869,
-    "sha256": "1612bab14e13a05f15584fff67708cd0fbda969dad277885d847c254c989be70"
+    "bytes": 3156,
+    "sha256": "e981150d35e3b3628ce6f63872ab7eaad229f7d4c8a5cca476f4f91585412034"
   },
   {
     "path": "training/validate_dataset.py",
