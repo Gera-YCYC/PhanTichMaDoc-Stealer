@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 28/11/2026
 
+**Báo cáo Gomorrah kèm phụ lục phủ 19/40 mục**, so với 15/40 của báo cáo gốc. Qwen đã duyệt bốn câu có tên nguồn dựa trên ba vị trí trích dẫn mỗi câu. Trong 11 điểm đối chứng có đường dẫn gián tiếp, số điểm gán nhầm nguồn là 0. Lượt web đầu–cuối trên tệp .NET sạch vẫn cho verdict `inconclusive`. Điểm 19/40 thuộc phép đọc lại chứng cứ Gomorrah đã lưu. [Mã lượt, dữ liệu và cách bấm xem câu gốc](NGUON_DU_LIEU_NET.md)
+
 **Khi xem mục bỏ sót trên web, nhóm đã truy được về câu cụ thể.** Trong 26 mục vắng trong báo cáo dù Qwen đã nhận đủ dòng tham chiếu cùng lúc, có 23 mục mà một câu cùng loại đã trích đủ những dòng đó. Bảng chấm cho mở câu được giữ hoặc bị loại để đọc lại nội dung. Trong đối chứng 84 lần tìm thật trên ba mẫu, chọn vị trí mới đọc thêm 93 dòng nhưng vẫn chỉ phủ đủ cùng 78/97 mục. Cách tìm này được giữ làm tùy chọn. [Kịch bản bấm trên web, đối chứng hai báo cáo và số liệu từng mẫu](DO_PHU_CHUNG_CU.md)
 
 **Đường nối xử lý → ghi tệp đã được kiểm trên một mẫu Python thật.** Ở bước 11, agent tìm đúng quan hệ cho lần gọi 308 và phân biệt được lần gọi kế bên. Web mở được sáu vùng chứng cứ và câu C37 bị Qwen loại. Trên 36 mục tham chiếu, lượt này đạt P 95,24%, R 55,56%, F1 70,18% và verdict `suspicious`. Cạnh ghi → nén vẫn cần kiểm. [Demo và bảng chấm](TU_XU_LY_DEN_GHI_TEP.md)

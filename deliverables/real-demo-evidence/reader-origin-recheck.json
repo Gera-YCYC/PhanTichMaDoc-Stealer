@@ -1,0 +1,33 @@
+{
+  "scope": "Archived constructor arguments only",
+  "checked_at": "2026-11-28T16:10:27.439495+00:00",
+  "vm_verified_at": "2026-11-28T16:08:21.497688+00:00",
+  "guest_source_files": 79,
+  "default_routes": 0,
+  "parser_files": {
+    "vm_tools/table_access.py": "811b1001c8ae6e67b682c74854da44facef79104345e76734000faf94118d22e",
+    "vm_tools/reader_origin_check.py": "e6d38a9668d884aa30ed96125d6bed9b07337a3531f6ff3931a83a71662a4bfa",
+    "vm_tools/operation_dotnet.py": "81f5093095ff798a3607d9f8170480f77e1155d8708c37a8ccfccce4e1b31cf9",
+    "stealer_agent/reader_origin.py": "e10a8b6377c32c9cea807b2f7c1468b428a74b00a35b3382a0ed9e83830390cf",
+    "stealer_agent/operation_assertions.py": "ce48eec66580313058d1ffc139ca166cc838806e6429cc7dc95c376b5d3834f3",
+    "stealer_agent/operation_review.py": "84739791249a63d4ff721ac584d7d1b236ab20f8c8019fd961d2b556d9554390"
+  },
+  "study_sha256": "7c728ecca6845830c6bc078a4b88f710897cd0fbedd69d95900d90c989492068",
+  "samples": {
+    "gomorrah": {
+      "run": "20261128T102315_837894d1",
+      "excerpts": 8,
+      "input_sha256": "4aa2f2c37125e68d6d39a1de64ca8a0c38bb17ffbef0146f95f4b78873aca043",
+      "labels_sha256": "af25f00dc1e2806688be635e40ebe2f29f1ff20208fa4ba23d69cc89c21b03b8",
+      "with_origin": 4
+    },
+    "mercurial": {
+      "run": "20261128T153851_36edef73",
+      "excerpts": 7,
+      "input_sha256": "1e92458cf1edf281dac0aa3a641652862ec3257e6f493fbb0046314eec901efc",
+      "labels_sha256": "37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b",
+      "with_origin": 0
+    }
+  },
+  "new_model_calls": 0
+}

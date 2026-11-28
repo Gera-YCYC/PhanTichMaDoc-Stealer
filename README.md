@@ -4,10 +4,6 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
-Để xem agent xử lý một kết quả tìm trùng, mở lượt Mercurial `20261128T152419_f2c063dd` rồi đối chiếu dòng 668 ở bước 9 với dòng 812 ở bước 8. Trong **Đánh giá**, nhóm có thể mở hai báo cáo cùng cấu hình để xem việc đổi vị trí đọc ảnh hưởng thế nào đến nhận định cuối. [Các bước demo và kết quả trên ba mẫu](docs/DO_PHU_CHUNG_CU.md)
-
-Để thấy agent điều tra một mắt xích cụ thể, hãy mở **Bản đồ chứng cứ** của lượt Python và so hai lệnh ghi ở dòng 308 và 309. Giao diện cho xem giá trị truyền vào mỗi lời gọi đến từ đâu, sáu trích dẫn của VM và câu mà Qwen đã loại khỏi báo cáo. [Các bước demo và điểm trước/sau](docs/TU_XU_LY_DEN_GHI_TEP.md)
-
 Trên máy Windows đã dựng lab, mở PowerShell trong thư mục chứa `agent_react.py`. Lệnh dưới đây bật VMware và Ollama, kiểm kết nối rồi mở dịch vụ web trên máy. Thành viên dùng máy mới làm theo [hướng dẫn cài đặt](docs/TEAM_SETUP.md).
 
 ```powershell
@@ -18,6 +14,14 @@ Trên máy Windows đã dựng lab, mở PowerShell trong thư mục chứa `age
 2. Với **Mercurial (.NET)**, mở **Nhận định → Vì sao báo cáo đưa ra verdict này? → Kiểm tra trên bản đồ**. Bấm một mắt xích, xem điểm tạo và nơi sử dụng dữ liệu. Trong **Nhánh xử lý lỗi**, đối chiếu đối số với khai báo ngoại lệ. Lượt tham chiếu gần nhất mất khoảng 11 phút 34 giây. [Kịch bản, số dòng và bảng chấm](docs/NHANH_XU_LY_LOI.md)
 3. Với **PythonStealer (PyInstaller)**, mở **Bản đồ chứng cứ → Đọc kết quả truy vấn → Xử lý dữ liệu**. Chọn một đường nối rồi bấm **Hỏi tiếp về đường nối này → Tra cứu chứng cứ**. Câu trả lời có nguồn và dấu vết lần tìm mới khi agent cần gọi công cụ. [Kịch bản Python](docs/KIEM_TRA_DOI_SO.md)
 4. Trong **YARA**, xem luật từng vòng, kết quả quét và trường hợp báo nhầm. Trong **Gán nhãn**, mở nguồn của một nhận định trước khi đánh dấu nó để train bộ xếp hạng. Khi mọi tác vụ hoàn tất, bấm **Tắt lab**. [Thực nghiệm YARA](docs/YARA_REAL_CORPUS.md) · [Dữ liệu, 300 bước train và kết quả trước/sau](training/RANKER_EXPERIMENT.md)
+
+**Khi thầy hỏi về số liệu**, mở **Đánh giá**, chọn mẫu rồi dùng **Đi tới kết quả → Mở mục**. Ba ví dụ sau dùng nhật ký đã thu trên máy lab.
+
+| Câu hỏi | Cách đối chiếu |
+|---|---|
+| Vì sao cùng một tên trường lại được gán cho hai nguồn? | Chọn Gomorrah và mở **Nguồn dữ liệu của đối tượng đọc .NET**. Ở R3 và R4, bấm câu gốc rồi so ba dòng tạo đối tượng, chọn bảng và đọc trường. [Phụ lục và điểm số](docs/NGUON_DU_LIEU_NET.md) |
+| Tìm thêm dòng có giúp báo cáo chính xác hơn? | Chọn Mercurial rồi mở **Ảnh hưởng tới báo cáo cuối trên Mercurial**. So hai lượt có cùng cấu hình và ngân sách tìm. [Hai báo cáo và cách chấm](docs/DO_PHU_CHUNG_CU.md) |
+| Dữ liệu đã xử lý đi vào lệnh ghi nào? | Trở về **Bản đồ chứng cứ** của lượt Python và so hai lệnh ở dòng 308 và 309. Mở sáu vùng nguồn và câu C37 mà Qwen đã loại. [Mã lượt và bằng chứng](docs/TU_XU_LY_DEN_GHI_TEP.md) |
 
 Để trả lời “agent đã thấy gì khi tìm bằng chứng?”, chọn đường nối trong **Bản đồ chứng cứ → Các lần agent kiểm tra liên kết**, rồi mở đoạn mã của từng bước. Để thấy trường hợp Qwen chỉ đúng dòng nhưng hiểu sai chức năng, chọn **Đánh giá → Verdict trên tệp Windows có chữ ký**. [Hai kịch bản demo và biên bản đối chiếu](docs/DOI_CHIEU_THANH_PHAN_WINDOWS.md)
 

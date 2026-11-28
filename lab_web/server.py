@@ -388,6 +388,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.model_identity import published as identity_pairs
                 from eval.search_report_pair import PAIR, compare as compare_search_reports
                 from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
+                from eval.reader_origin_appendix import OUT as reader_appendix, TRIAL as reader_trial, score as reader_score
                 from eval.component_study import OUT as component_receipt, web_results as component_results
 
                 base = ROOT / "deliverables/real-demo-evidence"
@@ -456,6 +457,7 @@ class Handler(BaseHTTPRequestHandler):
                         "search_diversity": read(base / "search-diversity.json")["results"]
                         if (base / "search-diversity.json").is_file() else {},
                         "search_reports": compare_search_reports(read(PAIR)) if PAIR.is_file() else [],
+                        "reader_origin": reader_score(read(reader_appendix), read(reader_trial)) if reader_appendix.is_file() else {},
                         "omission_citations": omission_citations(read(search_study), read(citation_file))
                         if citation_file.is_file() else {},
                         "transfer_comparison": read(base / "transfer-report-comparison.json")["scores"],

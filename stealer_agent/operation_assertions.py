@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 from .grounding import validate_report
 from .journal import dump_json
 from .operation_context import valid_operations
+from .reader_origin import origin_label
 
 VERSION = 'operation-assertions/2'
 TEMPLATES = {
@@ -115,6 +116,12 @@ def render(fact):
         else:
             raise ValueError('Invalid or hidden input expression')
     text = template.format(**values)
+    if operation in {"reader_named_field", "reader_ordinal_field"} and "reader_origin" in fact:
+        origin = origin_label(fact)
+        if origin is None:
+            raise ValueError("Invalid reader source labels")
+        text += (f' This reader is constructed with a path expression whose literal contains the '
+                 f'{origin["product"]} directory names and ends in "{origin["store"]}".')
     if len(text) > 500:
         raise ValueError('Rendered assertion exceeds report bound')
     return text

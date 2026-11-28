@@ -2,6 +2,7 @@
 import re
 
 from .syntax_context import walk
+from stealer_agent.reader_origin import PRODUCT_FOLDERS, STORE_NAMES
 
 
 METHODS = {"method_declaration", "constructor_declaration", "local_function_statement",
@@ -17,6 +18,45 @@ def enclosing_blocks(node):
             blocks.append(node)
         node = node.parent
     return blocks
+
+
+def literal_origin(constructor):
+    """Describe the spelling of a literal argument suffix, never resolve the host path."""
+    args = constructor.child_by_field_name("arguments")
+    if not args or len(args.named_children) != 1:
+        return None
+    argument = args.named_children[0]
+    if argument.type != "argument" or len(argument.named_children) != 1:
+        return None
+    expr = argument.named_children[0]
+    if argument.text != expr.text:
+        return None
+    appended = expr.type == "binary_expression"
+    if appended:
+        left = expr.child_by_field_name("left")
+        if not left or left.type != "identifier" or not any(n.type == "+" for n in expr.children):
+            return None
+        expr = expr.child_by_field_name("right")
+    if expr is None or expr.type not in {"string_literal", "verbatim_string_literal"}:
+        return None
+    raw = expr.text.decode("utf-8")
+    if raw.startswith('@"'):
+        path = raw[2:-1]
+    else:
+        path = raw[1:-1].replace("\\\\", "/")
+        if "\\" in path:  # Other C# escapes would need an actual literal decoder.
+            return None
+    path = path.replace("\\", "/").lower()
+    if appended and not path.startswith("/"):
+        return None
+    parts = path.split("/")
+    if not all(re.fullmatch(r"[a-z0-9 _:.-]*", part) and part not in {".", ".."} for part in parts):
+        return None
+    products = {PRODUCT_FOLDERS[pair] for pair in zip(parts, parts[1:]) if pair in PRODUCT_FOLDERS}
+    store = STORE_NAMES.get(parts[-1])
+    if len(products) == 1 and store:
+        return {"product": products.pop(), "store": store}
+    return None
 
 
 def table_fields(calls):
@@ -64,7 +104,11 @@ def table_fields(calls):
                 break
             if statement.type != "local_declaration_statement":
                 continue
-            for declarator in (n for n in walk(statement) if n.type == "variable_declarator"):
+            # A declaration inside a lambda initializer does not create a local
+            # variable in the surrounding table selection's block.
+            declarators = [n for group in statement.named_children if group.type == "variable_declaration"
+                           for n in group.named_children if n.type == "variable_declarator"]
+            for declarator in declarators:
                 name = declarator.child_by_field_name("name")
                 if name and name.text == receiver.text:
                     init = declarator.named_children[-1]
@@ -88,7 +132,9 @@ def table_fields(calls):
         if invalid:
             continue
         operation = "reader_named_field" if literal else "reader_ordinal_field"
+        origin = literal_origin(decl.named_children[-1])
         yield {"operation": operation, "api": "local.ReadTable/GetValue",
+               **({"reader_origin": origin} if origin else {}),
                "inputs": {"table": table, "column": (literal[1] if literal else ordinal[0]).decode("ascii")},
                "result": {"meaning": "static_named_argument" if literal else "static_ordinal_only"},
                "binding": "direct_local_constructor_and_preceding_table_call_in_enclosing_block",

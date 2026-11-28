@@ -22,11 +22,15 @@ def batches(entries):
 
 def review_operations(evidence, digest, call_model, journal, claims, accepted, capacity):
     entries, omitted = catalog(evidence, digest)
-    selected_claims = {}
     for entry in entries[capacity:]:
         omitted.append({'fact_id': entry['fact_id'], 'reason': 'report claim budget'})
     journal.append('operation_review_inventory', eligible=len(entries), omitted=omitted)
-    for batch in batches(entries[:capacity]):
+    return review_entries(entries[:capacity], call_model, journal, claims, accepted)
+
+
+def review_entries(entries, call_model, journal, claims, accepted):
+    selected_claims = {}
+    for batch in batches(entries):
         # Short keys are local to this request. Require a decision on every entry.
         keyed = {f'F{i}': entry for i, entry in enumerate(batch, 1)}
         schema = {'type': 'object', 'properties': {key: {'type': 'boolean'} for key in keyed},

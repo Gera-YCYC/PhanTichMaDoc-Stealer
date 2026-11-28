@@ -1,0 +1,12 @@
+{
+  "sample": "gomorrah",
+  "baseline_run": "20261128T102315_837894d1",
+  "negative_run": "20261128T153851_36edef73",
+  "known_constructor_rows": {"1055": "Opera", "1103": "Chrome"},
+  "unresolved_constructor_rows": {"gomorrah": [3710, 3759], "mercurial": [727, 795]},
+  "expected_store": "Login Data",
+  "field_sites": {"gomorrah": [1068,1069,1116,1117,3723,3724,3772,3773], "mercurial": [733,734,735,739,800,801,802]},
+  "paired_measure": "Compare two real Qwen operation-review passes over exactly the same captured source references, same ordering, model, seed and batch budget. Cross the order of the arms between files. Positive when the reviewed proposition explicitly attributes the constructor path naming a product and store to the same reader's table and field. Count all registered sites, including rejections. Preserve both arms and report accuracy separate from whole-report metrics.",
+  "measure": "Verify every eligible retained .NET field statement. Check its product label against the constructor argument, its table/field against the same reader, and its three source spans against the VM output. Unknown or indirect arguments remain unlabeled. Report how many previously missed reference units gain a correct retained claim and whether any incorrect source attribution is introduced. Grade the complete new web report, including losses, incorrect and unsupported claims. The historical baseline is a development comparison, not an independent holdout or a matched model trajectory.",
+  "limits": "Directory spelling in the statically recovered constructor argument. No filesystem access, live product identity or successful extraction is inferred. Known labels are for scoring only."
+}

@@ -396,6 +396,11 @@ function map(panel) {
         const name = field.ordinal ? "Chỉ số " + (field.column ?? "đã ẩn") + " · chưa xác định tên cột"
           : "Đối số là tên cột" + (field.column ? " · " + field.column : " · đã ẩn tên riêng");
         box.append(el("summary", "Dòng " + call.line + " · " + name));
+          if (field.origin) {
+            box.append(el("p", "Đối số đường dẫn khi tạo đối tượng đọc tại dòng " + field.refs[0].line
+              + " có tên thư mục của " + field.origin.product + " và kết thúc bằng “" + field.origin.store
+              + "”. Mở các trích dẫn để đối chiếu với lời gọi chọn bảng và đọc cột."));
+          }
         refs(box, field.refs);
         if (field.ordinal && !init.history_only) box.append(button("Tìm lược đồ trong VM", async () => {
           questionDraft = {field: field.id, text: "Có căn cứ đặt tên cột số ở dòng " + call.line + " không?"};
@@ -737,6 +742,34 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (data.reader_origin?.review?.[sample]) {
+    const result = data.reader_origin;
+    const section = el("details", undefined, "card");
+    section.id = "reader-origin";
+    section.append(el("summary", "Nguồn dữ liệu của đối tượng đọc .NET"),
+      el("p", "VM đọc lại đối số tạo đối tượng từ các trích dẫn đã lưu. Qwen duyệt hai cách viết câu trên cùng bảng và cột."));
+    const arms = result.review[sample];
+    table(["Cách viết", "Nêu đúng nguồn", "Gán nhầm", "Bỏ sót nguồn", "Đúng khi để mở"],
+      [arms.plain, arms.context].map((a,i) => [i ? "Kèm nguồn trong đối số" : "Chỉ bảng và cột",
+        a.TP, a.FP, a.FN, a.TN]), section);
+    if (sample === "gomorrah") {
+      section.append(el("p", "Báo cáo gốc đạt " + result.before.correct + "/40 mục. Khi đọc cùng phụ lục, nhóm đối chiếu được "
+        + result.combined.correct + "/40 mục, F1 " + percent(result.combined.f1) + ". Verdict gốc là " + result.verdict + "."));
+      const onThisMachine = init.history.some(e => e.run === result.run);
+      for (const claim of result.claims) {
+        const box = el("details", undefined, "card");
+        box.dataset.originClaim = claim.id;
+        box.append(el("summary", claim.id + " · " + claim.origin.product + " · " + claim.field),
+          el("p", claim.statement), el("small", "Dòng tạo đối tượng / chọn bảng / đọc cột: " + claim.lines.join(" / ")));
+        if (onThisMachine) {
+          box.append(button("Mở câu gốc " + claim.parent_claim + " và trích dẫn", () => openReportClaim(result.run, claim.parent_claim)));
+        }
+        section.append(box);
+      }
+    }
+    section.append(el("small", "Đây là phép đọc lại chứng cứ trên mẫu phát triển. Tên thư mục trong mã chỉ xác định cách viết đối số."));
+    panel.append(section);
+  }
   if (data.search_diversity?.[sample]) {
     const study = data.search_diversity[sample];
     const section = el("details", undefined, "card");
@@ -1524,6 +1557,29 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
       ),
     );
   }
+  // Build the list from the sections actually rendered for the selected sample.
+  const targets = Array.from(panel.querySelectorAll(":scope > h2, :scope > details > summary"));
+  const destination = el("select");
+  destination.id = "evaluation-destination";
+  destination.add(new Option("Chọn bảng hoặc phép thử", ""));
+  for (const [index, target] of targets.entries()) {
+    destination.add(new Option(target.textContent, String(index)));
+  }
+  const jumpLabel = el("label", "Đi tới kết quả");
+  jumpLabel.htmlFor = destination.id;
+  const jump = button("Mở mục", () => {
+    const target = targets[Number(destination.value)];
+    if (!destination.value || !target) return;
+    if (target.tagName === "SUMMARY") target.parentElement.open = true;
+    else target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: "start"});
+  });
+  jump.disabled = true;
+  destination.onchange = () => { jump.disabled = !destination.value; };
+  const controls = el("div", undefined, "evaluation-jump");
+  controls.append(jumpLabel, destination, jump);
+  label.after(controls);
 }
 async function render() {
   const version = ++renderVersion;

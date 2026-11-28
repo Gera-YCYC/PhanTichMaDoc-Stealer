@@ -399,6 +399,7 @@ def bound_sites(record, reviews, kept, kinds):
 
 
 def reader_fields(record, reviews, kept):
+    from stealer_agent.reader_origin import origin_label
     result = []
     for fact, refs, claim in bound_sites(record, reviews, kept, {"reader_named_field", "reader_ordinal_field"}):
         column = fact["inputs"]["column"]
@@ -409,6 +410,7 @@ def reader_fields(record, reviews, kept):
         show_column = column.isascii() and column.isdecimal() if ordinal else column in known
         result.append({"id": fact["fact_id"], "ordinal": ordinal,
                        "column": column if show_column else None,
+                       **({"origin": origin} if (origin := origin_label(fact)) else {}),
                        "refs": refs, "claim": claim})
     return result
 

@@ -20,6 +20,34 @@ def test_named_and_indexed_columns_remain_distinct():
     assert "unresolved" in render(facts[1])
 
 
+@pytest.mark.parametrize("expression, expected", [
+    (r'root + "\\Google\\Chrome\\Profile 1\\History"', ("Chrome", "History")),
+    ('@"C:\\data\\Microsoft\\Edge\\History"', ("Edge", "History")),
+    ('"/data/Opera Software/Opera Stable/history"', ("Opera", "History")),
+    ('alias', None),
+    ('"/Microsoft/Edge/../Other/History"', None),
+    ('GetPath("/Microsoft/Edge/History")', None),
+    ('"/Microsoft/Edge/Google/Chrome/History"', None),
+    ('"/notGoogle/Chrome/History"', None),
+    ('prefix + "Google/Chrome/History"', None),
+    ('"/Microsoft/Edge/History" + suffix', None),
+    ('"/Microsoft/Edge/private-name"', None),
+    ('other, "/Microsoft/Edge/History"', None),
+])
+def test_reader_origin_is_only_a_literal_in_the_constructor_argument(expression, expected):
+    code = ('class Demo { void Test() { SQLite db = new SQLite(' + expression +
+            '); db.ReadTable("inventory"); db.GetValue(i, 2); } }')
+    fact, = candidates(code.encode())
+    if expected is None:
+        assert "reader_origin" not in fact
+        assert "literal contains" not in render(fact)
+    else:
+        product, store = expected
+        assert fact["reader_origin"] == {"product":product, "store":store}
+        assert product in render(fact) and store in render(fact)
+        assert "field name is unresolved" in render(fact)
+
+
 @pytest.mark.parametrize("body", [
     'if (flag) db.ReadTable("inventory"); db.GetValue(i, 2);',
     'db.ReadTable("inventory"); db = another; db.GetValue(i, 2);',
@@ -32,6 +60,18 @@ def test_named_and_indexed_columns_remain_distinct():
 ])
 def test_ambiguous_or_unbound_reads_are_omitted(body):
     assert fields(body) == []
+
+
+def test_inner_constructor_does_not_bind_outer_field_receiver():
+    source = b'''class Demo {
+      SQLite db;
+      void Run() {
+        System.Action task = () => { SQLite db = new SQLite("/Google/Chrome/History"); };
+        db.ReadTable("inventory");
+        db.GetValue(i, 2);
+      }
+    }'''
+    assert candidates(source) == []
 
 
 def test_error_in_sibling_method_preserves_only_local_reader_sites():

@@ -1,0 +1,225 @@
+{
+  "run": "20261128T102315_837894d1",
+  "journal_sha256": "44ccb0cb850e5c3f1104cdc1ebb4440e521d53ad7947c6a9c85fdab340a9fecb",
+  "review_sha256": "7c728ecca6845830c6bc078a4b88f710897cd0fbedd69d95900d90c989492068",
+  "baseline_covered": [
+    "cc-ascii",
+    "cc-upload",
+    "chrome-password_value",
+    "emails-ascii",
+    "emails-upload",
+    "info-ascii",
+    "info-upload",
+    "late-one-ascii",
+    "logs-fragment",
+    "opera-password_value",
+    "passwords-ascii",
+    "passwords-upload",
+    "screen-ascii",
+    "screen-fragment",
+    "screen-upload"
+  ],
+  "claims": [
+    {
+      "id": "R1",
+      "parent_claim": "C32",
+      "fact": "op_f83ff316a0d8ed70",
+      "lines": [
+        1055,
+        1056,
+        1069
+      ],
+      "refs_sha256": "a1bd3d4da878d847b93de12123d5d30a96eccabed50b448287c253f55e6a5d3d",
+      "table": "logins",
+      "field": "password_value",
+      "origin": {
+        "product": "Opera",
+        "store": "Login Data"
+      },
+      "statement": "In this C# scope the local reader calls ReadTable with \"logins\" and GetValue with the field-name argument \"password_value\". This reader is constructed with a path expression whose literal contains the Opera directory names and ends in \"Login Data\"."
+    },
+    {
+      "id": "R2",
+      "parent_claim": "C33",
+      "fact": "op_0f04b3a4729363af",
+      "lines": [
+        1103,
+        1104,
+        1117
+      ],
+      "refs_sha256": "5962fae557625d985776563f135bc67dbb5f90855ea297894de428a581322949",
+      "table": "logins",
+      "field": "password_value",
+      "origin": {
+        "product": "Chrome",
+        "store": "Login Data"
+      },
+      "statement": "In this C# scope the local reader calls ReadTable with \"logins\" and GetValue with the field-name argument \"password_value\". This reader is constructed with a path expression whose literal contains the Chrome directory names and ends in \"Login Data\"."
+    },
+    {
+      "id": "R3",
+      "parent_claim": "C34",
+      "fact": "op_ce9b0081dec7de2d",
+      "lines": [
+        1055,
+        1056,
+        1068
+      ],
+      "refs_sha256": "a86e1715bb8d6cea8510cb8645246266e927c23666e66ca842a24eccb77a766b",
+      "table": "logins",
+      "field": "username_value",
+      "origin": {
+        "product": "Opera",
+        "store": "Login Data"
+      },
+      "statement": "In this C# scope the local reader calls ReadTable with \"logins\" and GetValue with the field-name argument \"username_value\". This reader is constructed with a path expression whose literal contains the Opera directory names and ends in \"Login Data\"."
+    },
+    {
+      "id": "R4",
+      "parent_claim": "C35",
+      "fact": "op_b07f3df684754d10",
+      "lines": [
+        1103,
+        1104,
+        1116
+      ],
+      "refs_sha256": "a981085bdccab6cde854d6f5311bd92fda093d062207e88e56a283684b3fe612",
+      "table": "logins",
+      "field": "username_value",
+      "origin": {
+        "product": "Chrome",
+        "store": "Login Data"
+      },
+      "statement": "In this C# scope the local reader calls ReadTable with \"logins\" and GetValue with the field-name argument \"username_value\". This reader is constructed with a path expression whose literal contains the Chrome directory names and ends in \"Login Data\"."
+    }
+  ],
+  "browser": {
+    "run": "20261128T102315_837894d1",
+    "screens": [
+      {
+        "width": 390,
+        "opened": [
+          {
+            "id": "R1",
+            "parent_claim": "C32",
+            "lines": [
+              1055,
+              1056,
+              1069
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          },
+          {
+            "id": "R2",
+            "parent_claim": "C33",
+            "lines": [
+              1103,
+              1104,
+              1117
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          },
+          {
+            "id": "R3",
+            "parent_claim": "C34",
+            "lines": [
+              1055,
+              1056,
+              1068
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          },
+          {
+            "id": "R4",
+            "parent_claim": "C35",
+            "lines": [
+              1103,
+              1104,
+              1116
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          }
+        ]
+      },
+      {
+        "width": 1360,
+        "opened": [
+          {
+            "id": "R1",
+            "parent_claim": "C32",
+            "lines": [
+              1055,
+              1056,
+              1069
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          },
+          {
+            "id": "R2",
+            "parent_claim": "C33",
+            "lines": [
+              1103,
+              1104,
+              1117
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          },
+          {
+            "id": "R3",
+            "parent_claim": "C34",
+            "lines": [
+              1055,
+              1056,
+              1068
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          },
+          {
+            "id": "R4",
+            "parent_claim": "C35",
+            "lines": [
+              1103,
+              1104,
+              1116
+            ],
+            "output_sha256": [
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "external": []
+  }
+}

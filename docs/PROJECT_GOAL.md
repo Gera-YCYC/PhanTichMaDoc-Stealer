@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi cùng một bảng và cột xuất hiện ở hai nguồn, báo cáo cần nối nhận định với đúng khai báo đối tượng đọc. Người dùng mở được cả vị trí tạo đối tượng, vị trí chọn bảng và vị trí đọc cột. Nếu đường dẫn chỉ là biến, giữ trạng thái chưa xác định nguồn. Đo riêng phụ lục trên chứng cứ đã thu và chất lượng lượt chạy từ đầu. [Điều kiện và kết quả đã đo](NGUON_DU_LIEU_NET.md)
+
 Khi agent tìm thêm chứng cứ, đo cả số mục có đủ dòng trong kết quả VM lẫn số mục báo cáo kết luận đúng. Hai phép đo dùng cùng hồ sơ tham chiếu. Người xem có thể mở vị trí đọc cũ và mới trong bản đồ rồi đối chiếu với báo cáo cuối. [Thử nghiệm tìm vị trí mới](DO_PHU_CHUNG_CU.md)
 
 Mỗi quan hệ trên bản đồ cần chỉ ra dữ liệu từ **lần gọi cụ thể nào** đi tới **đối số nào**, đồng thời cho phép mở một lời gọi gần đó để kiểm đối chứng. Người trình diễn cần truy từ quan hệ đã xác minh đến quyết định giữ hoặc loại câu tương ứng trong báo cáo. Nhóm đã kiểm được tình huống này trên Python. Nghiệm thu toàn đồ án còn cần đánh giá độ phủ, verdict và khả năng lặp lại trên mẫu giữ riêng của cả hai định dạng. [Phép kiểm trên hai lệnh ghi](TU_XU_LY_DEN_GHI_TEP.md)

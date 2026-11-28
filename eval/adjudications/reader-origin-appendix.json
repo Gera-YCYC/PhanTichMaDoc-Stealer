@@ -1,0 +1,9 @@
+{
+  "scope": "Four distinct named-field propositions selected from the enriched arm. Check the constructor's explicitly named product and database, the table argument, the field argument, and the dated profile coordinates. No credit for successful file access or use of the field value.",
+  "claims": [
+    {"line":1068, "product":"Opera", "field":"username_value", "units":["opera-table","opera-username_value"]},
+    {"line":1069, "product":"Opera", "field":"password_value", "units":["opera-table","opera-password_value"]},
+    {"line":1116, "product":"Chrome", "field":"username_value", "units":["chrome-table","chrome-username_value"]},
+    {"line":1117, "product":"Chrome", "field":"password_value", "units":["chrome-table","chrome-password_value"]}
+  ]
+}

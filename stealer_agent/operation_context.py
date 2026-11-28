@@ -18,7 +18,7 @@ BLOCKED = ('[REDACTED-INJECTION]', '[REDACTED-PRIVATE-FRAGMENT]')
 def valid_operations(record):
     facts=[]
     for fact in record.get('operation_facts',[])[:100]:
-        if fact.get('operation') not in OPERATIONS or fact.get('backend') not in {'static-operation-facts/2','static-operation-facts/3','static-operation-facts/4','static-operation-facts/5','static-operation-facts/6'}:
+        if fact.get('operation') not in OPERATIONS or fact.get('backend') not in {'static-operation-facts/2','static-operation-facts/3','static-operation-facts/4','static-operation-facts/5','static-operation-facts/6','static-operation-facts/7'}:
             continue
         if any(fact.get(key)!=record.get(key) for key in ('evidence_id','sample_sha256','output_sha256')):
             continue
