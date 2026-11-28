@@ -1,5 +1,18 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+## Việc cần làm sau đợt kiểm trên tệp Windows
+
+| Phụ trách | Phép kiểm tiếp theo | Khi nào có thể đóng |
+|---|---|---|
+| Điều tra | Chọn quan hệ còn thiếu trên mẫu .NET và Python. Theo dõi đúng dữ liệu từ nơi đọc đến đối số sử dụng, lưu cả lần tìm thấy từ khóa mà quan hệ còn mở. | Có vị trí nguồn, nơi sử dụng và ca đối chứng sai cho mỗi loại quan hệ. Người khác mở lại được từ bản đồ. |
+| Đánh giá | Khóa nhãn và SHA-256 của tệp giữ riêng trước khi sửa prompt hoặc quy tắc. Dùng cả ca lành có I/O hợp lệ và ca độc của hai định dạng. | Chấm mọi lượt, kể cả bỏ ngỏ, theo bốn loại của slide. Đối chiếu P/R/F1, verdict và ba lượt ổn định trên bản đã khóa. |
+| Model và dữ liệu | Dùng các nhãn do thành viên thật đối chiếu với nguồn để train lại ranker. Giữ riêng nhóm mẫu test và báo cáo cả lần train không cải thiện. | Có phiên bản dữ liệu, checkpoint và thí nghiệm cùng mẫu, ngân sách, model trước/sau. Ghi nhận yêu cầu loại train khi giảng viên làm rõ. |
+| Luật và tái lập | Quét bộ độc giữ riêng với luật đã khóa, kiểm injection ở cả hai định dạng, dựng web và VM trên máy thứ hai. | Lưu tử số, mẫu số, cấu hình, digest và mã lượt của máy thứ hai. |
+
+Phép đối chiếu Windows đã kiểm hai thành phần đã biết và một tiện ích ngoài phạm vi. Số liệu phần này được chấm riêng vì nhãn và tham chiếu cùng xuất phát từ Windows của nhóm. [Lượt thật và giới hạn](DOI_CHIEU_THANH_PHAN_WINDOWS.md)
+
+## Công việc ghi nhận ở các lượt trước
+
 Đã triển khai mã mẫu trung tính và đo lại trên hai ca phát triển. Để hoàn tất phần verdict, nhóm phân tích cần xác lập điều kiện kết luận lành dựa trên chức năng đã xác minh và điều kiện kết luận độc dựa trên luồng dữ liệu. Nhóm đánh giá khóa trước nhãn của bộ mẫu giữ riêng, có ca lành dùng mạng và ca độc ở cả hai định dạng. Sau đó đo lại recall, F1, verdict và ba lượt ổn định với cùng phiên bản. Nhóm phụ trách train cần kiểm các nhãn mới bằng cách đọc nguồn, thành viên khác tái lập từ repo trên máy của mình. Mốc hiện tại là 0/2 verdict đúng trong phép thử mã trung tính. [Bảng từng lượt](DOI_CHIEU_TEN_MAU.md)
 
 Ưu tiên sau phép thử phục hồi điểm gửi là gán nhãn độc lập cho cả đường truyền đúng và đường truyền tưởng như đúng trên mẫu giữ riêng. Người phụ trách agent kiểm xem giá trị ở nguồn có thật sự đi vào đối số gửi. Người phụ trách đánh giá chấm cả các lần bỏ ngỏ theo đúng mẫu số verdict và chuẩn bị mã tệp trung tính để chấm mù. Bản tổng hợp hiện chỉ đề xuất `inconclusive`, `suspicious` hoặc `malicious`; muốn chấm đúng cả tệp lành, nhóm còn cần thiết kế và thử điều kiện đưa ra `benign` dựa trên chứng cứ dương về chức năng hợp lệ. [Kết quả đầu tiên trên một chương trình sạch](KIEM_DIEM_GUI.md)

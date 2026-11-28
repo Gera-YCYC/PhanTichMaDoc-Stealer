@@ -1,0 +1,256 @@
+{
+  "component_assessment": {
+    "method": "windows-addin-host/1",
+    "behavior_verdict": "inconclusive",
+    "status": "function_unverified",
+    "refs": [
+      {
+        "eid": "ev_200a2ca94ee84f05",
+        "line": 250,
+        "end": 252,
+        "output_sha256": "e7df42c85dfb736461bb13fad5bac959ddd56ab71575f2d5bce76b3277cdafa9"
+      }
+    ],
+    "reference": {
+      "filename": "AddInProcess.exe",
+      "sha256": "77fe49bdaa31a57a71ec543b54e4a8624e906a85b51c4e748231ad542785851a",
+      "bytes": 36424,
+      "version": "4.8.9221.0 built by: NET481REL1LAST_25H2",
+      "signature_status": "Valid",
+      "signature_type": "Catalog",
+      "os_binary": true,
+      "signer": "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "certificate_thumbprint": "3B77DB29AC72AA6B5880ECB2ED5EC1EC6601D847"
+    },
+    "decision": {
+      "purpose": "register_event_log",
+      "registration_line": 251,
+      "publication_line": 252
+    }
+  },
+  "send_recovery": {
+    "prior_citations": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "prior_verdict": "inconclusive",
+    "sites": [],
+    "outcome": "searched"
+  },
+  "evidence_kind": "signed-clean-control-local-slm-vm",
+  "report_method": "evidence-cards/17",
+  "link_sources": [],
+  "support_after_recovery": {
+    "sensitive_collection_claim_ids": [],
+    "outbound_transfer_claim_ids": [],
+    "data_link_claim_ids": []
+  },
+  "role_evidence_checks": [],
+  "run": "20261128T134313_7730b459",
+  "sample": "clean_ms_addinprocess.bin",
+  "sha256": "77fe49bdaa31a57a71ec543b54e4a8624e906a85b51c4e748231ad542785851a",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "a98ceb47d7bcb4fc242c856ae282780f62e12ee1ec31c6248dbbfd14a00381fc",
+  "config_sha256_excluding_sample": "5c2f4d7674a81359040c6d5dd27662f17c56689ac12d3099bdcf3007cd9ffbb6",
+  "staging_parser_sha256": "c9e84a45f7ad9c095c777fd1beae68c741a7d1eccc675d204bbef738249fffd6",
+  "current_logic_matches_run": false,
+  "vm_isolation": {
+    "vm_hardware": true,
+    "no_default_gateway": true,
+    "operator_attestations": true
+  },
+  "status": "completed_needs_review",
+  "verdict": "inconclusive",
+  "metrics": {
+    "elapsed_s": 261.3149,
+    "model_calls": 28,
+    "tool_calls": 17,
+    "tool_errors": 0,
+    "prompt_tokens": 53601,
+    "completion_tokens": 1976,
+    "host_peak_rss_bytes": 30285824,
+    "model_vram_bytes_after_run": 4206582824,
+    "minimum_observed_host_available_memory_bytes": 664600576,
+    "api_cost_usd": 0
+  },
+  "tools": [
+    "decompile_dotnet",
+    "identify"
+  ],
+  "journal_events": 176,
+  "journal_sha256": "764acfecef1c108713f8cbbf52abca6f49f0898c464e3077f7d1179a83e2bf46",
+  "gaps": [
+    {
+      "step": 3,
+      "edge": "send-response"
+    },
+    {
+      "step": 3,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 4,
+      "edge": "process-write"
+    },
+    {
+      "step": 4,
+      "edge": "process-write",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 6,
+      "edge": "query-rows"
+    },
+    {
+      "step": 6,
+      "edge": "query-rows",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 7,
+      "edge": "write-archive"
+    },
+    {
+      "step": 7,
+      "edge": "write-archive",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 9,
+      "edge": "archive-message"
+    },
+    {
+      "step": 9,
+      "edge": "archive-message",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 10,
+      "edge": "send-response"
+    },
+    {
+      "step": 10,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 4
+    },
+    {
+      "step": 11,
+      "edge": "send-response"
+    },
+    {
+      "step": 11,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 4
+    },
+    {
+      "step": 12,
+      "edge": "send-response"
+    },
+    {
+      "step": 12,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 13,
+      "edge": "query-rows"
+    },
+    {
+      "step": 13,
+      "edge": "query-rows",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 15,
+      "edge": "archive-message"
+    },
+    {
+      "step": 15,
+      "edge": "archive-message",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 16,
+      "edge": "send-response"
+    },
+    {
+      "step": 16,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 2
+    },
+    {
+      "step": 17,
+      "edge": "send-response"
+    },
+    {
+      "step": 17,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 2
+    }
+  ],
+  "accepted_claims": 4,
+  "accepted_claim_keys_sha256": "8c2533782db6d09626cf72b9fe93455986d2eb4d901bf721608e254d2ba828fe",
+  "terminal_edges": [
+    {
+      "id": "query-rows",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "rows-process",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "process-write",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "write-archive",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "archive-message",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "message-send",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "send-response",
+      "status": "missing",
+      "coordinates": []
+    }
+  ],
+  "display_graph_origin": "terminal",
+  "displayed_edges_match_terminal": true,
+  "yara": [],
+  "questions": [],
+  "ranking_anchors_for_review": 6,
+  "limits": [
+    "Static development run. An evidence link is not runtime delivery.",
+    "current_logic_matches_run compares the run's core source manifest to the local core at export; the UI can be revised independently.",
+    "Coordinates and counts only. No raw source, model messages or secret values exported."
+  ]
+}

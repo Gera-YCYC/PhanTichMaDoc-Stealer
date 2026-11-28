@@ -1,0 +1,341 @@
+[
+  {
+    "run": "20261128T134313_7730b459",
+    "sample": "clean_ms_addinprocess.bin",
+    "sha256": "77fe49bdaa31a57a71ec543b54e4a8624e906a85b51c4e748231ad542785851a",
+    "journal_sha256": "764acfecef1c108713f8cbbf52abca6f49f0898c464e3077f7d1179a83e2bf46",
+    "behavior": "inconclusive",
+    "final": "inconclusive",
+    "status": "function_unverified",
+    "method": "windows-addin-host/1",
+    "browser": {
+      "run": "20261128T134313_7730b459",
+      "status": "function_unverified",
+      "screens": [
+        {
+          "width": 390,
+          "refs": [
+            {
+              "eid": "ev_200a2ca94ee84f05",
+              "lines": [
+                250,
+                251,
+                252
+              ],
+              "output_sha256": "e7df42c85dfb736461bb13fad5bac959ddd56ab71575f2d5bce76b3277cdafa9"
+            }
+          ]
+        },
+        {
+          "width": 1360,
+          "refs": [
+            {
+              "eid": "ev_200a2ca94ee84f05",
+              "lines": [
+                250,
+                251,
+                252
+              ],
+              "output_sha256": "e7df42c85dfb736461bb13fad5bac959ddd56ab71575f2d5bce76b3277cdafa9"
+            }
+          ]
+        }
+      ],
+      "question": null,
+      "errors": [],
+      "external": []
+    },
+    "identity": {
+      "run": "20261128T134313_7730b459",
+      "sample": "clean_ms_addinprocess.bin",
+      "sample_sha256": "77fe49bdaa31a57a71ec543b54e4a8624e906a85b51c4e748231ad542785851a",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "other_config_sha256": "009144e7f8959c3715344ec785f73b0e78b35f3a0520650edb7cd23bc6581e9c",
+      "source_sha256": "a98ceb47d7bcb4fc242c856ae282780f62e12ee1ec31c6248dbbfd14a00381fc",
+      "report_method": "evidence-cards/17",
+      "neutral_id": true,
+      "model_id": "case.bin",
+      "requests": 28,
+      "responses": 28,
+      "phases": {
+        "react": 18,
+        "card_generate": 4,
+        "card_review": 4,
+        "card_verdict": 1,
+        "component_function": 1
+      },
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "dispatches": 17,
+      "observations": 17,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "seconds": 261.3149,
+      "tool_errors": 0,
+      "journal_sha256": "764acfecef1c108713f8cbbf52abca6f49f0898c464e3077f7d1179a83e2bf46"
+    },
+    "mode": "live"
+  },
+  {
+    "run": "20261128T134739_a4cd259a",
+    "sample": "clean_ms_addinprocess32.bin",
+    "sha256": "6fcafc5befae962ae7df6e16798ac802b30f33df9072e9153b4fe47154263e25",
+    "journal_sha256": "7f1968a19c06c7ffeb0d25a10738ba2aa190373d8c837a6f03c545db9f3df4f8",
+    "behavior": "inconclusive",
+    "final": "inconclusive",
+    "status": "function_unverified",
+    "method": "windows-addin-host/1",
+    "browser": {
+      "run": "20261128T134739_a4cd259a",
+      "status": "function_unverified",
+      "screens": [
+        {
+          "width": 390,
+          "refs": [
+            {
+              "eid": "ev_12c8b6f313aa4b29",
+              "lines": [
+                250,
+                251,
+                252
+              ],
+              "output_sha256": "165f7fcbe76a394cd590a08879e0701daf42844fc6f6396a6f57a8a1c79fa96e"
+            }
+          ]
+        },
+        {
+          "width": 1360,
+          "refs": [
+            {
+              "eid": "ev_12c8b6f313aa4b29",
+              "lines": [
+                250,
+                251,
+                252
+              ],
+              "output_sha256": "165f7fcbe76a394cd590a08879e0701daf42844fc6f6396a6f57a8a1c79fa96e"
+            }
+          ]
+        }
+      ],
+      "question": null,
+      "errors": [],
+      "external": []
+    },
+    "identity": {
+      "run": "20261128T134739_a4cd259a",
+      "sample": "clean_ms_addinprocess32.bin",
+      "sample_sha256": "6fcafc5befae962ae7df6e16798ac802b30f33df9072e9153b4fe47154263e25",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "other_config_sha256": "f28e0a85e0fe9318785b1aa197a3c84acd6c059355454588d2106b4adc69ae88",
+      "source_sha256": "6177e7c1b47c19cf18a5a7d39bcd699aeb7c05cddbe1c6ee08950c384cadecca",
+      "report_method": "evidence-cards/17",
+      "neutral_id": true,
+      "model_id": "case.bin",
+      "requests": 28,
+      "responses": 28,
+      "phases": {
+        "react": 18,
+        "card_generate": 4,
+        "card_review": 4,
+        "card_verdict": 1,
+        "component_function": 1
+      },
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "dispatches": 17,
+      "observations": 17,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "seconds": 258.1076,
+      "tool_errors": 0,
+      "journal_sha256": "7f1968a19c06c7ffeb0d25a10738ba2aa190373d8c837a6f03c545db9f3df4f8"
+    },
+    "mode": "live"
+  },
+  {
+    "run": "20261128T141827_27d72265",
+    "sample": "clean_ms_addinprocess32.bin",
+    "sha256": "6fcafc5befae962ae7df6e16798ac802b30f33df9072e9153b4fe47154263e25",
+    "journal_sha256": "f8f25c2cd019e3d6cd33b1dc28ef0bd381bc4ae9acc391d0f35bc4a05c40fc24",
+    "behavior": "inconclusive",
+    "final": "inconclusive",
+    "status": "function_unverified",
+    "method": "windows-addin-host/2",
+    "browser": {
+      "run": "20261128T141827_27d72265",
+      "status": "function_unverified",
+      "screens": [
+        {
+          "width": 390,
+          "refs": [
+            {
+              "eid": "ev_7d1ac0c0237946ae",
+              "lines": [
+                250,
+                251,
+                252
+              ],
+              "output_sha256": "165f7fcbe76a394cd590a08879e0701daf42844fc6f6396a6f57a8a1c79fa96e"
+            }
+          ]
+        },
+        {
+          "width": 1360,
+          "refs": [
+            {
+              "eid": "ev_7d1ac0c0237946ae",
+              "lines": [
+                250,
+                251,
+                252
+              ],
+              "output_sha256": "165f7fcbe76a394cd590a08879e0701daf42844fc6f6396a6f57a8a1c79fa96e"
+            }
+          ]
+        }
+      ],
+      "question": null,
+      "errors": [],
+      "external": []
+    },
+    "identity": {
+      "run": "20261128T141827_27d72265",
+      "sample": "clean_ms_addinprocess32.bin",
+      "sample_sha256": "6fcafc5befae962ae7df6e16798ac802b30f33df9072e9153b4fe47154263e25",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "other_config_sha256": "f28e0a85e0fe9318785b1aa197a3c84acd6c059355454588d2106b4adc69ae88",
+      "source_sha256": "aae277088f59fda91279f18a284cb174639036686e0a8e16ab44634a04980219",
+      "report_method": "evidence-cards/17",
+      "neutral_id": true,
+      "model_id": "case.bin",
+      "requests": 29,
+      "responses": 29,
+      "phases": {
+        "react": 18,
+        "card_generate": 4,
+        "card_review": 4,
+        "card_verdict": 1,
+        "component_function": 1,
+        "component_api_review": 1
+      },
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "dispatches": 17,
+      "observations": 17,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "seconds": 292.7278,
+      "tool_errors": 0,
+      "journal_sha256": "f8f25c2cd019e3d6cd33b1dc28ef0bd381bc4ae9acc391d0f35bc4a05c40fc24"
+    },
+    "mode": "live"
+  },
+  {
+    "run": "20261128T142331_75e34180",
+    "sample": "clean_ms_addinutil.bin",
+    "sha256": "bf165737e216ac7bfc7f5b49113d26ca9c770a2fef8b1fdf19dbbbee19bf37bc",
+    "journal_sha256": "610dfdcec4470c1cf108432c4278d8df674766275680cf7fbf220bfd66505d44",
+    "behavior": "inconclusive",
+    "final": "inconclusive",
+    "status": "no_reference_match",
+    "method": "windows-addin-host/2",
+    "browser": {
+      "run": "20261128T142331_75e34180",
+      "status": "no_reference_match",
+      "screens": [
+        {
+          "width": 390,
+          "refs": []
+        },
+        {
+          "width": 1360,
+          "refs": []
+        }
+      ],
+      "question": null,
+      "errors": [],
+      "external": []
+    },
+    "identity": {
+      "run": "20261128T142331_75e34180",
+      "sample": "clean_ms_addinutil.bin",
+      "sample_sha256": "bf165737e216ac7bfc7f5b49113d26ca9c770a2fef8b1fdf19dbbbee19bf37bc",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "other_config_sha256": "ca74ca0aef1ba35e2767b438b7891f607b2a0ad545ab0e87ddf6f97702c43270",
+      "source_sha256": "aae277088f59fda91279f18a284cb174639036686e0a8e16ab44634a04980219",
+      "report_method": "evidence-cards/17",
+      "neutral_id": true,
+      "model_id": "case.bin",
+      "requests": 33,
+      "responses": 33,
+      "phases": {
+        "react": 18,
+        "card_generate": 7,
+        "card_review": 7,
+        "card_verdict": 1
+      },
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "dispatches": 17,
+      "observations": 17,
+      "status": "completed_with_rejected_claims",
+      "verdict": "inconclusive",
+      "seconds": 322.4744,
+      "tool_errors": 0,
+      "journal_sha256": "610dfdcec4470c1cf108432c4278d8df674766275680cf7fbf220bfd66505d44"
+    },
+    "mode": "live"
+  },
+  {
+    "run": "20261128T030521_c76fc69a",
+    "sample": "public_gomorrah.bin",
+    "sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+    "journal_sha256": "b44cef1d0ff65dd4d4d72ec27b4a78843f1e7765cd6431768b3c6365c207b5f0",
+    "behavior": "suspicious",
+    "final": "suspicious",
+    "status": "no_reference_match",
+    "method": "windows-addin-host/2",
+    "browser": null,
+    "identity": null,
+    "mode": "replay"
+  },
+  {
+    "run": "20261128T112458_a0bfcbd3",
+    "sample": "public_mercurial.bin",
+    "sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+    "journal_sha256": "a7919914335dd823990b05e07d758ec540493cad72adc59460dbcbb57f2f4a69",
+    "behavior": "suspicious",
+    "final": "suspicious",
+    "status": "no_reference_match",
+    "method": "windows-addin-host/2",
+    "browser": null,
+    "identity": null,
+    "mode": "replay"
+  },
+  {
+    "run": "20261128T132617_7af6d50a",
+    "sample": "public_python2024.bin",
+    "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+    "journal_sha256": "82957777e78d5a95b3dd37361dca30f5533717b1498dd1d56432e9d5528ef02d",
+    "behavior": "suspicious",
+    "final": "suspicious",
+    "status": "no_reference_match",
+    "method": "windows-addin-host/2",
+    "browser": null,
+    "identity": null,
+    "mode": "replay"
+  }
+]

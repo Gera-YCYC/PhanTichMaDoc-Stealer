@@ -44,4 +44,6 @@ jobs:
           python -m eval.send_site_study
           python -m eval.link_source_study --compare-runs
           python -m eval.model_identity
+          python -m eval.component_study
+          python -m eval.search_trace
       - run: python -m compileall -q stealer_agent vm_tools training

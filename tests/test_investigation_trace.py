@@ -56,6 +56,25 @@ def test_trace_binds_to_step_and_counts_only_observed_anchors():
     assert not attempts[5]["anchors"]
 
 
+def test_search_window_only_shows_rows_returned_in_that_step():
+    attempts = {}
+    obs = {"tool": "decompile_dotnet", "status": "ok", "evidence_id": "ev_a", "sample_sha256": "a"*64,
+           "output_sha256": "b"*64, "search_groups": [{"anchor_line": 10}],
+           "lines": [{"line": 10, "text": 'Log("private");'}]}
+    for step in (1, 2):
+        trace_search(attempts, {"event": "hypothesis_open", "step": step, "edge": "message-send", "query": "Log"})
+        trace_search(attempts, {"event": "action_dispatched", "step": step, "action": "search_evidence",
+                                "arguments": {"evidence_id": "ev_a"}})
+        projected = {**obs, "lines": obs["lines"] + ([{"line": 11, "text": "return;"}] if step == 2 else [])}
+        event = {"event": "observation", "step": step, "model_visible": projected, "raw": projected}
+        trace_search(attempts, event)
+    key = "ev_a:10:10"
+    assert attempts[1]["windows"][key]["rows"] == [[10, 'Log("…");', True]]
+    assert attempts[2]["windows"][key]["rows"][-1] == [11, "return;", False]
+    with pytest.raises(ValueError, match="Nguồn"):
+        trace_search(attempts, {**event, "raw": {**obs, "output_sha256": "c"*64}})
+
+
 def test_cited_window_preserves_coordinates_masks_literals_and_checks_source_digest():
     record = {
         "tool": "decompile_dotnet",

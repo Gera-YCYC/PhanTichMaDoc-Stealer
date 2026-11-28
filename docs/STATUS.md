@@ -1,5 +1,9 @@
 # Trạng thái sản phẩm ngày 28/11/2026
 
+**Bản web điều tra được bằng chứng theo từng bước.** Ở từng lần tìm trên bản đồ, người xem mở được những dòng VM đã trả tại chính bước đó. Bốn lượt web trên ba tệp Windows có chữ ký đều còn bỏ ngỏ verdict. Qwen chỉ đúng hai tên API và đúng dòng sau khi đọc lại, nhưng diễn giải sai chức năng. Bản 1 và bản 2 đều đúng 0/2 lượt khi chấm nghiêm. Hai phiên bản dùng chung một tệp nên số liệu này không đại diện cho bốn mẫu độc lập. [Lượt chạy, phép đo và cách demo](DOI_CHIEU_THANH_PHAN_WINDOWS.md)
+
+Trong phép chấm gộp đã khóa trên cùng bản web với ba mẫu độc phát triển, báo cáo sau lọc có 35 mục đúng, 1 sai, 3 thiếu căn cứ và 62 bỏ sót. Precision 89,74%, recall 36,08%, F1 51,47%, verdict 0/3. Có 69/69 câu dẫn kết quả công cụ, 4/69 câu thiếu căn cứ khi kiểm nội dung (5,80%). Các ngưỡng cần đạt là recall 70%, F1 75%, verdict 100% và bịa tối đa 5%. Điểm của các lượt thử riêng ở các phiên bản sau được trình bày theo từng thí nghiệm. [Bảng chấm gộp](CHAM_BA_MAU_WEB.md) · [Ngưỡng gốc](YEU_CAU_GIANG_VIEN.md)
+
 Web đã chạy lại Qwen3 8B và VM trên một mẫu Python đóng gói và một đối chứng .NET. Trong hai lượt mới, 72 yêu cầu model có 0 lần lộ tên đăng ký theo ba trường đã kiểm. Mỗi lượt nhận 17/17 quan sát VM khớp hash. Verdict đúng theo nhãn nhóm là 0/2. Python đạt 20/36 ý và F1 71,43%. Hỏi đáp đã mở được câu và nguồn mà verdict thực sự dẫn trên cả hai mẫu. [Mã lượt, bằng chứng và lệnh kiểm lại](DOI_CHIEU_TEN_MAU.md)
 
 Lượt PythonStealer bản 17 đã loại được vai trò nối dữ liệu mà Qwen gán cho C2 dựa vào đường dẫn tệp ZIP. Agent vẫn phục hồi điểm gửi C21. Báo cáo mới tìm đúng 21/36 ý, có một ý sai, F1 72,41%. Trong **Đánh giá**, mở phần tìm câu gửi để đối chiếu hai lượt, rồi bấm mã lượt để xem nguồn tại máy giữ nhật ký. [So sánh, lần dừng vì thiếu RAM và cách tái lập](KIEM_DIEM_GUI.md#kiểm-nguồn-của-dữ-liệu-trước-khi-giữ-đường-nối)

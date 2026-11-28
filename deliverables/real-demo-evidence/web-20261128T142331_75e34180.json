@@ -1,0 +1,215 @@
+{
+  "component_assessment": {
+    "method": "windows-addin-host/2",
+    "behavior_verdict": "inconclusive",
+    "status": "no_reference_match",
+    "refs": []
+  },
+  "send_recovery": {
+    "prior_citations": [
+      "C1",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "prior_verdict": "inconclusive",
+    "sites": [],
+    "outcome": "searched"
+  },
+  "evidence_kind": "signed-clean-control-local-slm-vm",
+  "report_method": "evidence-cards/17",
+  "link_sources": [],
+  "support_after_recovery": {
+    "sensitive_collection_claim_ids": [],
+    "outbound_transfer_claim_ids": [],
+    "data_link_claim_ids": []
+  },
+  "role_evidence_checks": [],
+  "run": "20261128T142331_75e34180",
+  "sample": "clean_ms_addinutil.bin",
+  "sha256": "bf165737e216ac7bfc7f5b49113d26ca9c770a2fef8b1fdf19dbbbee19bf37bc",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "aae277088f59fda91279f18a284cb174639036686e0a8e16ab44634a04980219",
+  "config_sha256_excluding_sample": "5c2f4d7674a81359040c6d5dd27662f17c56689ac12d3099bdcf3007cd9ffbb6",
+  "staging_parser_sha256": "c9e84a45f7ad9c095c777fd1beae68c741a7d1eccc675d204bbef738249fffd6",
+  "current_logic_matches_run": false,
+  "vm_isolation": {
+    "vm_hardware": true,
+    "no_default_gateway": true,
+    "operator_attestations": true
+  },
+  "status": "completed_with_rejected_claims",
+  "verdict": "inconclusive",
+  "metrics": {
+    "elapsed_s": 322.4744,
+    "model_calls": 33,
+    "tool_calls": 17,
+    "tool_errors": 0,
+    "prompt_tokens": 59996,
+    "completion_tokens": 2268,
+    "host_peak_rss_bytes": 30306304,
+    "model_vram_bytes_after_run": 4206582824,
+    "minimum_observed_host_available_memory_bytes": 849215488,
+    "api_cost_usd": 0
+  },
+  "tools": [
+    "decompile_dotnet",
+    "identify"
+  ],
+  "journal_events": 201,
+  "journal_sha256": "610dfdcec4470c1cf108432c4278d8df674766275680cf7fbf220bfd66505d44",
+  "gaps": [
+    {
+      "step": 3,
+      "edge": "send-response"
+    },
+    {
+      "step": 3,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 4,
+      "edge": "process-write"
+    },
+    {
+      "step": 4,
+      "edge": "process-write",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 6,
+      "edge": "query-rows"
+    },
+    {
+      "step": 6,
+      "edge": "query-rows",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 7,
+      "edge": "write-archive"
+    },
+    {
+      "step": 7,
+      "edge": "write-archive",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 9,
+      "edge": "archive-message"
+    },
+    {
+      "step": 9,
+      "edge": "archive-message",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 10,
+      "edge": "send-response"
+    },
+    {
+      "step": 10,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 9
+    },
+    {
+      "step": 11,
+      "edge": "query-rows"
+    },
+    {
+      "step": 11,
+      "edge": "query-rows",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 12,
+      "edge": "archive-message"
+    },
+    {
+      "step": 12,
+      "edge": "archive-message",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 13,
+      "edge": "send-response"
+    },
+    {
+      "step": 13,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 9
+    },
+    {
+      "step": 14,
+      "edge": "process-write"
+    },
+    {
+      "step": 14,
+      "edge": "process-write",
+      "status": "missing",
+      "hit_count": 10
+    }
+  ],
+  "accepted_claims": 6,
+  "accepted_claim_keys_sha256": "96a35f2cc93e19a959d5f22e856bf3e0391adc9ab9a0658ad77638c8129a65ce",
+  "terminal_edges": [
+    {
+      "id": "query-rows",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "rows-process",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "process-write",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "write-archive",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "archive-message",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "message-send",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "send-response",
+      "status": "partial",
+      "coordinates": []
+    }
+  ],
+  "display_graph_origin": "terminal",
+  "displayed_edges_match_terminal": true,
+  "yara": [],
+  "questions": [],
+  "ranking_anchors_for_review": 5,
+  "limits": [
+    "Static development run. An evidence link is not runtime delivery.",
+    "current_logic_matches_run compares the run's core source manifest to the local core at export; the UI can be revised independently.",
+    "Coordinates and counts only. No raw source, model messages or secret values exported."
+  ]
+}

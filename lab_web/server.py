@@ -15,7 +15,7 @@ from .cases import ROOT, case, directory, history, read, samples
 from stealer_agent.transport import OllamaClient, ToolClient
 from stealer_agent.telemetry import available_memory_bytes
 
-CFG = "config/host.investigation.example.json"
+CFG = "config/host.web.example.json"
 STATIC = Path(__file__).with_name("static")
 LOCK = threading.Lock()
 JOB = {"active": False, "lines": []}
@@ -382,6 +382,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.verdict_trial import PUBLIC as verdict_receipt, score as score_verdict
                 from eval.web_report_quality import current_batch, dotnet_profiles, reports
                 from eval.model_identity import published as identity_pairs
+                from eval.component_study import OUT as component_receipt, web_results as component_results
 
                 base = ROOT / "deliverables/real-demo-evidence"
                 parts = read(parts_receipt)
@@ -427,6 +428,7 @@ class Handler(BaseHTTPRequestHandler):
                             for row in paired["results"]
                         ],
                         "model_identity_pairs": identity_pairs(),
+                        "component_study": component_results() if component_receipt.is_file() else None,
                         "stability": read(repeats) if repeats.exists() else None,
                         "current_stability": web_results(),
                         "argument_stability": web_results(ARGUMENT_SERIES),

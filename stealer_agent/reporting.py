@@ -21,6 +21,17 @@ def write_report(directory: Path, result: dict, *, redaction_context=()) -> None
              f"- Mô hình đạt tối thiểu 7B: `{shared['acceptance']['model_minimum_met']}`", "",
              "Bản xem cục bộ đã che các literal/pattern được hỗ trợ; chưa được duyệt để công bố. Trích dẫn đã che không thay thế chứng cứ nguyên bản trong report.private.json.", "",
              "Các trích dẫn được đối chiếu chuỗi/dòng; kiểm tra bằng cùng SLM vẫn chỉ là heuristic. Chưa có bảng chấm độc lập của nhóm.", ""]
+    proof = report.get("component_assessment")
+    if proof:
+        lines.extend(["## Kiểm thành phần .NET", "",
+                      f"Verdict hành vi ban đầu **{proof['behavior_verdict']}**. Phép đối chiếu ghi `{proof['status']}`.", ""])
+        if proof.get("reference"):
+            reference = proof["reference"]
+            lines.append(f"Tệp tham chiếu {reference['filename']} có chữ ký {reference['signature_type']} của "
+                         f"{reference['signer']}. SHA-256 toàn tệp `{reference['sha256']}`.")
+        for ref in proof["refs"]:
+            lines.append(f"- ILSpy `{ref['eid']}:{ref['line']}-{ref['end']}`, đầu ra `{ref['output_sha256']}`.")
+        lines.append("")
     if shared.get('file_facts'):
         lines.extend(['## Quan sát trực tiếp từ công cụ', '',
                       'Đây là metadata do identify trả về, tách khỏi các nhận định của model.', '',

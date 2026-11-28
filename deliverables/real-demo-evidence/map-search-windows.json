@@ -1,0 +1,254 @@
+[
+  {
+    "run": "20261128T132617_7af6d50a",
+    "edge": "message-send",
+    "journal_sha256": "82957777e78d5a95b3dd37361dca30f5533717b1498dd1d56432e9d5528ef02d",
+    "widths": [
+      390,
+      1360
+    ],
+    "steps": [
+      {
+        "step": 9,
+        "hits": 7,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_055b0b3024da44ac",
+            "output_sha256": "301c4b6245a130e97139f3a3b6d1847c79da6e578ed9cd4b5653e025752fa2b8",
+            "line": 113,
+            "visible_lines": [
+              111,
+              112,
+              113,
+              114,
+              115
+            ]
+          },
+          {
+            "eid": "ev_055b0b3024da44ac",
+            "output_sha256": "301c4b6245a130e97139f3a3b6d1847c79da6e578ed9cd4b5653e025752fa2b8",
+            "line": 323,
+            "visible_lines": [
+              321,
+              322,
+              323,
+              324,
+              325
+            ]
+          }
+        ]
+      },
+      {
+        "step": 10,
+        "hits": 2,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_055b0b3024da44ac",
+            "output_sha256": "301c4b6245a130e97139f3a3b6d1847c79da6e578ed9cd4b5653e025752fa2b8",
+            "line": 82,
+            "visible_lines": [
+              80,
+              81,
+              82,
+              83,
+              84
+            ]
+          },
+          {
+            "eid": "ev_055b0b3024da44ac",
+            "output_sha256": "301c4b6245a130e97139f3a3b6d1847c79da6e578ed9cd4b5653e025752fa2b8",
+            "line": 323,
+            "visible_lines": [
+              321,
+              322,
+              323,
+              324,
+              325
+            ]
+          }
+        ]
+      },
+      {
+        "step": 11,
+        "hits": 1,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_055b0b3024da44ac",
+            "output_sha256": "301c4b6245a130e97139f3a3b6d1847c79da6e578ed9cd4b5653e025752fa2b8",
+            "line": 109,
+            "visible_lines": [
+              107,
+              108,
+              109,
+              110,
+              111
+            ]
+          }
+        ]
+      },
+      {
+        "step": 12,
+        "hits": 1,
+        "status": "supported",
+        "sources": [
+          {
+            "eid": "ev_055b0b3024da44ac",
+            "output_sha256": "301c4b6245a130e97139f3a3b6d1847c79da6e578ed9cd4b5653e025752fa2b8",
+            "line": 103,
+            "visible_lines": [
+              101,
+              102,
+              103,
+              104,
+              105
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "20261128T112458_a0bfcbd3",
+    "edge": "send-response",
+    "journal_sha256": "a7919914335dd823990b05e07d758ec540493cad72adc59460dbcbb57f2f4a69",
+    "widths": [
+      390,
+      1360
+    ],
+    "steps": [
+      {
+        "step": 3,
+        "hits": 0,
+        "status": "missing",
+        "sources": []
+      },
+      {
+        "step": 9,
+        "hits": 8,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 761,
+            "visible_lines": [
+              759,
+              760,
+              761,
+              762,
+              763
+            ]
+          },
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 826,
+            "visible_lines": [
+              824,
+              825,
+              826,
+              827,
+              828
+            ]
+          }
+        ]
+      },
+      {
+        "step": 10,
+        "hits": 5,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 768,
+            "visible_lines": [
+              766,
+              767,
+              768,
+              769,
+              770
+            ]
+          },
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 833,
+            "visible_lines": [
+              831,
+              832,
+              833,
+              834,
+              835
+            ]
+          }
+        ]
+      },
+      {
+        "step": 11,
+        "hits": 11,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 1388,
+            "visible_lines": [
+              1386,
+              1387,
+              1388,
+              1389,
+              1390
+            ]
+          },
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 1507,
+            "visible_lines": [
+              1505,
+              1506,
+              1507,
+              1508,
+              1509
+            ]
+          }
+        ]
+      },
+      {
+        "step": 16,
+        "hits": 11,
+        "status": "partial",
+        "sources": [
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 1388,
+            "visible_lines": [
+              1386,
+              1387,
+              1388,
+              1389,
+              1390
+            ]
+          },
+          {
+            "eid": "ev_e5850767b4b84a19",
+            "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+            "line": 1507,
+            "visible_lines": [
+              1505,
+              1506,
+              1507,
+              1508,
+              1509
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -357,6 +357,7 @@ def export(run):
             browser["role_lines_browser"] = proof
     return {
         **({"termination": view["termination"]} if view["termination"] else {}),
+        **({"component_assessment": view["component_assessment"]} if view.get("component_assessment") else {}),
         **browser,
         **({"latest_followup_reviews": reviews} if reviews else {}),
         "run": run,

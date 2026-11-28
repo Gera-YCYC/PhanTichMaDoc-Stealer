@@ -214,6 +214,13 @@ def answer(data, cfg, key):
                 if ref not in refs:
                     refs.append(ref)
         text = text.strip()
+    elif topic == "verdict" and (r.get("component_assessment") or {}).get("status") == "verified_component":
+        component = r["component_assessment"]
+        name = component["reference"]["filename"]
+        text = (f"Verdict của tệp gốc là {r['verdict']}. Phân tích hành vi ban đầu trả {component['behavior_verdict']}. "
+                f"SHA-256 toàn tệp khớp {name} có chữ ký catalog Microsoft Windows. Đoạn ILSpy cho thấy "
+                "kênh IPC được đăng ký và dịch vụ add-in được công bố. Add-in nạp sau đó nằm ngoài phạm vi.")
+        refs.extend(component["refs"])
     elif topic == "verdict":
         decision = r.get("verdict_trace") or {}
         citations = decision.get("citations", [])

@@ -17,7 +17,7 @@ $profileConfig = @{
     'coverage-8b' = 'config/host.coverage-qwen3.example.json'
     'guided-8b' = 'config/host.guided-qwen3.example.json'
     'techniques-8b' = 'config/host.techniques-qwen3.example.json'
-    'investigation-8b' = 'config/host.investigation.example.json'
+    'investigation-8b' = 'config/host.web.example.json'
 }[$Profile]
 Write-Output "Demo profile: $Profile ($profileConfig)"
 [string[]]$demoArgs = @()

@@ -2,6 +2,8 @@
 
 ## Chuẩn bị model cho web trên máy mới
 
+Nhóm có thể thử ba tệp đối chứng trong bộ sạch v3. Hai tệp AddInProcess cần cùng bản với thành phần .NET được Windows xác minh trên máy thành viên. Nếu khác SHA-256 hoặc máy thiếu tham chiếu, phần đối chiếu danh tính sẽ ghi trạng thái tương ứng. Phân tích hành vi vẫn chạy trong VM. [Chọn mẫu, mở mã nguồn theo bước và kiểm verdict](DOI_CHIEU_THANH_PHAN_WINDOWS.md)
+
 Sau khi hoàn thành các bước cài Python, Ollama và VM ở dưới, mở PowerShell tại thư mục gốc. Trên máy lab đã có Qwen3 8B, chạy thẳng `.\scripts\Start-Web.ps1`. Trên máy mới đã có thư mục `private\ollama-models`, chạy đoạn lệnh sau một lần khi lab đang tắt. Model cần khoảng 5,23 GB dung lượng tải.
 
 ```powershell

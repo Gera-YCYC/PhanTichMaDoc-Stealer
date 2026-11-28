@@ -45,7 +45,11 @@ def main() -> int:
     code = 0
     for _ in range(args.runs):
         vm = ToolClient(config, token)
-        agent = Agent(config, OllamaClient(config), vm)
+        references = ()
+        if config.get("verify_windows_components"):
+            from .component_identity import installed_references
+            references = installed_references()
+        agent = Agent(config, OllamaClient(config), vm, component_references=references)
         if args.measure_resources:
             from hashlib import sha256
             from .journal import dump_json, verify_journal

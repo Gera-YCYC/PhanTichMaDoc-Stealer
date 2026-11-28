@@ -8,7 +8,7 @@ try {
         throw "Port $Port is already in use. Close the existing web session or choose -Port."
     }
     if (-not $HistoryOnly) {
-        $config='config/host.investigation.example.json'
+        $config='config/host.web.example.json'
         & .\scripts\Start-Lab.ps1 -PromptCacheMiB 0 -Config $config
         $started=$true
         & .\.venv\Scripts\python.exe scripts/sync_vm.py

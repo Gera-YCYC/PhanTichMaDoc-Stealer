@@ -500,16 +500,19 @@ function map(panel) {
     const attempts = record.search_attempts.filter((row) => row.edge === item.id);
     if (attempts.length) {
       const trace = el("details", undefined, "card");
+      trace.id = "edge-attempts";
       trace.append(el("summary", "Các lần agent kiểm tra liên kết (" + attempts.length + ")"));
       const steps = el("ol");
       for (const row of attempts) {
         const li = el("li");
+        li.dataset.step = row.step;
         li.append(el("b", "Bước " + row.step + " · "), el("code", row.query));
         const facts = [row.status ? states[row.status] : "Thiếu kết quả trong nhật ký"];
         if (row.hits != null) facts.push(row.hits + " vị trí khớp");
         if (row.anchors.length) facts.push("dòng đã trả về " + row.anchors.join(", "));
         if (row.tool_status && row.tool_status !== "ok") facts.push("công cụ " + row.tool_status);
         li.append(el("p", facts.join(" · ")));
+        if (row.source_refs?.length) refs(li, row.source_refs, false, row.windows);
         steps.append(li);
       }
       trace.append(steps);
@@ -693,6 +696,30 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (data.component_study) {
+    const study = el("details", undefined, "card");
+    study.id = "component-study";
+    study.append(el("summary", "Verdict trên tệp Windows có chữ ký"));
+    const trials = data.component_study.live.map(row => {
+      const link = init.history.some(entry => entry.run === row.run) ? button(row.run, async () => {
+        view = "claims";
+        await load(row.run);
+        const evidence = $("#windows-component");
+        if (evidence) {
+          evidence.open = true;
+          evidence.scrollIntoView({block: "nearest"});
+        }
+      }) : row.run;
+      return [link, row.sample, row.method.split("/").pop(), row.behavior, row.final,
+        row.final === "benign" ? "Đúng" : "Chưa đúng"];
+    });
+    table(["Lượt điều tra", "Tệp", "Phiên bản kiểm tra", "Theo hành vi", "Verdict cuối", "So với nhãn lành"], trials, study);
+    const {live_v1, live_v2} = data.component_study.scores;
+    study.append(el("p", "Bản 1 đúng " + live_v1.final_correct + "/" + live_v1.n +
+      " lượt. Bản 2 đúng " + live_v2.final_correct + "/" + live_v2.n +
+      " lượt. Ba tệp Windows khác nhau, trong đó bản AddInProcess32 được chạy hai lần. Nhãn chuẩn và bản tham chiếu cùng đến từ máy Windows của nhóm."));
+    panel.append(study);
+  }
   if (data.send_site_retrieval) {
     const {TP, FP, FN, TN} = data.send_site_retrieval;
     const study = el("details", undefined, "card");
@@ -1582,6 +1609,34 @@ async function render() {
   if (view === "claims") {
     if (record.verdict_trace) {
       const v = record.verdict_trace, section = el("details", undefined, "card");
+      const proof = record.component_assessment;
+      if (proof) {
+        const box = el("details", undefined, "card");
+        box.id = "windows-component";
+        box.append(el("summary", "Kiểm chứng danh tính và chức năng .NET"));
+        const descriptions = {
+          verified_component: "SHA-256 của mẫu trùng tệp Windows được xác minh bằng chữ ký catalog. ILSpy và Qwen xác nhận kênh IPC công bố dịch vụ add-in.",
+          no_reference_match: "Mẫu nằm ngoài phạm vi hai thành phần Windows được đối chiếu.",
+          reference_unavailable: "Máy phân tích chưa có tham chiếu catalog hợp lệ.",
+          behavior_requires_review: "Báo cáo hành vi còn tín hiệu hoặc nhận định cần duyệt.",
+          function_unverified: "Phần chức năng chưa có đủ dẫn chứng được xác minh.",
+        };
+        box.append(el("p", descriptions[proof.status]), el("p", "Verdict hành vi: " + proof.behavior_verdict +
+          ". Verdict của tệp gốc: " + v.final + ". Phạm vi chỉ gồm tệp có SHA-256 ghi trong lượt này."));
+        if (proof.reference) box.append(el("p", proof.reference.filename + " · " + proof.reference.bytes + " byte · " +
+          proof.reference.signer), el("small", "SHA-256 " + proof.reference.sha256));
+        if (proof.decision) {
+          const purposes = {expose_addin_service_over_ipc:"công bố dịch vụ add-in qua IPC",
+            register_event_log:"đăng ký nhật ký sự kiện", configure_network_client:"cấu hình máy khách mạng",
+            insufficient:"chưa đủ chứng cứ"};
+          box.append(el("p", "Qwen đọc đoạn ILSpy lần đầu và chọn " + purposes[proof.decision.purpose] + "."));
+          if (proof.api_review) box.append(el("p", "Sau khi đối chiếu tài liệu API: " + proof.api_review.registration_api +
+            " ở dòng " + proof.api_review.registration_line + ", " + proof.api_review.publication_api + " ở dòng " +
+            proof.api_review.publication_line + ". Qwen chọn " + purposes[proof.api_review.purpose] + "."));
+        }
+        refs(box, proof.refs);
+        panel.append(box);
+      }
       section.append(el("summary", "Vì sao báo cáo đưa ra verdict này?"),
         el("p", "Qwen đề xuất " + v.proposed + ". Báo cáo sau kiểm tra ghi " + v.final + "."),
         el("p", v.checks ? "Mỗi hàng ghi một vai trò Qwen đề xuất. Mở hàng để xem quyết định sau kiểm tra và những dòng Qwen đã chọn. Dòng được chọn trong một hàng thiếu chứng cứ vẫn cần đối chiếu."

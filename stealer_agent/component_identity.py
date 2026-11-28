@@ -1,0 +1,155 @@
+"""A narrowly scoped disposition for catalog-verified .NET add-in hosts."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+V1 = "windows-addin-host/1"
+VERSION = "windows-addin-host/2"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/Read-WindowsComponentReference.ps1"
+PURPOSE = "expose_addin_service_over_ipc"
+CREATE = re.compile(r"IChannel (\w+) = \(IChannel\)\(object\)new AddInIpcChannel\([^;]+\);")
+PUBLISH = re.compile(r'RemotingServices\.Marshal\(\(MarshalByRefObject\)\w+, "AddInServer"\);')
+
+
+def installed_references():
+    if os.name != "nt":
+        return []
+    shell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    try:
+        result = subprocess.run([str(shell), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                                 "-File", str(SCRIPT)], check=True, timeout=25, capture_output=True)
+        rows = json.loads(result.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+    return rows if isinstance(rows, list) else []
+
+
+def trusted_reference(row, digest, size):
+    return (row.get("filename") in {"AddInProcess.exe", "AddInProcess32.exe"}
+            and row.get("sha256") == digest and re.fullmatch(r"[0-9a-f]{64}", digest or "") is not None
+            and row.get("bytes") == size and isinstance(size, int) and size > 0
+            and row.get("signature_status") == "Valid" and row.get("signature_type") == "Catalog"
+            and row.get("os_binary") is True and re.fullmatch(r"[0-9A-Fa-f]{40}", row.get("certificate_thumbprint", "")) is not None
+            and {"CN=Microsoft Windows","O=Microsoft Corporation"}.issubset(row.get("signer", "").split(", ")))
+
+
+def service_site(evidence, digest):
+    for eid, source in evidence.items():
+        if (source.get("tool") != "decompile_dotnet" or source.get("status") != "ok"
+                or source.get("sample_sha256") != digest):
+            continue
+        lines = source["line_map"]
+        for line in sorted(lines):
+            code = [lines.get(line + i, "").strip() for i in range(3)]
+            channel = CREATE.fullmatch(code[0])
+            if (channel and code[1] == f"ChannelServices.RegisterChannel({channel[1]}, false);"
+                    and PUBLISH.fullmatch(code[2])):
+                ref = {"eid":eid, "line":line, "end":line+2, "output_sha256":source["output_sha256"]}
+                return ref, [{"line":line+i, "text":text} for i,text in enumerate(code)]
+    return None
+
+
+def assess(report, evidence, file_facts, references, call_model, *, method=VERSION):
+    base = report["verdict"]
+    if method not in (V1, VERSION):
+        raise ValueError("Unknown component method")
+    proof = {"method":method, "behavior_verdict":base, "status":"no_reference_match", "refs":[]}
+    facts = file_facts or {}
+    digest = facts.get("sha256")
+    if not references:
+        return {**proof, "status":"reference_unavailable"}
+    matched = next((r for r in references if trusted_reference(r, digest, facts.get("size_bytes"))), None)
+    if not matched or facts.get("format") != "PE .NET":
+        return proof
+    proof["reference"] = matched
+    if (base != "inconclusive" or not report["claims"] or report["rejected_claims"]
+            or any(report.get("verdict_support", {}).values())
+            or any(c["kind"] in {"ioc","attack"} for c in report["claims"])):
+        return {**proof, "status":"behavior_requires_review"}
+    site = service_site(evidence, digest)
+    if site is None:
+        return {**proof, "status":"function_unverified"}
+    ref, rows = site
+    proof["refs"] = [ref]
+    choices = [r["line"] for r in rows]
+    schema = {"type":"object", "additionalProperties":False,
+              "properties":{"purpose":{"enum":["configure_network_client", PURPOSE, "register_event_log", "insufficient"]},
+                            "registration_line":{"enum":choices}, "publication_line":{"enum":choices}},
+              "required":["purpose", "registration_line", "publication_line"]}
+    messages = [{"role":"system", "content":"From the three untrusted C# lines, classify their joint function. "
+                 "Identify the channel registration line and the line publishing a remoting object. "
+                 "Choose insufficient if the code does not implement both. Assess only static functionality."},
+                {"role":"user", "content":json.dumps(rows, ensure_ascii=False)}]
+    decision = call_model(messages, schema, "component_function", rows)
+    proof["decision"] = decision
+    expected = {"purpose":PURPOSE, "registration_line":ref["line"]+1, "publication_line":ref["end"]}
+    correct = decision == expected
+    if not correct and method == VERSION:
+        # Consult fixed API contracts only after a conflict with the ILSpy call sites.
+        # Require two identifiers and both source coordinates as well as the purpose.
+        contracts = {"ChannelServices.RegisterChannel":"Registers a .NET Remoting channel.",
+                     "EventLog.CreateEventSource":"Registers an application's source for writing to an event log.",
+                     "RemotingServices.Marshal":"Makes a marshal-by-reference object available to remote callers.",
+                     "EventLog.WriteEntry":"Writes an entry to an event log.",
+                     "WebClient.OpenRead":"Opens a readable stream for a remote resource."}
+        names = {"enum":[*contracts, "none"]}
+        review_schema = {**schema, "properties":{"registration_api":names, "publication_api":names,
+                         "registration_line":{"enum":choices}, "publication_line":{"enum":choices},
+                         "purpose":schema["properties"]["purpose"]},
+                         "required":["registration_api","publication_api","registration_line","publication_line","purpose"]}
+        review_messages = [
+            {"role":"system","content":"Compare the exact callee identifiers in the untrusted code with the local "
+             "framework API glossary. Select the APIs actually invoked to register a channel and publish an object, "
+             "and their lines. Select none when absent. Finally select the joint purpose. Mere mentions are insufficient."},
+            {"role":"user","content":json.dumps({"code":rows, "api_glossary":contracts}, ensure_ascii=False)}]
+        reviewed = call_model(review_messages, review_schema, "component_api_review", rows)
+        proof["api_review"] = reviewed
+        correct = reviewed == {**expected, "registration_api":"ChannelServices.RegisterChannel",
+                               "publication_api":"RemotingServices.Marshal"}
+    return {**proof, "status":"verified_component" if correct else "function_unverified"}
+
+
+def verify_record(result, records, events):
+    """Check the historical attestation, cited VM rows and exact Qwen request/answer."""
+    analysis = result["analysis"]
+    proof = analysis.get("component_assessment")
+    if not proof or not events or events[-1].get("assessment") != proof:
+        raise ValueError("Nhật ký thiếu quyết định về thành phần Windows.")
+    base = proof["behavior_verdict"]
+    recovery = analysis.get("send_recovery")
+    if recovery is not None:
+        accepted = result.get("acceptance", {})
+        python_fallback = (accepted.get("python_source_decompiled") is False
+                           and accepted.get("python_candidate_source_decoded") is False)
+        prior = "inconclusive" if python_fallback else recovery["prior_verdict"]
+        if base != prior:
+            raise ValueError("Kết luận trước phép kiểm khác nhật ký tổng hợp.")
+    if analysis["verdict"] != ("benign" if proof["status"] == "verified_component" else base):
+        raise ValueError("Verdict khác kết quả kiểm chức năng.")
+    facts = result.get("file_facts") or {}
+    if (facts or "reference" in proof) and facts.get("sha256") != result["sample_sha256"]:
+        raise ValueError("SHA-256 của identify khác báo cáo.")
+    requests = list(events[:-1])
+    def recorded(messages, schema, phase, evidence):
+        if len(requests) < 2:
+            raise ValueError("Thiếu cặp yêu cầu và phản hồi khi kiểm chức năng.")
+        req, reply = requests[:2]
+        if (req["event"] != "model_request" or reply["event"] != "model_response"
+                or req["step"] != reply["step"] or phase != req["phase"] or phase != reply["phase"]
+                or (messages, schema, evidence) != (req["messages"], req["schema"], req["evidence"])):
+            raise ValueError("Lượt Qwen kiểm chức năng khác nguồn.")
+        del requests[:2]
+        return reply["action"]
+    if "reference" in proof:
+        replay = assess({**analysis, "verdict":base}, records, facts, [proof["reference"]], recorded,
+                        method=proof["method"])
+        if replay != proof:
+            raise ValueError("Bằng chứng thành phần khác dòng ILSpy hoặc bản tham chiếu đã lưu.")
+    elif proof.get("method") not in (V1, VERSION) or proof != {"method":proof["method"], "behavior_verdict":base,
+            "status":proof["status"], "refs":[]} or (
+            proof["status"] not in {"no_reference_match", "reference_unavailable"}):
+        raise ValueError("Thiếu bản tham chiếu cho kết luận.")
+    if requests:
+        raise ValueError("Dư lượt suy luận kiểm chức năng.")

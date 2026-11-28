@@ -81,8 +81,9 @@ def model_meets_minimum(metadata: dict) -> bool:
 
 
 class Agent:
-    def __init__(self, config: dict, llm, tool_client):
+    def __init__(self, config: dict, llm, tool_client, *, component_references=()):
         self.config, self.llm, self.tool_client = config, llm, tool_client
+        self.component_references = component_references
 
     def run(self, sample: str) -> dict:
         check_sample_name(sample)
@@ -99,6 +100,9 @@ class Agent:
         project = Path(__file__).resolve().parents[1]
         source = {p.relative_to(project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                   for folder in ('stealer_agent', 'vm_tools') for p in sorted([*(project / folder).glob('*.py'),*(project / folder).glob('code_ranker.json')])}
+        if self.config.get("verify_windows_components"):
+            from .component_identity import SCRIPT
+            source[SCRIPT.relative_to(project).as_posix()] = hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
         journal.append('source_version', files=source, manifest_sha256=hashlib.sha256(canonical(source)).hexdigest())
         status, digest, evidence, successful, seen_calls = "incomplete", None, {}, set(), set()
         metrics = {"model_calls": 0, "tool_calls": 0, "tool_errors": 0, "validation_errors": 0,
@@ -325,6 +329,13 @@ class Agent:
                             checked['limitations'].append('pycdc did not recover the full module; decoded candidates do not prove whole-module reachability.')
                             if 'decode_python_literals' not in successful:
                                 checked['verdict'] = 'inconclusive'
+                        if self.config.get("verify_windows_components"):
+                            from .component_identity import assess
+                            proof = assess(checked, evidence, file_facts, self.component_references, report_call)
+                            checked["component_assessment"] = proof
+                            if proof["status"] == "verified_component":
+                                checked["verdict"] = "benign"
+                            journal.append("component_assessment", assessment=proof)
                         dump_json(journal.directory / 'report.model-raw.json', raw)
                         report = checked
                         status = 'completed_needs_review' if not checked['rejected_claims'] else 'completed_with_rejected_claims'

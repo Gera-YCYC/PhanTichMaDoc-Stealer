@@ -138,13 +138,19 @@ def trace_search(attempts, event):
             if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_ .(]{0,79}", query)
             else "⟦đã ẩn⟧",
             "anchors": [],
+            "source_refs": [],
+            "windows": {},
             "status": None,
             "hits": None,
             "tool_status": None,
         }
     elif step in attempts:
         row = attempts[step]
-        if kind == "observation":
+        if kind == "action_dispatched":
+            if event["action"] != "search_evidence":
+                raise ValueError("Giả thuyết không khớp công cụ được gọi.")
+            row["searched_eid"] = event["arguments"]["evidence_id"]
+        elif kind == "observation":
             obs = event["model_visible"]
             observed = {line["line"] for line in obs.get("lines", [])}
             row["anchors"] = sorted(
@@ -154,6 +160,20 @@ def trace_search(attempts, event):
                     if g["anchor_line"] in observed
                 }
             )
+            if row["anchors"] and obs.get("tool") in CODE and obs.get("status") == "ok":
+                eid = obs["evidence_id"]
+                raw = event["raw"]
+                if row.get("searched_eid") != eid or any(
+                    raw[k] != obs[k] for k in ("sample_sha256", "evidence_id", "output_sha256", "tool")
+                ):
+                    raise ValueError("Nguồn trả về khác chứng cứ của lệnh tìm.")
+                row["source_refs"] = [{"eid": eid, "line": n, "end": n, "output_sha256": obs["output_sha256"]}
+                                      for n in row["anchors"]]
+                # The neighborhood must be reconstructible at this step, even if
+                # a later page of the same decompilation fills earlier gaps.
+                observed_source = {**obs, "line_map": {r["line"]: r["text"] for r in obs["lines"]}}
+                row["windows"] = cited_windows({eid: observed_source}, {"nodes": [], "edges": []},
+                                              [{"refs": row["source_refs"]}])
         elif kind == "hypothesis_result":
             if row["edge"] != event["edge"] or row["status"] is not None:
                 raise ValueError("Kết quả không khớp bước điều tra.")
@@ -175,6 +195,7 @@ def source(run, fingerprint):
     operation_reviews = {}
     role_decisions = []
     recoveries = []
+    component_events = []
     link_audits = []
     column_reviews = {}
     reviewable = set()
@@ -192,6 +213,8 @@ def source(run, fingerprint):
                 role_decisions.append({k: e[k] for k in ("claim","role","status","witnesses")})
             if kind == "send_recovery":
                 recoveries.append(e["receipt"])
+            if kind == "component_assessment" or e.get("phase") in {"component_function", "component_api_review"}:
+                component_events.append(e)
             if kind == "link_source_checked":
                 link_audits.append({k: e[k] for k in ("claim", "model_status", "read")})
             if kind == "column_review":
@@ -275,6 +298,12 @@ def source(run, fingerprint):
     frozen_graph = redact_document(saved)[0] if saved is not None else None
     kept = {c["id"]: c for c in last["result"]["analysis"]["claims"]}
     analysis = last["result"]["analysis"]
+    component = analysis.get("component_assessment")
+    if component != r["analysis"].get("component_assessment"):
+        raise ValueError("Phép kiểm thành phần khác báo cáo gốc.")
+    if component is not None or component_events:
+        from stealer_agent.component_identity import verify_record
+        verify_record(last["result"], records, component_events)
     if analysis.get("report_method") == "evidence-cards/17":
         from stealer_agent.link_source import source_read
         from stealer_agent.role_evidence import LINK
@@ -540,6 +569,8 @@ def case(run):
     other_sends = [s for rec in records.values() for s in rec["other_send_sites"]]
     catch_sites = [s for rec in records.values() for s in rec["catch_sites"]]
     role_points = []
+    if analysis.get("component_assessment"):
+        role_points.append({"refs": analysis["component_assessment"]["refs"]})
     link_sources = [s for rec in records.values() for s in rec.get("link_sources", [])]
     for s in link_sources:
         if s["read"]:
@@ -578,6 +609,7 @@ def case(run):
         "model": r["model"]["tag"],
         "status": r["status"],
         "verdict": analysis["verdict"],
+        "component_assessment": analysis.get("component_assessment"),
         "verdict_trace": verdict_trace(analysis),
         "termination": termination,
         "metrics": {
