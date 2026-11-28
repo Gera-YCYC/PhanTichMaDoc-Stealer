@@ -92,5 +92,16 @@ def python_ast(data: bytes) -> tuple[str, str, list[str]]:
                 rows.append({"source_line": node.lineno, "node": "String", "text": node.value[:500]})
         if len(rows) >= 500:
             break
+    # Describe the whole module only for a small, closed grammar. A missing hit
+    # in the feature list above is never sufficient to establish this property.
+    if (0 < len(tree.body) <= 128 and len(data) <= 131072
+            and not source.startswith("#!")
+            and not any(re.match(r"^[ \t\f]*#.*?coding[:=]", s) for s in source.splitlines()[:2])
+            and all(isinstance(s, ast.Assign) and len(s.targets) == 1
+                    and isinstance(s.targets[0], ast.Name) and isinstance(s.value, ast.Constant)
+                    and isinstance(s.value.value, str) for s in tree.body)):
+        rows.append({"node":"LiteralAssignmentModule", "assignments":len(tree.body),
+                     "ast_sha256":hashlib.sha256(ast.dump(tree, include_attributes=False).encode()).hexdigest(),
+                     "scope":"Every module statement assigns a string constant to one name. No calls or imports."})
     return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) or "No selected AST features.", \
-        "python-ast/1", ["Static syntax features; does not prove reachability, execution, or malicious intent"]
+        "python-ast/2", ["Static syntax features; does not prove reachability, execution, or malicious intent"]

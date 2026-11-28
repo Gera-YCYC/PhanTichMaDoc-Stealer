@@ -485,6 +485,15 @@ def export(run):
                 )
             )
         ).hexdigest(),
+        **({"literal_module": view["literal_module"],
+            "structure_checks": [
+                {"supported":e["supported"], "choice":e["response"].get("operation"),
+                 "count":e["response"].get("count"), "line":e["response"].get("line")}
+                for e in events if e["event"] == "module_structure_review"
+                and isinstance(e["response"], dict)
+                and e["response"].get("operation") in {"constant_assignment", "function_call", "undetermined"}
+                and type(e["response"].get("count")) is int and type(e["response"].get("line")) is int
+            ]} if view.get("literal_module") else {}),
         "terminal_edges": project(stored),
         "display_graph_origin": view["graph_origin"],
         "displayed_edges_match_terminal": project(view["graph"]) == project(stored),

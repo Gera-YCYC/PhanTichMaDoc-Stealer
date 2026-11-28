@@ -2,6 +2,8 @@
 
 ## Công cụ thật trong VM
 
+Khi đọc tỷ lệ đổi verdict, cần xem thêm số đối chứng được nhận đúng và các nhận định còn lọt qua. Trong 40 lượt cũ, cả 40 verdict đều bỏ ngỏ và còn 12 nhận định gán hành vi gửi cho hằng URL. [Bảng theo điều kiện và biên bản kiểm lại bằng AST](DOI_CHIEU_URL_PYTHON.md)
+
 DIE 4.0.0 và FLOSS 3.2.0 được tải từ release upstream, khóa size/SHA256 trong config/analysis-tools.lock.json. Host chỉ tải bộ cài; parser chỉ chạy trong VM.
 
 - [DIE 4.0.0 upstream](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0): CLI diec và database lấy từ DEB Ubuntu noble; thư viện Qt5 lấy từ AppImage cùng bản. AppImage riêng chỉ có GUI, không được đổi tên GUI thành CLI.

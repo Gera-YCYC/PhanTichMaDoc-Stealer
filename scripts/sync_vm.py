@@ -30,6 +30,9 @@ def sync():
                'sudo cp /home/labadmin/source-manifest.json /opt/stealer-lab/source-manifest.json && '
                'sudo systemctl start stealer-lab.service')
     subprocess.run(['ssh', *SSH, DEST, command], check=True)
+    reference = ROOT / 'fixtures/safe/rich_reference/rich_export_format.py'
+    subprocess.run(['ssh', *SSH, DEST, 'cd /opt/stealer-lab && sudo python3 -m vm_tools.install_reference'],
+                   input=reference.read_bytes(), check=True, timeout=20)
     print(json.dumps({'source_files': len(paths), 'manifest': str(receipt), 'service_restarted': True}))
 
 

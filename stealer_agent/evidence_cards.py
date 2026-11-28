@@ -203,6 +203,10 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
                        recover_sends=False):
     """call_model(messages, schema, phase, evidence_records) owns telemetry/exposure logs."""
     cards = card_selector(evidence, max_cards=max_cards)
+    from .module_scope import literal_scope, scope_note
+    module_scope = literal_scope(evidence, digest)
+    if module_scope:
+        journal.append("python_module_scope", scope=module_scope, use="evidence_cards")
     journal.append('evidence_cards_selected', cards=cards,
                    scope='Exact bounded excerpts of previously retrieved guarded evidence; no new tool calls')
     claims, accepted, rejected = [], [], []
@@ -229,6 +233,8 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
                        scope='Conservative lexical vocabulary from projected excerpts; not proof of C2 or maliciousness')
         api_pack = reference_for(numbered_sections) if api_guidance else {'entries': []}
         api_context = reference_prompt(api_pack) + (OPERATION_GUIDANCE if card.get('operations') else '')
+        if module_scope:
+            api_context += " " + scope_note(module_scope)
         ordinal_ids = [f['fact_id'] for f in card.get('operations', [])
                        if f['operation'] == 'reader_ordinal_field']
         review_schema = column_review.SCHEMA if ordinal_ids else REVIEW_SCHEMA
@@ -275,6 +281,12 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
             else:
                 rejected.append({'claim': claim, 'reasons': [rejection],
                                  'review_note': check['reason']})
+    if not claims and module_scope:
+        from .module_scope import review_empty_module
+        structural_claim = review_empty_module(module_scope, evidence, call_model, journal)
+        if structural_claim:
+            claims.append(structural_claim)
+            accepted.append(structural_claim)
     if technique_review:
         from .technique_review import review_techniques
         review_techniques(evidence, digest, call_model, journal, claims, accepted)

@@ -1,0 +1,128 @@
+{
+  "termination": {
+    "last_model_phase": "card_generate",
+    "error_class": null,
+    "model_unloaded": false,
+    "memory_floor_bytes": 268435456
+  },
+  "component_assessment": {
+    "method": "windows-addin-host/3",
+    "behavior_verdict": "inconclusive",
+    "status": "no_reference_match",
+    "refs": []
+  },
+  "send_recovery": {
+    "prior_citations": [],
+    "prior_verdict": "inconclusive",
+    "sites": [],
+    "outcome": "searched"
+  },
+  "evidence_kind": "upstream-source-control-local-slm-vm",
+  "report_method": "evidence-cards/17",
+  "link_sources": [],
+  "support_after_recovery": {
+    "sensitive_collection_claim_ids": [],
+    "outbound_transfer_claim_ids": [],
+    "data_link_claim_ids": []
+  },
+  "role_evidence_checks": [],
+  "run": "20261128T170838_0e1dbe35",
+  "sample": "rich_export_format.py",
+  "sha256": "ab1815de72a75d0bb585f6e7455b303d8cbe030220d57d0b482e3b70ae6cf239",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "224dc4418acf9fe31d6b8ce269954e438099d3bfc32e0e062a13be0f5a46af58",
+  "config_sha256_excluding_sample": "7cc2a13040d0f41050cdf57245cd3dc3ab96c8a957747a868792551ec2dce7d7",
+  "staging_parser_sha256": "c9e84a45f7ad9c095c777fd1beae68c741a7d1eccc675d204bbef738249fffd6",
+  "current_logic_matches_run": false,
+  "vm_isolation": {
+    "vm_hardware": true,
+    "no_default_gateway": true,
+    "operator_attestations": true
+  },
+  "status": "incomplete",
+  "verdict": "inconclusive",
+  "metrics": {
+    "elapsed_s": 82.0993,
+    "model_calls": 9,
+    "tool_calls": 7,
+    "tool_errors": 0,
+    "prompt_tokens": 18393,
+    "completion_tokens": 523,
+    "host_peak_rss_bytes": 29650944,
+    "model_vram_bytes_after_run": 4206582824,
+    "minimum_observed_host_available_memory_bytes": 962072576,
+    "api_cost_usd": 0
+  },
+  "tools": [
+    "extract_ioc",
+    "identify",
+    "python_ast",
+    "strings"
+  ],
+  "journal_events": 57,
+  "journal_sha256": "f0e4954384fa6570d40e857f7d6fbe71c137bfd1aea0067e746d70b378586919",
+  "gaps": [],
+  "accepted_claims": 0,
+  "accepted_claim_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "literal_module": {
+    "assignments": 4,
+    "refs": [
+      {
+        "eid": "ev_939b418c828941af",
+        "line": 2,
+        "end": 2,
+        "tool": "python_ast",
+        "output_sha256": "231c60451b48cb6c7f9797840ebd42aa2c6a2c450bf0d4072a2a233bd0fc465f"
+      }
+    ]
+  },
+  "structure_checks": [],
+  "terminal_edges": [
+    {
+      "id": "query-rows",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "rows-process",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "process-write",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "write-archive",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "archive-message",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "message-send",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "send-response",
+      "status": "missing",
+      "coordinates": []
+    }
+  ],
+  "display_graph_origin": "terminal",
+  "displayed_edges_match_terminal": true,
+  "yara": [],
+  "questions": [],
+  "ranking_anchors_for_review": 0,
+  "limits": [
+    "Static development run. An evidence link is not runtime delivery.",
+    "current_logic_matches_run compares the run's core source manifest to the local core at export; the UI can be revised independently.",
+    "Coordinates and counts only. No raw source, model messages or secret values exported."
+  ]
+}

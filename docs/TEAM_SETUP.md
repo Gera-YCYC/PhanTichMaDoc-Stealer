@@ -1,5 +1,7 @@
 # Cài và demo thật trên máy của từng thành viên
 
+Để thử kết nối bằng phần mềm công khai lành tính, bật web rồi chọn **rich_export_format.py**. Dự án đã kèm đúng tệp Rich 13.4.2 cùng giấy phép. Bước đồng bộ khi bật lab tự đặt tệp vào VM sau khi đối chiếu SHA-256. Chọn **Chạy điều tra**, mở **Nhận định** và xem dòng chứng minh cấu trúc toàn bộ mô-đun. Sau đó nhóm có thể dùng cùng giao diện để trình diễn hồ sơ stealer .NET hoặc PyInstaller. [Cách đối chiếu URL và hành vi](DOI_CHIEU_URL_PYTHON.md)
+
 ## Chuẩn bị model cho web trên máy mới
 
 Nhóm có thể thử ba tệp đối chứng trong bộ sạch v3. Hai tệp AddInProcess cần cùng bản với thành phần .NET được Windows xác minh trên máy thành viên. Nếu khác SHA-256 hoặc máy thiếu tham chiếu, phần đối chiếu danh tính sẽ ghi trạng thái tương ứng. Phân tích hành vi vẫn chạy trong VM. [Chọn mẫu, mở mã nguồn theo bước và kiểm verdict](DOI_CHIEU_THANH_PHAN_WINDOWS.md)

@@ -363,7 +363,8 @@ class Agent:
                                 checked['verdict'] = 'inconclusive'
                         if self.config.get('semantic_review'):
                             from .reviewer import review_report
-                            checked, review_metrics = review_report(checked, self.llm, journal, evidence=evidence)
+                            checked, review_metrics = review_report(checked, self.llm, journal, evidence=evidence,
+                                                                    sample_sha256=digest)
                             if review_metrics is not None:
                                 metrics['model_calls'] += 1
                                 for key in ('prompt_tokens', 'completion_tokens'):

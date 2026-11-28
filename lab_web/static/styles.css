@@ -401,3 +401,10 @@ textarea {
     grid-template-columns: 5em 1fr;
   }
 }
+#guard-claim-audit code, #guard-claim-audit small {
+  overflow-wrap: anywhere;
+}
+#guard-claim-audit pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

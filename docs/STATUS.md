@@ -1,4 +1,10 @@
-# Trạng thái sản phẩm ngày 28/11/2026
+# Trạng thái sản phẩm ngày 29/11/2026
+
+Web đã chạy trên tệp nguồn Rich 13.4.2 lấy nguyên từ gói phát hành. Sau hai lượt trả báo cáo rỗng, bản cuối đã ghi đúng bốn phép gán hằng chuỗi ở dòng chứng cứ số 2. Verdict vẫn là `inconclusive`. Bộ chấm giữ nguyên cả hai lượt trước và không tính lượt cuối là nhận đúng tệp lành. [Ba biên bản và cách mở dòng nguồn](DOI_CHIEU_URL_PYTHON.md#ba-lần-bấm-chạy-trên-tệp-rich)
+
+Tab **Đánh giá** có đối chiếu 40 báo cáo 7B với 20 tệp trong VM. Đọc lại bằng Qwen3 8B hai cách đều giữ 12/12 câu gán gửi thiếu căn cứ. Khi kiểm thêm loại dẫn chứng và cấu trúc toàn mô-đun, cả 12 câu bị loại, cùng sáu câu mô tả đúng hằng chuỗi đã gắn nhãn hành vi. Các phép đo toàn đồ án vẫn dùng bảng ba mẫu và nhãn đối chiếu riêng. [Cách tái kiểm, mã nguồn và giới hạn](DOI_CHIEU_URL_PYTHON.md)
+
+Trong lượt demo web mới trên AddInProcess32 có chữ ký Microsoft, Qwen3 8B và VM hoàn tất sau 256,60 giây với 17 lần gọi công cụ và 29 lần gọi model. Phần phân tích hành vi bỏ ngỏ. Kết quả đối chiếu danh tính và chức năng IPC dẫn tới verdict cuối **benign**. Hỏi đáp mở được dòng nguồn từ cùng nhật ký tại hai chiều rộng màn hình. [Biên bản của lượt chạy](../deliverables/real-demo-evidence/web-20261128T164505_9cc9f2a2.json)
 
 Lượt web `20261128T161746_29cc02ad` với Qwen3 8B cho verdict **benign** trên bản AddInProcess đã xác minh chữ ký và chức năng. Qwen vẫn suy diễn chức năng đầy đủ ở 3/3 phép thử lược dòng. Bộ kiểm nguồn dừng cả ba. Số liệu này thuộc đúng một tệp sạch đã biết danh tính. [Hai lượt đầu–cuối và đối chứng từng dòng](DOI_CHIEU_THANH_PHAN_WINDOWS.md#đối-chiếu-trên-cùng-bản-addinprocess)
 

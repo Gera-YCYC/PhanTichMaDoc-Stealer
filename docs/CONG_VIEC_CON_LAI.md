@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Người chấm độc lập cần chọn tệp Python mới có cả URL khai báo và URL thực sự được chương trình sạch sử dụng. Kiểm riêng số câu gán gửi sai và số quan sát đúng về hằng chuỗi mà agent gắn nhầm nhãn hành vi. Người phụ trách demo dùng tệp Rich đã xác minh và mẫu stealer trong VM để giải thích hai trường hợp. [Kết quả trên bộ phát triển](DOI_CHIEU_URL_PYTHON.md)
+
 AddInProcess bản 64 bit đã được đối chiếu lại trên web. Việc tiếp theo là khóa tập kiểm gồm tệp sạch có IPC hợp lệ ngoài hai bản tham chiếu và tệp có hoạt động đáng ngờ. Đánh giá cùng bản agent, giữ nguyên những verdict bỏ ngỏ khi tính điểm. Trên bộ stealer, ưu tiên chứng minh đường đi từ dữ liệu đã đọc tới đối số gửi. [Kết quả và phạm vi phép thử AddInProcess](DOI_CHIEU_THANH_PHAN_WINDOWS.md#đối-chiếu-trên-cùng-bản-addinprocess)
 
 Sau phụ lục Gomorrah, nhóm cần đo lại báo cáo mới từ đầu trên mẫu này và đối chiếu từng mệnh đề với cùng 40 mục. Người phụ trách đánh giá chuẩn bị các đối chứng độc lập có tên thư mục gây nhầm và đường dẫn qua biến, giữ riêng mẫu trước khi điều chỉnh. Với AddInProcess, cần kiểm cách Qwen diễn giải **chức năng** của hai API dù đã chỉ đúng dòng, rồi chấm lại verdict lành/độc. [Phép thử, kết quả và giới hạn hiện tại](NGUON_DU_LIEU_NET.md)

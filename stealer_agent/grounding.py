@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator
 
 from .contracts import ATTACK, REPORT_SCHEMA
 from .indicator_candidates import source_expression
+from .module_scope import literal_citations_only, literal_scope
 
 
 def imports_only(text: str) -> bool:
@@ -30,6 +31,7 @@ def imports_only(text: str) -> bool:
 def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
     Draft202012Validator(REPORT_SCHEMA).validate(raw)
     accepted, rejected, seen = [], [], set()
+    scope = literal_scope(evidence, sample_sha256)
     for claim in raw["claims"]:
         errors = []
         if claim["id"] in seen:
@@ -74,6 +76,8 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
                 errors.append('behavior_or_attack_requires_code_evidence_not_only_strings_or_ioc')
             if all(imports_only(ref['quote']) for ref in claim['evidence']):
                 errors.append('import_declarations_do_not_establish_behavior')
+            if scope and not errors and literal_citations_only(claim, evidence):
+                errors.append('literal_only_module_supports_data_observation_not_operation')
         if claim['kind']!='ioc' and claim['value']:
             errors.append('value_is_reserved_for_literal_ioc')
         if claim['kind']!='attack' and claim['technique_id']:
@@ -97,6 +101,8 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
         verdict = "inconclusive"
         reasons.append("metadata_and_ioc_candidates_do_not_establish_a_verdict")
     result = copy.deepcopy(raw)
+    if scope:
+        result["literal_module_scope"] = scope
     result.update(verdict=verdict, proposed_verdict=raw["verdict"], claims=accepted, rejected_claims=rejected,
                   validation_notes=reasons, requires_semantic_review=True,
                   citation_coverage=(len(accepted) / len(raw["claims"]) if raw["claims"] else None),

@@ -339,11 +339,12 @@ class Handler(BaseHTTPRequestHandler):
 
                 return self.reply(200, label(data))
         else:
-            if p in ("/", "/app.js", "/styles.css"):
+            if p in ("/", "/app.js", "/guard-audit.js", "/styles.css"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
                     "app.js": "application/javascript",
+                    "guard-audit.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]
                 return self.reply(200, (STATIC / name).read_bytes(), mime)
@@ -390,6 +391,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
                 from eval.reader_origin_appendix import OUT as reader_appendix, TRIAL as reader_trial, score as reader_score
                 from eval.component_study import OUT as component_receipt, web_results as component_results
+                from eval.guard_claims import OUT as guard_claim_receipt
 
                 base = ROOT / "deliverables/real-demo-evidence"
                 parts = read(parts_receipt)
@@ -436,6 +438,7 @@ class Handler(BaseHTTPRequestHandler):
                         ],
                         "model_identity_pairs": identity_pairs(),
                         "component_study": component_results() if component_receipt.is_file() else None,
+                        "guard_claims": read(guard_claim_receipt) if guard_claim_receipt.is_file() else None,
                         "stability": read(repeats) if repeats.exists() else None,
                         "current_stability": web_results(),
                         "argument_stability": web_results(ARGUMENT_SERIES),

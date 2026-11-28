@@ -1,3 +1,5 @@
+import { renderGuardAudit } from "./guard-audit.js";
+
 const $ = (s) => document.querySelector(s);
 const el = (tag, txt, cls) => {
   const x = document.createElement(tag);
@@ -742,6 +744,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (data.guard_claims) renderGuardAudit(panel, data.guard_claims, el, table);
   if (data.reader_origin?.review?.[sample]) {
     const result = data.reader_origin;
     const section = el("details", undefined, "card");
@@ -1801,6 +1804,15 @@ async function render() {
       panel.append("Lượt này chưa có điểm tìm kiếm đủ ngữ cảnh.");
   }
   if (view === "claims") {
+    if (record.literal_module) {
+      const scope = el("section", undefined, "box");
+      scope.id = "literal-module";
+      scope.append(el("h2", "Cấu trúc toàn bộ tệp Python"), el("p",
+        "VM xác nhận toàn bộ mô-đun gồm " + record.literal_module.assignments +
+        " phép gán hằng chuỗi. Có thể mở dòng AST để kiểm lại phạm vi của nhận định."));
+      refs(scope, record.literal_module.refs);
+      panel.append(scope);
+    }
     if (record.verdict_trace) {
       const v = record.verdict_trace, section = el("details", undefined, "card");
       const proof = record.component_assessment;

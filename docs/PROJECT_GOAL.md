@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi một câu mô tả việc gửi dữ liệu, người dùng phải xem được nguồn chứng minh thao tác và kết quả duyệt. Với một tệp Python chỉ khai báo hằng, web cho đối chiếu cấu trúc toàn tệp, URL quan sát được và quyết định giữ hoặc loại câu. Chấm cả số hành vi gán sai lẫn số quan sát hữu ích bị loại. [Bộ đối chứng và cách mở bằng chứng](DOI_CHIEU_URL_PYTHON.md)
+
 Khi agent kết luận về một thành phần Windows, người dùng cần mở được hai lớp chứng cứ cho danh tính tệp và chức năng trong mã. Thử lược riêng từng lời gọi rồi chấm cả câu trả lời của model và quyết định của bộ kiểm nguồn. Mục tiêu chung vẫn là đạt ngưỡng toàn tập trên mẫu giữ riêng. [Đối chứng AddInProcess](DOI_CHIEU_THANH_PHAN_WINDOWS.md#nếu-thiếu-một-lời-gọi)
 
 Khi cùng một bảng và cột xuất hiện ở hai nguồn, báo cáo cần nối nhận định với đúng khai báo đối tượng đọc. Người dùng mở được cả vị trí tạo đối tượng, vị trí chọn bảng và vị trí đọc cột. Nếu đường dẫn chỉ là biến, giữ trạng thái chưa xác định nguồn. Đo riêng phụ lục trên chứng cứ đã thu và chất lượng lượt chạy từ đầu. [Điều kiện và kết quả đã đo](NGUON_DU_LIEU_NET.md)

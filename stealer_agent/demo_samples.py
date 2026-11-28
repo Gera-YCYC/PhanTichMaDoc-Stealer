@@ -5,6 +5,9 @@ from pathlib import Path
 MALWARE = "real-public-malware-local-slm-vm"
 CLEAN = "signed-clean-control-local-slm-vm"
 CONTROL = "clean_ms_addinprocess.bin"
+SOURCE_CONTROL = "upstream-source-control-local-slm-vm"
+RICH_SAMPLE = "rich_export_format.py"
+RICH_SHA256 = "ab1815de72a75d0bb585f6e7455b303d8cbe030220d57d0b482e3b70ae6cf239"
 
 
 def registry(root: Path):
@@ -20,4 +23,6 @@ def registry(root: Path):
             raise ValueError("Hồ sơ đối chứng khác bộ tệp sạch đã kiểm chữ ký.")
         result[name] = {"branch": ".NET · đối chứng sạch có chữ ký Microsoft", "sha256": row["sha256"],
                         "size_bytes": row["bytes"], "evidence_kind": CLEAN}
+    result[RICH_SAMPLE] = {"branch": "Python · mẫu định dạng HTML/SVG của Rich 13.4.2 (đối chứng sạch)",
+                           "sha256": RICH_SHA256, "size_bytes": 2100, "evidence_kind": SOURCE_CONTROL}
     return result

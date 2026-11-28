@@ -86,6 +86,8 @@ def absorb(records, obs):
     ):
         raise ValueError("Nguồn trích dẫn thay đổi.")
     rec.setdefault("line_map", {}).update({r["line"]: r["text"] for r in obs["lines"]})
+    if obs.get("backend"):
+        rec["backend"] = obs["backend"]
     facts = rec.setdefault("operation_facts", [])
     if "archive_link" in obs:
         rec["archive_link"] = obs["archive_link"]
@@ -312,6 +314,12 @@ def source(run, fingerprint):
     kept = {c["id"]: c for c in last["result"]["analysis"]["claims"]}
     analysis = last["result"]["analysis"]
     component = analysis.get("component_assessment")
+    if scope := analysis.get("literal_module_scope"):
+        from stealer_agent.module_scope import literal_scope
+        if scope != literal_scope(records, r["sample_sha256"]) or scope != r["analysis"].get("literal_module_scope"):
+            raise ValueError("Kết luận về phạm vi mô-đun khác quan sát AST trong nhật ký.")
+    elif r["analysis"].get("literal_module_scope"):
+        raise ValueError("Báo cáo có phạm vi mô-đun thiếu sự kiện nguồn.")
     if component != r["analysis"].get("component_assessment"):
         raise ValueError("Phép kiểm thành phần khác báo cáo gốc.")
     if component is not None or component_events:
@@ -418,6 +426,18 @@ def reader_fields(record, reviews, kept):
 def cited_windows(records, graph, claims):
     """Display only recorded rows around a cited position, retaining visible gaps."""
     windows = {}
+    parser_rows = {}
+    from stealer_agent.module_scope import literal_scope
+    for eid, record in records.items():
+        scope = literal_scope({eid:record}, record.get("sample_sha256"))
+        if scope:
+            number = scope["line"]
+            original = record["line_map"][number]
+            expected = {"node":"LiteralAssignmentModule", "assignments":scope["assignments"],
+                        "ast_sha256":scope["ast_sha256"],
+                        "scope":"Every module statement assigns a string constant to one name. No calls or imports."}
+            if original == json.dumps(expected, ensure_ascii=False):
+                parser_rows[eid, number] = original
     for item in [*graph["nodes"], *graph["edges"], *claims]:
         references = [
             *item.get("refs", []),
@@ -450,7 +470,7 @@ def cited_windows(records, graph, claims):
                 else [(before, start + 21), (end - 21, after)]
             )
             rows = [
-                [n, excerpt(lines[n]), start <= n <= end]
+                [n, parser_rows.get((eid, n)) or excerpt(lines[n]), start <= n <= end]
                 for lo, hi in spans
                 for n in range(lo, hi + 1)
                 if n in lines
@@ -603,6 +623,12 @@ def case(run):
     other_sends = [s for rec in records.values() for s in rec["other_send_sites"]]
     catch_sites = [s for rec in records.values() for s in rec["catch_sites"]]
     role_points = checked_writer_locations(records, graph, r["sample_sha256"])
+    scope_view = None
+    if scope := analysis.get("literal_module_scope"):
+        scope_ref = {"eid": scope["evidence_id"], "line": scope["line"], "end": scope["line"],
+                     "tool": "python_ast", "output_sha256": scope["output_sha256"]}
+        scope_view = {"assignments":scope["assignments"], "refs":[scope_ref]}
+        role_points.append(scope_view)
     if analysis.get("component_assessment"):
         role_points.append({"refs": analysis["component_assessment"]["refs"]})
     link_sources = [s for rec in records.values() for s in rec.get("link_sources", [])]
@@ -644,6 +670,7 @@ def case(run):
         "status": r["status"],
         "verdict": analysis["verdict"],
         "component_assessment": analysis.get("component_assessment"),
+        "literal_module": scope_view,
         "verdict_trace": verdict_trace(analysis),
         "termination": termination,
         "metrics": {

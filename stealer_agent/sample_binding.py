@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 
-from .demo_samples import CLEAN, MALWARE
+from .demo_samples import CLEAN, MALWARE, SOURCE_CONTROL
 
 
 @dataclass(frozen=True)
@@ -16,7 +16,7 @@ class SampleBinding:
 
     def contains_registry_data(self, value):
         text = json.dumps(value, ensure_ascii=False).casefold()
-        return any(term.casefold() in text for term in (Path(self.sample).stem, CLEAN, MALWARE))
+        return any(term.casefold() in text for term in (Path(self.sample).stem, CLEAN, MALWARE, SOURCE_CONTROL))
 
     def check_request(self, fields):
         for key, value in fields.items():

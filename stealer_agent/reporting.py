@@ -22,6 +22,12 @@ def write_report(directory: Path, result: dict, *, redaction_context=()) -> None
              "Bản xem cục bộ đã che các literal/pattern được hỗ trợ; chưa được duyệt để công bố. Trích dẫn đã che không thay thế chứng cứ nguyên bản trong report.private.json.", "",
              "Các trích dẫn được đối chiếu chuỗi/dòng; kiểm tra bằng cùng SLM vẫn chỉ là heuristic. Chưa có bảng chấm độc lập của nhóm.", ""]
     proof = report.get("component_assessment")
+    if scope := report.get("literal_module_scope"):
+        lines.extend(["## Phạm vi phân tích Python", "",
+                      f"VM đã đọc toàn bộ mô-đun và đếm được {scope['assignments']} phép gán hằng chuỗi. "
+                      f"Nguồn `{scope['evidence_id']}`, dòng {scope['line']}. "
+                      "Chuỗi URL có thể làm căn cứ cho quan sát về dữ liệu. "
+                      "Để mô tả thao tác gửi cần chứng cứ về lời gọi sử dụng dữ liệu đó.", ""])
     if proof:
         lines.extend(["## Kiểm thành phần .NET", "",
                       f"Verdict hành vi ban đầu **{proof['behavior_verdict']}**. Phép đối chiếu ghi `{proof['status']}`.", ""])

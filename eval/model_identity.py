@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 
 from lab_web.cases import ROOT, directory
-from stealer_agent.demo_samples import CLEAN, registry
+from stealer_agent.demo_samples import CLEAN, SOURCE_CONTROL, registry
 from stealer_agent.journal import canonical
 from stealer_agent.sample_binding import SampleBinding
 
@@ -119,7 +119,7 @@ def compare(before, after):
             or any(before[k] != after[k] for k in ("sample", "sample_sha256", "model_digest", "other_config_sha256"))):
         raise ValueError("Hai lượt cần cùng mẫu, model và cấu hình phân tích ngoài cách đặt tên.")
     entry = registry(ROOT)[after["sample"]]
-    label = "benign" if entry["evidence_kind"] == CLEAN else "malicious"
+    label = "benign" if entry["evidence_kind"] in {CLEAN, SOURCE_CONTROL} else "malicious"
     return {"expected":label, "before":before, "after":after,
             "strict_correct":[row["status"].startswith("completed_") and row["verdict"] == label
                               for row in (before, after)],
