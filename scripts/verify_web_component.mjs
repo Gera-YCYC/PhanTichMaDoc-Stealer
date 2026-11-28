@@ -34,7 +34,24 @@ try {
   };
   for (const width of [390, 1360]) {
     await page.setViewportSize({width, height:844});
-    if (ask === "--study") {
+    if (ask === "--choices") {
+      await page.locator('[data-view="evaluation"]').click();
+      const block = page.locator("#component-purpose");
+      const title = await block.locator(":scope > summary").innerText();
+      await page.getByLabel("Đi tới kết quả").selectOption({label:title});
+      await page.getByRole("button", {name:"Mở mục", exact:true}).click();
+      const checks = block.locator("table").nth(1).locator("tbody tr");
+      const score = (await (await page.request.get(origin + "/api/evaluation")).json()).component_study.choices;
+      assert.equal(await checks.count(), 4);
+      for (const [i,c] of score.cases.entries()) {
+        const cells = await checks.nth(i).locator("td").allTextContents();
+        assert.deepEqual([cells[0], ...cells.slice(3,6)],
+          [c.lines.join(", "), c.observed.purpose, c.expected.purpose, c.exact ? "Đúng" : "Sai"]);
+        assert.ok(cells[6].includes(c.gate.replayed_calls ? String(c.gate.replayed_calls) : "dừng trước Qwen"));
+      }
+      await block.getByRole("button", {name:run, exact:true}).click();
+      await page.locator("#windows-component[open]").waitFor();
+    } else if (ask === "--study") {
       await page.locator('[data-view="evaluation"]').click();
       const study = page.locator("#component-study");
       await study.locator(":scope > summary").click();
@@ -56,7 +73,7 @@ try {
     screens.push({width, refs});
   }
   let question = null;
-  if (ask === "--ask" && proof.status === "verified_component") {
+  if ((ask === "--ask" && proof.status === "verified_component") || ask === "--ask-component") {
     await page.locator('[data-view="qa"]').click();
     await page.locator("textarea").fill("Vì sao hệ thống đưa ra verdict của lượt này?");
     const waiting = page.waitForResponse(r => r.url() === origin + "/api/question", {timeout:180000});
@@ -66,6 +83,11 @@ try {
     const answer = await reply.json();
     assert.equal(answer.topic, "verdict");
     assert.deepEqual(answer.refs, proof.refs);
+    if (ask === "--ask-component") {
+      assert.ok(answer.text.includes(data.verdict) && answer.text.includes(proof.reference.filename));
+      if (proof.status === "function_unverified" && proof.api_review)
+        assert.ok(answer.text.includes(proof.api_review.purpose));
+    }
     const ref = await opened(page.locator("#panel .box").last().locator(".ref").first(), proof.refs[0]);
     question = {journal:answer.journal, ref};
   }
@@ -73,7 +95,9 @@ try {
   assert.deepEqual(external, []);
   const receipt = {run, status:proof.status, screens, question, errors, external};
   await mkdir("evidence/local", {recursive:true});
-  const prefix = ask === "--study" ? "component-study-web-" : "component-web-";
+  const prefix = ask === "--ask-component" ? "component-question-web-" :
+    ask === "--choices" ? "component-choices-web-" :
+    ask === "--study" ? "component-study-web-" : "component-web-";
   await writeFile("evidence/local/" + prefix + run + ".json", JSON.stringify(receipt));
   console.log(run, proof.status, data.verdict, screens.map(s => s.width), question?.journal);
 } finally {

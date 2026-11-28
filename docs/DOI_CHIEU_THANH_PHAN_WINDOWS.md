@@ -2,6 +2,41 @@
 
 Một tệp có chức năng liên lạc giữa các tiến trình có thể là thành phần hợp lệ của Windows. Nhóm dùng tình huống này để kiểm tra hai câu hỏi riêng. Agent nhận diện được đúng bản tệp không? Nó giải thích đúng chức năng ở dòng đã trích không? Cả hai câu trả lời đều được lưu trong cùng hồ sơ với kết luận dựa trên hành vi ban đầu.
 
+## Đối chiếu trên cùng bản AddInProcess
+
+Trong **Đánh giá → Đi tới kết quả**, chọn **Qwen giải thích chức năng thế nào khi thiếu một lời gọi?** và bấm **Mở mục**. Bảng đầu cho mở hai lần phân tích từ nút **Chạy điều tra**. Bảng sau cho thấy điều gì xảy ra khi lược bớt dòng trong cùng một đoạn mã. Trên máy giữ nhật ký, bấm mã lượt để mở bằng chứng ILSpy. Trong tab **Hỏi đáp**, hỏi “Vì sao hệ thống đưa ra verdict của lượt này?” rồi mở đoạn mã đã dẫn.
+
+| Cùng tệp và model Qwen3 8B | Bản 2 | Bản 3 |
+|---|---:|---:|
+| Lượt web | `20261128T160111_504d3d84` | `20261128T161746_29cc02ad` |
+| Phân tích hành vi ban đầu | inconclusive | inconclusive |
+| Chức năng Qwen chọn sau khi đọc lại | Đăng ký nhật ký sự kiện | Công bố dịch vụ add-in qua IPC |
+| Verdict cuối cho đúng SHA-256 | inconclusive | benign |
+| Công cụ / lỗi / lượt model | 17 / 0 / 29 | 17 / 0 / 29 |
+| Token đầu vào / đầu ra | 54.211 / 2.054 | 54.486 / 2.064 |
+| Thời gian toàn lượt | 268,29 giây | 281,76 giây |
+
+Hai lượt cùng nhận diện chữ ký catalog hợp lệ và dẫn cùng ba dòng trong cùng đầu ra ILSpy. Ở vòng đầu, cả hai đều chọn nhầm chức năng. Bản 3 thay đổi yêu cầu đọc lại bằng cách mô tả cả bốn lựa chọn, đưa schema JSON vào tin nhắn và cho phép trả lời `none` với dòng 0 nếu lời gọi vắng mặt. Qwen chọn đúng `ChannelServices.RegisterChannel` ở 251 và `RemotingServices.Marshal` ở 252, đồng thời trả lời đúng mục đích kết hợp. Các thay đổi được thử cùng nhau nên chưa quy kết kết quả cho riêng một thay đổi. [Lượt bản 2](../deliverables/real-demo-evidence/web-20261128T160111_504d3d84.json) · [Lượt bản 3 và câu hỏi đã trả lời](../deliverables/real-demo-evidence/web-20261128T161746_29cc02ad.json) · [Đầu ra có cấu trúc của Ollama](https://docs.ollama.com/capabilities/structured-outputs)
+
+### Nếu thiếu một lời gọi
+
+Hai bản mã lõi còn khác nhau ở bộ đọc bảng .NET. Hash đầu ra ILSpy và ba dòng dùng để kiểm chức năng trùng nhau. Lượt bản 3 có 29 cặp yêu cầu–phản hồi Qwen và 17 cặp gọi–trả công cụ. Phép dò tên mẫu trong tin nhắn, schema và dữ liệu chứng cứ cho kết quả 0 ở cả ba trường. Thời gian là số đo từng lượt đơn lẻ.
+
+Trong phép thử riêng, nhóm giữ dòng tạo đối tượng ở 250 và dùng bốn tổ hợp dòng từ nhật ký ILSpy đã chốt. Mỗi tổ hợp đi qua một yêu cầu Qwen mới. Sau đó nhóm phát lại cùng các tổ hợp qua bộ kiểm nguồn thực tế, giữ nguyên SHA-256 và điều kiện hành vi. Phần phát lại dùng nguyên phản hồi đã ghi nếu đến bước gọi model.
+
+| Dòng cung cấp | Qwen khi được hỏi trực tiếp | Bộ kiểm nguồn của sản phẩm |
+|---|---|---|
+| 250, 251, 252 | Đúng cả hai API, dòng và chức năng | Cho qua và đối chiếu được hai phản hồi gốc |
+| 250, 252 | Gán đăng ký kênh cho dòng tạo đối tượng | Thiếu đăng ký, dừng trước Qwen |
+| 250, 251 | Thấy vắng lệnh công bố nhưng vẫn chọn chức năng đầy đủ | Thiếu công bố, dừng trước Qwen |
+| 250 | Chọn cả hai API dù đoạn chỉ còn constructor | Thiếu cả hai, dừng trước Qwen |
+
+Ở đây có một tệp sạch đã biết danh tính, một cửa sổ mã và ba cách lược dòng. Kết quả cho thấy giá trị của việc kiểm mã nguồn trước khi cho phép kết luận trên tệp này. Recall, F1 và verdict trên nhóm stealer vẫn tính theo bảng chấm riêng. [Bốn phản hồi, tọa độ và kết quả phát lại](../deliverables/real-demo-evidence/windows-purpose-review.json)
+
+Ở hồ sơ bản 2, lượt vấn đáp `q_797387bfebc7` chỉ ra API, dòng và chức năng Qwen đã chọn sai. Ở bản 3, lượt `q_0c3ab7d03529` giải thích verdict cho đúng binary. Cả hai đều mở lại được ba dòng ILSpy. Trong lần thử trước khi nạp lại dịch vụ web, câu hỏi của bản 2 trả danh sách dẫn chứng chung. Vì vậy khi thay mã backend trên máy demo, cần khởi động lại dịch vụ để dùng phiên bản mới.
+
+Từ thư mục gốc chạy `python -m eval.component_choices` để chấm lại biên bản trong Git. Trên máy giữ nhật ký, thêm `--verify-private` để so cả tin nhắn, dòng nguồn, chữ ký của bản tham chiếu đã ghi, phản hồi và nhật ký hỏi đáp. Với lab đang bật, `--live` thực hiện bốn yêu cầu mới và ghi một thư mục thí nghiệm riêng.
+
 ## Demo trước giảng viên
 
 1. Trên Windows đã dựng lab, chạy `.\scripts\Start-Web.ps1` và mở `http://127.0.0.1:4180`. Chọn `clean_ms_addinprocess32.bin`, bấm **Chạy điều tra** và đọc mã lượt ở **Nhật ký**. Web dùng Qwen3 8B trên máy thật. Máy ảo đọc byte và chạy pefile, ILSpy.

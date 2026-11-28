@@ -15,10 +15,11 @@ Trên máy Windows đã dựng lab, mở PowerShell trong thư mục chứa `age
 3. Với **PythonStealer (PyInstaller)**, mở **Bản đồ chứng cứ → Đọc kết quả truy vấn → Xử lý dữ liệu**. Chọn một đường nối rồi bấm **Hỏi tiếp về đường nối này → Tra cứu chứng cứ**. Câu trả lời có nguồn và dấu vết lần tìm mới khi agent cần gọi công cụ. [Kịch bản Python](docs/KIEM_TRA_DOI_SO.md)
 4. Trong **YARA**, xem luật từng vòng, kết quả quét và trường hợp báo nhầm. Trong **Gán nhãn**, mở nguồn của một nhận định trước khi đánh dấu nó để train bộ xếp hạng. Khi mọi tác vụ hoàn tất, bấm **Tắt lab**. [Thực nghiệm YARA](docs/YARA_REAL_CORPUS.md) · [Dữ liệu, 300 bước train và kết quả trước/sau](training/RANKER_EXPERIMENT.md)
 
-**Khi thầy hỏi về số liệu**, mở **Đánh giá**, chọn mẫu rồi dùng **Đi tới kết quả → Mở mục**. Ba ví dụ sau dùng nhật ký đã thu trên máy lab.
+**Khi thầy hỏi về số liệu**, mở **Đánh giá**, chọn mẫu rồi dùng **Đi tới kết quả → Mở mục**. Các ví dụ sau dùng nhật ký đã thu trên máy lab.
 
 | Câu hỏi | Cách đối chiếu |
 |---|---|
+| Agent có nhận đúng tệp sạch khi thấy lời gọi liên lạc giữa tiến trình? | Mở **Qwen giải thích chức năng thế nào khi thiếu một lời gọi?**. Bấm lượt 64 bit bản 3 để xem SHA-256, chữ ký, hai lời gọi ILSpy và verdict cuối. So với bản 2 rồi hỏi tại sao bản đó vẫn bỏ ngỏ. [Hai lượt trên cùng tệp](docs/DOI_CHIEU_THANH_PHAN_WINDOWS.md#đối-chiếu-trên-cùng-bản-addinprocess) |
 | Vì sao cùng một tên trường lại được gán cho hai nguồn? | Chọn Gomorrah và mở **Nguồn dữ liệu của đối tượng đọc .NET**. Ở R3 và R4, bấm câu gốc rồi so ba dòng tạo đối tượng, chọn bảng và đọc trường. [Phụ lục và điểm số](docs/NGUON_DU_LIEU_NET.md) |
 | Tìm thêm dòng có giúp báo cáo chính xác hơn? | Chọn Mercurial rồi mở **Ảnh hưởng tới báo cáo cuối trên Mercurial**. So hai lượt có cùng cấu hình và ngân sách tìm. [Hai báo cáo và cách chấm](docs/DO_PHU_CHUNG_CU.md) |
 | Dữ liệu đã xử lý đi vào lệnh ghi nào? | Trở về **Bản đồ chứng cứ** của lượt Python và so hai lệnh ở dòng 308 và 309. Mở sáu vùng nguồn và câu C37 mà Qwen đã loại. [Mã lượt và bằng chứng](docs/TU_XU_LY_DEN_GHI_TEP.md) |

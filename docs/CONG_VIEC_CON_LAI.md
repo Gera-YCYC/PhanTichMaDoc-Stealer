@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+AddInProcess bản 64 bit đã được đối chiếu lại trên web. Việc tiếp theo là khóa tập kiểm gồm tệp sạch có IPC hợp lệ ngoài hai bản tham chiếu và tệp có hoạt động đáng ngờ. Đánh giá cùng bản agent, giữ nguyên những verdict bỏ ngỏ khi tính điểm. Trên bộ stealer, ưu tiên chứng minh đường đi từ dữ liệu đã đọc tới đối số gửi. [Kết quả và phạm vi phép thử AddInProcess](DOI_CHIEU_THANH_PHAN_WINDOWS.md#đối-chiếu-trên-cùng-bản-addinprocess)
+
 Sau phụ lục Gomorrah, nhóm cần đo lại báo cáo mới từ đầu trên mẫu này và đối chiếu từng mệnh đề với cùng 40 mục. Người phụ trách đánh giá chuẩn bị các đối chứng độc lập có tên thư mục gây nhầm và đường dẫn qua biến, giữ riêng mẫu trước khi điều chỉnh. Với AddInProcess, cần kiểm cách Qwen diễn giải **chức năng** của hai API dù đã chỉ đúng dòng, rồi chấm lại verdict lành/độc. [Phép thử, kết quả và giới hạn hiện tại](NGUON_DU_LIEU_NET.md)
 
 Với 26 mục đã có đủ dòng trong một yêu cầu gửi Qwen nhưng vắng trong báo cáo, web đã tìm được câu cùng loại dẫn đủ dòng cho 23 mục. Người phụ trách phân tích mở từng câu và đánh dấu ba trường hợp cần xử lý khác nhau: câu mô tả ý khác, câu chỉ đúng một phần, hoặc câu đúng đã bị loại. Người phụ trách đánh giá giữ riêng bộ kiểm và chấm cả số câu sai mới phát sinh sau khi sửa. [Danh sách câu bấm được và số liệu từng mẫu](DO_PHU_CHUNG_CU.md)

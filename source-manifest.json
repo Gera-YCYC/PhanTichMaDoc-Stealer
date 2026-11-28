@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 2272,
-    "sha256": "1f50a79f01b15eebc4b9db50989aceb2031e602ec43dc992e4bacb429bafa3b9"
+    "bytes": 2315,
+    "sha256": "e80559f0c306ead91530fb0b4040d60cd0a57b7c716585b4d3be2453d36a6cf5"
   },
   {
     "path": ".gitignore",
@@ -1410,6 +1410,11 @@
     "sha256": "63ba8093827810198598c8fd555549cd350c9c62d9c8260c86dac6069e64f3bd"
   },
   {
+    "path": "deliverables/real-demo-evidence/web-20261128T161746_29cc02ad.json",
+    "bytes": 6937,
+    "sha256": "c3556a1977668d1e6e998ac5b895f29afa48a57cf027dc4b3048647943ea712f"
+  },
+  {
     "path": "deliverables/real-demo-evidence/web-card-coverage.json",
     "bytes": 35580,
     "sha256": "2da7713cbe4a0d1d7ae1d0204275e01b46a1456c10bf2317bb1e560296d0cd96"
@@ -1650,6 +1655,11 @@
     "sha256": "82a7f4cf1b30a4256108751f6e243512ac299b7198f007f65d4d80ef4b02ef66"
   },
   {
+    "path": "deliverables/real-demo-evidence/windows-purpose-review.json",
+    "bytes": 6736,
+    "sha256": "5615aff44dab87cb563ee3afabed079869380bcf5d84850ae7d7011ceb7849b5"
+  },
+  {
     "path": "deliverables/real-demo-evidence/yara-challenge-yara_real_14243d3cbc98.json",
     "bytes": 10046,
     "sha256": "95e5613d8b707bc4f373326be08b1ea5c9da9cc426d361c1c72b348284a544e3"
@@ -1786,8 +1796,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 32997,
-    "sha256": "2dc4d9836c520a118511fe113134751dff22511ff2369994da3ca5ca65aad583"
+    "bytes": 33559,
+    "sha256": "d09f1cdfbb6f2a1b51a762b5c11d78963540d919f6e67834d377a6df9a2aad86"
   },
   {
     "path": "docs/DATASET.md",
@@ -1841,8 +1851,8 @@
   },
   {
     "path": "docs/DOI_CHIEU_THANH_PHAN_WINDOWS.md",
-    "bytes": 10013,
-    "sha256": "925cdc2855efe1fea0b4a4159b18992f4e5e8f1f53d9851139ab4e0ae6a3b294"
+    "bytes": 14967,
+    "sha256": "dffd000e5e6c946dd84b8c17d6b5f6529c4b2cf5251314ab5b507d7adb232e12"
   },
   {
     "path": "docs/DUONG_DAN_GHI_VA_NEN.md",
@@ -1946,8 +1956,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 24966,
-    "sha256": "3e3e80ad5fe29471faaed14eaadb60be5d86e359d3e241a04792034344c57d58"
+    "bytes": 25445,
+    "sha256": "12492a49d7f506521bd76a5d8eb3215c99c82138f31091a64311f08af15bef6c"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2056,8 +2066,8 @@
   },
   {
     "path": "docs/STATUS.md",
-    "bytes": 55193,
-    "sha256": "28477c94935e8463af5214c1785e844c27be563c7f10927e53afb6b33115bea2"
+    "bytes": 55676,
+    "sha256": "a0f3137e065eecbaead917088a5e361e5759e798e364c8a950a463fc85cf51a5"
   },
   {
     "path": "docs/SYNTAX_CONTEXT.md",
@@ -2540,9 +2550,14 @@
     "sha256": "5b6c117ae00b01b5352e6bae57bafa33d4be3429735c281263dc756e950eeee9"
   },
   {
+    "path": "eval/component_choices.py",
+    "bytes": 12154,
+    "sha256": "e2f45382d1388d89a3d4ee06a7724cf1413e064d6bc593c41874f5726edc7f70"
+  },
+  {
     "path": "eval/component_study.py",
-    "bytes": 8432,
-    "sha256": "737ffa62c09aa57aa0150486518c11061f4b40680771ad6bc6270519cb3a4520"
+    "bytes": 8623,
+    "sha256": "ff4ac2a192acab669031655a5cd9cf5d27d305d486f0ee9d3872e9a2de4c42c3"
   },
   {
     "path": "eval/corpora/real-yara-challenge-v2.json",
@@ -2996,8 +3011,8 @@
   },
   {
     "path": "lab_web/review.py",
-    "bytes": 20663,
-    "sha256": "9d400ff29fc4b08a04121ab0025ecf89f9bfa6cf856e1eb1305dfa84138353f4"
+    "bytes": 21534,
+    "sha256": "0ee455565ff981769c3197cfc8d05f0fd53348ab7dc20e3788012739f64c6551"
   },
   {
     "path": "lab_web/server.py",
@@ -3006,8 +3021,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 114016,
-    "sha256": "d6f36c6e9d36c098375e9fcd8256264845035d026051c8519b5ae1c4d46457f8"
+    "bytes": 115992,
+    "sha256": "599cee0508d1546a7acde9129835df3949b82e9cf9b3deef5f6af642791e7843"
   },
   {
     "path": "lab_web/static/index.html",
@@ -3036,8 +3051,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 17718,
-    "sha256": "073d418de29203c8191df0338da1ee0193eb40adaa0e4642528ff4bd82ab8bd4"
+    "bytes": 18190,
+    "sha256": "76f4a704e67ce49311d7d93327571a7820a7f6f73946250574b904336d393056"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3546,8 +3561,8 @@
   },
   {
     "path": "scripts/verify_web_component.mjs",
-    "bytes": 4383,
-    "sha256": "b7ee174deefdd25191da5e90f9145273fc481c2fbc8c99dcaa5e86b0e7fede26"
+    "bytes": 5976,
+    "sha256": "383a2be0327d8eea151ab3141b56ebedddcb6e8c55a175eaba8039ae40fce0d5"
   },
   {
     "path": "scripts/verify_web_focus.mjs",
@@ -3636,8 +3651,8 @@
   },
   {
     "path": "stealer_agent/component_identity.py",
-    "bytes": 9439,
-    "sha256": "422ba424d9d0733cdbd9b47c1db5d8d02ba40307e774433782ce32af0061a9f3"
+    "bytes": 11066,
+    "sha256": "c60352b51173f203cc6ed9bac6fd754b2f55b4b0425ea323cf682be9e4b7e3b9"
   },
   {
     "path": "stealer_agent/context_cards.py",
@@ -3886,8 +3901,8 @@
   },
   {
     "path": "tests/test_component_identity.py",
-    "bytes": 6129,
-    "sha256": "79156e7f9e46889447cb110b8696e8f5d1a0258319ac54b6f542a0a0964cee1f"
+    "bytes": 6712,
+    "sha256": "8d24b95e2ad16b03861e192d7db1fab7a965ed7a74f6f4995c2a5fee8658ac9e"
   },
   {
     "path": "tests/test_context_card_coverage.py",

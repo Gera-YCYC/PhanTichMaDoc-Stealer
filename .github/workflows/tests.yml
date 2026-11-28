@@ -45,6 +45,7 @@ jobs:
           python -m eval.link_source_study --compare-runs
           python -m eval.model_identity
           python -m eval.component_study
+          python -m eval.component_choices
           python -m eval.search_trace
           python -m eval.processed_write_study
           python -m eval.search_diversity

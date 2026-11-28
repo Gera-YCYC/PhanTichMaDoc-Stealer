@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi agent kết luận về một thành phần Windows, người dùng cần mở được hai lớp chứng cứ cho danh tính tệp và chức năng trong mã. Thử lược riêng từng lời gọi rồi chấm cả câu trả lời của model và quyết định của bộ kiểm nguồn. Mục tiêu chung vẫn là đạt ngưỡng toàn tập trên mẫu giữ riêng. [Đối chứng AddInProcess](DOI_CHIEU_THANH_PHAN_WINDOWS.md#nếu-thiếu-một-lời-gọi)
+
 Khi cùng một bảng và cột xuất hiện ở hai nguồn, báo cáo cần nối nhận định với đúng khai báo đối tượng đọc. Người dùng mở được cả vị trí tạo đối tượng, vị trí chọn bảng và vị trí đọc cột. Nếu đường dẫn chỉ là biến, giữ trạng thái chưa xác định nguồn. Đo riêng phụ lục trên chứng cứ đã thu và chất lượng lượt chạy từ đầu. [Điều kiện và kết quả đã đo](NGUON_DU_LIEU_NET.md)
 
 Khi agent tìm thêm chứng cứ, đo cả số mục có đủ dòng trong kết quả VM lẫn số mục báo cáo kết luận đúng. Hai phép đo dùng cùng hồ sơ tham chiếu. Người xem có thể mở vị trí đọc cũ và mới trong bản đồ rồi đối chiếu với báo cáo cuối. [Thử nghiệm tìm vị trí mới](DO_PHU_CHUNG_CU.md)

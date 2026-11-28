@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from stealer_agent.component_identity import PURPOSE, assess, service_site, verify_record
+from stealer_agent.component_identity import PURPOSE, V2, VERSION, assess, service_site, verify_record
 
 
 DIGEST = "1" * 64
@@ -71,24 +71,34 @@ def test_review_checks_exact_lines_and_replays_without_inference():
         verify_record(result, evidence, changed)
 
 
+@pytest.mark.parametrize("version", [V2, VERSION])
 @pytest.mark.parametrize("second_api, expected", [
     ("RemotingServices.Marshal", "verified_component"),
     ("EventLog.WriteEntry", "function_unverified"),
 ])
-def test_glossary_review_replays_both_calls(second_api, expected):
+def test_glossary_review_replays_both_calls(second_api, expected, version):
     report, evidence, facts, ref = tiny_case()
     events = []
     first = {"registration_line": 11, "publication_line": 12, "purpose": "register_event_log"}
     review = {**first, "purpose": PURPOSE, "registration_api": "ChannelServices.RegisterChannel",
               "publication_api": second_api}
     def record(messages, schema, phase, rows):
+        if phase == "component_api_review":
+            import json
+            prompt = json.loads(messages[-1]["content"])
+            if version == VERSION:
+                assert prompt["response_schema"] == schema
+                assert set(prompt["purpose_choices"]) == set(schema["properties"]["purpose"]["enum"])
+                assert schema["properties"]["registration_line"]["enum"] == [0, 10, 11, 12]
+            else:
+                assert set(prompt) == {"api_glossary", "code"}
         answer = {"component_function": first, "component_api_review": review}[phase]
         events.extend([{"event": "model_request", "step": 4, "phase": phase, "messages": messages,
                         "schema": schema, "evidence": rows},
                        {"event": "model_response", "step": 4, "phase": phase, "action": answer}])
         return answer
 
-    proof = assess(report, evidence, facts, [ref], record)
+    proof = assess(report, evidence, facts, [ref], record, method=version)
     assert proof["status"] == expected and proof["api_review"] == review
     final = "benign" if expected == "verified_component" else "inconclusive"
     result = {"analysis": {**report, "verdict": final, "component_assessment": proof},

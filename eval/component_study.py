@@ -5,7 +5,7 @@ import json
 
 from lab_web.cases import ROOT, case, directory, records_for, trusted_report
 from eval.model_identity import audit as audit_identity
-from stealer_agent.component_identity import assess, installed_references
+from stealer_agent.component_identity import V2, assess, installed_references
 from stealer_agent.demo_samples import CLEAN, registry
 from stealer_agent.journal import dump_json, verify_journal
 
@@ -58,7 +58,7 @@ def collect(runs):
             # Do not substitute a simulated reply if a later reference set changes.
             def no_model(*_):
                 raise ValueError("Phép phát lại cần một phản hồi Qwen mới.")
-            proof = assess(report["analysis"], records_for(run), report["file_facts"], refs, no_model)
+            proof = assess(report["analysis"], records_for(run), report["file_facts"], refs, no_model, method=V2)
             if proof["status"] != "no_reference_match":
                 raise ValueError("Phạm vi bản tham chiếu đã đổi.")
             browser = None
@@ -123,10 +123,12 @@ def score(rows):
 
 
 def web_results():
+    from eval.component_choices import OUT as choices_file, score as score_choices
     rows = read(OUT)
     scores = score(rows)
     displayed = [{k: r[k] for k in ("run", "sample", "method", "behavior", "final")} for r in rows if r["mode"] == "live"]
-    return {"scores": scores, "live": displayed}
+    return {"scores": scores, "live": displayed,
+            "choices":score_choices(read(choices_file)) if choices_file.is_file() else None}
 
 
 if __name__ == "__main__":

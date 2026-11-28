@@ -221,6 +221,17 @@ def answer(data, cfg, key):
                 f"SHA-256 toàn tệp khớp {name} có chữ ký catalog Microsoft Windows. Đoạn ILSpy cho thấy "
                 "kênh IPC được đăng ký và dịch vụ add-in được công bố. Add-in nạp sau đó nằm ngoài phạm vi.")
         refs.extend(component["refs"])
+    elif (topic == "verdict" and (r.get("component_assessment") or {}).get("status") == "function_unverified"
+          and r["component_assessment"]["refs"]):
+        component = r["component_assessment"]
+        text = (f"Verdict là {r['verdict']}. SHA-256 và chữ ký catalog khớp bản tham chiếu "
+                f"{component['reference']['filename']}. Phép kiểm chưa xác nhận được cách Qwen giải thích chức năng.")
+        review = component.get("api_review")
+        if review:
+            text += (f" Trong lần đối chiếu API, Qwen chọn {review['registration_api']} ở dòng "
+                     f"{review['registration_line']} và {review['publication_api']} ở dòng "
+                     f"{review['publication_line']}. Lựa chọn chức năng đã ghi là {review['purpose']}.")
+        refs.extend(component["refs"])
     elif topic == "verdict":
         decision = r.get("verdict_trace") or {}
         citations = decision.get("citations", [])

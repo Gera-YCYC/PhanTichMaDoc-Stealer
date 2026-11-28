@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 28/11/2026
 
+Lượt web `20261128T161746_29cc02ad` với Qwen3 8B cho verdict **benign** trên bản AddInProcess đã xác minh chữ ký và chức năng. Qwen vẫn suy diễn chức năng đầy đủ ở 3/3 phép thử lược dòng. Bộ kiểm nguồn dừng cả ba. Số liệu này thuộc đúng một tệp sạch đã biết danh tính. [Hai lượt đầu–cuối và đối chứng từng dòng](DOI_CHIEU_THANH_PHAN_WINDOWS.md#đối-chiếu-trên-cùng-bản-addinprocess)
+
 **Báo cáo Gomorrah kèm phụ lục phủ 19/40 mục**, so với 15/40 của báo cáo gốc. Qwen đã duyệt bốn câu có tên nguồn dựa trên ba vị trí trích dẫn mỗi câu. Trong 11 điểm đối chứng có đường dẫn gián tiếp, số điểm gán nhầm nguồn là 0. Lượt web đầu–cuối trên tệp .NET sạch vẫn cho verdict `inconclusive`. Điểm 19/40 thuộc phép đọc lại chứng cứ Gomorrah đã lưu. [Mã lượt, dữ liệu và cách bấm xem câu gốc](NGUON_DU_LIEU_NET.md)
 
 **Khi xem mục bỏ sót trên web, nhóm đã truy được về câu cụ thể.** Trong 26 mục vắng trong báo cáo dù Qwen đã nhận đủ dòng tham chiếu cùng lúc, có 23 mục mà một câu cùng loại đã trích đủ những dòng đó. Bảng chấm cho mở câu được giữ hoặc bị loại để đọc lại nội dung. Trong đối chứng 84 lần tìm thật trên ba mẫu, chọn vị trí mới đọc thêm 93 dòng nhưng vẫn chỉ phủ đủ cùng 78/97 mục. Cách tìm này được giữ làm tùy chọn. [Kịch bản bấm trên web, đối chứng hai báo cáo và số liệu từng mẫu](DO_PHU_CHUNG_CU.md)

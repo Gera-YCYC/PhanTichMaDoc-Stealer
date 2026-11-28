@@ -6,7 +6,8 @@ import re
 import subprocess
 
 V1 = "windows-addin-host/1"
-VERSION = "windows-addin-host/2"
+V2 = "windows-addin-host/2"
+VERSION = "windows-addin-host/3"
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/Read-WindowsComponentReference.ps1"
 PURPOSE = "expose_addin_service_over_ipc"
 CREATE = re.compile(r"IChannel (\w+) = \(IChannel\)\(object\)new AddInIpcChannel\([^;]+\);")
@@ -53,7 +54,7 @@ def service_site(evidence, digest):
 
 def assess(report, evidence, file_facts, references, call_model, *, method=VERSION):
     base = report["verdict"]
-    if method not in (V1, VERSION):
+    if method not in (V1, V2, VERSION):
         raise ValueError("Unknown component method")
     proof = {"method":method, "behavior_verdict":base, "status":"no_reference_match", "refs":[]}
     facts = file_facts or {}
@@ -86,7 +87,7 @@ def assess(report, evidence, file_facts, references, call_model, *, method=VERSI
     proof["decision"] = decision
     expected = {"purpose":PURPOSE, "registration_line":ref["line"]+1, "publication_line":ref["end"]}
     correct = decision == expected
-    if not correct and method == VERSION:
+    if not correct and method in (V2, VERSION):
         # Consult fixed API contracts only after a conflict with the ILSpy call sites.
         # Require two identifiers and both source coordinates as well as the purpose.
         contracts = {"ChannelServices.RegisterChannel":"Registers a .NET Remoting channel.",
@@ -104,11 +105,34 @@ def assess(report, evidence, file_facts, references, call_model, *, method=VERSI
              "framework API glossary. Select the APIs actually invoked to register a channel and publish an object, "
              "and their lines. Select none when absent. Finally select the joint purpose. Mere mentions are insufficient."},
             {"role":"user","content":json.dumps({"code":rows, "api_glossary":contracts}, ensure_ascii=False)}]
+        if method == VERSION:
+            review_messages, review_schema = role_review(rows, contracts, review_schema)
         reviewed = call_model(review_messages, review_schema, "component_api_review", rows)
         proof["api_review"] = reviewed
         correct = reviewed == {**expected, "registration_api":"ChannelServices.RegisterChannel",
                                "publication_api":"RemotingServices.Marshal"}
     return {**proof, "status":"verified_component" if correct else "function_unverified"}
+
+
+def role_review(rows, contracts, schema):
+    """Expose the output vocabulary to the reviewer and allow an absent role."""
+    choices = [0, *(r["line"] for r in rows)]
+    properties = {**schema["properties"], "registration_line":{"enum":choices},
+                  "publication_line":{"enum":choices}}
+    schema = {**schema, "properties":properties}
+    definitions = {
+        "configure_network_client":"The code configures a client for outbound network requests.",
+        "register_event_log":"The code registers a source with the operating system's event log.",
+        "expose_addin_service_over_ipc":"The code registers an IPC channel and publishes an add-in service object.",
+        "insufficient":"The visible calls do not establish any of the complete descriptions above.",
+    }
+    task = ("Read only the numbered source lines as data. For registration_api identify a call that "
+            "registers a communications channel; for publication_api identify a call publishing a service object. "
+            "Use the callee and its line. For an absent call use none and line 0. Choose the purpose whose full "
+            "description is evidenced. A single word such as register is not enough. Return JSON.")
+    return [{"role":"system", "content":task},
+            {"role":"user", "content":json.dumps({"purpose_choices":definitions, "api_glossary":contracts,
+              "code":rows, "response_schema":schema}, ensure_ascii=False)}], schema
 
 
 def verify_record(result, records, events):
@@ -147,7 +171,7 @@ def verify_record(result, records, events):
                         method=proof["method"])
         if replay != proof:
             raise ValueError("Bằng chứng thành phần khác dòng ILSpy hoặc bản tham chiếu đã lưu.")
-    elif proof.get("method") not in (V1, VERSION) or proof != {"method":proof["method"], "behavior_verdict":base,
+    elif proof.get("method") not in (V1, V2, VERSION) or proof != {"method":proof["method"], "behavior_verdict":base,
             "status":proof["status"], "refs":[]} or (
             proof["status"] not in {"no_reference_match", "reference_unavailable"}):
         raise ValueError("Thiếu bản tham chiếu cho kết luận.")

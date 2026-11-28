@@ -862,6 +862,34 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
       " lượt. Bản 2 đúng " + live_v2.final_correct + "/" + live_v2.n +
       " lượt. Ba tệp Windows khác nhau, trong đó bản AddInProcess32 được chạy hai lần. Nhãn chuẩn và bản tham chiếu cùng đến từ máy Windows của nhóm."));
     panel.append(study);
+    const choices = data.component_study.choices;
+    if (choices) {
+      const block = el("details", undefined, "card");
+      block.id = "component-purpose";
+      block.append(el("summary", "Qwen giải thích chức năng thế nào khi thiếu một lời gọi?"),
+        el("p", "Hai lượt web dùng cùng tệp AddInProcess và cùng model. Bốn phép đọc bên dưới thay đổi các dòng cung cấp cho Qwen trong một đoạn ILSpy đã lưu."));
+      const runs = choices.runs.map(r => {
+        const local = init.history.some(h => h.run === r.id);
+        const link = local ? button(r.id, async () => {
+          view = "claims";
+          await load(r.id);
+          const proof = $("#windows-component");
+          proof.open = true;
+          proof.scrollIntoView({block: "start"});
+        }) : r.id;
+        return [r.method, link, r.verdict];
+      });
+      table(["Phép kiểm chức năng", "Lượt web", "Verdict cuối"], runs, block);
+      const apiAt = (api, line) => api === "none" ? "Vắng" : api + " · " + line;
+      table(["Dòng đã cung cấp", "Đăng ký kênh", "Công bố dịch vụ", "Chức năng Qwen chọn", "Chức năng đối chiếu", "Đúng cả API, dòng và chức năng", "Khi phát lại bước kiểm nguồn"],
+        choices.cases.map(c => [c.lines.join(", "),
+          apiAt(c.observed.registration_api, c.observed.registration_line),
+          apiAt(c.observed.publication_api, c.observed.publication_line),
+          c.observed.purpose, c.expected.purpose, c.exact ? "Đúng" : "Sai",
+          c.gate.replayed_calls ? "Đã đọc lại " + c.gate.replayed_calls + " phản hồi gốc" : "Thiếu lời gọi, dừng trước Qwen"]), block);
+      block.append(el("small", "Một đoạn mã gốc và ba lần lược bớt dòng. Mỗi kết quả trong bảng chỉ chấm cách đọc đoạn được đưa vào model."));
+      panel.append(block);
+    }
   }
   if (data.send_site_retrieval) {
     const {TP, FP, FN, TN} = data.send_site_retrieval;
