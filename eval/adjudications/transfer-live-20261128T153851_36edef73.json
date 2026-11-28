@@ -1,0 +1,144 @@
+{
+  "run": "20261128T153851_36edef73",
+  "inherit": "20261128T152419_f2c063dd",
+  "claims": {
+    "C4": {
+      "signature": "1514aa4863569d7ca0b72b90d4a360da1ac5d66a97cd25c0127c35c7810c47d1",
+      "lines": [
+        681,
+        687
+      ],
+      "atoms": [
+        [
+          "local-state-key-pattern",
+          "correct"
+        ]
+      ],
+      "reason": "Câu mô tả đúng việc đọc tệp và tìm giá trị cấu hình. Mục này nằm ngoài 21 đơn vị tham chiếu."
+    },
+    "C7": {
+      "signature": "712d1708d4f023f5aff2f0cc583114bdc1f2fcc80ec090b923e3acee53923662",
+      "lines": [
+        796,
+        800,
+        801,
+        802,
+        807,
+        812
+      ],
+      "atoms": [
+        [
+          "login-table",
+          "correct"
+        ],
+        [
+          "attempt-with-retrieved-key",
+          "correct"
+        ],
+        [
+          "third-column-supplies-transformed-value",
+          "incorrect"
+        ]
+      ],
+      "reason": "Trong bảng logins, value3 nhận chỉ số 5 ở dòng 802 và đi vào lời gọi cùng khóa ở dòng 812. Giá trị mang chỉ số 3 được gán cho biến khác ở dòng 801. Cả cách hiểu thứ tự đếm từ 1 lẫn chỉ số 3 đều không trỏ đến đối số này. Trích dẫn chưa xác định tên cột nên không cộng mục login-key-call."
+    },
+    "C8": {
+      "signature": "c83613c44118b0de4da3956079fcab589541e07fe21cb6b270f9e8b2fe76ada4",
+      "lines": [
+        713,
+        714,
+        720
+      ],
+      "atoms": [
+        [
+          "cookie-copy",
+          "correct"
+        ]
+      ],
+      "reason": "Nguồn là cơ sở dữ liệu Cookies của Chrome, đích là tệp tạm và lời gọi sao chép có đủ dòng."
+    },
+    "C9": {
+      "signature": "78e51763ffe3dd3d3ced921d1802bde18637b292d31e1988f54cdd8660c7686f",
+      "lines": [
+        714,
+        727,
+        728,
+        734,
+        735,
+        739
+      ],
+      "atoms": [
+        [
+          "cookie-table",
+          "correct"
+        ],
+        [
+          "cookie-ordinal-2",
+          "correct"
+        ],
+        [
+          "cookie-ordinal-4",
+          "correct"
+        ],
+        [
+          "cookie-ordinal-5",
+          "correct"
+        ]
+      ],
+      "reason": "Tên bảng và các chỉ số 2, 4, 5 đều có trong lời gọi đọc ở đoạn trích. Câu không nói chỉ đọc duy nhất ba chỉ số."
+    },
+    "C16": {
+      "signature": "af8a41aef82d3b219ad786397c152fa6cb21672977958b926e1bb34d5a366a07",
+      "lines": [
+        424,
+        429,
+        430
+      ],
+      "atoms": [
+        [
+          "chaining-mode-at-open",
+          "incorrect"
+        ]
+      ],
+      "reason": "Lời gọi mở provider nhận cờ 0. Chaining mode được đặt sau đó bằng một lời gọi khác."
+    },
+    "C27": {
+      "signature": "5dcba0ed71a46262abea3f97c0c979bdc51facc89fbd8292110c04d5993ce524",
+      "lines": [
+        727,
+        728,
+        734
+      ],
+      "atoms": [
+        [
+          "cookie-table",
+          "correct"
+        ],
+        [
+          "cookie-ordinal-2",
+          "correct"
+        ]
+      ],
+      "reason": "Câu nêu đúng bảng và một chỉ số. Giữ cách chấm cùng mệnh đề bảng và chỉ số như C28. Tên trường chưa được xác định."
+    },
+    "C28": {
+      "signature": "2d7f0a8e1ee535787923a03048b26c727a87285b94a41f59caad085793980a7b",
+      "lines": [
+        727,
+        728,
+        733
+      ],
+      "atoms": [
+        [
+          "cookie-table",
+          "correct"
+        ],
+        [
+          "cookie-ordinal-1",
+          "correct"
+        ]
+      ],
+      "reason": "Câu nêu rõ bảng cookies cùng chỉ số 1. Không tự đặt tên cột."
+    }
+  }
+}

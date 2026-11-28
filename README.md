@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Để xem agent xử lý một kết quả tìm trùng, mở lượt Mercurial `20261128T152419_f2c063dd` rồi đối chiếu dòng 668 ở bước 9 với dòng 812 ở bước 8. Trong **Đánh giá**, nhóm có thể mở hai báo cáo cùng cấu hình để xem việc đổi vị trí đọc ảnh hưởng thế nào đến nhận định cuối. [Các bước demo và kết quả trên ba mẫu](docs/DO_PHU_CHUNG_CU.md)
+
 Để thấy agent điều tra một mắt xích cụ thể, hãy mở **Bản đồ chứng cứ** của lượt Python và so hai lệnh ghi ở dòng 308 và 309. Giao diện cho xem giá trị truyền vào mỗi lời gọi đến từ đâu, sáu trích dẫn của VM và câu mà Qwen đã loại khỏi báo cáo. [Các bước demo và điểm trước/sau](docs/TU_XU_LY_DEN_GHI_TEP.md)
 
 Trên máy Windows đã dựng lab, mở PowerShell trong thư mục chứa `agent_react.py`. Lệnh dưới đây bật VMware và Ollama, kiểm kết nối rồi mở dịch vụ web trên máy. Thành viên dùng máy mới làm theo [hướng dẫn cài đặt](docs/TEAM_SETUP.md).

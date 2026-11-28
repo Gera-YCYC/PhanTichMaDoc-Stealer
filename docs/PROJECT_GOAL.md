@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi agent tìm thêm chứng cứ, đo cả số mục có đủ dòng trong kết quả VM lẫn số mục báo cáo kết luận đúng. Hai phép đo dùng cùng hồ sơ tham chiếu. Người xem có thể mở vị trí đọc cũ và mới trong bản đồ rồi đối chiếu với báo cáo cuối. [Thử nghiệm tìm vị trí mới](DO_PHU_CHUNG_CU.md)
+
 Mỗi quan hệ trên bản đồ cần chỉ ra dữ liệu từ **lần gọi cụ thể nào** đi tới **đối số nào**, đồng thời cho phép mở một lời gọi gần đó để kiểm đối chứng. Người trình diễn cần truy từ quan hệ đã xác minh đến quyết định giữ hoặc loại câu tương ứng trong báo cáo. Nhóm đã kiểm được tình huống này trên Python. Nghiệm thu toàn đồ án còn cần đánh giá độ phủ, verdict và khả năng lặp lại trên mẫu giữ riêng của cả hai định dạng. [Phép kiểm trên hai lệnh ghi](TU_XU_LY_DEN_GHI_TEP.md)
 
 Mục tiêu của bản đồ là cho phép truy từ một giả thuyết đến từng lần kiểm trong VM, kể cả lần khớp từ khóa nhưng vẫn thiếu chứng cứ. Người vận hành mở được đúng những dòng đã thấy tại bước đó. Với tệp đối chứng Windows, người chấm còn có thể kiểm riêng danh tính binary, chức năng Qwen suy ra và verdict cuối. Các phép đo tệp đã biết nằm ngoài tập chấm khả năng tổng quát hóa. [Quy trình và tiêu chí đối chiếu](DOI_CHIEU_THANH_PHAN_WINDOWS.md)

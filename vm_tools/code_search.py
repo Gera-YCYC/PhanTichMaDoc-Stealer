@@ -104,7 +104,7 @@ def navigation_pages(pages, limit=8):
     return selected
 
 
-def select_contexts(record, query, model=None, max_contexts=3, max_chars=5200):
+def select_contexts(record, query, model=None, max_contexts=3, max_chars=5200, previous_anchors=()):
     ranked = rank(record, query, model)
     anchors = []
     for candidate in ranked:
@@ -112,6 +112,14 @@ def select_contexts(record, query, model=None, max_contexts=3, max_chars=5200):
             anchors.append(candidate)
         if len(anchors) >= max_contexts:
             break
+    replaced = None
+    seen = set(previous_anchors)
+    if len(anchors) == 2 and anchors[1]["line"] in seen:
+        alternate = next((r for r in ranked if r["line"] not in seen
+                          and abs(r["index"] - anchors[0]["index"]) > 18), None)
+        if alternate is not None:
+            replaced = anchors[1]["line"]
+            anchors[1] = alternate
     groups, rows, used = [], {}, 0
     per_group = max_chars//max(1, len(anchors))
     for anchor in anchors:
@@ -130,4 +138,6 @@ def select_contexts(record, query, model=None, max_contexts=3, max_chars=5200):
         rows.update({r['line']:r for r in chosen})
         groups.append({'anchor_line': anchor['line'], 'lines':[r['line'] for r in chosen],
                        'score':anchor.get('score'), 'query':query})
+        if replaced is not None and anchor is anchors[1]:
+            groups[-1]["replaces_anchor"] = replaced
     return [rows[k] for k in sorted(rows)], groups, len(ranked)

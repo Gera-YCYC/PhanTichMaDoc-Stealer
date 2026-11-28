@@ -76,6 +76,8 @@ ACTION_SCHEMA = {
                 "verify_staging": {"type":"boolean"},
                 "verify_row_use": {"type":"boolean"},
                 "verify_result_at": {"type":"integer", "minimum":1, "maximum":16000},
+                "previous_anchors": {"type":"array", "uniqueItems":True, "maxItems":64,
+                                     "items":{"type":"integer", "minimum":1, "maximum":16000}},
             },
         },
         "report": {"anyOf": [REPORT_SCHEMA, {"type": "null"}]},
@@ -111,7 +113,7 @@ def validate_action(value: dict) -> dict:
         "disassemble_python": {"sample", "entry_index"},
         "test_yara": {"sample", "rule", "corpus", "profile"},
         "yara_candidates": {"sample"},
-        "search_evidence": {"sample", "evidence_id", "query", "occurrence_order", "verify_staging", "verify_row_use", "verify_result_at"},
+        "search_evidence": {"sample", "evidence_id", "query", "occurrence_order", "verify_staging", "verify_row_use", "verify_result_at", "previous_anchors"},
     }[action]
     required = {"sample"} if action not in {"finish", "finalize"} else set()
     if action in {"extract_ioc", "read_evidence", "search_evidence", "decode_python_literals"}:

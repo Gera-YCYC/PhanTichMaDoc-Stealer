@@ -22,8 +22,9 @@
         <h2>Ca phân tích</h2>
         <label for="sample">Mẫu trong VM</label
         ><select id="sample"></select
-        ><small id="filemeta"></small
-        ><button id="start" class="primary">▷　Chạy điều tra</button>
+        ><small id="filemeta"></small>
+        <label><input id="fresh-context" type="checkbox" /> Ưu tiên vị trí mới khi tìm trùng</label>
+        <button id="start" class="primary" disabled>▷　Chạy điều tra</button>
         <p id="live" role="status"></p>
         <h2>Lịch sử</h2>
         <label for="history-filter">Tìm theo tên mẫu hoặc mã lượt</label>
@@ -37,13 +38,13 @@
         <p id="meta"></p>
         <div id="metrics"></div>
         <nav aria-label="Nội dung hồ sơ">
-          <button data-view="map">Bản đồ chứng cứ</button
-          ><button data-view="claims">Nhận định</button
-          ><button data-view="log">Nhật ký</button
-          ><button data-view="qa">Hỏi đáp</button
-          ><button data-view="yara">YARA</button
-          ><button data-view="labels">Gán nhãn</button
-          ><button data-view="evaluation">Đánh giá</button>
+          <button data-view="map" disabled>Bản đồ chứng cứ</button
+          ><button data-view="claims" disabled>Nhận định</button
+          ><button data-view="log" disabled>Nhật ký</button
+          ><button data-view="qa" disabled>Hỏi đáp</button
+          ><button data-view="yara" disabled>YARA</button
+          ><button data-view="labels" disabled>Gán nhãn</button
+          ><button data-view="evaluation" disabled>Đánh giá</button>
         </nav>
         <section id="panel"></section>
       </article>

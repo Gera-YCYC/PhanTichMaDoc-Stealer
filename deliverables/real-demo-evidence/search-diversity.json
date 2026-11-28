@@ -1,0 +1,3991 @@
+{
+  "started": "2026-11-28T15:33:35.901511+00:00",
+  "trial": "pair_ae5641005802",
+  "ranker_sha256": "030347e4b6d2662df8d68a5424918b835115d2738eb35e1ebb9575216a3d09fd",
+  "protocol_sha256": "56e51d327f6d91af0953a636d10c27b7156c5b794e82b886e0a31cdc6d9861e9",
+  "cases": {
+    "python": {
+      "run": "20261128T144150_b8974286",
+      "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "source_sha256": "f2d6246d769fe363ca08bafef3cbe5217e2e8f5ed05561faa842f61ea0e17100",
+      "fresh_output_sha256": "06bbc9ee1b227d7387f7a7159f5b0816df8f99f2b74889d564d63d224d44f365",
+      "parent_journal_sha256": "8ffcf913f9ec3d54b5c8c2119b6dcc0c0af542fa0cc694501f05de037cb08537",
+      "profile_sha256": "867160826749591744456751238da1396cedd707d22e970374b413f13d8a7b8b",
+      "units": [
+        {
+          "id": "PY24-A01",
+          "required": [
+            [
+              52,
+              61
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "PY24-A02",
+          "required": [
+            [
+              61,
+              64
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "PY24-A03",
+          "required": [
+            [
+              11,
+              11
+            ],
+            [
+              63,
+              66
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "PY24-A04",
+          "required": [
+            [
+              12,
+              12
+            ],
+            [
+              69,
+              75
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A05",
+          "required": [
+            [
+              10,
+              10
+            ],
+            [
+              134,
+              139
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "PY24-A06",
+          "required": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A07",
+          "required": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              142
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A08",
+          "required": [
+            [
+              140,
+              143
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A09",
+          "required": [
+            [
+              12,
+              12
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              140,
+              144
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A10",
+          "required": [
+            [
+              10,
+              10
+            ],
+            [
+              157,
+              163
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "PY24-A11",
+          "required": [
+            [
+              9,
+              9
+            ],
+            [
+              164,
+              164
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "PY24-A12",
+          "required": [
+            [
+              9,
+              9
+            ],
+            [
+              164,
+              167
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "PY24-A13",
+          "required": [
+            [
+              164,
+              168
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "PY24-A14",
+          "required": [
+            [
+              12,
+              12
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              164,
+              172
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "PY24-A15",
+          "required": [
+            [
+              116,
+              124
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A16",
+          "required": [
+            [
+              116,
+              124
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "PY24-A17",
+          "required": [
+            [
+              116,
+              124
+            ],
+            [
+              300,
+              300
+            ],
+            [
+              309,
+              309
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "PY24-A18",
+          "required": [
+            [
+              10,
+              10
+            ],
+            [
+              276,
+              279
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A19",
+          "required": [
+            [
+              96,
+              98
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A20",
+          "required": [
+            [
+              90,
+              90
+            ],
+            [
+              96,
+              102
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A21",
+          "required": [
+            [
+              90,
+              90
+            ],
+            [
+              102,
+              103
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A22",
+          "required": [
+            [
+              14,
+              14
+            ],
+            [
+              83,
+              84
+            ],
+            [
+              106,
+              106
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A23",
+          "required": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              107
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A24",
+          "required": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              108
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A25",
+          "required": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              109,
+              109
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A26",
+          "required": [
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              103
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              315,
+              315
+            ],
+            [
+              323,
+              323
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "PY24-A27",
+          "required": [
+            [
+              83,
+              84
+            ],
+            [
+              106,
+              106
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A28",
+          "required": [
+            [
+              52,
+              75
+            ],
+            [
+              134,
+              154
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A29",
+          "required": [
+            [
+              116,
+              124
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              308,
+              315
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "PY24-A30",
+          "required": [
+            [
+              116,
+              131
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A31",
+          "required": [
+            [
+              218,
+              219
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "PY24-A32",
+          "required": [
+            [
+              233,
+              246
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "PY24-A33",
+          "required": [
+            [
+              244,
+              249
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A34",
+          "required": [
+            [
+              238,
+              244
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "PY24-A35",
+          "required": [
+            [
+              90,
+              94
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "PY24-A36",
+          "required": [
+            [
+              270,
+              273
+            ]
+          ],
+          "state": "retained"
+        }
+      ],
+      "initial_rows": [
+        [
+          1,
+          19
+        ]
+      ],
+      "steps": [
+        {
+          "step": 6,
+          "query_sha256": "cdfbc38622aa09e0e72cb555d34693f2481200a5ed9802dc5ae7006a42956293",
+          "ranked": {
+            "hits": 8,
+            "anchors": [
+              73,
+              144
+            ],
+            "replaced": [],
+            "seconds": 0.5467,
+            "rows": [
+              [
+                9,
+                9
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                58,
+                87
+              ],
+              [
+                89,
+                89
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                129,
+                159
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                286
+              ],
+              [
+                289,
+                304
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 8,
+            "anchors": [
+              73,
+              144
+            ],
+            "replaced": [],
+            "seconds": 0.4349,
+            "rows": [
+              [
+                9,
+                9
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                58,
+                87
+              ],
+              [
+                89,
+                89
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                129,
+                159
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                286
+              ],
+              [
+                289,
+                304
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "query_sha256": "26d8a787f636d022f95db63ee0f572d2590cbe0ff5b63badf9f9b23d7343371c",
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              323,
+              82
+            ],
+            "replaced": [],
+            "seconds": 0.3841,
+            "rows": [
+              [
+                10,
+                10
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                67,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              323,
+              82
+            ],
+            "replaced": [],
+            "seconds": 0.5524,
+            "rows": [
+              [
+                10,
+                10
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                67,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ]
+          }
+        },
+        {
+          "step": 8,
+          "query_sha256": "27ce1d1bf4270020e1799f12e647f5cbabda2b9eafd7202c43012a539986916b",
+          "ranked": {
+            "hits": 7,
+            "anchors": [
+              113,
+              323
+            ],
+            "replaced": [],
+            "seconds": 0.7727,
+            "rows": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                93
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                100,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 7,
+            "anchors": [
+              113,
+              81
+            ],
+            "replaced": [
+              323
+            ],
+            "seconds": 0.6255,
+            "rows": [
+              [
+                14,
+                14
+              ],
+              [
+                66,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          }
+        },
+        {
+          "step": 9,
+          "query_sha256": "3d51e989e47681ab3affc2fb5f890a8bc7e61305fffe3d920d41a25b0af18976",
+          "fresh": {
+            "hits": 1,
+            "anchors": [
+              109
+            ],
+            "replaced": [],
+            "seconds": 0.9474,
+            "rows": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 1,
+            "anchors": [
+              109
+            ],
+            "replaced": [],
+            "seconds": 0.4905,
+            "rows": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          }
+        },
+        {
+          "step": 10,
+          "query_sha256": "c2c75e5bafe4bd4c709a41250ef99f9d9fab335137cdc5d9e19d6b3b6ef97264",
+          "ranked": {
+            "hits": 3,
+            "anchors": [
+              273,
+              124
+            ],
+            "replaced": [],
+            "seconds": 0.5716,
+            "rows": [
+              [
+                10,
+                10
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                27,
+                45
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                111,
+                137
+              ],
+              [
+                247,
+                290
+              ],
+              [
+                292,
+                292
+              ],
+              [
+                294,
+                294
+              ],
+              [
+                298,
+                313
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 3,
+            "anchors": [
+              273,
+              124
+            ],
+            "replaced": [],
+            "seconds": 0.4486,
+            "rows": [
+              [
+                10,
+                10
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                27,
+                45
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                111,
+                137
+              ],
+              [
+                247,
+                290
+              ],
+              [
+                292,
+                292
+              ],
+              [
+                294,
+                294
+              ],
+              [
+                298,
+                313
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          }
+        },
+        {
+          "step": 11,
+          "query_sha256": "646367e54d02ec8be08212dc589e66da3d326e22b2cf17d6dccfb069073c1a0d",
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              299,
+              134
+            ],
+            "replaced": [],
+            "seconds": 0.4964,
+            "rows": [
+              [
+                9,
+                10
+              ],
+              [
+                52,
+                66
+              ],
+              [
+                69,
+                75
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                154
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                312
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              299,
+              134
+            ],
+            "replaced": [],
+            "seconds": 0.5312,
+            "rows": [
+              [
+                9,
+                10
+              ],
+              [
+                52,
+                66
+              ],
+              [
+                69,
+                75
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                154
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                312
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          }
+        },
+        {
+          "step": 12,
+          "query_sha256": "43bc4345b00f0a0e0524c7614712b2589c9e66deaee89d6ade69690118e5b121",
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              90,
+              16
+            ],
+            "replaced": [],
+            "seconds": 0.4565,
+            "rows": [
+              [
+                3,
+                32
+              ],
+              [
+                75,
+                113
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              90,
+              16
+            ],
+            "replaced": [],
+            "seconds": 0.4613,
+            "rows": [
+              [
+                3,
+                32
+              ],
+              [
+                75,
+                113
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          }
+        },
+        {
+          "step": 13,
+          "query_sha256": "7e76086a92535bc955d5e5ce9a3d296c669b80e7702f7e42532b640bcbb1e453",
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              94,
+              15
+            ],
+            "replaced": [],
+            "seconds": 0.4398,
+            "rows": [
+              [
+                3,
+                32
+              ],
+              [
+                78,
+                113
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              94,
+              15
+            ],
+            "replaced": [],
+            "seconds": 0.3855,
+            "rows": [
+              [
+                3,
+                32
+              ],
+              [
+                78,
+                113
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          }
+        },
+        {
+          "step": 14,
+          "query_sha256": "51b811d7c15013e3eb38aa32191e2301f8ba56dff439822b61ffa310363134db",
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              97,
+              17
+            ],
+            "replaced": [],
+            "seconds": 0.3945,
+            "rows": [
+              [
+                3,
+                32
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                113
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              97,
+              17
+            ],
+            "replaced": [],
+            "seconds": 0.452,
+            "rows": [
+              [
+                3,
+                32
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                113
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          }
+        },
+        {
+          "step": 15,
+          "query_sha256": "f2a8b3f9c67515a0230b3ff009a771ba359038b3281e0eca2f81695c148ba209",
+          "fresh": {
+            "hits": 1,
+            "anchors": [
+              103
+            ],
+            "replaced": [],
+            "seconds": 0.7009,
+            "rows": [
+              [
+                14,
+                14
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                121
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 1,
+            "anchors": [
+              103
+            ],
+            "replaced": [],
+            "seconds": 0.4653,
+            "rows": [
+              [
+                14,
+                14
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                121
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ]
+          }
+        },
+        {
+          "step": 16,
+          "query_sha256": "6751dd31bff757178a5ddf85071166d31278faa1f8ba0b3ae1cdc29b12fd13ba",
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              257
+            ],
+            "replaced": [],
+            "seconds": 0.4796,
+            "rows": [
+              [
+                9,
+                10
+              ],
+              [
+                233,
+                275
+              ],
+              [
+                295,
+                310
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              257
+            ],
+            "replaced": [],
+            "seconds": 0.4431,
+            "rows": [
+              [
+                9,
+                10
+              ],
+              [
+                233,
+                275
+              ],
+              [
+                295,
+                310
+              ]
+            ]
+          }
+        },
+        {
+          "step": 17,
+          "query_sha256": "591d02956956bbe1a0f7433c7b983b8474f2e0c93a81a6072ddce0aa0e9f0d21",
+          "fresh": {
+            "hits": 1,
+            "anchors": [
+              279
+            ],
+            "replaced": [],
+            "seconds": 0.5738,
+            "rows": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                131
+              ],
+              [
+                261,
+                297
+              ],
+              [
+                305,
+                320
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 1,
+            "anchors": [
+              279
+            ],
+            "replaced": [],
+            "seconds": 0.5266,
+            "rows": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                131
+              ],
+              [
+                261,
+                297
+              ],
+              [
+                305,
+                320
+              ],
+              [
+                323,
+                323
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "gomorrah": {
+      "run": "20261128T102315_837894d1",
+      "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+      "source_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+      "fresh_output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+      "parent_journal_sha256": "44ccb0cb850e5c3f1104cdc1ebb4440e521d53ad7947c6a9c85fdab340a9fecb",
+      "profile_sha256": "70e21746dcb8a4110f16032d8dfec73b31741d67110a79fab4e2f0c033f9569f",
+      "units": [
+        {
+          "id": "opera-open",
+          "required": [
+            [
+              1055,
+              1055
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "opera-table",
+          "required": [
+            [
+              1055,
+              1056
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "opera-origin_url",
+          "required": [
+            [
+              1056,
+              1056
+            ],
+            [
+              1067,
+              1067
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "opera-username_value",
+          "required": [
+            [
+              1056,
+              1056
+            ],
+            [
+              1068,
+              1068
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "opera-password_value",
+          "required": [
+            [
+              1056,
+              1056
+            ],
+            [
+              1069,
+              1069
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "opera-decrypt-call",
+          "required": [
+            [
+              1069,
+              1070
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "opera-account",
+          "required": [
+            [
+              1071,
+              1071
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "chrome-open",
+          "required": [
+            [
+              1103,
+              1103
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "chrome-table",
+          "required": [
+            [
+              1103,
+              1104
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "chrome-origin_url",
+          "required": [
+            [
+              1104,
+              1104
+            ],
+            [
+              1115,
+              1115
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "chrome-username_value",
+          "required": [
+            [
+              1104,
+              1104
+            ],
+            [
+              1116,
+              1116
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "chrome-password_value",
+          "required": [
+            [
+              1104,
+              1104
+            ],
+            [
+              1117,
+              1117
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "chrome-decrypt-call",
+          "required": [
+            [
+              1117,
+              1118
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "chrome-account",
+          "required": [
+            [
+              1119,
+              1119
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "passwords-upload",
+          "required": [
+            [
+              3577,
+              3577
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "passwords-ascii",
+          "required": [
+            [
+              3577,
+              3578
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "emails-upload",
+          "required": [
+            [
+              3603,
+              3603
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "emails-ascii",
+          "required": [
+            [
+              3603,
+              3604
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "info-upload",
+          "required": [
+            [
+              3629,
+              3629
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "info-ascii",
+          "required": [
+            [
+              3629,
+              3630
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "cc-upload",
+          "required": [
+            [
+              3655,
+              3655
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "cc-ascii",
+          "required": [
+            [
+              3655,
+              3656
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "screen-upload",
+          "required": [
+            [
+              3681,
+              3681
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "screen-ascii",
+          "required": [
+            [
+              3681,
+              3682
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "late-one-upload",
+          "required": [
+            [
+              4249,
+              4250
+            ],
+            [
+              4253,
+              4253
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "late-one-ascii",
+          "required": [
+            [
+              4253,
+              4253
+            ],
+            [
+              4262,
+              4263
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "late-two-upload",
+          "required": [
+            [
+              4302,
+              4303
+            ],
+            [
+              4306,
+              4306
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "late-two-ascii",
+          "required": [
+            [
+              4306,
+              4306
+            ],
+            [
+              4315,
+              4316
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "dpapi",
+          "required": [
+            [
+              880,
+              880
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "utf8",
+          "required": [
+            [
+              884,
+              884
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "decrypt-declaration",
+          "required": [
+            [
+              793,
+              793
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "capture",
+          "required": [
+            [
+              4200,
+              4200
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "save-capture",
+          "required": [
+            [
+              4200,
+              4202
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "self-read",
+          "required": [
+            [
+              3444,
+              3444
+            ],
+            [
+              3446,
+              3446
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "config-split",
+          "required": [
+            [
+              3446,
+              3446
+            ],
+            [
+              3448,
+              3448
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "config-field",
+          "required": [
+            [
+              3448,
+              3449
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "logs-fragment",
+          "required": [
+            [
+              3573,
+              3573
+            ],
+            [
+              3577,
+              3577
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "screen-fragment",
+          "required": [
+            [
+              3677,
+              3677
+            ],
+            [
+              3681,
+              3681
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "browser-attack",
+          "required": [
+            [
+              1103,
+              1104
+            ],
+            [
+              1116,
+              1117
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "screen-attack",
+          "required": [
+            [
+              4200,
+              4200
+            ],
+            [
+              4202,
+              4202
+            ]
+          ],
+          "state": "missing_rows"
+        }
+      ],
+      "initial_rows": [
+        [
+          1,
+          36
+        ]
+      ],
+      "steps": [
+        {
+          "step": 3,
+          "query_sha256": "98292e581fe6b561cf1187e106e3dfb6829b2e12c7878323b1329ecb724cb099",
+          "ranked": {
+            "hits": 13,
+            "anchors": [
+              4253,
+              4306
+            ],
+            "replaced": [],
+            "seconds": 1.4667,
+            "rows": [
+              [
+                3530,
+                3545
+              ],
+              [
+                4240,
+                4267
+              ],
+              [
+                4284,
+                4320
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 13,
+            "anchors": [
+              4253,
+              4306
+            ],
+            "replaced": [],
+            "seconds": 1.3927,
+            "rows": [
+              [
+                3530,
+                3545
+              ],
+              [
+                4240,
+                4267
+              ],
+              [
+                4284,
+                4320
+              ]
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "query_sha256": "caf2861621951a1d4b86f1280da7046e5780bd36391fb8d9c7f0b918b6dab19a",
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              3530,
+              3671
+            ],
+            "replaced": [],
+            "seconds": 1.3962,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3515,
+                3545
+              ],
+              [
+                3652,
+                3652
+              ],
+              [
+                3654,
+                3695
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              3530,
+              3671
+            ],
+            "replaced": [],
+            "seconds": 1.5921,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3515,
+                3545
+              ],
+              [
+                3652,
+                3652
+              ],
+              [
+                3654,
+                3695
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          }
+        },
+        {
+          "step": 5,
+          "query_sha256": "a5bf635758e751e5a062fac37359906a087c8731e5c6ecf31b70da1334363632",
+          "ranked": {
+            "hits": 5,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "replaced": [],
+            "seconds": 1.9645,
+            "rows": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 5,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "replaced": [],
+            "seconds": 1.4971,
+            "rows": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ]
+          }
+        },
+        {
+          "step": 6,
+          "query_sha256": "6fed242b914c8b0d4faf33e9bc9f4f4f38c8a95a2a58c7d91a4c0c752b49cfb2",
+          "fresh": {
+            "hits": 4,
+            "anchors": [
+              3513,
+              3490
+            ],
+            "replaced": [],
+            "seconds": 1.2992,
+            "rows": [
+              [
+                3479,
+                3527
+              ],
+              [
+                4724,
+                4759
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 4,
+            "anchors": [
+              3513,
+              3490
+            ],
+            "replaced": [],
+            "seconds": 1.3337,
+            "rows": [
+              [
+                3479,
+                3527
+              ],
+              [
+                4724,
+                4759
+              ]
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "query_sha256": "f80e981d20c27238fd50054cd4d99dc0c41720670255d66a169fd131a51aeed3",
+          "ranked": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0528,
+            "rows": []
+          },
+          "fresh": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0191,
+            "rows": []
+          }
+        },
+        {
+          "step": 8,
+          "query_sha256": "4e25f7da070e4ee8e1b038a603c93635fb619c092758739cdfa9760c59619e9b",
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "replaced": [],
+            "seconds": 1.3473,
+            "rows": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "replaced": [],
+            "seconds": 1.6878,
+            "rows": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ]
+          }
+        },
+        {
+          "step": 9,
+          "query_sha256": "ae4f2f4bb17b9472f5927e1a91f5dcb3b6bc2be168c251c070017a02fe47cdad",
+          "ranked": {
+            "hits": 22,
+            "anchors": [
+              3711,
+              3760
+            ],
+            "replaced": [],
+            "seconds": 1.53,
+            "rows": [
+              [
+                3696,
+                3729
+              ],
+              [
+                3745,
+                3778
+              ],
+              [
+                4092,
+                4101
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 22,
+            "anchors": [
+              3711,
+              3760
+            ],
+            "replaced": [],
+            "seconds": 1.2833,
+            "rows": [
+              [
+                3696,
+                3729
+              ],
+              [
+                3745,
+                3778
+              ],
+              [
+                4092,
+                4101
+              ]
+            ]
+          }
+        },
+        {
+          "step": 10,
+          "query_sha256": "6e4261695ad1aa36aac75303151674266d135fc12c26f8dc64bba0546d4238f2",
+          "fresh": {
+            "hits": 12,
+            "anchors": [
+              2459,
+              597
+            ],
+            "replaced": [],
+            "seconds": 1.2346,
+            "rows": [
+              [
+                589,
+                606
+              ],
+              [
+                2444,
+                2473
+              ],
+              [
+                3492,
+                3507
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 12,
+            "anchors": [
+              2459,
+              597
+            ],
+            "replaced": [],
+            "seconds": 1.1729,
+            "rows": [
+              [
+                589,
+                606
+              ],
+              [
+                2444,
+                2473
+              ],
+              [
+                3492,
+                3507
+              ]
+            ]
+          }
+        },
+        {
+          "step": 11,
+          "query_sha256": "19ed41334bc11b3ed567708d6468c38be5f149cf03a0213399311e73ad161466",
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              3528,
+              3593
+            ],
+            "replaced": [],
+            "seconds": 1.238,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3513,
+                3543
+              ],
+              [
+                3574,
+                3574
+              ],
+              [
+                3576,
+                3617
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              3528,
+              3593
+            ],
+            "replaced": [],
+            "seconds": 1.5762,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3513,
+                3543
+              ],
+              [
+                3574,
+                3574
+              ],
+              [
+                3576,
+                3617
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          }
+        },
+        {
+          "step": 12,
+          "query_sha256": "5ae2039b6a5a8e6312376934e3e33aaccb25395ead6ee0965ed3340cb4bdb02a",
+          "fresh": {
+            "hits": 13,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "replaced": [],
+            "seconds": 1.6868,
+            "rows": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 13,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "replaced": [],
+            "seconds": 1.5231,
+            "rows": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ]
+          }
+        },
+        {
+          "step": 13,
+          "query_sha256": "cdfbc38622aa09e0e72cb555d34693f2481200a5ed9802dc5ae7006a42956293",
+          "ranked": {
+            "hits": 18,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "replaced": [],
+            "seconds": 1.2448,
+            "rows": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 18,
+            "anchors": [
+              1070,
+              1166
+            ],
+            "replaced": [
+              1118
+            ],
+            "seconds": 1.3058,
+            "rows": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1150,
+                1182
+              ]
+            ]
+          }
+        },
+        {
+          "step": 14,
+          "query_sha256": "65da1d274045b03ba0258fe12884a3247b2a7a6cde063343330caf218d48c412",
+          "fresh": {
+            "hits": 4,
+            "anchors": [
+              3514,
+              3491
+            ],
+            "replaced": [],
+            "seconds": 1.2452,
+            "rows": [
+              [
+                3480,
+                3528
+              ],
+              [
+                4724,
+                4759
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 4,
+            "anchors": [
+              3514,
+              3491
+            ],
+            "replaced": [],
+            "seconds": 1.2349,
+            "rows": [
+              [
+                3480,
+                3528
+              ],
+              [
+                4724,
+                4759
+              ]
+            ]
+          }
+        },
+        {
+          "step": 15,
+          "query_sha256": "272badd1605c4f98c0c7c3d7ab7bf10eaa57a1b5bffe56a80577ef0ec204c5df",
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              3526,
+              3645
+            ],
+            "replaced": [],
+            "seconds": 1.3041,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3511,
+                3541
+              ],
+              [
+                3626,
+                3626
+              ],
+              [
+                3628,
+                3669
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              3526,
+              3645
+            ],
+            "replaced": [],
+            "seconds": 1.2283,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3511,
+                3541
+              ],
+              [
+                3626,
+                3626
+              ],
+              [
+                3628,
+                3669
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          }
+        },
+        {
+          "step": 16,
+          "query_sha256": "ba508f33b9f6b7a85ad2dc2aefcc4474711f0d33a996707b4f2e936c71b64fb0",
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              3524,
+              3619
+            ],
+            "replaced": [],
+            "seconds": 1.5708,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3508,
+                3539
+              ],
+              [
+                3600,
+                3600
+              ],
+              [
+                3602,
+                3643
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              3524,
+              3619
+            ],
+            "replaced": [],
+            "seconds": 1.5212,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3508,
+                3539
+              ],
+              [
+                3600,
+                3600
+              ],
+              [
+                3602,
+                3643
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          }
+        },
+        {
+          "step": 17,
+          "query_sha256": "364b5461ed59f2c1a5e6ab11c61cdbd85030671f15ccb5c7ae0b19f0bc5b9983",
+          "ranked": {
+            "hits": 2,
+            "anchors": [
+              3522,
+              3567
+            ],
+            "replaced": [],
+            "seconds": 1.3513,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3507,
+                3538
+              ],
+              [
+                3550,
+                3591
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 2,
+            "anchors": [
+              3522,
+              3567
+            ],
+            "replaced": [],
+            "seconds": 1.5245,
+            "rows": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3507,
+                3538
+              ],
+              [
+                3550,
+                3591
+              ],
+              [
+                4154,
+                4167
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "mercurial": {
+      "run": "20261128T121940_ea602383",
+      "sample_sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+      "source_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+      "fresh_output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+      "parent_journal_sha256": "92318d38539feab337755c0acf054106ef825303783d92dd22e5f79cd68c7bf3",
+      "profile_sha256": "5e1cbc42324dab0dc87fb86bf723656269784db260aeed81b3513155beaa663c",
+      "units": [
+        {
+          "id": "cookie-helper",
+          "required": [
+            [
+              75,
+              75
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "cookie-copy",
+          "required": [
+            [
+              713,
+              714
+            ],
+            [
+              720,
+              720
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "cookie-table",
+          "required": [
+            [
+              728,
+              728
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "login-copy",
+          "required": [
+            [
+              779,
+              779
+            ],
+            [
+              787,
+              787
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "login-table",
+          "required": [
+            [
+              796,
+              796
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "cookie-key-call",
+          "required": [
+            [
+              747,
+              747
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "login-key-call",
+          "required": [
+            [
+              807,
+              807
+            ],
+            [
+              812,
+              812
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "native-decrypt",
+          "required": [
+            [
+              382,
+              382
+            ],
+            [
+              385,
+              385
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "tag-length",
+          "required": [
+            [
+              409,
+              409
+            ],
+            [
+              458,
+              458
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "aes-provider",
+          "required": [
+            [
+              380,
+              380
+            ],
+            [
+              424,
+              424
+            ],
+            [
+              433,
+              433
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "key-import",
+          "required": [
+            [
+              445,
+              445
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "cookie-handoff",
+          "required": [
+            [
+              761,
+              761
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "password-handoff",
+          "required": [
+            [
+              826,
+              826
+            ]
+          ],
+          "state": "one_prompt"
+        },
+        {
+          "id": "cookie-error-call",
+          "required": [
+            [
+              765,
+              765
+            ],
+            [
+              768,
+              768
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "password-error-call",
+          "required": [
+            [
+              830,
+              830
+            ],
+            [
+              833,
+              833
+            ]
+          ],
+          "state": "retained"
+        },
+        {
+          "id": "ip-message",
+          "required": [
+            [
+              279,
+              279
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "hardware-message",
+          "required": [
+            [
+              285,
+              285
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "post-body",
+          "required": [
+            [
+              1896,
+              1897
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "webhook-config",
+          "required": [
+            [
+              37,
+              37
+            ]
+          ],
+          "state": "missing_rows"
+        },
+        {
+          "id": "browser-technique",
+          "required": [
+            [
+              779,
+              779
+            ],
+            [
+              796,
+              796
+            ],
+            [
+              812,
+              812
+            ]
+          ],
+          "state": "retrieved"
+        },
+        {
+          "id": "cookie-technique",
+          "required": [
+            [
+              713,
+              713
+            ],
+            [
+              728,
+              728
+            ],
+            [
+              747,
+              747
+            ],
+            [
+              761,
+              761
+            ]
+          ],
+          "state": "retained"
+        }
+      ],
+      "initial_rows": [
+        [
+          1,
+          36
+        ]
+      ],
+      "steps": [
+        {
+          "step": 3,
+          "query_sha256": "98292e581fe6b561cf1187e106e3dfb6829b2e12c7878323b1329ecb724cb099",
+          "fresh": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0103,
+            "rows": []
+          },
+          "ranked": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0256,
+            "rows": []
+          }
+        },
+        {
+          "step": 4,
+          "query_sha256": "a5bf635758e751e5a062fac37359906a087c8731e5c6ecf31b70da1334363632",
+          "ranked": {
+            "hits": 1,
+            "anchors": [
+              700
+            ],
+            "replaced": [],
+            "seconds": 0.2492,
+            "rows": [
+              [
+                676,
+                718
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                737,
+                752
+              ],
+              [
+                795,
+                812
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 1,
+            "anchors": [
+              700
+            ],
+            "replaced": [],
+            "seconds": 0.2359,
+            "rows": [
+              [
+                676,
+                718
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                737,
+                752
+              ],
+              [
+                795,
+                812
+              ]
+            ]
+          }
+        },
+        {
+          "step": 5,
+          "query_sha256": "ae4f2f4bb17b9472f5927e1a91f5dcb3b6bc2be168c251c070017a02fe47cdad",
+          "fresh": {
+            "hits": 7,
+            "anchors": [
+              728,
+              796
+            ],
+            "replaced": [],
+            "seconds": 0.2827,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                712,
+                744
+              ],
+              [
+                775,
+                813
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 7,
+            "anchors": [
+              728,
+              796
+            ],
+            "replaced": [],
+            "seconds": 0.1722,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                712,
+                744
+              ],
+              [
+                775,
+                813
+              ]
+            ]
+          }
+        },
+        {
+          "step": 6,
+          "query_sha256": "f80e981d20c27238fd50054cd4d99dc0c41720670255d66a169fd131a51aeed3",
+          "ranked": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0254,
+            "rows": []
+          },
+          "fresh": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.03,
+            "rows": []
+          }
+        },
+        {
+          "step": 7,
+          "query_sha256": "644a9716b372026aaa1f3e0653fcb1e7bdc5604b1dc5aed949fa4e7835cbe9c8",
+          "fresh": {
+            "hits": 31,
+            "anchors": [
+              753,
+              818
+            ],
+            "replaced": [],
+            "seconds": 0.2354,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                739,
+                768
+              ],
+              [
+                775,
+                833
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 31,
+            "anchors": [
+              753,
+              818
+            ],
+            "replaced": [],
+            "seconds": 0.2322,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                739,
+                768
+              ],
+              [
+                775,
+                833
+              ]
+            ]
+          }
+        },
+        {
+          "step": 8,
+          "query_sha256": "6fed242b914c8b0d4faf33e9bc9f4f4f38c8a95a2a58c7d91a4c0c752b49cfb2",
+          "ranked": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0106,
+            "rows": []
+          },
+          "fresh": {
+            "hits": 0,
+            "anchors": [],
+            "replaced": [],
+            "seconds": 0.0244,
+            "rows": []
+          }
+        },
+        {
+          "step": 9,
+          "query_sha256": "6e4261695ad1aa36aac75303151674266d135fc12c26f8dc64bba0546d4238f2",
+          "fresh": {
+            "hits": 3,
+            "anchors": [
+              1106,
+              1148
+            ],
+            "replaced": [],
+            "seconds": 0.2292,
+            "rows": [
+              [
+                1076,
+                1083
+              ],
+              [
+                1092,
+                1131
+              ],
+              [
+                1133,
+                1163
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 3,
+            "anchors": [
+              1106,
+              1148
+            ],
+            "replaced": [],
+            "seconds": 0.1847,
+            "rows": [
+              [
+                1076,
+                1083
+              ],
+              [
+                1092,
+                1131
+              ],
+              [
+                1133,
+                1163
+              ]
+            ]
+          }
+        },
+        {
+          "step": 10,
+          "query_sha256": "5ae2039b6a5a8e6312376934e3e33aaccb25395ead6ee0965ed3340cb4bdb02a",
+          "ranked": {
+            "hits": 9,
+            "anchors": [
+              429,
+              747
+            ],
+            "replaced": [],
+            "seconds": 0.1814,
+            "rows": [
+              [
+                375,
+                385
+              ],
+              [
+                416,
+                451
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                733,
+                762
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 9,
+            "anchors": [
+              429,
+              747
+            ],
+            "replaced": [],
+            "seconds": 0.1828,
+            "rows": [
+              [
+                375,
+                385
+              ],
+              [
+                416,
+                451
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                733,
+                762
+              ]
+            ]
+          }
+        },
+        {
+          "step": 11,
+          "query_sha256": "3811b094690356b248b8cd23d987c492d22b045b71e86193a19b32d5ef4cd7f9",
+          "fresh": {
+            "hits": 5,
+            "anchors": [
+              768,
+              833
+            ],
+            "replaced": [],
+            "seconds": 0.1609,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                754,
+                810
+              ],
+              [
+                818,
+                848
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 5,
+            "anchors": [
+              768,
+              833
+            ],
+            "replaced": [],
+            "seconds": 0.1811,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                754,
+                810
+              ],
+              [
+                818,
+                848
+              ]
+            ]
+          }
+        },
+        {
+          "step": 12,
+          "query_sha256": "99b65a979d1dc480065876aaa2b5cafe96cac4f8bdb9e599a1f87a89b43a803a",
+          "ranked": {
+            "hits": 11,
+            "anchors": [
+              1388,
+              1507
+            ],
+            "replaced": [],
+            "seconds": 0.179,
+            "rows": [
+              [
+                1374,
+                1403
+              ],
+              [
+                1489,
+                1520
+              ],
+              [
+                1522,
+                1522
+              ],
+              [
+                1681,
+                1684
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 11,
+            "anchors": [
+              1388,
+              1507
+            ],
+            "replaced": [],
+            "seconds": 0.2455,
+            "rows": [
+              [
+                1374,
+                1403
+              ],
+              [
+                1489,
+                1520
+              ],
+              [
+                1522,
+                1522
+              ],
+              [
+                1681,
+                1684
+              ]
+            ]
+          }
+        },
+        {
+          "step": 13,
+          "query_sha256": "4cc938d324f0a671d1d2ad76599cba894f31d3acec846fc0ab72f27a0c3aea80",
+          "fresh": {
+            "hits": 11,
+            "anchors": [
+              1388,
+              1515
+            ],
+            "replaced": [
+              1507
+            ],
+            "seconds": 0.2344,
+            "rows": [
+              [
+                1374,
+                1403
+              ],
+              [
+                1503,
+                1528
+              ],
+              [
+                1581,
+                1600
+              ],
+              [
+                1681,
+                1684
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 11,
+            "anchors": [
+              1388,
+              1507
+            ],
+            "replaced": [],
+            "seconds": 0.1638,
+            "rows": [
+              [
+                1374,
+                1403
+              ],
+              [
+                1489,
+                1520
+              ],
+              [
+                1522,
+                1522
+              ],
+              [
+                1681,
+                1684
+              ]
+            ]
+          }
+        },
+        {
+          "step": 14,
+          "query_sha256": "cdfbc38622aa09e0e72cb555d34693f2481200a5ed9802dc5ae7006a42956293",
+          "ranked": {
+            "hits": 12,
+            "anchors": [
+              385,
+              812
+            ],
+            "replaced": [],
+            "seconds": 0.2265,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                374,
+                397
+              ],
+              [
+                775,
+                828
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 12,
+            "anchors": [
+              385,
+              812
+            ],
+            "replaced": [],
+            "seconds": 0.1801,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                374,
+                397
+              ],
+              [
+                775,
+                828
+              ]
+            ]
+          }
+        },
+        {
+          "step": 15,
+          "query_sha256": "4db0c65d505b5137c0da592bc15fdd8e6c6d6062c19f341624049a85a512943e",
+          "fresh": {
+            "hits": 3,
+            "anchors": [
+              747,
+              654
+            ],
+            "replaced": [
+              812
+            ],
+            "seconds": 0.2267,
+            "rows": [
+              [
+                642,
+                674
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                733,
+                762
+              ],
+              [
+                802,
+                817
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 3,
+            "anchors": [
+              747,
+              812
+            ],
+            "replaced": [],
+            "seconds": 0.181,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                727,
+                728
+              ],
+              [
+                733,
+                762
+              ],
+              [
+                775,
+                828
+              ]
+            ]
+          }
+        },
+        {
+          "step": 16,
+          "query_sha256": "65da1d274045b03ba0258fe12884a3247b2a7a6cde063343330caf218d48c412",
+          "ranked": {
+            "hits": 5,
+            "anchors": [
+              729,
+              797
+            ],
+            "replaced": [],
+            "seconds": 0.1816,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                713,
+                745
+              ],
+              [
+                775,
+                814
+              ]
+            ]
+          },
+          "fresh": {
+            "hits": 5,
+            "anchors": [
+              729,
+              797
+            ],
+            "replaced": [],
+            "seconds": 0.2392,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                713,
+                745
+              ],
+              [
+                775,
+                814
+              ]
+            ]
+          }
+        },
+        {
+          "step": 17,
+          "query_sha256": "bbd33231ce78d8e090017e2f278652e16fa66e99750465b699f5ff135d91777c",
+          "fresh": {
+            "hits": 1,
+            "anchors": [
+              779
+            ],
+            "replaced": [],
+            "seconds": 0.1744,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                761,
+                810
+              ]
+            ]
+          },
+          "ranked": {
+            "hits": 1,
+            "anchors": [
+              779
+            ],
+            "replaced": [],
+            "seconds": 0.1836,
+            "rows": [
+              [
+                66,
+                81
+              ],
+              [
+                761,
+                810
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "finished": "2026-11-28T15:34:41.953078+00:00",
+  "results": {
+    "python": {
+      "omissions": {
+        "retrieved": 5,
+        "missing_rows": 6,
+        "one_prompt": 5
+      },
+      "searches": 12,
+      "swapped": 1,
+      "rows": {
+        "ranked": 259,
+        "fresh": 259
+      },
+      "complete": {
+        "ranked": 30,
+        "fresh": 30
+      },
+      "gained": [],
+      "gained_previously_missed": [],
+      "lost": [],
+      "seconds": {
+        "ranked": 6.173,
+        "fresh": 6.408
+      }
+    },
+    "gomorrah": {
+      "omissions": {
+        "one_prompt": 17,
+        "missing_rows": 8
+      },
+      "searches": 15,
+      "swapped": 1,
+      "rows": {
+        "ranked": 696,
+        "fresh": 729
+      },
+      "complete": {
+        "ranked": 32,
+        "fresh": 32
+      },
+      "gained": [],
+      "gained_previously_missed": [],
+      "lost": [],
+      "seconds": {
+        "ranked": 20.218,
+        "fresh": 19.607
+      }
+    },
+    "mercurial": {
+      "omissions": {
+        "one_prompt": 4,
+        "retrieved": 3,
+        "missing_rows": 5
+      },
+      "searches": 15,
+      "swapped": 2,
+      "rows": {
+        "ranked": 431,
+        "fresh": 491
+      },
+      "complete": {
+        "ranked": 16,
+        "fresh": 16
+      },
+      "gained": [],
+      "gained_previously_missed": [],
+      "lost": [],
+      "seconds": {
+        "ranked": 2.378,
+        "fresh": 2.692
+      }
+    }
+  },
+  "journal_sha256": "d1205f2cd012f892a3211851e720f38e5709a60be3fdbd80629625457ca841f2"
+}

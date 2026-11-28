@@ -35,10 +35,10 @@ try {
     const steps = [];
     for (const attempt of attempts) {
       const row = trace.locator('li[data-step="' + attempt.step + '"]');
-      assert.equal(await row.locator(".ref").count(), attempt.source_refs.length);
+      assert.equal(await row.locator(":scope > .ref").count(), attempt.source_refs.length);
       const sources = [];
       for (const [i, ref] of attempt.source_refs.entries()) {
-        const source = row.locator(".ref").nth(i);
+        const source = row.locator(":scope > .ref").nth(i);
         await source.getByText("Xem đoạn mã đã dẫn", {exact: true}).click();
         const saved = attempt.windows[[ref.eid, ref.line, ref.end].join(":")];
         const display = (await source.locator("details pre").innerText()).split("\n").filter(s => s !== "…");
@@ -47,7 +47,26 @@ try {
         sources.push({eid: ref.eid, line: ref.line, output_sha256: ref.output_sha256,
           visible_lines: saved.rows.map(([n]) => n)});
       }
-      steps.push({step: attempt.step, hits: attempt.hits, status: attempt.status, sources});
+      const item = {step: attempt.step, hits: attempt.hits, status: attempt.status, sources};
+      if (attempt.replacement) {
+        const old = attempt.replacement.previous;
+        const prior = record.search_attempts.filter(p => p.step < attempt.step && p.searched_eid === attempt.searched_eid
+          && p.source_refs.some(r => r.line === old)).at(-1);
+        assert.ok(sources.some(r => r.line === attempt.replacement.opened));
+        if (prior) {
+          const details = row.locator(".previous-hit");
+          await details.getByText("Đối chiếu với dòng " + old + " ở bước " + prior.step, {exact:true}).click();
+          await details.getByText("Xem đoạn mã đã dẫn", {exact:true}).click();
+          const ref = prior.source_refs.find(r => r.line === old);
+          const saved = prior.windows[[ref.eid, ref.line, ref.end].join(":")];
+          const display = (await details.locator("pre").innerText()).split("\n").filter(s => s !== "…");
+          assert.deepEqual(display, saved.rows.map(([n,s,selected]) => (selected ? "→ " : "  ") + n + " │ " + s));
+          assert.ok((await details.locator(".ref details small").innerText()).endsWith(ref.output_sha256));
+          item.comparison = {step:prior.step, previous:old, opened:attempt.replacement.opened,
+            previous_window_sha256:ref.output_sha256};
+        }
+      }
+      steps.push(item);
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     screens.push({width, steps});

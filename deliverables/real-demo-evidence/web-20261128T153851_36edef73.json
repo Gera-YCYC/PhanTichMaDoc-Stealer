@@ -1,0 +1,421 @@
+{
+  "component_assessment": {
+    "method": "windows-addin-host/2",
+    "behavior_verdict": "suspicious",
+    "status": "no_reference_match",
+    "refs": []
+  },
+  "send_recovery": {
+    "prior_citations": [
+      "C1",
+      "C4",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C14"
+    ],
+    "prior_verdict": "suspicious",
+    "sites": [],
+    "outcome": "searched"
+  },
+  "evidence_kind": "real-public-malware-local-slm-vm",
+  "report_method": "evidence-cards/17",
+  "link_sources": [],
+  "support_after_recovery": {
+    "sensitive_collection_claim_ids": [
+      "C4"
+    ],
+    "outbound_transfer_claim_ids": [],
+    "data_link_claim_ids": []
+  },
+  "send_citation_budget": {
+    "eligible": 0,
+    "reserved": 0
+  },
+  "role_evidence_checks": [
+    {
+      "claim": "C1",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C4",
+      "role": "sensitive_collection_claim_ids",
+      "status": "supported_by_review",
+      "witnesses": [
+        {
+          "part": "sensitive_source",
+          "eid": "ev_d8f5b23658f44d2b",
+          "line": 681,
+          "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+        },
+        {
+          "part": "read",
+          "eid": "ev_d8f5b23658f44d2b",
+          "line": 687,
+          "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+        }
+      ]
+    },
+    {
+      "claim": "C6",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C7",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C8",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C9",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C10",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "role": "sensitive_collection_claim_ids",
+      "claim": "C20",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "sensitive_collection_claim_ids",
+      "claim": "C21",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "sensitive_collection_claim_ids",
+      "claim": "C22",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "claim": "C11",
+      "role": "outbound_transfer_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C12",
+      "role": "outbound_transfer_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C11",
+      "role": "data_link_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C7",
+      "role": "data_link_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C10",
+      "role": "data_link_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C9",
+      "role": "data_link_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C6",
+      "role": "data_link_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "role": "data_link_claim_ids",
+      "claim": "C22",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "data_link_claim_ids",
+      "claim": "C21",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "data_link_claim_ids",
+      "claim": "C20",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "data_link_claim_ids",
+      "claim": "C27",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "data_link_claim_ids",
+      "claim": "C28",
+      "status": "not_cited",
+      "witnesses": []
+    }
+  ],
+  "run": "20261128T153851_36edef73",
+  "sample": "public_mercurial.bin",
+  "sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "7c6fd266e414383235ff0a6a0d35fc90c21126591dbfa9f77ef7704e6406e24b",
+  "config_sha256_excluding_sample": "31b6883c04d55ce9890cd03f44bc48c71d01ec472d23df729164ee2c33682d2f",
+  "staging_parser_sha256": "c9e84a45f7ad9c095c777fd1beae68c741a7d1eccc675d204bbef738249fffd6",
+  "current_logic_matches_run": true,
+  "vm_isolation": {
+    "vm_hardware": true,
+    "no_default_gateway": true,
+    "operator_attestations": true
+  },
+  "status": "completed_with_rejected_claims",
+  "verdict": "suspicious",
+  "metrics": {
+    "elapsed_s": 652.8274,
+    "model_calls": 58,
+    "tool_calls": 17,
+    "tool_errors": 0,
+    "prompt_tokens": 108834,
+    "completion_tokens": 4384,
+    "host_peak_rss_bytes": 29728768,
+    "model_vram_bytes_after_run": 4206582824,
+    "minimum_observed_host_available_memory_bytes": 914489344,
+    "api_cost_usd": 0
+  },
+  "tools": [
+    "decompile_dotnet",
+    "identify"
+  ],
+  "journal_events": 357,
+  "journal_sha256": "2d0b6a05d58984cc738fb6a94e2ad5bd7c19a3b97cf03b7fdbf28733154c92d9",
+  "gaps": [
+    {
+      "step": 3,
+      "edge": "send-response"
+    },
+    {
+      "step": 3,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 4,
+      "edge": "process-write"
+    },
+    {
+      "step": 4,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 1
+    },
+    {
+      "step": 5,
+      "edge": "query-rows"
+    },
+    {
+      "step": 5,
+      "edge": "query-rows",
+      "status": "partial",
+      "hit_count": 7
+    },
+    {
+      "step": 6,
+      "edge": "archive-message"
+    },
+    {
+      "step": 6,
+      "edge": "archive-message",
+      "status": "partial",
+      "hit_count": 0
+    },
+    {
+      "step": 7,
+      "edge": "process-write"
+    },
+    {
+      "step": 7,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 31
+    },
+    {
+      "step": 8,
+      "edge": "process-write"
+    },
+    {
+      "step": 8,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 0
+    },
+    {
+      "step": 9,
+      "edge": "query-rows"
+    },
+    {
+      "step": 9,
+      "edge": "query-rows",
+      "status": "partial",
+      "hit_count": 3
+    },
+    {
+      "step": 10,
+      "edge": "archive-message"
+    },
+    {
+      "step": 10,
+      "edge": "archive-message",
+      "status": "partial",
+      "hit_count": 9
+    },
+    {
+      "step": 11,
+      "edge": "send-response"
+    },
+    {
+      "step": 11,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 5
+    },
+    {
+      "step": 12,
+      "edge": "send-response"
+    },
+    {
+      "step": 12,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 11
+    },
+    {
+      "step": 13,
+      "edge": "send-response"
+    },
+    {
+      "step": 13,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 11
+    },
+    {
+      "step": 14,
+      "edge": "process-write"
+    },
+    {
+      "step": 14,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 3
+    },
+    {
+      "step": 15,
+      "edge": "process-write"
+    },
+    {
+      "step": 15,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 5
+    },
+    {
+      "step": 16,
+      "edge": "process-write"
+    },
+    {
+      "step": 16,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 12
+    }
+  ],
+  "accepted_claims": 25,
+  "accepted_claim_keys_sha256": "5e3c631ffbfbe0ac5a255f0089906523eeccd3837aa22442fbdd07f1809930df",
+  "terminal_edges": [
+    {
+      "id": "query-rows",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "rows-process",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "process-write",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "write-archive",
+      "status": "missing",
+      "coordinates": []
+    },
+    {
+      "id": "archive-message",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "message-send",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "send-response",
+      "status": "partial",
+      "coordinates": []
+    }
+  ],
+  "display_graph_origin": "terminal",
+  "displayed_edges_match_terminal": true,
+  "yara": [
+    {
+      "matched": true,
+      "rule_names": [
+        "LabCorpus_05"
+      ],
+      "yara_version": "4.5.4",
+      "dataset_partition": "training",
+      "files_scanned_in_partition": 6
+    }
+  ],
+  "questions": [],
+  "ranking_anchors_for_review": 22,
+  "limits": [
+    "Static development run. An evidence link is not runtime delivery.",
+    "current_logic_matches_run compares the run's core source manifest to the local core at export; the UI can be revised independently.",
+    "Coordinates and counts only. No raw source, model messages or secret values exported."
+  ]
+}

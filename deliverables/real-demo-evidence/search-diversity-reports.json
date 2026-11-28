@@ -1,0 +1,38 @@
+{
+  "runs": {
+    "ranked": "20261128T153851_36edef73",
+    "fresh": "20261128T152419_f2c063dd"
+  },
+  "settings": {
+    "ollama_url": "http://127.0.0.1:11435",
+    "model": "qwen3:8b",
+    "model_tier": "candidate-8b-comparison",
+    "tool_server_url": "http://192.168.56.101:8765",
+    "max_steps": 18,
+    "num_ctx": 4096,
+    "num_predict": 1800,
+    "evidence_chars": 6000,
+    "code_evidence_chars": 4000,
+    "min_code_searches": 4,
+    "timeout_s": 180,
+    "seed": 42,
+    "min_distinct_tools": 2,
+    "semantic_review": true,
+    "report_mode": "evidence-cards-v1",
+    "max_report_cards": 10,
+    "output_dir": "runs",
+    "think": false,
+    "review_operations": true,
+    "recover_empty_searches": true,
+    "review_techniques": true,
+    "investigate_links": true,
+    "review_transfer_evidence": true,
+    "verify_windows_components": true,
+    "evidence_kind": "real-public-malware-local-slm-vm",
+    "live_progress": true,
+    "neutral_sample_id": true,
+    "require_course_model": true
+  },
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "7c6fd266e414383235ff0a6a0d35fc90c21126591dbfa9f77ef7704e6406e24b"
+}

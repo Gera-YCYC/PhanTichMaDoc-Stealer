@@ -199,6 +199,47 @@ def export(run):
                     raise ValueError("Browser focus differs from the selected edge or live VM search")
                 questions[-1]["map_click"] = expected
     browser = {}
+    started = next(e for e in events if e["event"] == "run_started")
+    if started["config"].get("fresh_context"):
+        prior = {}
+        changes = []
+        by_step = {e["step"]:e for e in events if e["event"] == "action_dispatched" and e["action"] == "search_evidence"}
+        for obs in (e for e in events if e["event"] == "observation" and e["step"] in by_step):
+            args = by_step[obs["step"]]["arguments"]
+            rows = obs["model_visible"]
+            eid = args["evidence_id"]
+            seen = prior.setdefault(eid, {})
+            expected = [] if any(k.startswith("verify_") for k in args) else list(seen)[-64:]
+            if args.get("previous_anchors", []) != expected:
+                raise ValueError("Các vị trí trước không đến từ chính nguồn VM trong lượt này.")
+            if rows["status"] != "ok":
+                continue
+            if eid != rows["evidence_id"]:
+                raise ValueError("Mã chứng cứ khác lệnh tìm.")
+            for group in rows.get("search_groups", []):
+                old, new = group.get("replaces_anchor"), group["anchor_line"]
+                if old is not None:
+                    if old not in expected or new in expected or new not in group["lines"]:
+                        raise ValueError("Kết quả đọc thêm không khớp các vị trí đã mở.")
+                    changes.append({"step":obs["step"], "prior_step":seen[old], "previous":old, "opened":new,
+                                    "source_sha256":rows["output_sha256"]})
+                seen[new] = obs["step"]
+        browser["fresh_context"] = {"searches":len(by_step), "changes":changes}
+        clicks_file = ROOT / "evidence/local" / f"trace-web-{run}.json"
+        if clicks_file.is_file():
+            clicks = read(clicks_file)
+            clicked = []
+            for screen in clicks["screens"]:
+                clicked.append([{"step":s["step"], "prior_step":s["comparison"]["step"],
+                                 "previous":s["comparison"]["previous"], "opened":s["comparison"]["opened"],
+                                 "source_sha256":s["comparison"]["previous_window_sha256"]}
+                                for s in screen["steps"] if s.get("comparison")])
+            steps = {a["step"] for a in view["search_attempts"] if a["edge"] == clicks["edge"]}
+            selected = [c for c in changes if c["step"] in steps]
+            if ([s["width"] for s in clicks["screens"]] != [390,1360] or clicks["errors"]
+                    or clicks["run"] != run or not selected or clicked != [selected,selected]):
+                raise ValueError("Trình duyệt chưa đối chiếu đủ cặp vị trí của đường nối.")
+            browser["fresh_context"]["web"] = {"edge":clicks["edge"],"widths":[390,1360],"opened_pairs":selected}
     reviews = []
     for claim in view["rejected_claims"]:
         display = claim.get("revisit")

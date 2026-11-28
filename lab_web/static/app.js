@@ -63,6 +63,7 @@ async function bootstrap() {
   sel.onchange = updateMeta;
   $("#history-filter").oninput = historyView;
   historyView();
+  for (const tab of document.querySelectorAll("nav button")) tab.disabled = false;
 }
 function historyView() {
   const h = $("#history");
@@ -536,9 +537,23 @@ function map(panel) {
         const facts = [row.status ? states[row.status] : "Thiếu kết quả trong nhật ký"];
         if (row.hits != null) facts.push(row.hits + " vị trí khớp");
         if (row.anchors.length) facts.push("dòng đã trả về " + row.anchors.join(", "));
+        if (row.replacement) facts.push("dòng " + row.replacement.previous + " đã mở ở bước trước, VM đọc thêm dòng " + row.replacement.opened);
         if (row.tool_status && row.tool_status !== "ok") facts.push("công cụ " + row.tool_status);
         li.append(el("p", facts.join(" · ")));
         if (row.source_refs?.length) refs(li, row.source_refs, false, row.windows);
+        if (row.replacement) {
+          const ref = row.source_refs.find(r => r.line === row.replacement.opened);
+          const prior = record.search_attempts.filter(p => p.step < row.step && p.source_refs.some(r =>
+            r.line === row.replacement.previous && r.eid === ref?.eid && r.output_sha256 === ref.output_sha256)).at(-1);
+          if (prior) {
+            const previous = prior.source_refs.find(r => r.line === row.replacement.previous && r.eid === ref.eid);
+            const earlier = el("details");
+            earlier.className = "previous-hit";
+            earlier.append(el("summary", "Đối chiếu với dòng " + previous.line + " ở bước " + prior.step));
+            refs(earlier, [previous], false, prior.windows);
+            li.append(earlier);
+          }
+        }
         steps.append(li);
       }
       trace.append(steps);
@@ -722,6 +737,75 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (data.search_diversity?.[sample]) {
+    const study = data.search_diversity[sample];
+    const section = el("details", undefined, "card");
+    section.id = "search-diversity";
+    section.append(el("summary", "Mục bỏ sót và ảnh hưởng của việc đọc vị trí mới"),
+      el("p", "Ở lượt gốc, " + (study.omissions.missing_rows || 0) + " mục bỏ sót còn thiếu dòng trong kết quả VM. " +
+        (study.omissions.retrieved || 0) + " mục có đủ dòng nhưng nằm rải ở các kết quả. " +
+        (study.omissions.one_prompt || 0) + " mục đã có đủ dòng trong cùng một yêu cầu gửi model."),
+      el("p", "Hai nhánh chạy lại cùng " + study.searches + " truy vấn trong VM. Nhánh ưu tiên vị trí mới " +
+        "đổi kết quả thứ hai ở " + study.swapped + " bước."));
+    table(["Cách tìm", "Dòng khác nhau", "Mục có đủ dòng"], [
+      ["Xếp hạng ban đầu", study.rows.ranked, study.complete.ranked],
+      ["Ưu tiên vị trí mới", study.rows.fresh, study.complete.fresh],
+    ], section);
+    const change = [];
+    if (study.gained.length) change.push("Đã có đủ dòng cho " + study.gained.join(", ") + ".");
+    if (study.lost.length) change.push("Thiếu lại dòng cho " + study.lost.join(", ") + ".");
+    section.append(el("p", change.join(" ") || "Hai nhánh lấy đủ dòng cho cùng các mục tham chiếu."),
+      el("small", "Đo độ phủ của công cụ trên mẫu phát triển. Chất lượng câu trong báo cáo cần chấm riêng."));
+    const citations = data.omission_citations?.[sample];
+    if (citations?.units.length) {
+      const review = el("details");
+      review.id = "omission-citations";
+      review.append(el("summary", "Kiểm các mục bỏ sót dù Qwen đã nhận đủ dòng"),
+        el("p", "Đối chiếu với các câu đã giữ và đã loại của lượt " + citations.run
+          + ". Một câu cùng loại và dẫn đủ dòng vẫn có thể mô tả một ý khác."));
+      const available = init.history.some(item => item.run === citations.run);
+      const items = citations.units.map(unit => {
+        const reference = el("div");
+        reference.append(el("strong", unit.unit), el("p", unit.proposition));
+        const links = el("div");
+        for (const match of unit.matches) {
+          const label = match.id + (match.retained ? " · đã giữ" : " · đã loại");
+          links.append(available ? button(label, () => openReportClaim(citations.run, match.id))
+            : el("span", label + " "));
+        }
+        return [reference, unit.required.map(([a,b]) => a === b ? a : a + "–" + b).join(", "),
+          unit.matches.length ? links : "Chưa có câu cùng loại dẫn đủ các dòng"];
+      });
+      table(["Mục tham chiếu", "Dòng cần đối chiếu", "Câu dẫn đủ dòng"], items, review);
+      section.append(review);
+    }
+    panel.append(section);
+  }
+  if (sample === "mercurial" && data.search_reports?.length) {
+    const study = el("details", undefined, "card");
+    study.id = "search-reports";
+    study.append(el("summary", "Ảnh hưởng tới báo cáo cuối trên Mercurial"),
+      el("p", "Hai lượt độc lập dùng cùng mẫu, Qwen, phiên bản agent và cấu hình. Chỉ tùy chọn đọc vị trí mới thay đổi. Mỗi lượt tự chọn truy vấn tiếp theo."));
+    const rows = data.search_reports.map(row => {
+      const link = init.history.some(item => item.run === row.run) ? button(row.run, async () => {
+        view = "claims";
+        await load(row.run);
+      }) : row.run;
+      return [row.mode === "fresh" ? "Ưu tiên vị trí mới" : "Xếp hạng ban đầu", link,
+        row.score.correct, row.score.incorrect, row.score.unsupported, row.score.missed,
+        percent(row.score.precision), percent(row.score.recall), percent(row.score.f1), row.verdict];
+    });
+    table(["Cách tìm", "Lượt", "Đúng", "Sai", "Thiếu căn cứ", "Bỏ sót",
+      "Precision", "Recall", "F1", "Verdict"], rows, study);
+    for (const row of data.search_reports) {
+      const label = row.mode === "fresh" ? "Ưu tiên vị trí mới" : "Xếp hạng ban đầu";
+      study.append(el("p", label + " giữ " + row.claims + " câu, xác minh " + row.supported.length + "/" + row.edges
+        + " đường nối, gọi VM " + row.metrics.tool_calls + " lần và gọi model " + row.metrics.model_calls
+        + " lần trong " + Math.round(row.metrics.elapsed_s) + " giây."));
+    }
+    study.append(el("small", "Một lượt mỗi cấu hình trên một mẫu phát triển. Các số đúng và bỏ sót dùng 21 mục tham chiếu."));
+    panel.append(study);
+  }
   if (data.component_study) {
     const study = el("details", undefined, "card");
     study.id = "component-study";
@@ -2009,7 +2093,9 @@ async function render() {
 }
 async function launch(kind) {
   $("#banner").textContent = "";
-  await api(kind, { sample: $("#sample").value });
+  const options = {sample: $("#sample").value};
+  if (kind === "analyze" && $("#fresh-context").checked) options.fresh_context = true;
+  await api(kind, options);
   if (kind === "analyze") {
     view = "log";
     await render();
@@ -2065,13 +2151,12 @@ $("#close-lab").onclick = async () => {
   }
 };
 $("#start").onclick = () => launch("analyze").catch(fail);
-document.querySelectorAll("nav button").forEach(
-  (b) =>
-    (b.onclick = () => {
-      view = b.dataset.view;
-      render().catch(fail);
-    }),
-);
+document.querySelectorAll("nav button").forEach(b => {
+  b.onclick = () => {
+    view = b.dataset.view;
+    render().catch(fail);
+  };
+});
 try {
   await bootstrap();
   if (!request && !renderVersion) {

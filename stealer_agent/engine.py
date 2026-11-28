@@ -120,6 +120,7 @@ class Agent:
         python_entries = []
         ioc_sources_done = set()
         searched = set()
+        search_anchors = {}
         code_searches = set()
         failed_tools = set()
         file_facts = None
@@ -408,6 +409,10 @@ class Agent:
                                 and target['tool'] in {'decode_python_literals', 'decompile_python', 'python_ast'}
                                 and not target.get('staging_link')):
                             args['verify_staging'] = True
+                        previous = search_anchors.get(args['evidence_id'])
+                        if (self.config.get('fresh_context') and previous
+                                and not any(k in args for k in ('verify_result_at', 'verify_staging', 'verify_row_use'))):
+                            args['previous_anchors'] = previous[-64:]
                     call_key = hashlib.sha256(canonical({"action": name, "arguments": args})).hexdigest()
                     if call_key in seen_calls:
                         raise ValueError("Duplicate tool call; use a different tool or evidence page")
@@ -461,6 +466,12 @@ class Agent:
                     model_view.refresh(evidence)
                     if name == 'search_evidence':
                         searched.add((args['evidence_id'], args['query']))
+                        if (self.config.get('fresh_context') and clean.get('status') == 'ok'
+                                and clean['evidence_id'] == args['evidence_id']):
+                            previous = search_anchors.setdefault(clean['evidence_id'], [])
+                            for group in clean.get('search_groups', []):
+                                if group['anchor_line'] not in previous:
+                                    previous.append(group['anchor_line'])
                         if observation['status']=='ok' and args['evidence_id'] in long_code:
                             code_searches.add((args['evidence_id'],args['query']))
                     metrics["guard_hits"] += hits

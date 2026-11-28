@@ -1,0 +1,12 @@
+{
+  "runs": {
+    "python": "20261128T144150_b8974286",
+    "gomorrah": "20261128T102315_837894d1",
+    "mercurial": "20261128T121940_ea602383"
+  },
+  "baseline": "Replay the original code queries and verification arguments, in order, against fresh static extraction in the isolated VM. Use the established structural ranker and two context slots.",
+  "candidate": "Keep the first ranked anchor. When the second anchor was already returned as a search anchor for this immutable source, use the highest remaining unseen match more than 18 rows away from the first. Keep the original pair if there is no such match. Explicit row, path and value verification retain the baseline ordering.",
+  "unit": "One previously declared reference unit. Count complete cited row ranges in the union of the initial and read-page observations and the actual returned VM rows. The reference data and claim grades are used after retrieval only.",
+  "decision": "Consider using the candidate by default only if it covers at least one formerly missed reference unit whose rows were incomplete in the control, loses no fully covered reference units on any of the three files, and preserves the existing verified graph links in a new end-to-end run. Otherwise expose it only for optional investigation.",
+  "limits": "Known development files. Same history of queries, not new model decisions in the paired search. Coverage is not correctness of claims. Measure full-report quality separately."
+}

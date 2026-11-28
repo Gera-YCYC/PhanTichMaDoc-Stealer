@@ -1,0 +1,399 @@
+{
+  "component_assessment": {
+    "method": "windows-addin-host/2",
+    "behavior_verdict": "suspicious",
+    "status": "no_reference_match",
+    "refs": []
+  },
+  "fresh_context": {
+    "searches": 15,
+    "changes": [
+      {
+        "step": 9,
+        "prior_step": 8,
+        "previous": 812,
+        "opened": 668,
+        "source_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+      },
+      {
+        "step": 13,
+        "prior_step": 8,
+        "previous": 747,
+        "opened": 1781,
+        "source_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+      },
+      {
+        "step": 15,
+        "prior_step": 11,
+        "previous": 1507,
+        "opened": 1515,
+        "source_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+      },
+      {
+        "step": 17,
+        "prior_step": 13,
+        "previous": 1781,
+        "opened": 1809,
+        "source_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+      }
+    ],
+    "web": {
+      "edge": "process-write",
+      "widths": [
+        390,
+        1360
+      ],
+      "opened_pairs": [
+        {
+          "step": 9,
+          "prior_step": 8,
+          "previous": 812,
+          "opened": 668,
+          "source_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2"
+        }
+      ]
+    }
+  },
+  "send_recovery": {
+    "prior_citations": [
+      "C1",
+      "C5",
+      "C6",
+      "C7",
+      "C9",
+      "C10",
+      "C11",
+      "C14",
+      "C16",
+      "C18"
+    ],
+    "prior_verdict": "suspicious",
+    "sites": [],
+    "outcome": "searched"
+  },
+  "evidence_kind": "real-public-malware-local-slm-vm",
+  "report_method": "evidence-cards/17",
+  "link_sources": [],
+  "support_after_recovery": {
+    "sensitive_collection_claim_ids": [],
+    "outbound_transfer_claim_ids": [],
+    "data_link_claim_ids": []
+  },
+  "send_citation_budget": {
+    "eligible": 0,
+    "reserved": 0
+  },
+  "role_evidence_checks": [
+    {
+      "claim": "C1",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C6",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C7",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C9",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "claim": "C18",
+      "role": "sensitive_collection_claim_ids",
+      "status": "insufficient",
+      "witnesses": []
+    },
+    {
+      "role": "sensitive_collection_claim_ids",
+      "claim": "C19",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "sensitive_collection_claim_ids",
+      "claim": "C20",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "role": "sensitive_collection_claim_ids",
+      "claim": "C21",
+      "status": "not_cited",
+      "witnesses": []
+    },
+    {
+      "claim": "C10",
+      "role": "outbound_transfer_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C11",
+      "role": "outbound_transfer_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    },
+    {
+      "claim": "C10",
+      "role": "data_link_claim_ids",
+      "status": "no_bound_send",
+      "witnesses": []
+    }
+  ],
+  "run": "20261128T152419_f2c063dd",
+  "sample": "public_mercurial.bin",
+  "sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "7c6fd266e414383235ff0a6a0d35fc90c21126591dbfa9f77ef7704e6406e24b",
+  "config_sha256_excluding_sample": "97e762f0b37af4083c3d2a49b3b0216919666e0fc2fdc70f595b98aa6235e600",
+  "staging_parser_sha256": "c9e84a45f7ad9c095c777fd1beae68c741a7d1eccc675d204bbef738249fffd6",
+  "current_logic_matches_run": true,
+  "vm_isolation": {
+    "vm_hardware": true,
+    "no_default_gateway": true,
+    "operator_attestations": true
+  },
+  "status": "completed_with_rejected_claims",
+  "verdict": "suspicious",
+  "metrics": {
+    "elapsed_s": 552.255,
+    "model_calls": 53,
+    "tool_calls": 17,
+    "tool_errors": 0,
+    "prompt_tokens": 99968,
+    "completion_tokens": 4124,
+    "host_peak_rss_bytes": 30199808,
+    "model_vram_bytes_after_run": 4206582824,
+    "minimum_observed_host_available_memory_bytes": 857812992,
+    "api_cost_usd": 0
+  },
+  "tools": [
+    "decompile_dotnet",
+    "identify"
+  ],
+  "journal_events": 325,
+  "journal_sha256": "2b0766098fdfbccead32ef928bcbf2fcad56128db36edf6046757c2da6a584cf",
+  "gaps": [
+    {
+      "step": 3,
+      "edge": "send-response"
+    },
+    {
+      "step": 3,
+      "edge": "send-response",
+      "status": "missing",
+      "hit_count": 0
+    },
+    {
+      "step": 4,
+      "edge": "process-write"
+    },
+    {
+      "step": 4,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 1
+    },
+    {
+      "step": 5,
+      "edge": "query-rows"
+    },
+    {
+      "step": 5,
+      "edge": "query-rows",
+      "status": "partial",
+      "hit_count": 7
+    },
+    {
+      "step": 6,
+      "edge": "archive-message"
+    },
+    {
+      "step": 6,
+      "edge": "archive-message",
+      "status": "partial",
+      "hit_count": 0
+    },
+    {
+      "step": 7,
+      "edge": "process-write"
+    },
+    {
+      "step": 7,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 31
+    },
+    {
+      "step": 8,
+      "edge": "process-write"
+    },
+    {
+      "step": 8,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 3
+    },
+    {
+      "step": 9,
+      "edge": "process-write"
+    },
+    {
+      "step": 9,
+      "edge": "process-write",
+      "status": "partial",
+      "hit_count": 12
+    },
+    {
+      "step": 10,
+      "edge": "send-response"
+    },
+    {
+      "step": 10,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 5
+    },
+    {
+      "step": 11,
+      "edge": "send-response"
+    },
+    {
+      "step": 11,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 11
+    },
+    {
+      "step": 12,
+      "edge": "query-rows"
+    },
+    {
+      "step": 12,
+      "edge": "query-rows",
+      "status": "partial",
+      "hit_count": 3
+    },
+    {
+      "step": 13,
+      "edge": "archive-message"
+    },
+    {
+      "step": 13,
+      "edge": "archive-message",
+      "status": "partial",
+      "hit_count": 9
+    },
+    {
+      "step": 14,
+      "edge": "write-archive"
+    },
+    {
+      "step": 14,
+      "edge": "write-archive",
+      "status": "partial",
+      "hit_count": 0
+    },
+    {
+      "step": 15,
+      "edge": "send-response"
+    },
+    {
+      "step": 15,
+      "edge": "send-response",
+      "status": "partial",
+      "hit_count": 11
+    },
+    {
+      "step": 16,
+      "edge": "write-archive"
+    },
+    {
+      "step": 16,
+      "edge": "write-archive",
+      "status": "partial",
+      "hit_count": 5
+    },
+    {
+      "step": 17,
+      "edge": "write-archive"
+    },
+    {
+      "step": 17,
+      "edge": "write-archive",
+      "status": "partial",
+      "hit_count": 7
+    }
+  ],
+  "accepted_claims": 17,
+  "accepted_claim_keys_sha256": "f2264a88a8f29462b145de88a2e8f74e6fd9d1546bf6230aa46b3ebc70dc7ce6",
+  "terminal_edges": [
+    {
+      "id": "query-rows",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "rows-process",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "process-write",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "write-archive",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "archive-message",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "message-send",
+      "status": "partial",
+      "coordinates": []
+    },
+    {
+      "id": "send-response",
+      "status": "partial",
+      "coordinates": []
+    }
+  ],
+  "display_graph_origin": "terminal",
+  "displayed_edges_match_terminal": true,
+  "yara": [
+    {
+      "matched": true,
+      "rule_names": [
+        "LabCorpus_05"
+      ],
+      "yara_version": "4.5.4",
+      "dataset_partition": "training",
+      "files_scanned_in_partition": 6
+    }
+  ],
+  "questions": [],
+  "ranking_anchors_for_review": 23,
+  "limits": [
+    "Static development run. An evidence link is not runtime delivery.",
+    "current_logic_matches_run compares the run's core source manifest to the local core at export; the UI can be revised independently.",
+    "Coordinates and counts only. No raw source, model messages or secret values exported."
+  ]
+}

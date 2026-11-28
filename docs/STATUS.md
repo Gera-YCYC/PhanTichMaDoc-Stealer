@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 28/11/2026
 
+**Khi xem mục bỏ sót trên web, nhóm đã truy được về câu cụ thể.** Trong 26 mục vắng trong báo cáo dù Qwen đã nhận đủ dòng tham chiếu cùng lúc, có 23 mục mà một câu cùng loại đã trích đủ những dòng đó. Bảng chấm cho mở câu được giữ hoặc bị loại để đọc lại nội dung. Trong đối chứng 84 lần tìm thật trên ba mẫu, chọn vị trí mới đọc thêm 93 dòng nhưng vẫn chỉ phủ đủ cùng 78/97 mục. Cách tìm này được giữ làm tùy chọn. [Kịch bản bấm trên web, đối chứng hai báo cáo và số liệu từng mẫu](DO_PHU_CHUNG_CU.md)
+
 **Đường nối xử lý → ghi tệp đã được kiểm trên một mẫu Python thật.** Ở bước 11, agent tìm đúng quan hệ cho lần gọi 308 và phân biệt được lần gọi kế bên. Web mở được sáu vùng chứng cứ và câu C37 bị Qwen loại. Trên 36 mục tham chiếu, lượt này đạt P 95,24%, R 55,56%, F1 70,18% và verdict `suspicious`. Cạnh ghi → nén vẫn cần kiểm. [Demo và bảng chấm](TU_XU_LY_DEN_GHI_TEP.md)
 
 **Bản web điều tra được bằng chứng theo từng bước.** Ở từng lần tìm trên bản đồ, người xem mở được những dòng VM đã trả tại chính bước đó. Bốn lượt web trên ba tệp Windows có chữ ký đều còn bỏ ngỏ verdict. Qwen chỉ đúng hai tên API và đúng dòng sau khi đọc lại, nhưng diễn giải sai chức năng. Bản 1 và bản 2 đều đúng 0/2 lượt khi chấm nghiêm. Hai phiên bản dùng chung một tệp nên số liệu này không đại diện cho bốn mẫu độc lập. [Lượt chạy, phép đo và cách demo](DOI_CHIEU_THANH_PHAN_WINDOWS.md)

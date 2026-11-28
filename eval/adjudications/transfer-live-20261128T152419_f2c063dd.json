@@ -1,0 +1,63 @@
+{
+  "run": "20261128T152419_f2c063dd",
+  "inherit": "20261128T121940_ea602383",
+  "claims": {
+    "C7": {
+      "signature": "16a53988965ea6086c267063a4eae6bc7f0beca99f15d39bc15f25faa2cf29a9",
+      "lines": [
+        796,
+        800,
+        801,
+        802,
+        807,
+        812
+      ],
+      "atoms": [
+        [
+          "login-table",
+          "correct"
+        ],
+        [
+          "attempt-with-retrieved-key",
+          "correct"
+        ],
+        [
+          "third-column-supplies-transformed-value",
+          "incorrect"
+        ]
+      ],
+      "reason": "Trong bảng logins, value3 nhận chỉ số 5 ở dòng 802 và đi vào lời gọi cùng khóa ở dòng 812. Giá trị mang chỉ số 3 được gán cho biến khác ở dòng 801. Cả cách hiểu thứ tự đếm từ 1 lẫn chỉ số 3 đều không trỏ đến đối số này. Trích dẫn chưa xác định tên cột nên không cộng mục login-key-call."
+    },
+    "C11": {
+      "signature": "9259f65555440a665ab806e3932540a77a360971ada3e70cef92eefc3a608231",
+      "lines": [
+        830,
+        833
+      ],
+      "atoms": [
+        [
+          "password-error-call",
+          "correct"
+        ],
+        [
+          "error-transmission-at-call-833",
+          "unsupported"
+        ]
+      ],
+      "reason": "Dòng 833 truyền thông báo của ngoại lệ vào đối số Send. Câu khẳng định sends the exception message vượt quá tác dụng đã chứng minh tại điểm gọi. Dùng cùng quy ước chấm với lượt 20261128T114944_9332074e."
+    },
+    "C14": {
+      "signature": "d10ad7358790253478b4dd4c6c8e586fcf32c09e4bd15e7a62d82cc20f05741f",
+      "lines": [
+        658
+      ],
+      "atoms": [
+        [
+          "copy-twelve-bytes-at-offset-three",
+          "correct"
+        ]
+      ],
+      "reason": "Lệnh sao chép có đúng nguồn, vị trí đầu, đích và độ dài được nêu. Mô tả hẹp này nằm ngoài 21 đơn vị tham chiếu."
+    }
+  }
+}

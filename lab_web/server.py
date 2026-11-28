@@ -93,7 +93,9 @@ def reserve(kind):
         JOB.update(kind=kind, active=True, lines=[], run=None, error=None)
 
 
-def start(kind, sample):
+def start(kind, sample, fresh_context=False):
+    if type(fresh_context) is not bool or (fresh_context and kind != "analyze"):
+        raise ValueError("Chế độ tìm thêm chỉ áp dụng cho lượt điều tra.")
     if sample not in samples() or kind not in ("analyze", "yara"):
         raise ValueError("Lựa chọn không hợp lệ.")
     key = token()
@@ -114,6 +116,8 @@ def start(kind, sample):
                     "--public-demo",
                     "--live",
                 ]
+                if fresh_context:
+                    args.append("--fresh-context")
                 from stealer_agent.demo_samples import MALWARE
                 if samples()[sample]["evidence_kind"] == MALWARE:
                     args.append("--with-yara")
@@ -295,7 +299,7 @@ class Handler(BaseHTTPRequestHandler):
                     409, {"error": "Chế độ xem lịch sử. Mở Start-Web.ps1 để dùng lab."}
                 )
             if p in ("/api/analyze", "/api/yara"):
-                start(p.rsplit("/", 1)[1], data.get("sample"))
+                start(p.rsplit("/", 1)[1], data.get("sample"), data.get("fresh_context", False))
                 return self.reply(202, {"accepted": True})
             if p == "/api/dotnet-supplement":
                 from .dotnet_supplement import generate
@@ -382,6 +386,8 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.verdict_trial import PUBLIC as verdict_receipt, score as score_verdict
                 from eval.web_report_quality import current_batch, dotnet_profiles, reports
                 from eval.model_identity import published as identity_pairs
+                from eval.search_report_pair import PAIR, compare as compare_search_reports
+                from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
                 from eval.component_study import OUT as component_receipt, web_results as component_results
 
                 base = ROOT / "deliverables/real-demo-evidence"
@@ -447,6 +453,11 @@ class Handler(BaseHTTPRequestHandler):
                         "web_report_quality": reports(),
                         "dotnet_quality": {key: reports(sample=key) for key in dotnet_profiles()},
                         "current_batch": current_batch(),
+                        "search_diversity": read(base / "search-diversity.json")["results"]
+                        if (base / "search-diversity.json").is_file() else {},
+                        "search_reports": compare_search_reports(read(PAIR)) if PAIR.is_file() else [],
+                        "omission_citations": omission_citations(read(search_study), read(citation_file))
+                        if citation_file.is_file() else {},
                         "transfer_comparison": read(base / "transfer-report-comparison.json")["scores"],
                         "staging_trials": path_trials,
                         "send_site_retrieval": send_score(read(send_receipt)),

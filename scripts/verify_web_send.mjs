@@ -23,9 +23,13 @@ try {
     const health = await (await page.request.get(origin + "/api/health")).json();
     assert.ok(health.ollama && health.vm);
     await page.locator("#sample").selectOption(id);
+    const fresh = process.argv.includes("--fresh-context");
+    if (fresh) await page.getByLabel("Ưu tiên vị trí mới khi tìm trùng").check();
     const response = page.waitForResponse(r => r.url() === origin + "/api/analyze");
     await page.locator("#start").click();
-    assert.equal((await response).status(), 202);
+    const accepted = await response;
+    assert.equal(accepted.status(), 202);
+    assert.equal(accepted.request().postDataJSON().fresh_context === true, fresh);
     console.log("accepted", id, health.model, health.digest);
   } else if (mode === "identity" || mode === "ask") {
     assert.match(id, /^\d{8}T\d{6}_[a-f0-9]{8}$/);

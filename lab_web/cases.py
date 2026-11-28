@@ -154,6 +154,8 @@ def trace_search(attempts, event):
             if event["action"] != "search_evidence":
                 raise ValueError("Giả thuyết không khớp công cụ được gọi.")
             row["searched_eid"] = event["arguments"]["evidence_id"]
+            if "previous_anchors" in event["arguments"]:
+                row["previous_anchors"] = event["arguments"]["previous_anchors"]
         elif kind == "observation":
             obs = event["model_visible"]
             observed = {line["line"] for line in obs.get("lines", [])}
@@ -165,6 +167,13 @@ def trace_search(attempts, event):
                 }
             )
             if row["anchors"] and obs.get("tool") in CODE and obs.get("status") == "ok":
+                for group in obs.get("search_groups", []):
+                    old = group.get("replaces_anchor")
+                    if old is not None:
+                        new = group["anchor_line"]
+                        if old not in row.get("previous_anchors", []) or new not in row["anchors"] or new in row["previous_anchors"]:
+                            raise ValueError("Vị trí đọc thêm khác với lựa chọn đã gửi tới VM.")
+                        row["replacement"] = {"previous": old, "opened": new}
                 eid = obs["evidence_id"]
                 raw = event["raw"]
                 if row.get("searched_eid") != eid or any(

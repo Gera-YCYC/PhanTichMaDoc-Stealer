@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Với 26 mục đã có đủ dòng trong một yêu cầu gửi Qwen nhưng vắng trong báo cáo, web đã tìm được câu cùng loại dẫn đủ dòng cho 23 mục. Người phụ trách phân tích mở từng câu và đánh dấu ba trường hợp cần xử lý khác nhau: câu mô tả ý khác, câu chỉ đúng một phần, hoặc câu đúng đã bị loại. Người phụ trách đánh giá giữ riêng bộ kiểm và chấm cả số câu sai mới phát sinh sau khi sửa. [Danh sách câu bấm được và số liệu từng mẫu](DO_PHU_CHUNG_CU.md)
+
 Sau lượt Python `20261128T144150_b8974286`, nhóm điều tra cần kiểm vòng đời của tệp giữa ghi và nén, rồi thử phép kiểm trên chương trình có thay thế hoặc xóa nội dung. Nhóm đánh giá cần chốt trước nhãn cho các cặp đúng/sai độc lập trên cả .NET và Python, chạy đủ ba lượt cùng phiên bản và tính mọi verdict bỏ ngỏ vào mẫu số. Thành viên khác cần dựng demo trên máy vật lý thứ hai và gán nhãn độ liên quan trước lần train ranker kế tiếp. Việc thầy có yêu cầu fine-tune trọng số Qwen vẫn chờ xác nhận. [Số liệu làm mốc](TU_XU_LY_DEN_GHI_TEP.md) · [Hồ sơ train hiện có](../training/RANKER_EXPERIMENT.md)
 
 ## Việc cần làm sau đợt kiểm trên tệp Windows

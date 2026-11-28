@@ -18,6 +18,8 @@ def main() -> int:
     parser.add_argument("--show-registry-id", action="store_true",
                         help="Reproduce the historical public-demo prompt that exposes the registry filename")
     parser.add_argument("--live", action="store_true", help="Print tool dispatch/status without raw sample strings or secrets")
+    parser.add_argument("--fresh-context", action="store_true",
+                        help="Keep the best-ranked hit and try a new second location on repeated VM search anchors")
     parser.add_argument("--occurrence-order", action="store_true", help="Use source order in VM code searches for a ranker ablation")
     parser.add_argument("--with-yara", action="store_true", help="Rescan the registered sample with the frozen project rules after analysis")
     parser.add_argument("--measure-resources", action="store_true", help="Sample host-wide available RAM and NVIDIA memory during each analysis run")
@@ -28,6 +30,8 @@ def main() -> int:
         parser.error('--show-registry-id requires --public-demo')
     config = json.loads(Path(args.config).read_text(encoding="utf-8-sig"))
     config['live_progress'] = args.live
+    if args.fresh_context:
+        config['fresh_context'] = True
     if args.occurrence_order:
         config['occurrence_order'] = True
     if args.public_demo:

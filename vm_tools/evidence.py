@@ -71,11 +71,12 @@ class EvidenceStore:
                 break
         return result
 
-    def search(self, eid: str, digest: str, query: str, *, occurrence_order=False) -> dict:
+    def search(self, eid: str, digest: str, query: str, *, occurrence_order=False, previous_anchors=()) -> dict:
         record = self.get(eid, digest)
         code = record['tool'] in {'decompile_dotnet','decompile_python','disassemble_python','python_ast','decode_python_literals'}
         model = load_model() if code and not occurrence_order else None
-        selected, groups, hit_count = select_contexts(record, query, model, max_contexts=2)
+        selected, groups, hit_count = select_contexts(record, query, model, max_contexts=2,
+                                                      previous_anchors=previous_anchors)
         result = {k: v for k, v in record.items() if k != 'lines'}
         if code and not hit_count:
             if eid not in self.page_hints:

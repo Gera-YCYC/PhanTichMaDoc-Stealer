@@ -7,6 +7,24 @@ from training.train_ranker import train
 from vm_tools.code_search import FEATURES, MODEL_PATH, load_model, select_contexts
 
 
+@pytest.mark.parametrize("previous, expected, replaced", [
+    ([], [1, 22], None), ([1], [1, 22], None),
+    ([22], [1, 45], 22), ([1, 22, 45], [1, 22], None),
+])
+def test_new_second_hit_keeps_primary_and_source_budget(previous, expected, replaced):
+    hits = {1, 9, 22, 45}
+    lines = [{"line":n, "text":"record(value)" if n in hits else "pass"}
+             for n in range(1, 52)]
+    rows, groups, count = select_contexts({"lines":lines}, "record", max_contexts=2,
+                                          max_chars=512, previous_anchors=previous)
+    assert count == len(hits)
+    assert [g["anchor_line"] for g in groups] == expected
+    assert groups[1].get("replaces_anchor") == replaced
+    assert "replaces_anchor" not in groups[0]
+    assert set(expected) <= {r["line"] for r in rows}
+    assert sum(50 + len(r["text"]) for r in rows) <= 512
+
+
 def test_frozen_training_reproduces_checkpoint_without_test_updates():
     root=Path(__file__).resolve().parents[1]
     raw=(root/'training/corpus/code-reference-v1.json').read_bytes()
