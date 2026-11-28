@@ -1,5 +1,22 @@
 # Đánh giá theo giảng viên
 
+## Chấm một lượt điều tra trên máy nhóm
+
+Từ gốc repo, dùng mã lượt ở tab **Nhật ký**. Lệnh sau tạo phiếu trong `private/manual-review/` từ báo cáo khớp với sự kiện kết thúc trong nhật ký. Nếu đã có phiếu cùng lượt và cùng loại, lệnh dừng để giữ phần chấm đang làm. Dùng `--stage raw` để chấm mọi câu trước lọc, hoặc `--stage final` để chấm các câu gửi tới người dùng.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.run_worksheet export 20261128T021511_bec5b2e5 --stage final
+.\.venv\Scripts\python.exe -m eval.run_worksheet score private/manual-review/20261128T021511_bec5b2e5-final.json
+```
+
+1. Chuẩn bị đáp án độc lập theo mẫu trước khi xem câu của agent. Trong từng dòng `claims`, điền `label` bằng `correct`, `incorrect` hoặc `unsupported`. Ghi `grounded` theo việc trích dẫn có thật sự hỗ trợ câu, mã người chấm vào `reviewer` và nguồn cụ thể vào `truth_reference`. Có thể dùng mã thành viên trong nhóm.
+2. Với từng mục có trong đáp án nhưng agent bỏ sót, thêm một đối tượng vào `missed_ground_truth_items`. Điền `sample_sha256` của phiếu, `claim_key` riêng cho mục đáp án, `reviewer` và `truth_reference`. Hệ thống tự tính mục này vào mẫu số recall. Khi đã rà hết đáp án, điền người chấm, nguồn và đặt `complete` thành `true` trong `reference_review`.
+3. Ghi nhãn lành/độc kỳ vọng và nguồn đối chiếu trong `verdicts`. Giữ nguyên trường dự đoán. Chạy lệnh `score` trên **máy còn nhật ký gốc**. Chương trình kiểm lại mẫu, SHA-256, giai đoạn báo cáo, toàn bộ câu, trích dẫn và verdict trước khi tính điểm.
+
+Đã xuất sáu phiếu trống từ ba lượt web của PythonStealer, Gomorrah và Mercurial. Ba phiếu thô có tổng cộng 76 câu. Ba phiếu cuối có 69 câu. Hai nhóm phiếu dùng để chấm hai giai đoạn trên cùng ba mẫu. Các phiếu dùng để làm việc nằm trên máy lab. Git lưu số câu, mã lượt và hash để đối chiếu. Phép kiểm với hồ sơ cũ có năm mục bỏ sót cho cùng kết quả khi ghi các mục đó trong danh sách chung hoặc trong ô riêng. [Biên bản xuất phiếu](../deliverables/real-demo-evidence/run-worksheets.json)
+
+## Định dạng bảng chấm chung
+
 Người dùng xác nhận giảng viên không cấp I/J. Nhóm dùng bộ public trong `docs/DATASET.md` và phải lập đáp án độc lập. `adjudications.example.json` cố ý rỗng; metric không có mẫu trả `null`, không tự coi là 0% lỗi/100% đúng.
 
 Mỗi dòng `claims` có: `sample_sha256`, `claim_key`, `kind` (ioc/behavior/attack), `label` (`correct`, `incorrect`, `unsupported`, `missed`), `grounded` (bool), `reviewer`, `truth_reference`. Đáp án nhóm phải ghi `dataset_origin=team_manual_analysis`; đáp án GV mới ghi teacher.

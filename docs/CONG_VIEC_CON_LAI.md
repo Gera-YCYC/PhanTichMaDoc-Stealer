@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+**Chấm báo cáo độc lập.** Trên máy lab có sáu phiếu trống của ba lượt phát triển trong `private/manual-review/`. Thành viên phụ trách đối chiếu từng câu và từng mục bỏ sót với nguồn đã chốt. Điểm cuối môn còn cần lặp lại trên mẫu giữ riêng. [Cách xuất phiếu từ lượt của nhóm và kiểm điểm](../eval/README.md#chấm-một-lượt-điều-tra-trên-máy-nhóm)
+
 **Phần nhãn người đọc** còn chờ thành viên đối chiếu nguồn và lưu phiếu thật. Người phụ trách dữ liệu chốt phân tập theo SHA-256 trước khi gán nhãn. Một thành viên khác chấm các mẫu giữ riêng. Người phụ trách agent so báo cáo đầu–cuối của hai phương án trên cùng mẫu và ngân sách. Hai ranker hiện cùng đạt 24/29 ở dòng đầu trên tệp sạch. [Cách nhập phiếu và xem bằng chứng train](HUAN_LUYEN_TRUY_VAN.md)
 
 Người chấm độc lập cần chọn tệp Python mới có cả URL khai báo và URL thực sự được chương trình sạch sử dụng. Kiểm riêng số câu gán gửi sai và số quan sát đúng về hằng chuỗi mà agent gắn nhầm nhãn hành vi. Người phụ trách demo dùng tệp Rich đã xác minh và mẫu stealer trong VM để giải thích hai trường hợp. [Kết quả trên bộ phát triển](DOI_CHIEU_URL_PYTHON.md)

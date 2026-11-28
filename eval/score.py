@@ -15,14 +15,20 @@ def ratio(numerator, denominator):
 
 
 def calculate(data: dict) -> dict:
-    rows = data["claims"]
+    if "worksheet_version" in data:
+        raise ValueError("Với phiếu theo lượt, dùng python -m eval.run_worksheet score FILE để đối chiếu nhật ký gốc.")
+    rows = list(data["claims"])
+    for item in data.get("missed_ground_truth_items", []):
+        if item.get("label", "missed") != "missed":
+            raise ValueError("A ground-truth omission must use the missed label")
+        rows.append({**item, "label": "missed"})
     seen = set()
     for row in rows:
-        key = (row["sample_sha256"], row["claim_key"])
+        key = (row.get("run_id", data.get("run_id")), row["sample_sha256"], row["claim_key"])
         if key in seen or row["label"] not in LABELS:
             raise ValueError("Duplicate claim or invalid lecturer label")
         seen.add(key)
-        if not row.get("reviewer") or not row.get("truth_reference"):
+        if not all(isinstance(row.get(k), str) and row[k].strip() for k in ("reviewer", "truth_reference")):
             raise ValueError("Every adjudication requires a reviewer and ground-truth reference")
         if row["label"] == "correct" and row.get("grounded") is not True:
             raise ValueError("Correct claims must have verified supporting evidence")

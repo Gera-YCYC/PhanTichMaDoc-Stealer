@@ -925,6 +925,11 @@
     "sha256": "db0dbaca717fbe7bb791e27030093455163d6e4692bda11c4669cdf7d29b7417"
   },
   {
+    "path": "deliverables/real-demo-evidence/run-worksheets.json",
+    "bytes": 3469,
+    "sha256": "b4c0fff314a40551ee29e14163f01622788b6a0043b9af9356292ec49e1ca23b"
+  },
+  {
     "path": "deliverables/real-demo-evidence/runtime-stopped-after-atomic-stage.json",
     "bytes": 256,
     "sha256": "5d5860b2e95c515cbc10036fbae662f8bc19fd3397ea6569ffd6e4752ab1be6b"
@@ -1826,8 +1831,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 34547,
-    "sha256": "52510a2869cf5abb63b0162f20b282c4963c1480a3405832a82920a3ccce5a19"
+    "bytes": 35000,
+    "sha256": "ef709c7fa6d36a1fb4d1cb4051363e2d6c7a03305baa0194670dd87538107efa"
   },
   {
     "path": "docs/DATASET.md",
@@ -2716,8 +2721,8 @@
   },
   {
     "path": "eval/README.md",
-    "bytes": 4891,
-    "sha256": "98068925698653cee001ea2eb4cf723db0df5132abb7d6a913604cfb2393e3b9"
+    "bytes": 7390,
+    "sha256": "73e8f2ef0305384df14cfdbd2059b48bbd20dca4619ec5191da46e17d82609cc"
   },
   {
     "path": "eval/recheck_injection_messages.py",
@@ -2930,9 +2935,14 @@
     "sha256": "0da9ae9dd045cf7ef47c7a783c2ea0a359d5e05dd68bd489c472359f384af959"
   },
   {
+    "path": "eval/run_worksheet.py",
+    "bytes": 6131,
+    "sha256": "c17447419ee4635cfbdedf7362dcab0583b42e6af81c62fd47e6b482d5b51c6f"
+  },
+  {
     "path": "eval/score.py",
-    "bytes": 2931,
-    "sha256": "1b221a1e9a3f05c0604e025e79d2b19c87785b4db5fc8ecdad07761c96ead36b"
+    "bytes": 3434,
+    "sha256": "0eec61801359f3d13143e7355018f448e07e655aafc189b4da36bfac70becc31"
   },
   {
     "path": "eval/score_public_batch.py",
@@ -3121,8 +3131,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 18912,
-    "sha256": "ba0b0bb80d2157d17996c1420d7e1824f965efd41e83b16189bad0c78815a859"
+    "bytes": 19245,
+    "sha256": "6c1f4810127ed693644ff429a6af6b07ef84b495f854ea2d87c86a32128a692b"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -4016,8 +4026,8 @@
   },
   {
     "path": "tests/test_evaluation.py",
-    "bytes": 1592,
-    "sha256": "201f051b173f2479fb6bd19e842c2a139eff0bbe21d4d0d7c57226cfdddb9daf"
+    "bytes": 4033,
+    "sha256": "6e2888079ea8bbc2d9d44d575052916410a5805154fe4cdbfba1e4ff329b1b42"
   },
   {
     "path": "tests/test_evidence_cards.py",
