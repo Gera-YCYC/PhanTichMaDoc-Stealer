@@ -128,7 +128,7 @@ def answer(data, cfg, key):
     # The operator can mention the registry filename. Preserve the question in
     # the local journal, and alias only that name in the question sent to Qwen.
     question_for_model = re.sub(
-        re.escape(r["sample"]) + "|" + re.escape(Path(r["sample"]).stem),
+        "|".join(re.escape(marker) for marker in binding.filename_markers),
         binding.alias, q, flags=re.IGNORECASE,
     )
     j = Journal(directory(run) / "questions" / ("q_" + uuid4().hex[:12]), sample_binding=binding)

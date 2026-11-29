@@ -24,6 +24,15 @@
         <label for="sample">Mẫu trong VM</label
         ><select id="sample"></select
         ><small id="filemeta"></small>
+        <details id="vm-intake" hidden>
+          <summary>Thêm tệp đang ở trong VM</summary>
+          <label for="input-name">Tên tệp trong thư mục mẫu của VM</label>
+          <input id="input-name" type="text" autocomplete="off" spellcheck="false" maxlength="100" />
+          <label for="input-digest">SHA-256 từ nguồn đối chiếu</label>
+          <input id="input-digest" type="text" autocomplete="off" spellcheck="false" minlength="64" maxlength="64" />
+          <button id="register-input" type="button">Kiểm tệp trong VM</button>
+          <small id="intake-status" role="status"></small>
+        </details>
         <label><input id="fresh-context" type="checkbox" /> Ưu tiên vị trí mới khi tìm trùng</label>
         <button id="start" class="primary" disabled>▷　Chạy điều tra</button>
         <p id="live" role="status"></p>

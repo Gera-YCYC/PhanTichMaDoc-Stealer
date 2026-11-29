@@ -10,7 +10,7 @@ RICH_SAMPLE = "rich_export_format.py"
 RICH_SHA256 = "ab1815de72a75d0bb585f6e7455b303d8cbe030220d57d0b482e3b70ae6cf239"
 
 
-def registry(root: Path):
+def bundled_registry(root: Path):
     public = json.loads((root / "config/public-samples.json").read_bytes())["samples"]
     manifest = json.loads((root / "eval/corpora/real-yara-development-v3.json").read_bytes())
     result = {name: {**r, "evidence_kind": MALWARE} for name, r in public.items()}
@@ -31,3 +31,8 @@ def registry(root: Path):
                         "sha256":entry["sha256"], "size_bytes":entry["size_bytes"],
                         "evidence_kind":SOURCE_CONTROL}
     return result
+
+
+def registry(root: Path):
+    from .vm_inputs import records
+    return {**records(root), **bundled_registry(root)}

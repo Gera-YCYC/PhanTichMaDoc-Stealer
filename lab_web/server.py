@@ -106,6 +106,7 @@ def start(kind, sample, fresh_context=False):
 
     def work():
         ok = False
+        failure = "Lượt chạy chưa hoàn tất. Kiểm tra trạng thái lab và nhật ký."
         try:
             if kind == "analyze":
                 args = [
@@ -146,6 +147,8 @@ def start(kind, sample, fresh_context=False):
             ) as child:
                 for raw in child.stdout:
                     line = raw.strip()
+                    if kind == "analyze" and line.startswith("[LIMIT] RAM:"):
+                        failure = "Lượt chạy đã dừng khi RAM trống thấp hơn ngưỡng của lab. Nhật ký giữ các bước đã thực hiện."
                     with LOCK:
                         if line.startswith("[RUN]"):
                             JOB["run"] = Path(line.rsplit(" | ", 1)[-1]).name
@@ -182,7 +185,7 @@ def start(kind, sample, fresh_context=False):
                     active=False,
                     error=None
                     if ok
-                    else "Lượt chạy chưa hoàn tất. Kiểm tra trạng thái lab và nhật ký.",
+                    else failure,
                 )
 
     threading.Thread(target=work, daemon=False).start()
@@ -299,6 +302,7 @@ class Handler(BaseHTTPRequestHandler):
                 finally:
                     self.server.shutdown()
             if getattr(self.server, "history_only", False) and p in (
+                "/api/register-input",
                 "/api/analyze",
                 "/api/yara",
                 "/api/question",
@@ -312,6 +316,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(
                     409, {"error": "Chế độ xem lịch sử. Mở Start-Web.ps1 để dùng lab."}
                 )
+            if p == "/api/register-input":
+                from stealer_agent.demo_samples import bundled_registry
+                from stealer_agent.vm_inputs import register
+                reserve("register-input")
+                try:
+                    return self.reply(200, register(ROOT, data, ToolClient(read(ROOT / CFG), token()), bundled_registry(ROOT)))
+                finally:
+                    with LOCK:
+                        JOB["active"] = False
             if p in ("/api/analyze", "/api/yara"):
                 start(p.rsplit("/", 1)[1], data.get("sample"), data.get("fresh_context", False))
                 return self.reply(202, {"accepted": True})
@@ -442,6 +455,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.static_trace_audit import PUBLIC as trace_file, verify as verify_trace, archive_comparison
                 from eval.archive_order_study import PUBLIC as order_file, score as score_order
                 from eval.ember_capa_study import PUBLIC as ember_file, MERGED_PUBLIC as merged_file, score as score_ember
+                from eval.vm_input_runs import PUBLIC as intake_file, score as score_inputs
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -504,6 +518,7 @@ class Handler(BaseHTTPRequestHandler):
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
                         "archive_order": {**order, "scores": score_order(order)} if order else None,
                         "ember_capa": score_ember(read(ember_file)) if ember_file.is_file() else None,
+                        "vm_inputs": score_inputs(read(intake_file)) if intake_file.is_file() else None,
                         "ember_capa_merged": score_ember(read(merged_file)) if merged_file.is_file() else None,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],

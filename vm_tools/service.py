@@ -220,6 +220,11 @@ class ToolService:
                     limits.append("Only the explicitly requested class is present: " + typename)
             result = self.store.add(sample=sample, sample_sha256=digest, tool=action, backend=backend,
                                     text=text, limitations=limits, duration_s=time.perf_counter() - started)
+            if action == "identify":
+                from stealer_agent.vm_inputs import identity_fields
+                result["identity_facts"] = identity_fields(json.loads(text))
+            if action == "unpack_pyinstaller":
+                result["application_entries"] = [e["entry_index"] for e in json.loads(text)["entries"] if e["application_entry"]]
             if action in {'decompile_dotnet', 'decompile_python', 'decode_python_literals'} and '/webhooks/' in text.casefold():
                 record_path = self.store.directory / (result['evidence_id'] + '.json')
                 try:

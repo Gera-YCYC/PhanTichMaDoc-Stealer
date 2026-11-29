@@ -202,6 +202,8 @@ def test_search_follows_new_helper_and_rejects_case_insensitive_duplicate(tmp_pa
             self.calls.append((name,dict(args)))
             return {'sample':'safe.py','sample_sha256':DIGEST,'status':'ok','backend':'TEST_ONLY',
                     'tool':'identify' if name=='identify' else 'python_ast',
+                    **({'identity_facts': {'sha256':DIGEST,'size_bytes':150,'format':'Python source','is_dotnet':False}}
+                       if name=='identify' else {}),
                     'evidence_id':'ev_'+('1' if name=='identify' else '2')*16,
                     'total_lines':150,'page_count':2,'page':0,
                     'lines':[{'line':1,'text':'def write_local_summary(): pass'}]}

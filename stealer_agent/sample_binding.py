@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .demo_samples import CLEAN, MALWARE, SOURCE_CONTROL
+from .vm_inputs import KIND
 
 
 @dataclass(frozen=True)
@@ -12,11 +13,20 @@ class SampleBinding:
 
     @property
     def alias(self):
-        return "case.py" if self.sample.lower().endswith(".py") else "case.bin"
+        alias = "case.py" if self.sample.lower().endswith(".py") else "case.bin"
+        return "item" + Path(alias).suffix if self.sample.casefold() == alias else alias
+
+    @property
+    def filename_markers(self):
+        # Built-in IDs contain descriptive prefixes. A general VM filename can be as short as a.exe.
+        stem = Path(self.sample).stem
+        if stem.lower().startswith(("clean_", "public_", "ref_", "rich_")):
+            return (self.sample, stem)
+        return (self.sample,)
 
     def contains_registry_data(self, value):
         text = json.dumps(value, ensure_ascii=False).casefold()
-        return any(term.casefold() in text for term in (Path(self.sample).stem, CLEAN, MALWARE, SOURCE_CONTROL))
+        return any(term.casefold() in text for term in (*self.filename_markers, CLEAN, MALWARE, SOURCE_CONTROL, KIND))
 
     def check_request(self, fields):
         for key, value in fields.items():

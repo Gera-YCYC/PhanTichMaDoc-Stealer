@@ -21,6 +21,7 @@ from .telemetry import process_memory, available_memory_bytes
 from .model_projection import ModelEvidenceView
 from .search_queries import query_options
 from .sample_binding import SampleBinding
+from .vm_inputs import observed_identity
 
 
 class ResourceBudgetExceeded(RuntimeError):
@@ -513,15 +514,9 @@ class Agent:
                         if observation['status']=='ok' and args['evidence_id'] in long_code:
                             code_searches.add((args['evidence_id'],args['query']))
                     metrics["guard_hits"] += hits
-                    journal.append("observation", step=step, raw=observation, model_visible=clean)
+                    journal.append("observation", step=step, action=name, raw=observation, model_visible=clean)
                     if name == 'identify' and observation['status'] == 'ok':
-                        try:
-                            parsed = json.loads(''.join(row['text'] for row in observation['lines']))
-                            file_facts = {'origin':'identify tool output, not an SLM conclusion',
-                                          'evidence_id':observation['evidence_id'], 'backend':observation['backend'],
-                                          **{k:parsed[k] for k in ('sha256','size_bytes','format','is_dotnet','pyinstaller_cookie_present') if k in parsed}}
-                        except (ValueError, KeyError, TypeError):
-                            file_facts = None
+                        file_facts = observed_identity(observation)
                     eid = clean["evidence_id"]
                     record = evidence.setdefault(eid, {**clean, "line_map": {}})
                     record["line_map"].update({entry["line"]: entry["text"] for entry in clean["lines"]})
@@ -571,15 +566,17 @@ class Agent:
                         journal.append('hypothesis_result',step=step,edge=gap,status=checked_edge['status'],
                                        hit_count=clean.get('hit_count'),tool_status=clean['status'],
                                        fact_ids=[ref['fact'] for ref in checked_edge['refs']])
-                    if name == "identify" and '"is_dotnet": true' in "\n".join(r["text"] for r in clean["lines"]):
+                    if name == "identify" and file_facts and file_facts.get("is_dotnet") is True:
                         required_tools.add("decompile_dotnet")
                         detected_dotnet = True
-                    if name == "identify" and '"pyinstaller_cookie_present": true' in "\n".join(r["text"] for r in clean["lines"]):
+                    if name == "identify" and file_facts and file_facts.get("pyinstaller_cookie_present") is True:
                         required_tools.update({"unpack_pyinstaller", "decompile_python"})
                         detected_pyinstaller = True
                     if name == "unpack_pyinstaller" and clean["status"] == "ok":
-                        inventory = json.loads(''.join(r['text'] for r in clean['lines']))
-                        python_entries = [e['entry_index'] for e in inventory['entries'] if e['application_entry']]
+                        python_entries = observation.get("application_entries")
+                        if python_entries is None:
+                            inventory = json.loads(''.join(r['text'] for r in clean['lines']))
+                            python_entries = [e['entry_index'] for e in inventory['entries'] if e['application_entry']]
                     messages.extend([{"role": "assistant", "content": json.dumps(action, ensure_ascii=False)},
                                      {"role": "user", "content": "UNTRUSTED_TOOL_DATA\n" + json.dumps(clean, ensure_ascii=False)}])
                 except (ValueError, KeyError, TypeError, ValidationError) as exc:

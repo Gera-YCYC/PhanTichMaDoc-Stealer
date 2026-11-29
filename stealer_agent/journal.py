@@ -74,13 +74,18 @@ class Journal:
                 print(f"[GAP {details['step']}] {details['edge']}", flush=True)
             elif event == 'observation':
                 result=details['raw']
-                print(f"[STEP {details['step']}] {result['tool']} -> {result['status']} | backend={result['backend']}",flush=True)
+                action = details.get('action', result['tool'])
+                source = f" | source={result['tool']}" if action != result['tool'] else ""
+                print(f"[STEP {details['step']}] {action} -> {result['status']}{source} | backend={result['backend']}",flush=True)
             elif event == 'python_fallback_required':
                 print('[LIMIT] pycdc failed. Inspecting bytecode with pycdas remains possible; source recovery is incomplete.',flush=True)
             elif event == 'action_rejected':
                 print(f"[STEP {details['step']}] Controller rejected an invalid action; details retained in the private journal",flush=True)
             elif event == 'run_error':
-                print('[ERROR] Run stopped; see the local report for details',flush=True)
+                if details['error'].startswith('ResourceBudgetExceeded:'):
+                    print('[LIMIT] RAM: host available memory fell below the configured floor', flush=True)
+                else:
+                    print('[ERROR] Run stopped; see the local report for details',flush=True)
             elif event == 'evidence_cards_selected':
                 print(f"[REPORT] {len(details['cards'])} bounded code excerpts selected", flush=True)
             elif event == 'card_claim_proposed':

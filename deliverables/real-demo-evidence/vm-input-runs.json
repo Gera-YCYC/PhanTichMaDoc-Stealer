@@ -1,0 +1,1795 @@
+{
+  "runs": [
+    {
+      "identity": {
+        "run": "20261129T110555_99fbbfa3",
+        "sample": "clean_ytdlp_20240806.bin",
+        "sample_sha256": "468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "source_sha256": "30732d1cf72e3202e93885b2ce7e13c654932cee93e82fc11203ce2641a93a33",
+        "journal_sha256": "cd0532a99d5338697bd232ceb191dd85a43b48f640c8f9aebca8f04ff5b04211",
+        "neutral_id": true,
+        "model_id": "case.bin",
+        "exposure": {
+          "messages": 0,
+          "schema": 0,
+          "evidence": 0
+        },
+        "dispatches": 6,
+        "responses": 6,
+        "seconds": 70.2246,
+        "status": "incomplete",
+        "verdict": "inconclusive"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "request": 6,
+          "allowed_actions": 5,
+          "allowed_names": [
+            "decompile_dotnet",
+            "detect_it_easy",
+            "floss",
+            "identify",
+            "strings"
+          ],
+          "response": 7,
+          "dispatch": 8,
+          "observation": 9,
+          "action": "identify",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 2,
+          "request": 11,
+          "allowed_actions": 3,
+          "allowed_names": [
+            "detect_it_easy",
+            "strings",
+            "unpack_pyinstaller"
+          ],
+          "response": 12,
+          "dispatch": 13,
+          "observation": 14,
+          "action": "unpack_pyinstaller",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 3,
+          "request": 16,
+          "allowed_actions": 3,
+          "allowed_names": [
+            "decompile_python",
+            "detect_it_easy",
+            "strings"
+          ],
+          "response": 17,
+          "dispatch": 18,
+          "observation": 19,
+          "action": "decompile_python",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "entry_index",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 4,
+          "request": 21,
+          "allowed_actions": 2,
+          "allowed_names": [
+            "decode_python_literals",
+            "finalize"
+          ],
+          "response": 22,
+          "dispatch": 23,
+          "observation": 24,
+          "action": "decode_python_literals",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 5,
+          "request": 26,
+          "allowed_actions": 5,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "strings"
+          ],
+          "response": 27,
+          "dispatch": 28,
+          "observation": 29,
+          "action": "detect_it_easy",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 6,
+          "request": 31,
+          "allowed_actions": 4,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "strings"
+          ],
+          "response": 32,
+          "dispatch": 33,
+          "observation": 34,
+          "action": "extract_ioc",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        }
+      ],
+      "successful_tools": [
+        "decode_python_literals",
+        "decompile_python",
+        "detect_it_easy",
+        "extract_ioc",
+        "identify",
+        "unpack_pyinstaller"
+      ],
+      "claims": 0,
+      "file_facts": {
+        "origin": "identify tool output, not an SLM conclusion",
+        "evidence_id": "ev_17f371e797a145cd",
+        "backend": "pefile/2024.8.26",
+        "sha256": "468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0",
+        "size_bytes": 19170563,
+        "format": "PE",
+        "is_dotnet": false,
+        "pyinstaller_cookie_present": true
+      },
+      "page_lines": [
+        [
+          {
+            "line": 1,
+            "source_line": 1,
+            "text": "{"
+          },
+          {
+            "line": 2,
+            "source_line": 2,
+            "text": "  \"sha256\": \"468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0\","
+          },
+          {
+            "line": 3,
+            "source_line": 3,
+            "text": "  \"size_bytes\": 19170563,"
+          },
+          {
+            "line": 4,
+            "source_line": 4,
+            "text": "  \"entropy\": 7.9982,"
+          },
+          {
+            "line": 5,
+            "source_line": 5,
+            "text": "  \"format\": \"PE\","
+          },
+          {
+            "line": 6,
+            "source_line": 6,
+            "text": "  \"is_dotnet\": false,"
+          },
+          {
+            "line": 7,
+            "source_line": 7,
+            "text": "  \"machine\": \"0x8664\","
+          },
+          {
+            "line": 8,
+            "source_line": 8,
+            "text": "  \"sections\": ["
+          },
+          {
+            "line": 9,
+            "source_line": 9,
+            "text": "    {"
+          },
+          {
+            "line": 10,
+            "source_line": 10,
+            "text": "      \"name\": \".text\","
+          },
+          {
+            "line": 11,
+            "source_line": 11,
+            "text": "      \"size\": 90112"
+          },
+          {
+            "line": 12,
+            "source_line": 12,
+            "text": "    },"
+          },
+          {
+            "line": 13,
+            "source_line": 13,
+            "text": "    {"
+          },
+          {
+            "line": 14,
+            "source_line": 14,
+            "text": "      \"name\": \".data\","
+          },
+          {
+            "line": 15,
+            "source_line": 15,
+            "text": "      \"size\": 512"
+          },
+          {
+            "line": 16,
+            "source_line": 16,
+            "text": "    },"
+          },
+          {
+            "line": 17,
+            "source_line": 17,
+            "text": "    {"
+          },
+          {
+            "line": 18,
+            "source_line": 18,
+            "text": "      \"name\": \".rdata\","
+          },
+          {
+            "line": 19,
+            "source_line": 19,
+            "text": "      \"size\": 30720"
+          },
+          {
+            "line": 20,
+            "source_line": 20,
+            "text": "    },"
+          },
+          {
+            "line": 21,
+            "source_line": 21,
+            "text": "    {"
+          },
+          {
+            "line": 22,
+            "source_line": 22,
+            "text": "      \"name\": \".pdata\","
+          },
+          {
+            "line": 23,
+            "source_line": 23,
+            "text": "      \"size\": 3584"
+          },
+          {
+            "line": 24,
+            "source_line": 24,
+            "text": "    },"
+          },
+          {
+            "line": 25,
+            "source_line": 25,
+            "text": "    {"
+          },
+          {
+            "line": 26,
+            "source_line": 26,
+            "text": "      \"name\": \".xdata\","
+          },
+          {
+            "line": 27,
+            "source_line": 27,
+            "text": "      \"size\": 3584"
+          },
+          {
+            "line": 28,
+            "source_line": 28,
+            "text": "    },"
+          },
+          {
+            "line": 29,
+            "source_line": 29,
+            "text": "    {"
+          },
+          {
+            "line": 30,
+            "source_line": 30,
+            "text": "      \"name\": \".bss\","
+          },
+          {
+            "line": 31,
+            "source_line": 31,
+            "text": "      \"size\": 0"
+          },
+          {
+            "line": 32,
+            "source_line": 32,
+            "text": "    },"
+          },
+          {
+            "line": 33,
+            "source_line": 33,
+            "text": "    {"
+          },
+          {
+            "line": 34,
+            "source_line": 34,
+            "text": "      \"name\": \".idata\","
+          },
+          {
+            "line": 35,
+            "source_line": 35,
+            "text": "      \"size\": 5120"
+          },
+          {
+            "line": 36,
+            "source_line": 36,
+            "text": "    },"
+          },
+          {
+            "line": 37,
+            "source_line": 37,
+            "text": "    {"
+          },
+          {
+            "line": 38,
+            "source_line": 38,
+            "text": "      \"name\": \".CRT\","
+          },
+          {
+            "line": 39,
+            "source_line": 39,
+            "text": "      \"size\": 512"
+          },
+          {
+            "line": 40,
+            "source_line": 40,
+            "text": "    },"
+          },
+          {
+            "line": 41,
+            "source_line": 41,
+            "text": "    {"
+          },
+          {
+            "line": 42,
+            "source_line": 42,
+            "text": "      \"name\": \".tls\","
+          },
+          {
+            "line": 43,
+            "source_line": 43,
+            "text": "      \"size\": 512"
+          }
+        ],
+        [
+          {
+            "line": 44,
+            "source_line": 44,
+            "text": "    },"
+          },
+          {
+            "line": 45,
+            "source_line": 45,
+            "text": "    {"
+          },
+          {
+            "line": 46,
+            "source_line": 46,
+            "text": "      \"name\": \".rsrc\","
+          },
+          {
+            "line": 47,
+            "source_line": 47,
+            "text": "      \"size\": 44032"
+          },
+          {
+            "line": 48,
+            "source_line": 48,
+            "text": "    },"
+          },
+          {
+            "line": 49,
+            "source_line": 49,
+            "text": "    {"
+          },
+          {
+            "line": 50,
+            "source_line": 50,
+            "text": "      \"name\": \".reloc\","
+          },
+          {
+            "line": 51,
+            "source_line": 51,
+            "text": "      \"size\": 512"
+          },
+          {
+            "line": 52,
+            "source_line": 52,
+            "text": "    }"
+          },
+          {
+            "line": 53,
+            "source_line": 53,
+            "text": "  ],"
+          },
+          {
+            "line": 54,
+            "source_line": 54,
+            "text": "  \"pyinstaller_cookie_present\": true"
+          },
+          {
+            "line": 55,
+            "source_line": 55,
+            "text": "}"
+          }
+        ]
+      ],
+      "output_sha256": "b3ea4166d2dd6237580b6c0b2c7d868831576ab5aad7f7fb2f25ec5a2e4a0e47",
+      "scans": [
+        {
+          "matched": false,
+          "scan_journal_sha256": "31cff966da911b8e7591e523f2e47866075b1b8e678debea3762a53b4c7f9683"
+        }
+      ],
+      "stopped_for_memory": true,
+      "memory_floor_mib": 256,
+      "minimum_available_bytes": 174186496
+    },
+    {
+      "identity": {
+        "run": "20261129T110710_03ee2386",
+        "sample": "clean_ms_aspnet_regbrowsers.bin",
+        "sample_sha256": "a40dbc0d0d134a0095142008ad8d28d77b6491a14a737ed4d1baa856db4fdae8",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "source_sha256": "30732d1cf72e3202e93885b2ce7e13c654932cee93e82fc11203ce2641a93a33",
+        "journal_sha256": "928d0346567f354f3767502ca8c107e1ce855356cf559aa922ccb3931152e6f7",
+        "neutral_id": true,
+        "model_id": "case.bin",
+        "exposure": {
+          "messages": 0,
+          "schema": 0,
+          "evidence": 0
+        },
+        "dispatches": 17,
+        "responses": 36,
+        "seconds": 302.0734,
+        "status": "completed_needs_review",
+        "verdict": "inconclusive"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "request": 6,
+          "allowed_actions": 5,
+          "allowed_names": [
+            "decompile_dotnet",
+            "detect_it_easy",
+            "floss",
+            "identify",
+            "strings"
+          ],
+          "response": 7,
+          "dispatch": 8,
+          "observation": 9,
+          "action": "identify",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 2,
+          "request": 11,
+          "allowed_actions": 4,
+          "allowed_names": [
+            "decompile_dotnet",
+            "detect_it_easy",
+            "floss",
+            "strings"
+          ],
+          "response": 12,
+          "dispatch": 13,
+          "observation": 14,
+          "action": "decompile_dotnet",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 3,
+          "request": 16,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "search_evidence"
+          ],
+          "response": 17,
+          "dispatch": 19,
+          "observation": 20,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 2,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 21
+        },
+        {
+          "step": 4,
+          "request": 23,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "search_evidence"
+          ],
+          "response": 24,
+          "dispatch": 26,
+          "observation": 27,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 2,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 28
+        },
+        {
+          "step": 5,
+          "request": 30,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "read_evidence"
+          ],
+          "response": 31,
+          "dispatch": 32,
+          "observation": 33,
+          "action": "read_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "page",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 6,
+          "request": 36,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "search_evidence"
+          ],
+          "response": 37,
+          "dispatch": 39,
+          "observation": 40,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 2,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 41
+        },
+        {
+          "step": 7,
+          "request": 43,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "search_evidence"
+          ],
+          "response": 44,
+          "dispatch": 46,
+          "observation": 47,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 3,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 48
+        },
+        {
+          "step": 8,
+          "request": 50,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "read_evidence"
+          ],
+          "response": 51,
+          "dispatch": 52,
+          "observation": 53,
+          "action": "read_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "page",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 9,
+          "request": 56,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 57,
+          "dispatch": 59,
+          "observation": 60,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 2,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 61
+        },
+        {
+          "step": 10,
+          "request": 63,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 64,
+          "dispatch": 66,
+          "observation": 67,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 1,
+          "query_matched": true,
+          "gap_result": "partial",
+          "gap_event": 68
+        },
+        {
+          "step": 11,
+          "request": 70,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 71,
+          "dispatch": 73,
+          "observation": 74,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 1,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 75
+        },
+        {
+          "step": 12,
+          "request": 77,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 78,
+          "dispatch": 80,
+          "observation": 81,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 1,
+          "query_matched": true,
+          "gap_result": "missing",
+          "gap_event": 82
+        },
+        {
+          "step": 13,
+          "request": 84,
+          "allowed_actions": 1,
+          "allowed_names": [
+            "read_evidence"
+          ],
+          "response": 85,
+          "dispatch": 86,
+          "observation": 87,
+          "action": "read_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "page",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 14,
+          "request": 90,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 91,
+          "dispatch": 93,
+          "observation": 94,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 1,
+          "query_matched": true,
+          "gap_result": "partial",
+          "gap_event": 95
+        },
+        {
+          "step": 15,
+          "request": 97,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 98,
+          "dispatch": 100,
+          "observation": 101,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 2,
+          "query_matched": true,
+          "gap_result": "partial",
+          "gap_event": 102
+        },
+        {
+          "step": 16,
+          "request": 104,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 105,
+          "dispatch": 107,
+          "observation": 108,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 1,
+          "query_matched": true,
+          "gap_result": "partial",
+          "gap_event": 109
+        },
+        {
+          "step": 17,
+          "request": 111,
+          "allowed_actions": 7,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "floss",
+            "read_evidence",
+            "search_evidence",
+            "strings"
+          ],
+          "response": 112,
+          "dispatch": 113,
+          "observation": 114,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 40,
+          "query_matched": true
+        }
+      ],
+      "successful_tools": [
+        "decompile_dotnet",
+        "identify"
+      ],
+      "claims": 8,
+      "file_facts": {
+        "origin": "identify tool output, not an SLM conclusion",
+        "evidence_id": "ev_776da7fad8c049b4",
+        "backend": "pefile/2024.8.26",
+        "sha256": "a40dbc0d0d134a0095142008ad8d28d77b6491a14a737ed4d1baa856db4fdae8",
+        "size_bytes": 38968,
+        "format": "PE .NET",
+        "is_dotnet": true
+      },
+      "page_lines": [
+        [
+          {
+            "line": 1,
+            "source_line": 1,
+            "text": "{"
+          },
+          {
+            "line": 2,
+            "source_line": 2,
+            "text": "  \"sha256\": \"a40dbc0d0d134a0095142008ad8d28d77b6491a14a737ed4d1baa856db4fdae8\","
+          },
+          {
+            "line": 3,
+            "source_line": 3,
+            "text": "  \"size_bytes\": 38968,"
+          },
+          {
+            "line": 4,
+            "source_line": 4,
+            "text": "  \"entropy\": 5.9191,"
+          },
+          {
+            "line": 5,
+            "source_line": 5,
+            "text": "  \"format\": \"PE .NET\","
+          },
+          {
+            "line": 6,
+            "source_line": 6,
+            "text": "  \"is_dotnet\": true,"
+          },
+          {
+            "line": 7,
+            "source_line": 7,
+            "text": "  \"machine\": \"0x8664\","
+          },
+          {
+            "line": 8,
+            "source_line": 8,
+            "text": "  \"sections\": ["
+          },
+          {
+            "line": 9,
+            "source_line": 9,
+            "text": "    {"
+          },
+          {
+            "line": 10,
+            "source_line": 10,
+            "text": "      \"name\": \".text\","
+          },
+          {
+            "line": 11,
+            "source_line": 11,
+            "text": "      \"size\": 25600"
+          },
+          {
+            "line": 12,
+            "source_line": 12,
+            "text": "    },"
+          },
+          {
+            "line": 13,
+            "source_line": 13,
+            "text": "    {"
+          },
+          {
+            "line": 14,
+            "source_line": 14,
+            "text": "      \"name\": \".rsrc\","
+          },
+          {
+            "line": 15,
+            "source_line": 15,
+            "text": "      \"size\": 2560"
+          },
+          {
+            "line": 16,
+            "source_line": 16,
+            "text": "    }"
+          },
+          {
+            "line": 17,
+            "source_line": 17,
+            "text": "  ]"
+          },
+          {
+            "line": 18,
+            "source_line": 18,
+            "text": "}"
+          }
+        ]
+      ],
+      "output_sha256": "419eea7f2e8cd154158168e8b85b49bfb6cf7a07bf1926587383928ebf0da93a",
+      "scans": [
+        {
+          "matched": false,
+          "scan_journal_sha256": "82244cc20812b992cbf0858ccb5444c9ce414775a96d4bc4f46018f09aa389e2"
+        }
+      ],
+      "stopped_for_memory": false,
+      "memory_floor_mib": 256,
+      "minimum_available_bytes": 401784832
+    },
+    {
+      "identity": {
+        "run": "20261129T111455_79244c59",
+        "sample": "clean_ytdlp_20240806.bin",
+        "sample_sha256": "468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "source_sha256": "6fa56902f1bdfbafa548b1b5fab405e81bf85d182664765d2e4d0d1073d847cd",
+        "journal_sha256": "a91b9108557e00dd06c551d07d5a23358e299ec84583c893da069a9f03cdc77b",
+        "neutral_id": true,
+        "model_id": "case.bin",
+        "exposure": {
+          "messages": 0,
+          "schema": 0,
+          "evidence": 0
+        },
+        "dispatches": 12,
+        "responses": 12,
+        "seconds": 191.8622,
+        "status": "incomplete",
+        "verdict": "inconclusive"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "request": 6,
+          "allowed_actions": 5,
+          "allowed_names": [
+            "decompile_dotnet",
+            "detect_it_easy",
+            "floss",
+            "identify",
+            "strings"
+          ],
+          "response": 7,
+          "dispatch": 8,
+          "observation": 9,
+          "action": "identify",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 2,
+          "request": 11,
+          "allowed_actions": 3,
+          "allowed_names": [
+            "detect_it_easy",
+            "strings",
+            "unpack_pyinstaller"
+          ],
+          "response": 12,
+          "dispatch": 13,
+          "observation": 14,
+          "action": "unpack_pyinstaller",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 3,
+          "request": 16,
+          "allowed_actions": 3,
+          "allowed_names": [
+            "decompile_python",
+            "detect_it_easy",
+            "strings"
+          ],
+          "response": 17,
+          "dispatch": 18,
+          "observation": 19,
+          "action": "decompile_python",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "entry_index",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 4,
+          "request": 21,
+          "allowed_actions": 2,
+          "allowed_names": [
+            "decode_python_literals",
+            "finalize"
+          ],
+          "response": 22,
+          "dispatch": 23,
+          "observation": 24,
+          "action": "decode_python_literals",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 5,
+          "request": 26,
+          "allowed_actions": 5,
+          "allowed_names": [
+            "detect_it_easy",
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "strings"
+          ],
+          "response": 27,
+          "dispatch": 28,
+          "observation": 29,
+          "action": "detect_it_easy",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 6,
+          "request": 31,
+          "allowed_actions": 4,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "strings"
+          ],
+          "response": 32,
+          "dispatch": 33,
+          "observation": 34,
+          "action": "read_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "page",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 7,
+          "request": 36,
+          "allowed_actions": 3,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "strings"
+          ],
+          "response": 37,
+          "dispatch": 38,
+          "observation": 39,
+          "action": "extract_ioc",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 8,
+          "request": 41,
+          "allowed_actions": 3,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "strings"
+          ],
+          "response": 42,
+          "dispatch": 43,
+          "observation": 44,
+          "action": "extract_ioc",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 9,
+          "request": 46,
+          "allowed_actions": 2,
+          "allowed_names": [
+            "finalize",
+            "strings"
+          ],
+          "response": 47,
+          "dispatch": 48,
+          "observation": 49,
+          "action": "strings",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          }
+        },
+        {
+          "step": 10,
+          "request": 51,
+          "allowed_actions": 4,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "search_evidence"
+          ],
+          "response": 52,
+          "dispatch": 53,
+          "observation": 54,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 20,
+          "query_matched": true
+        },
+        {
+          "step": 11,
+          "request": 56,
+          "allowed_actions": 4,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "search_evidence"
+          ],
+          "response": 57,
+          "dispatch": 58,
+          "observation": 59,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 19,
+          "query_matched": true
+        },
+        {
+          "step": 12,
+          "request": 61,
+          "allowed_actions": 4,
+          "allowed_names": [
+            "extract_ioc",
+            "finalize",
+            "read_evidence",
+            "search_evidence"
+          ],
+          "response": 62,
+          "dispatch": 63,
+          "observation": 64,
+          "action": "search_evidence",
+          "ollama_json_matches": true,
+          "arguments": {
+            "model_keys": [
+              "evidence_id",
+              "query",
+              "sample"
+            ],
+            "sample_alias_resolved": true,
+            "query_trimmed": false,
+            "changed_or_missing": [],
+            "added_by_controller": []
+          },
+          "query_options": 18,
+          "query_matched": true
+        }
+      ],
+      "successful_tools": [
+        "decode_python_literals",
+        "decompile_python",
+        "detect_it_easy",
+        "extract_ioc",
+        "identify",
+        "strings",
+        "unpack_pyinstaller"
+      ],
+      "claims": 0,
+      "file_facts": {
+        "origin": "identify tool output, not an SLM conclusion",
+        "evidence_id": "ev_863530e05ba14672",
+        "backend": "pefile/2024.8.26",
+        "sha256": "468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0",
+        "size_bytes": 19170563,
+        "format": "PE",
+        "is_dotnet": false,
+        "pyinstaller_cookie_present": true
+      },
+      "page_lines": [
+        [
+          {
+            "line": 1,
+            "source_line": 1,
+            "text": "{"
+          },
+          {
+            "line": 2,
+            "source_line": 2,
+            "text": "  \"sha256\": \"468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0\","
+          },
+          {
+            "line": 3,
+            "source_line": 3,
+            "text": "  \"size_bytes\": 19170563,"
+          },
+          {
+            "line": 4,
+            "source_line": 4,
+            "text": "  \"entropy\": 7.9982,"
+          },
+          {
+            "line": 5,
+            "source_line": 5,
+            "text": "  \"format\": \"PE\","
+          },
+          {
+            "line": 6,
+            "source_line": 6,
+            "text": "  \"is_dotnet\": false,"
+          },
+          {
+            "line": 7,
+            "source_line": 7,
+            "text": "  \"machine\": \"0x8664\","
+          },
+          {
+            "line": 8,
+            "source_line": 8,
+            "text": "  \"sections\": ["
+          },
+          {
+            "line": 9,
+            "source_line": 9,
+            "text": "    {"
+          },
+          {
+            "line": 10,
+            "source_line": 10,
+            "text": "      \"name\": \".text\","
+          },
+          {
+            "line": 11,
+            "source_line": 11,
+            "text": "      \"size\": 90112"
+          },
+          {
+            "line": 12,
+            "source_line": 12,
+            "text": "    },"
+          },
+          {
+            "line": 13,
+            "source_line": 13,
+            "text": "    {"
+          },
+          {
+            "line": 14,
+            "source_line": 14,
+            "text": "      \"name\": \".data\","
+          },
+          {
+            "line": 15,
+            "source_line": 15,
+            "text": "      \"size\": 512"
+          },
+          {
+            "line": 16,
+            "source_line": 16,
+            "text": "    },"
+          },
+          {
+            "line": 17,
+            "source_line": 17,
+            "text": "    {"
+          },
+          {
+            "line": 18,
+            "source_line": 18,
+            "text": "      \"name\": \".rdata\","
+          },
+          {
+            "line": 19,
+            "source_line": 19,
+            "text": "      \"size\": 30720"
+          },
+          {
+            "line": 20,
+            "source_line": 20,
+            "text": "    },"
+          },
+          {
+            "line": 21,
+            "source_line": 21,
+            "text": "    {"
+          },
+          {
+            "line": 22,
+            "source_line": 22,
+            "text": "      \"name\": \".pdata\","
+          },
+          {
+            "line": 23,
+            "source_line": 23,
+            "text": "      \"size\": 3584"
+          },
+          {
+            "line": 24,
+            "source_line": 24,
+            "text": "    },"
+          },
+          {
+            "line": 25,
+            "source_line": 25,
+            "text": "    {"
+          },
+          {
+            "line": 26,
+            "source_line": 26,
+            "text": "      \"name\": \".xdata\","
+          },
+          {
+            "line": 27,
+            "source_line": 27,
+            "text": "      \"size\": 3584"
+          },
+          {
+            "line": 28,
+            "source_line": 28,
+            "text": "    },"
+          },
+          {
+            "line": 29,
+            "source_line": 29,
+            "text": "    {"
+          },
+          {
+            "line": 30,
+            "source_line": 30,
+            "text": "      \"name\": \".bss\","
+          },
+          {
+            "line": 31,
+            "source_line": 31,
+            "text": "      \"size\": 0"
+          },
+          {
+            "line": 32,
+            "source_line": 32,
+            "text": "    },"
+          },
+          {
+            "line": 33,
+            "source_line": 33,
+            "text": "    {"
+          },
+          {
+            "line": 34,
+            "source_line": 34,
+            "text": "      \"name\": \".idata\","
+          },
+          {
+            "line": 35,
+            "source_line": 35,
+            "text": "      \"size\": 5120"
+          },
+          {
+            "line": 36,
+            "source_line": 36,
+            "text": "    },"
+          },
+          {
+            "line": 37,
+            "source_line": 37,
+            "text": "    {"
+          },
+          {
+            "line": 38,
+            "source_line": 38,
+            "text": "      \"name\": \".CRT\","
+          },
+          {
+            "line": 39,
+            "source_line": 39,
+            "text": "      \"size\": 512"
+          },
+          {
+            "line": 40,
+            "source_line": 40,
+            "text": "    },"
+          },
+          {
+            "line": 41,
+            "source_line": 41,
+            "text": "    {"
+          },
+          {
+            "line": 42,
+            "source_line": 42,
+            "text": "      \"name\": \".tls\","
+          },
+          {
+            "line": 43,
+            "source_line": 43,
+            "text": "      \"size\": 512"
+          }
+        ],
+        [
+          {
+            "line": 44,
+            "source_line": 44,
+            "text": "    },"
+          },
+          {
+            "line": 45,
+            "source_line": 45,
+            "text": "    {"
+          },
+          {
+            "line": 46,
+            "source_line": 46,
+            "text": "      \"name\": \".rsrc\","
+          },
+          {
+            "line": 47,
+            "source_line": 47,
+            "text": "      \"size\": 44032"
+          },
+          {
+            "line": 48,
+            "source_line": 48,
+            "text": "    },"
+          },
+          {
+            "line": 49,
+            "source_line": 49,
+            "text": "    {"
+          },
+          {
+            "line": 50,
+            "source_line": 50,
+            "text": "      \"name\": \".reloc\","
+          },
+          {
+            "line": 51,
+            "source_line": 51,
+            "text": "      \"size\": 512"
+          },
+          {
+            "line": 52,
+            "source_line": 52,
+            "text": "    }"
+          },
+          {
+            "line": 53,
+            "source_line": 53,
+            "text": "  ],"
+          },
+          {
+            "line": 54,
+            "source_line": 54,
+            "text": "  \"pyinstaller_cookie_present\": true"
+          },
+          {
+            "line": 55,
+            "source_line": 55,
+            "text": "}"
+          }
+        ]
+      ],
+      "output_sha256": "b3ea4166d2dd6237580b6c0b2c7d868831576ab5aad7f7fb2f25ec5a2e4a0e47",
+      "scans": [
+        {
+          "matched": false,
+          "scan_journal_sha256": "2b618076eab7cf75fd07482318b3d521ed8a0ff5a902f7d4e9a781cebc610efa"
+        }
+      ],
+      "stopped_for_memory": true,
+      "memory_floor_mib": 256,
+      "minimum_available_bytes": 223662080
+    }
+  ],
+  "windows": {
+    "sha256": "a40dbc0d0d134a0095142008ad8d28d77b6491a14a737ed4d1baa856db4fdae8",
+    "status": "Valid",
+    "publisher": "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "cert": "3B77DB29AC72AA6B5880ECB2ED5EC1EC6601D847",
+    "type": "Catalog"
+  },
+  "yt_dlp": {
+    "source": "https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/SHA2-256SUMS",
+    "manifest_sha256": "c19534900b1eafa1c28013a51fe7339855d8069d163def4825c54f1b4e97841d",
+    "line": "468a6f8bf1d156ad173e000a40f696d4fbd69c5aa7360229329b9063a388e7d0  yt-dlp.exe"
+  }
+}

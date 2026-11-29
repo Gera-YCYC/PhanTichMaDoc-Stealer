@@ -64,8 +64,10 @@ async function bootstrap() {
   init = await api("init");
   $("#close-lab").hidden = !init.managed_lab;
   const sel = $("#sample");
-  if (!sel.options.length)
-    for (const s of Object.keys(init.samples)) sel.add(new Option(s, s));
+  const prior = sel.value;
+  sel.replaceChildren(...Object.keys(init.samples).map(s => new Option(s, s)));
+  if (prior in init.samples) sel.value = prior;
+  $("#vm-intake").hidden = init.history_only;
   updateMeta();
   sel.onchange = updateMeta;
   $("#history-filter").oninput = historyView;
@@ -787,6 +789,36 @@ function showCurrentStability(panel, data, table, percent, title = "Độ ổn �
   panel.append(block);
 }
 
+function renderInputRuns(panel, rows, table) {
+  const block = el("section");
+  block.id = "vm-input-runs";
+  const first = rows.filter(r => r.first);
+  block.append(el("h2", "Hai tệp đối chứng được chọn trong VM"),
+    el("p", first.filter(r => r.correct).length + "/" + first.length +
+      " verdict đúng ở lần đầu. Cả hai tệp có nguồn đối chiếu lành. Qwen nhận tên case.bin. Lượt lặp dùng cùng tệp yt-dlp."));
+  const label = r => r.sample === "clean_ytdlp_20240806.bin" ? "yt-dlp 2024.08.06" : "Microsoft aspnet_regbrowsers";
+  table(["Tệp", "Lượt", "Trang pefile", "Gọi VM", "Phản hồi Qwen", "Nhận định", "Verdict", "YARA"], rows.map(r =>
+    [label(r), r.first ? "Đầu" : "Lặp", r.identify_pages, r.calls, r.model_calls, r.claims, r.verdict,
+      r.yara[0] ? "Khớp" : "Không khớp"]), block);
+  for (const row of rows) {
+    const detail = el("details", undefined, "ref");
+    detail.append(el("summary", label(row) + " · " + row.run),
+      el("small", "SHA-256 tệp · " + row.digest),
+      el("small", "SHA-256 nhật ký · " + row.journal_sha256));
+    const memory = Math.floor(row.minimum_available_bytes / 1048576);
+    detail.append(el("p", row.seconds.toLocaleString("vi") + " giây · RAM trống thấp nhất " + memory + " MiB. " +
+      (row.memory_stop ? "Lượt dừng dưới ngưỡng " + row.memory_floor_mib + " MiB." : "Lượt hoàn tất và cần duyệt nhận định.")));
+    table(["Bước", "Hành động khớp JSON của Qwen", "Số hành động được phép", "Sự kiện phản hồi → gọi VM → quan sát"],
+      row.choices.map(c => [c.step, c.action, c.allowed_actions, [c.response, c.dispatch, c.observation].join(" → ")]), detail);
+    if (init.history.some(r => r.run === row.run)) detail.append(button("Mở nhật ký trên máy này", async () => {
+      view = "log";
+      await load(row.run);
+    }));
+    block.append(detail);
+  }
+  panel.append(block);
+}
+
 function renderEvaluation(panel, data, sample = evaluationSample) {
   panel.replaceChildren();
   const percent = (n) =>
@@ -823,6 +855,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   }
   if (data.ember_capa_merged) selector.add(new Option("EMBER2024 · .NET gộp theo SHA", "ember-merged"));
   if (data.ember_capa) selector.add(new Option("EMBER2024 · .NET lấy dòng đầu", "ember"));
+  if (data.vm_inputs) selector.add(new Option("Tệp do người dùng chọn trong VM", "vm-inputs"));
   selector.value = sample;
   selector.onchange = () => {
     evaluationSample = selector.value;
@@ -831,6 +864,10 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "vm-inputs") {
+    renderInputRuns(panel, data.vm_inputs, table);
+    return;
+  }
   if (sample === "ember" || sample === "ember-merged") {
     renderEmberStudy(panel, sample === "ember" ? data.ember_capa : data.ember_capa_merged, { el, table });
     return;
@@ -2778,6 +2815,25 @@ $("#close-lab").onclick = async () => {
   }
 };
 $("#start").onclick = () => launch("analyze").catch(fail);
+$("#register-input").onclick = async () => {
+  const control = $("#register-input");
+  control.disabled = true;
+  const status = $("#intake-status");
+  status.textContent = "VM đang kiểm định dạng và SHA-256…";
+  try {
+    const entry = await api("register-input", {
+      sample: $("#input-name").value.trim(), sha256: $("#input-digest").value.trim()
+    });
+    await bootstrap();
+    $("#sample").value = entry.sample;
+    updateMeta();
+    status.textContent = "Đã khớp SHA-256. Bấm Chạy điều tra để bắt đầu.";
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    control.disabled = false;
+  }
+};
 document.querySelectorAll("nav button").forEach(b => {
   b.onclick = () => {
     view = b.dataset.view;

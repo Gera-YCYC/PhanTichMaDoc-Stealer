@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Người trình bày có thể chọn một tệp trong VM, xác minh SHA-256 rồi quan sát Qwen chọn công cụ trong phạm vi bộ điều phối cho phép. Người chấm mở được nhật ký để đối chiếu cả bước bắt buộc, lần dừng sớm và các kết luận còn bỏ ngỏ. [Hai đối chứng, ba lượt thực tế](NHAP_TEP_VM.md)
+
 Khi giới thiệu phần học từ dữ liệu, nhóm cần mở được SHA của tệp giữ riêng, vị trí đặc trưng gốc, phản hồi Qwen và nhãn công khai dùng để chấm. Với EMBER2024, hai tập 20 tệp đã được khóa trên Git trước lượt suy luận tương ứng. Việc đạt các ngưỡng chất lượng cuối môn còn cần lượt điều tra hai định dạng và đối chiếu từng nhận định với đáp án độc lập. [Điểm và hướng dẫn tái lập](DOC_CAPA_EMBER.md)
 
 Ở bước kết luận, người trình bày phải chỉ được câu do Qwen chọn, dòng nào công cụ xác minh và vai trò nào còn thiếu. Phép thử trên nhật ký thật phải hiển thị tách biệt với verdict của lần chạy VM gốc. Nhận định rằng dữ liệu thu thập đã được gửi cần dẫn chứng nối dữ liệu với lần gửi. [Kiểm chứng trên C14 và C19](KIEM_VAI_TRO_VERDICT.md#từ-lựa-chọn-đến-verdict)

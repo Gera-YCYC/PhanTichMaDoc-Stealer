@@ -56,7 +56,7 @@ def trusted_report(run):
         or data.get("sample_sha256") != entry["sha256"]
         or data.get("evidence_kind") != entry["evidence_kind"]
     ):
-        raise ValueError("Hồ sơ chưa xác nhận được mẫu công khai.")
+        raise ValueError("Tên tệp, SHA-256 hoặc nguồn của lượt chạy chưa khớp danh mục trên máy này.")
     return data
 
 
@@ -238,6 +238,7 @@ def source(run, fingerprint):
     column_reviews = {}
     reviewable = set()
     last = {}
+    dispatched = {}
     termination = {"last_model_phase": None, "error_class": None, "model_unloaded": False}
     with log.open(encoding="utf8") as stream:
         for line in stream:
@@ -308,8 +309,13 @@ def source(run, fingerprint):
                 if o.get("tool") in CODE and o.get("status") == "ok":
                     for ref in review_anchors(e["raw"], o):
                         anchors[ref["fact"]] = ref
-                desc = f"{o['tool']} · {o['status']} · {len(o.get('lines', []))} dòng"
+                action = dispatched.pop(e.get("step"), o["tool"])
+                if "action" in e and e["action"] != action:
+                    raise ValueError("Công cụ trong quan sát khác hành động đã gửi VM.")
+                source = f" · nguồn {o['tool']}" if action != o["tool"] else ""
+                desc = f"{action} · {o['status']}{source} · {o['backend']} · {len(o.get('lines', []))} dòng"
             elif kind == "action_dispatched":
+                dispatched[e["step"]] = e["action"]
                 desc = e["action"]
             elif kind == "flow_review_inventory":
                 desc = f"Đối chiếu đường truyền · {len(e['routes'])} đề xuất"

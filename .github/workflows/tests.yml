@@ -81,4 +81,5 @@ jobs:
           python -m eval.bytecode_review
           python -m eval.ember_capa_study
           python -m eval.ember_capa_study --merged
+          python -m eval.vm_input_runs
       - run: python -m compileall -q stealer_agent vm_tools training

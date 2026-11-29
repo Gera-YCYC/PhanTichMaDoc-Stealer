@@ -38,7 +38,10 @@ def main() -> int:
         from .demo_samples import registry
         entry = registry(Path(__file__).resolve().parents[1]).get(args.sample)
         if entry is None:
-            parser.error('Public demo requires a registered sample or signed control')
+            parser.error('Choose a registered or digest-verified VM input')
+        from .vm_inputs import KIND
+        if entry["evidence_kind"] == KIND and args.show_registry_id:
+            parser.error('Unlabelled VM inputs use a neutral model ID')
         config['expected_sample_sha256']=entry['sha256']
         config['neutral_sample_id'] = not args.show_registry_id
         config['require_course_model']=True

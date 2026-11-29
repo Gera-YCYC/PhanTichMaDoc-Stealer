@@ -132,6 +132,11 @@ aside > select,
 aside > .primary {
   width: 100%;
 }
+#vm-intake { margin: 10px 0; }
+#vm-intake summary { cursor: pointer; }
+#vm-intake label { margin-top: 8px; }
+#vm-intake input { width: 100%; }
+#vm-intake button { margin-top: 8px; }
 select {
   max-width: 100%;
   font-size: 14px;
