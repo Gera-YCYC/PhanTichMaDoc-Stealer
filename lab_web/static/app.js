@@ -23,6 +23,7 @@ const states = {
   missing: "Chưa tìm thấy",
 };
 let init,
+  repeatability,
   record = null,
   view = "map",
   evaluationSample = "python",
@@ -62,6 +63,7 @@ function updateMeta() {
 }
 async function bootstrap() {
   init = await api("init");
+  if (init.repeat_series && !repeatability) repeatability = await import("./repeatability.js");
   $("#close-lab").hidden = !init.managed_lab;
   const sel = $("#sample");
   const prior = sel.value;
@@ -899,6 +901,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   if (data.ember_capa_merged) selector.add(new Option("EMBER2024 · .NET gộp theo SHA", "ember-merged"));
   if (data.ember_capa) selector.add(new Option("EMBER2024 · .NET lấy dòng đầu", "ember"));
   if (data.vm_inputs) selector.add(new Option("Tệp do người dùng chọn trong VM", "vm-inputs"));
+  if (data.repeat_series && repeatability) selector.add(new Option("Độ ổn định qua ba lần thử liên tiếp", "repeat-series"));
   selector.value = sample;
   selector.onchange = () => {
     evaluationSample = selector.value;
@@ -907,6 +910,10 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "repeat-series") {
+    repeatability.publishedSeries(panel, data.repeat_series, {el, openReportClaim, history:init.history});
+    return;
+  }
   if (sample === "vm-inputs") {
     renderInputRuns(panel, data.vm_inputs, table, data.aspnet_claims);
     return;
@@ -1884,7 +1891,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
     block.append(el("p", "Hai mẫu phát triển. Nút Model thấy tên mẫu nào? trong Nhật ký cho kiểm lại từng lượt trên máy giữ hồ sơ."));
     panel.append(block);
   }
-  if (data.stability) {
+  if (sample === "python" && data.stability) {
     const s = data.stability,
       c = s.claim_stability;
     panel.append(
@@ -2274,7 +2281,7 @@ async function render() {
     return;
   }
   if (view === "grading") {
-    await renderGrading(panel, record, {api, el, refs, history:init.history});
+    await renderGrading(panel, record, {api, el, refs, openReportClaim, repeatability, history:init.history});
     return;
   }
   if (record.termination && ["log", "claims", "map"].includes(view)) {

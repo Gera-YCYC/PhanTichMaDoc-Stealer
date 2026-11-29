@@ -36,6 +36,7 @@ export async function renderGrading(panel, record, helpers) {
   const stageLabel = el("label", "Giai đoạn cần chấm ");
   stageLabel.append(stageSelect);
   root.append(el("h2", "Chấm báo cáo"), stageLabel, el("p", "Mã lượt " + run));
+  helpers.repeatability?.liveSeries(root, run, helpers);
   stageSelect.onchange = () => {
     stages.set(run, stageSelect.value);
     panel.replaceChildren();

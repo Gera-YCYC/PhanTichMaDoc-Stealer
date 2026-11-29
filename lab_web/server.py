@@ -386,12 +386,16 @@ class Handler(BaseHTTPRequestHandler):
                     with LOCK:
                         JOB.update(active=False)
         else:
+            repeat_match = re.fullmatch(r"/api/repeat-series/(\d{8}T\d{6}_[a-f0-9]{8})", p)
+            if repeat_match:
+                from eval.consecutive_runs import series, web_result
+                return self.reply(200, web_result(series(repeat_match.group(1))))
             match = re.fullmatch(r"/api/grade-sheet/(\d{8}T\d{6}_[a-f0-9]{8})/(raw|final)", p)
             if match:
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
             if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/credential-read.js", "/styles.css",
-                     "/reference.html", "/reference-entry.js", "/reference.js", "/ember-capa.js"):
+                     "/reference.html", "/reference-entry.js", "/reference.js", "/ember-capa.js", "/repeatability.js"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
@@ -399,6 +403,7 @@ class Handler(BaseHTTPRequestHandler):
                     "guard-audit.js": "application/javascript",
                     "ranker-study.js": "application/javascript",
                     "grading.js": "application/javascript",
+                    "repeatability.js": "application/javascript",
                     "reference.html":"text/html",
                     "reference-entry.js":"application/javascript",
                     "reference.js":"application/javascript",
@@ -413,6 +418,7 @@ class Handler(BaseHTTPRequestHandler):
                     200,
                     {
                         "key": KEY,
+                        "repeat_series": True,
                         "history_only": getattr(self.server, "history_only", False),
                         "managed_lab": getattr(self.server, "managed_lab", False),
                         "samples": {
@@ -457,6 +463,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.ember_capa_study import PUBLIC as ember_file, MERGED_PUBLIC as merged_file, score as score_ember
                 from eval.vm_input_runs import PUBLIC as intake_file, score as score_inputs
                 from eval.aspnet_claims import PUBLIC as aspnet_file, verify as verify_aspnet
+                from eval.consecutive_runs import read_examples
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -521,6 +528,7 @@ class Handler(BaseHTTPRequestHandler):
                         "ember_capa": score_ember(read(ember_file)) if ember_file.is_file() else None,
                         "vm_inputs": score_inputs(read(intake_file)) if intake_file.is_file() else None,
                         "aspnet_claims": verify_aspnet(read(aspnet_file)) if aspnet_file.is_file() else None,
+                        "repeat_series": read_examples(),
                         "ember_capa_merged": score_ember(read(merged_file)) if merged_file.is_file() else None,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],
