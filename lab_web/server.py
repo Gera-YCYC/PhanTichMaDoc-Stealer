@@ -296,6 +296,7 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/field-review",
                 "/api/train-ranker",
                 "/api/train-feedback",
+                "/api/uri-review",
             ):
                 return self.reply(
                     409, {"error": "Chế độ xem lịch sử. Mở Start-Web.ps1 để dùng lab."}
@@ -316,6 +317,16 @@ class Handler(BaseHTTPRequestHandler):
                 reserve("field-review")
                 try:
                     return self.reply(200, review(data, read(ROOT / CFG), token()))
+                finally:
+                    with LOCK:
+                        JOB.update(active=False)
+            if p == "/api/uri-review":
+                from .uri_review import generate
+                if set(data) != {"run"}:
+                    raise ValueError("Chỉ nhận mã lượt cần kiểm.")
+                reserve("uri-review")
+                try:
+                    return self.reply(200, generate(data["run"], read(ROOT / CFG)))
                 finally:
                     with LOCK:
                         JOB.update(active=False)
@@ -478,6 +489,7 @@ class Handler(BaseHTTPRequestHandler):
                         if (base / "search-diversity.json").is_file() else {},
                         "search_reports": compare_search_reports(read(PAIR)) if PAIR.is_file() else [],
                         "reader_origin": reader_score(read(reader_appendix), read(reader_trial)) if reader_appendix.is_file() else {},
+                        "uri_study": read(base / "uri-review-study.json"),
                         "omission_citations": omission_citations(read(search_study), read(citation_file))
                         if citation_file.is_file() else {},
                         "transfer_comparison": read(base / "transfer-report-comparison.json")["scores"],

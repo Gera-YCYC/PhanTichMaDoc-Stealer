@@ -61,4 +61,5 @@ jobs:
           python -m eval.omission_citations
           python -m eval.reader_origin_study
           python -m eval.reader_origin_appendix
+          python -m eval.uri_review_study
       - run: python -m compileall -q stealer_agent vm_tools training

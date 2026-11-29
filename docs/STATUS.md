@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 29/11/2026
 
+Trên nhật ký Gomorrah, bộ kiểm xác định hai chuỗi đường dẫn ở bốn vị trí. Ba phụ lục dùng Qwen3 8B có sáu phản hồi thật và giữ 0 nhận định mới. Trong báo cáo cũ, tên mẫu xuất hiện ở 18/49 yêu cầu gửi model. [Chứng cứ, giới hạn và đối chiếu mạng](DOI_CHIEU_URI.md)
+
 Web đã train lại bộ xếp hạng trên CPU với 341 vị trí. Khi chấm 29 truy vấn giữ riêng, thứ tự dòng đạt 9/29 ở vị trí đầu, ranker trong VM và ứng viên mới cùng đạt 24/29. Cả hai đưa lời gọi vào phần đọc được ở 28/29 truy vấn. Nhóm giữ bản hiện hành. Việc đo trên nhãn người đọc và nghiệm thu báo cáo toàn mẫu còn mở. [Biên bản, dữ liệu và thao tác trên web](HUAN_LUYEN_TRUY_VAN.md)
 
 Web đã chạy trên tệp nguồn Rich 13.4.2 lấy nguyên từ gói phát hành. Sau hai lượt trả báo cáo rỗng, bản cuối đã ghi đúng bốn phép gán hằng chuỗi ở dòng chứng cứ số 2. Verdict vẫn là `inconclusive`. Bộ chấm giữ nguyên cả hai lượt trước và không tính lượt cuối là nhận đúng tệp lành. [Ba biên bản và cách mở dòng nguồn](DOI_CHIEU_URL_PYTHON.md#ba-lần-bấm-chạy-trên-tệp-rich)

@@ -1068,6 +1068,31 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
     }
     panel.append(panelStudy);
   }
+  if (sample === "gomorrah" && data.uri_study) {
+    const study = data.uri_study;
+    const parent = study.cases[0];
+    const investigation = el("details", undefined, "card");
+    investigation.id = "uri-study";
+    investigation.append(el("summary", "Qwen đã đọc đúng đường dẫn chưa?"),
+      el("p", "Lượt " + parent.run + " · " + parent.sites.length + " vị trí có hai dòng đối chiếu từ ILSpy. " +
+        "Bảng ghi lại các lần gọi Qwen sau khi lượt gốc đã kết thúc."));
+    const modes = {pilot:"Tóm tắt vai trò", vm_lines:"Dòng ILSpy", vm_lines_api:"Dòng ILSpy và chữ ký API"};
+    table(["Đầu vào Qwen", "Số lần gọi", "Nhận định giữ lại"], study.trials.map(t =>
+      [modes[t.review_input], t.model_calls, t.kept]), investigation);
+    investigation.append(el("p", "Trong " + parent.message_exposure.requests + " yêu cầu của báo cáo gốc, " +
+      parent.message_exposure.registry_stem + " yêu cầu có tên đăng ký của mẫu. Khi chấm, cần tính đến việc tên này gợi ý họ mã độc. " +
+      "Các yêu cầu đọc lại đường dẫn đã được kiểm riêng trong nhật ký."));
+    table(["Chuỗi trong mã", "Dòng khai báo", "Dòng sử dụng"], parent.sites.map(s =>
+      [s.value, s.literal_line, s.argument_line]), investigation);
+    const hits = study.coverage.filter(r => r.ilspy_matches > 0).length;
+    investigation.append(el("p", "Một ảnh HTTP do nhà nghiên cứu công bố cho thấy yêu cầu POST có phần đường dẫn photos.php. " +
+      hits + "/" + study.coverage.length + " nhật ký cùng mẫu có chuỗi đã đối chiếu trong các dòng ILSpy trả về. " +
+      "Hai chuỗi trong bảng trên vẫn chỉ là dấu hiệu tĩnh."));
+    if (init.history.some(r => r.run === parent.run)) {
+      investigation.append(button("Mở các dòng ILSpy trong lượt gốc", async () => { view = "claims"; await load(parent.run); }));
+    }
+    panel.append(investigation);
+  }
   const verdictTrial = data.verdict_format_trial?.find(r =>
     r.sample === ({python:"public_python2024.bin", gomorrah:"public_gomorrah.bin", mercurial:"public_mercurial.bin"})[sample]);
   if (verdictTrial) {
@@ -1812,6 +1837,45 @@ async function render() {
       panel.append("Lượt này chưa có điểm tìm kiếm đủ ngữ cảnh.");
   }
   if (view === "claims") {
+    if (record.uri_sites.length) {
+      const section = el("section", undefined, "box");
+      section.id = "uri-review";
+      section.append(el("h2", "Chỉ dấu đường dẫn tương đối"),
+        el("p", (record.uri_origin === "terminal" ? "Các vị trí đã ghi trong báo cáo cuối. " :
+          "Các vị trí được kiểm lại từ nhật ký ILSpy của lượt cũ. ") +
+          "Mỗi cặp dẫn đến dòng khai báo chuỗi và dòng dùng biến trong đối số địa chỉ. Tên máy chủ còn chưa xác định từ hai dòng này."));
+      const append = record.uri_review;
+      for (const row of record.uri_sites) {
+        const detail = el("details", undefined, "card");
+        const match = decisions => decisions?.find(d=>d.site.fact_id === row.site.fact_id);
+        const native = match(record.uri_report_claims), extra = match(append?.decisions);
+        detail.append(el("summary",row.site.value + " · dòng " + row.site.literal_line + " → " + row.site.argument_line));
+        if (native) detail.append(el("p", native.claim
+          ? native.claim + (native.retained ? " · Có trong báo cáo." : " · Đã bị loại khi tổng hợp báo cáo.")
+          : "Phản hồi của model chưa qua kiểm nguồn."));
+        if (extra) {
+          detail.append(el("p", extra.claim ? "Nhận định trong phụ lục · "+extra.claim :
+            "Phụ lục không giữ nhận định. Phân loại Qwen trả về · "+extra.form+
+            " · khớp chuỗi trong mã: "+(extra.literal_matches ? "có" : "không")+
+            " · dòng Qwen trả lời: "+extra.reported_lines.map(n=>n ?? "—").join(" → ")+"." ));
+        }
+        refs(detail, row.refs);
+        section.append(detail);
+      }
+      if (append) section.append(el("p", "Phụ lục "+append.id+" · "+append.model_calls+" lượt gọi model mới."));
+      const start = button("Duyệt chỉ dấu bằng Qwen", async () => {
+        const run = record.run;
+        start.disabled = true;
+        try {
+          await api("uri-review",{run});
+          if (record?.run === run) await load(run);
+        } finally { start.disabled = init.history_only || job.active || !record.uri_can_review; }
+      });
+      start.disabled = init.history_only || job.active || !record.uri_can_review;
+      section.append(start);
+      if (!record.uri_can_review) section.append(el("p", "Các chỉ dấu đã có trong báo cáo hoặc đã đạt giới hạn số nhận định."));
+      panel.append(section);
+    }
     if (record.literal_module) {
       const scope = el("section", undefined, "box");
       scope.id = "literal-module";

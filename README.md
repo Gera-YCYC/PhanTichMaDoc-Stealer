@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Trong **Đánh giá → Gomorrah → Qwen đã đọc đúng đường dẫn chưa?**, nhóm có thể xem một tình huống agent phải bỏ ngỏ. ILSpy có bốn vị trí, nhưng sáu phản hồi Qwen đều thiếu căn cứ để thêm IOC. Máy giữ nhật ký mở được đúng dòng nguồn từ bảng này. [Cách demo và đối chiếu với ảnh lưu lượng](docs/DOI_CHIEU_URI.md)
+
 Để trình diễn phần huấn luyện, vào **Gán nhãn → Train lại 300 bước trên CPU**. Web tạo một bộ trọng số mới ngay khi bấm. Nhóm có thể mở loss từng bước và so dòng được xếp đầu với lời gọi thật trong mã C# hoặc Python. [Kịch bản demo train và số liệu đối chiếu](docs/HUAN_LUYEN_TRUY_VAN.md)
 
 Để minh họa cách phân biệt một URL viết trong mã và một lời gọi gửi dữ liệu, dùng mục **An toàn** ở tab **Đánh giá**. Có thể mở từng dòng từ VM và hai quyết định duyệt cùng câu. [Cách đọc phép thử và các trường hợp hệ thống loại nhầm](docs/DOI_CHIEU_URL_PYTHON.md)

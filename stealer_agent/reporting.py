@@ -22,6 +22,23 @@ def write_report(directory: Path, result: dict, *, redaction_context=()) -> None
              "Bản xem cục bộ đã che các literal/pattern được hỗ trợ; chưa được duyệt để công bố. Trích dẫn đã che không thay thế chứng cứ nguyên bản trong report.private.json.", "",
              "Các trích dẫn được đối chiếu chuỗi/dòng; kiểm tra bằng cùng SLM vẫn chỉ là heuristic. Chưa có bảng chấm độc lập của nhóm.", ""]
     proof = report.get("component_assessment")
+    if shared.get("relative_uri_sites"):
+        lines.extend(["## Phần đường dẫn trong đối số địa chỉ", "",
+                      "Các vị trí sau do bộ kiểm nguồn tìm thấy trong kết quả ILSpy. "
+                      "Hai dòng xác định vai trò của chuỗi trong mã tĩnh. Tên máy chủ và lưu lượng thực tế cần nguồn khác.", "",
+                      "| Phần đường dẫn | Dòng khai báo | Dòng dùng | Duyệt bởi SLM | Nguồn ILSpy |",
+                      "|---|---:|---:|---|---|"])
+        decisions = {d["site"]["fact_id"]:d["claim"] for d in report.get("relative_uri_reviews", [])}
+        retained = {c["id"] for c in report.get("claims", [])}
+        for site in shared["relative_uri_sites"]:
+            fid = site["fact_id"]
+            cid = decisions.get(fid)
+            if cid:
+                status = f"{cid} · " + ("Có trong báo cáo" if cid in retained else "Đã bị loại ở bước kiểm sau")
+            else:
+                status = "Chưa đủ căn cứ theo bước duyệt" if fid in decisions else "Chưa duyệt riêng vị trí này"
+            lines.append(f"| `{site['value']}` | {site['literal_line']} | {site['argument_line']} | {status} | `{site['evidence_id']}` |")
+        lines.append("")
     if scope := report.get("literal_module_scope"):
         lines.extend(["## Phạm vi phân tích Python", "",
                       f"VM đã đọc toàn bộ mô-đun và đếm được {scope['assignments']} phép gán hằng chuỗi. "

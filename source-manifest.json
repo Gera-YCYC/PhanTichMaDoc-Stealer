@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 2733,
-    "sha256": "fddf804b495fc7cc929e4ec102bc7aea32dbcdbac5984c8496ba1f5a3d56ac37"
+    "bytes": 2775,
+    "sha256": "41b2183a5cb4b47378311ecc8b8f67e17f175b2b41ae39caca0e72d0723e3c51"
   },
   {
     "path": ".gitignore",
@@ -1215,6 +1215,11 @@
     "sha256": "9181f122539a59e390d9deb48c731e79ab172471798e4f9d374807cf9f247692"
   },
   {
+    "path": "deliverables/real-demo-evidence/uri-review-study.json",
+    "bytes": 15064,
+    "sha256": "ca088e4680df07990b98c02d1d4bd6fe0505dd88e6a98ad30e1edfae6bf029a9"
+  },
+  {
     "path": "deliverables/real-demo-evidence/verdict-role-trial.json",
     "bytes": 9954,
     "sha256": "2cb20687a06d032c1c37f3c2d5f188c4a4bfc7e014893cb6d713cb06438f0c4d"
@@ -1831,8 +1836,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 35000,
-    "sha256": "ef709c7fa6d36a1fb4d1cb4051363e2d6c7a03305baa0194670dd87538107efa"
+    "bytes": 35608,
+    "sha256": "29fded7257222dcc3b322d94b3a8dc744b9d4fd737951b53d5776ead80bf54a0"
   },
   {
     "path": "docs/DATASET.md",
@@ -1888,6 +1893,11 @@
     "path": "docs/DOI_CHIEU_THANH_PHAN_WINDOWS.md",
     "bytes": 14967,
     "sha256": "dffd000e5e6c946dd84b8c17d6b5f6529c4b2cf5251314ab5b507d7adb232e12"
+  },
+  {
+    "path": "docs/DOI_CHIEU_URI.md",
+    "bytes": 6936,
+    "sha256": "f1b6e7df89c62e3086fcff2594e1af09a34b809baf9a18da93d294344e5bb46f"
   },
   {
     "path": "docs/DOI_CHIEU_URL_PYTHON.md",
@@ -2001,8 +2011,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 26296,
-    "sha256": "05ab124de2b817cdb602e6be5c62ad5f1f6a09356a393edf8e7040284faff4c0"
+    "bytes": 26650,
+    "sha256": "6511f43e40358b413ab01ee90124965e2f4e050073837ce4f520cbd1676b4346"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2111,8 +2121,8 @@
   },
   {
     "path": "docs/STATUS.md",
-    "bytes": 57685,
-    "sha256": "ba8c74cac7721d79c24e98d2d1425d47722476282afbaaa1cdd652484d8e7d8f"
+    "bytes": 58035,
+    "sha256": "537dac60f4baa18f9a125dcff7d11623e8f6f50392239a5baf33f2afbc9af85a"
   },
   {
     "path": "docs/SYNTAX_CONTEXT.md",
@@ -3005,6 +3015,11 @@
     "sha256": "796caa84e28be7dfd918d616772b7ba5a8069be3629796041e6679e8ccb6aea3"
   },
   {
+    "path": "eval/uri_review_study.py",
+    "bytes": 8888,
+    "sha256": "252018301f8ad65410e97df4b58707fa55664214c63cac4cc3a4a3dacbe54080"
+  },
+  {
     "path": "eval/verdict_trial.py",
     "bytes": 10413,
     "sha256": "b7dde9186cc512909426209cfe4ba6fd371f0b301f58a0b9a04a2fae403fec93"
@@ -3056,8 +3071,8 @@
   },
   {
     "path": "lab_web/cases.py",
-    "bytes": 33328,
-    "sha256": "b91ab2a8a2c05478e29bf43104133b4ff5fb72f83603a3bae93cbf88ccf839f9"
+    "bytes": 36422,
+    "sha256": "131eeb8fb830fd30fc5ea9f5da240c046337f2ef113c9f85e538cb24047fe577"
   },
   {
     "path": "lab_web/claim_review.py",
@@ -3086,13 +3101,13 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 26022,
-    "sha256": "3d076419972dc97943084e0ba89b1e2ed14eb35685f37c075f446c937ce7e5ef"
+    "bytes": 26588,
+    "sha256": "a1e90823aaf236c5f20854320765e3933c5e40a18c32e5274060479609290481"
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 117291,
-    "sha256": "71404525444ba71f92cef322400dfdba70ef9744d6a56761dc5b65f19d877ec8"
+    "bytes": 121965,
+    "sha256": "48ac25d62b2db3f4b484a4d5e0626ee8fa7a39655c56a8a66b40b8880e214e86"
   },
   {
     "path": "lab_web/static/guard-audit.js",
@@ -3115,6 +3130,11 @@
     "sha256": "69ddf4afd5307596178665201957849da24c906a60d21f5f9e41abad15f7e9ad"
   },
   {
+    "path": "lab_web/uri_review.py",
+    "bytes": 7838,
+    "sha256": "fdd50b8463f12bc3356e3bfb5c9f107ec3c3a7533460b1c4ebd34f38d5cf2104"
+  },
+  {
     "path": "lab_web/verdict.py",
     "bytes": 2547,
     "sha256": "76ebdf7a8ba0b306d418731a304b2d84cbed781e839894063608b141bf9ac92a"
@@ -3131,8 +3151,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 19245,
-    "sha256": "6c1f4810127ed693644ff429a6af6b07ef84b495f854ea2d87c86a32128a692b"
+    "bytes": 19655,
+    "sha256": "d8d13119176820367c541bebe6cafe267b1a3d571b05cdf800592fe156104da3"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3640,6 +3660,11 @@
     "sha256": "bb8e3dd383fad704c4b91fd27c35e14673b9e5a8a6f7554909b55aeb18c2c3af"
   },
   {
+    "path": "scripts/verify_uri_web.mjs",
+    "bytes": 4035,
+    "sha256": "77d282e161b207d1d5aa5e7f464c67b453199a08fc4db2b3d14ddb2759cc1a48"
+  },
+  {
     "path": "scripts/verify_web_component.mjs",
     "bytes": 5976,
     "sha256": "383a2be0327d8eea151ab3141b56ebedddcb6e8c55a175eaba8039ae40fce0d5"
@@ -3761,13 +3786,13 @@
   },
   {
     "path": "stealer_agent/engine.py",
-    "bytes": 44102,
-    "sha256": "7bf04f8395338d38dd356d4a461a21383a762540777cd1a22bcbdabf47b1d0c0"
+    "bytes": 44279,
+    "sha256": "da10e6342087785a796625f6c9a7d2d73a40d6d30ba714aed3dd2f656698dfb7"
   },
   {
     "path": "stealer_agent/evidence_cards.py",
-    "bytes": 27578,
-    "sha256": "ec048056d150ba5513e2b211ae46700dd1db3d69804ba93952a6341ed45f8099"
+    "bytes": 27846,
+    "sha256": "41f204011140b0a0b41a58705084b3906481faf94b17dff708ba14cdf0f2177d"
   },
   {
     "path": "stealer_agent/flow_review.py",
@@ -3851,8 +3876,8 @@
   },
   {
     "path": "stealer_agent/reporting.py",
-    "bytes": 6172,
-    "sha256": "265350b2f0a500f988217ef0b4de804cc2f8e25f7250fc69d389ed8c29c40b63"
+    "bytes": 7483,
+    "sha256": "b45f4025eaf2da7432f131556f1692f60052c8ba1895e58b2a29c19243f9d9a4"
   },
   {
     "path": "stealer_agent/resource_window.py",
@@ -3918,6 +3943,11 @@
     "path": "stealer_agent/transport.py",
     "bytes": 5872,
     "sha256": "174730459752cd683c3cb26c9a073d44bf53ce35362a7afdb34651b481894dd6"
+  },
+  {
+    "path": "stealer_agent/uri_evidence.py",
+    "bytes": 6933,
+    "sha256": "6deda4e3ec8e7805985d5ad66853bcaa28a0d5850eb398802a1189b3e936c07d"
   },
   {
     "path": "stealer_agent/verdict_support.py",
@@ -4263,6 +4293,11 @@
     "path": "tests/test_unicode_exposure.py",
     "bytes": 5150,
     "sha256": "20873f61ceec89f6f1176b2051c8e8145c72f6d765a5ffaee7be2a1937b055b2"
+  },
+  {
+    "path": "tests/test_uri_review_study.py",
+    "bytes": 3640,
+    "sha256": "3c065b7c4a7584d573531ae8964900aae62177dc209553228b43c591c9471821"
   },
   {
     "path": "tests/test_verdict_support.py",

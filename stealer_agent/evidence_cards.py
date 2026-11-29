@@ -290,12 +290,15 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
     if technique_review:
         from .technique_review import review_techniques
         review_techniques(evidence, digest, call_model, journal, claims, accepted)
+    uri_decisions = []
     selected_operations = {}
     if operation_review:
         from .operation_review import review_operations
         from .contracts import REPORT_SCHEMA
         capacity = REPORT_SCHEMA['properties']['claims']['maxItems'] - len(claims)
         selected_operations = review_operations(evidence, digest, call_model, journal, claims, accepted, capacity)
+        from .uri_evidence import review as review_relative_uris
+        uri_decisions = review_relative_uris(evidence, digest, call_model, journal, claims, accepted)
     if flow_review:
         from .flow_review import review
         prior_claim_count = len(claims)
@@ -317,6 +320,8 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
             checked['verdict_support_scope'] += '; missing send citations checked against previously approved static operations'
             journal.append('send_recovery', receipt=receipt)
     checked['parser_operation_context'] = 'verified fact hashes and complete retrieved citation ranges; not automatic acceptance of prose'
+    if uri_decisions:
+        checked["relative_uri_reviews"] = uri_decisions
     checked['api_guidance_enabled'] = api_guidance
     checked['column_review_method'] = column_review.VERSION
     checked['review_output_order'] = 'evidence-assessment-before-decision'

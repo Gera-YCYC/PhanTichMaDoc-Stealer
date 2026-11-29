@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi trình bày kênh gửi hoặc IOC, web phải cho thấy công cụ đã đọc gì, Qwen nhận được gì và câu nào qua được bước kiểm nguồn. Hình lưu lượng của bên thứ ba có thể dùng đối chiếu độc lập và phải gắn đúng nguồn quan sát. [Phép thử trên nhật ký Gomorrah](DOI_CHIEU_URI.md)
+
 Với phần huấn luyện, người xem cần tái lập được bộ trọng số từ dữ liệu đã chốt, mở đúng dòng nguồn và thấy tác động trên truy vấn chưa dùng khi train. Đo riêng hiệu quả trên báo cáo đầu–cuối trước khi thay ranker đang dùng trong VM. [Thực nghiệm và điều kiện thay model](HUAN_LUYEN_TRUY_VAN.md)
 
 Khi một câu mô tả việc gửi dữ liệu, người dùng phải xem được nguồn chứng minh thao tác và kết quả duyệt. Với một tệp Python chỉ khai báo hằng, web cho đối chiếu cấu trúc toàn tệp, URL quan sát được và quyết định giữ hoặc loại câu. Chấm cả số hành vi gán sai lẫn số quan sát hữu ích bị loại. [Bộ đối chứng và cách mở bằng chứng](DOI_CHIEU_URL_PYTHON.md)

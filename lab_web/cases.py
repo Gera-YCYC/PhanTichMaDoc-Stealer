@@ -212,6 +212,8 @@ def source(run, fingerprint):
     recoveries = []
     component_events = []
     link_audits = []
+    uri_reviews = []
+    uri_exchanges = []
     column_reviews = {}
     reviewable = set()
     last = {}
@@ -222,6 +224,11 @@ def source(run, fingerprint):
             trace_search(attempts, e)
             last = e
             kind = e["event"]
+            if kind in {"model_request", "model_response"} and e.get("phase") == "relative_uri_review":
+                uri_exchanges.append(e)
+            if kind == "relative_uri_review":
+                uri_exchanges.append(e)
+                uri_reviews.append({k:e[k] for k in ("site","answer","claim")})
             if kind == "operation_review_decision":
                 operation_reviews[e["fact_id"]] = e["claim_id"] if e["selected"] else None
             if kind == "verdict_role_checked":
@@ -313,6 +320,28 @@ def source(run, fingerprint):
     frozen_graph = redact_document(saved)[0] if saved is not None else None
     kept = {c["id"]: c for c in last["result"]["analysis"]["claims"]}
     analysis = last["result"]["analysis"]
+    recorded_uris = analysis.get("relative_uri_reviews", [])
+    def uri_selections(decisions):
+        return [(d["site"], d["claim"]) for d in decisions]
+
+    finished_report = last["result"]["status"].startswith("completed")
+    if ((finished_report or recorded_uris) and recorded_uris != uri_reviews
+            or uri_selections(r["analysis"].get("relative_uri_reviews", [])) != uri_selections(recorded_uris)):
+        raise ValueError("Danh sách chỉ dấu URI khác nhật ký gốc.")
+    if uri_reviews:
+        from stealer_agent.uri_evidence import sites
+        from .uri_review import check_exchange
+        observed = sites(records, r["sample_sha256"])
+        for i in range(len(uri_reviews)):
+            triplet = uri_exchanges[3*i:3*i+3]
+            if [e["event"] for e in triplet] != ["model_request", "model_response", "relative_uri_review"]:
+                raise ValueError("Thiếu yêu cầu hoặc phản hồi Qwen trước khi ghi nhận định.")
+            check_exchange(*triplet, observed, records, "vm_lines_api")
+    if "relative_uri_sites" in last["result"] or "relative_uri_sites" in r:
+        from stealer_agent.uri_evidence import sites
+        observed = sites(records, r["sample_sha256"])
+        if observed != last["result"].get("relative_uri_sites") or observed != r.get("relative_uri_sites"):
+            raise ValueError("Bảng URI khác kết quả kiểm từ chứng cứ gốc.")
     component = analysis.get("component_assessment")
     if scope := analysis.get("literal_module_scope"):
         from stealer_agent.module_scope import literal_scope
@@ -644,6 +673,15 @@ def case(run):
     from .dotnet_supplement import latest
     dotnet = any(rec["tool"] == "decompile_dotnet" for rec in records.values())
     supplement = latest(directory(run), run, r["sample_sha256"], r["model"]["digest"]) if dotnet else None
+    from stealer_agent.contracts import REPORT_SCHEMA
+    from stealer_agent.uri_evidence import pending_sites, sites as uri_sites
+    from .uri_review import latest as latest_uri_review
+    uri_rows = []
+    for site in uri_sites(records,r["sample_sha256"]):
+        refs = [{"eid":site["evidence_id"],"tool":"ILSpy","output_sha256":site["output_sha256"],
+                 "line":n,"end":n} for n in (site["literal_line"],site["argument_line"])]
+        uri_rows.append({"site":site,"refs":refs})
+    uri_review = latest_uri_review(directory(run),run,records,r) if uri_rows else None
     if supplement:
         from .field_review import recent
         parent = directory(run) / "supplements" / supplement["id"]
@@ -693,10 +731,19 @@ def case(run):
         "graph": graph,
         "reader_fields": fields,
         "other_send_sites": other_sends,
+        "uri_sites":uri_rows,
+        "uri_can_review":(len(analysis["claims"]) + len(analysis.get("rejected_claims", []))
+                          < REPORT_SCHEMA["properties"]["claims"]["maxItems"]
+                          and any(pending_sites((row["site"] for row in uri_rows), analysis["claims"]))),
+        "uri_origin":"terminal" if "relative_uri_sites" in r else "journal",
+        "uri_review":uri_review,
+        "uri_report_claims":[{"site":d["site"],"claim":d["claim"],
+                              "retained":any(c["id"] == d["claim"] for c in analysis["claims"])}
+                             for d in analysis.get("relative_uri_reviews", [])],
         "link_sources": link_sources,
         "catch_sites": catch_sites,
         "cited_windows": cited_windows(records, graph, claims + rejected + fields + catch_sites + role_points + other_sends
-                                      + analysis.get("send_recovery", {}).get("sites", []) + [{"refs":anchors}]),
+                                      + analysis.get("send_recovery", {}).get("sites", []) + uri_rows + [{"refs":anchors}]),
         "graph_origin": "terminal" if frozen_graph is not None else "reconstructed",
         "claims": claims,
         "rejected_claims": rejected,

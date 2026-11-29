@@ -584,6 +584,9 @@ class Agent:
                                  "python_candidate_source_decoded": ('decode_python_literals' in successful) if detected_pyinstaller else None,
                                  "teacher_dataset_verified": False, "coursework_accepted": False},
                   "run_directory": str(journal.directory.resolve())}
+        if self.config.get("review_operations"):
+            from .uri_evidence import sites as uri_sites
+            result["relative_uri_sites"] = uri_sites(evidence, digest)
         if self.config.get('investigate_links'):
             from .investigation import ledger
             result['investigation'] = ledger(evidence, digest)

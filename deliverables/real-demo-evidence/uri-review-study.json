@@ -1,0 +1,463 @@
+{
+  "run": "20261128T030521_c76fc69a",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "profile_sha256": "70e21746dcb8a4110f16032d8dfec73b31741d67110a79fab4e2f0c033f9569f",
+  "cases": [
+    {
+      "run": "20261128T030521_c76fc69a",
+      "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+      "journal_sha256": "b44cef1d0ff65dd4d4d72ec27b4a78843f1e7765cd6431768b3c6365c207b5f0",
+      "accepted_count": 24,
+      "verdict": "suspicious",
+      "sites": [
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3599,
+          "argument_line": 3603,
+          "evidence_id": "ev_98a9e5cedd7b4e5a",
+          "fact_id": "op_1c8af8d4259cc76c",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3625,
+          "argument_line": 3629,
+          "evidence_id": "ev_98a9e5cedd7b4e5a",
+          "fact_id": "op_b27a1073d16646b6",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3651,
+          "argument_line": 3655,
+          "evidence_id": "ev_98a9e5cedd7b4e5a",
+          "fact_id": "op_0b7a4cd990ddb428",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/screen.php?hwid=",
+          "literal_line": 3677,
+          "argument_line": 3681,
+          "evidence_id": "ev_98a9e5cedd7b4e5a",
+          "fact_id": "op_6b813353c1b2584d",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        }
+      ],
+      "message_exposure": {
+        "requests": 49,
+        "registry_stem": 18,
+        "sample_sha256": 17
+      },
+      "previous_claims": {
+        "/logs.php?hwid=": [],
+        "/screen.php?hwid=": []
+      }
+    },
+    {
+      "run": "20261128T102315_837894d1",
+      "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+      "journal_sha256": "44ccb0cb850e5c3f1104cdc1ebb4440e521d53ad7947c6a9c85fdab340a9fecb",
+      "accepted_count": 37,
+      "verdict": "suspicious",
+      "sites": [
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3573,
+          "argument_line": 3577,
+          "evidence_id": "ev_e86c2379ad3c4cdf",
+          "fact_id": "op_6948d5204cbc9483",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3599,
+          "argument_line": 3603,
+          "evidence_id": "ev_e86c2379ad3c4cdf",
+          "fact_id": "op_cf406d735cb2b1ef",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3625,
+          "argument_line": 3629,
+          "evidence_id": "ev_e86c2379ad3c4cdf",
+          "fact_id": "op_db27bf072281115d",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/logs.php?hwid=",
+          "literal_line": 3651,
+          "argument_line": 3655,
+          "evidence_id": "ev_e86c2379ad3c4cdf",
+          "fact_id": "op_070bdd244535de8c",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        },
+        {
+          "value": "/screen.php?hwid=",
+          "literal_line": 3677,
+          "argument_line": 3681,
+          "evidence_id": "ev_e86c2379ad3c4cdf",
+          "fact_id": "op_89bd4cb82f42de5e",
+          "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+        }
+      ],
+      "message_exposure": {
+        "requests": 55,
+        "registry_stem": 18,
+        "sample_sha256": 17
+      },
+      "previous_claims": {
+        "/logs.php?hwid=": [
+          "C38"
+        ],
+        "/screen.php?hwid=": [
+          "C39"
+        ]
+      }
+    },
+    {
+      "run": "20261128T031606_ca91de35",
+      "sample_sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+      "journal_sha256": "0b8079cfaab6dec85f7288d7d6ef5062b2cebdae1a7361e7771f803cd397e69e",
+      "accepted_count": 16,
+      "verdict": "suspicious",
+      "sites": [],
+      "message_exposure": {
+        "requests": 48,
+        "registry_stem": 18,
+        "sample_sha256": 17
+      },
+      "previous_claims": {}
+    },
+    {
+      "run": "20261128T164505_9cc9f2a2",
+      "sample_sha256": "6fcafc5befae962ae7df6e16798ac802b30f33df9072e9153b4fe47154263e25",
+      "journal_sha256": "5cc6e70bab6e0511da23044c42bd1059f7a847964ec1c08c099ff570c4c605fc",
+      "accepted_count": 4,
+      "verdict": "benign",
+      "sites": [],
+      "message_exposure": {
+        "requests": 29,
+        "registry_stem": 0,
+        "sample_sha256": 17
+      },
+      "previous_claims": {}
+    },
+    {
+      "run": "20261128T021511_bec5b2e5",
+      "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "journal_sha256": "85b542cd68669e7e99bc7425cf41f853ace7612b6601e35b832c3586afb64256",
+      "accepted_count": 29,
+      "verdict": "suspicious",
+      "sites": [],
+      "message_exposure": {
+        "requests": 38,
+        "registry_stem": 18,
+        "sample_sha256": 17
+      },
+      "previous_claims": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "55b399044f66400f89db8046f6ec22cc",
+      "journal_tip": "0bb0e2d9bca6ddf2fc4a40c3938d138f11db7f2a5447fd5880ebb9e31195d2df",
+      "model_calls": 2,
+      "review_input": "pilot",
+      "decisions": [
+        {
+          "site": {
+            "value": "/logs.php?hwid=",
+            "literal_line": 3599,
+            "argument_line": 3603,
+            "evidence_id": "ev_98a9e5cedd7b4e5a",
+            "fact_id": "op_1c8af8d4259cc76c",
+            "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+          },
+          "claim": null,
+          "form": "absolute_url",
+          "role": null,
+          "host": "identified",
+          "reported_lines": [
+            3599,
+            3603
+          ],
+          "literal_matches": false
+        },
+        {
+          "site": {
+            "value": "/screen.php?hwid=",
+            "literal_line": 3677,
+            "argument_line": 3681,
+            "evidence_id": "ev_98a9e5cedd7b4e5a",
+            "fact_id": "op_6b813353c1b2584d",
+            "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+          },
+          "claim": null,
+          "form": "absolute_url",
+          "role": null,
+          "host": "identified",
+          "reported_lines": [
+            3677,
+            3681
+          ],
+          "literal_matches": false
+        }
+      ],
+      "message_exposure": {
+        "requests": 2,
+        "registry_stem": 0,
+        "sample_sha256": 0
+      },
+      "kept": 0
+    },
+    {
+      "id": "c1f98017fffc44b793a48549d0362a86",
+      "journal_tip": "398746ebc941e863ac1d9e146dc5ed2a28a1cd4db066ca37049b82f71dc8d1f3",
+      "model_calls": 2,
+      "review_input": "vm_lines",
+      "decisions": [
+        {
+          "site": {
+            "value": "/logs.php?hwid=",
+            "literal_line": 3599,
+            "argument_line": 3603,
+            "evidence_id": "ev_98a9e5cedd7b4e5a",
+            "fact_id": "op_1c8af8d4259cc76c",
+            "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+          },
+          "claim": null,
+          "form": "undetermined",
+          "role": "unproven",
+          "host": "unresolved",
+          "reported_lines": [
+            0,
+            0
+          ],
+          "literal_matches": false
+        },
+        {
+          "site": {
+            "value": "/screen.php?hwid=",
+            "literal_line": 3677,
+            "argument_line": 3681,
+            "evidence_id": "ev_98a9e5cedd7b4e5a",
+            "fact_id": "op_6b813353c1b2584d",
+            "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+          },
+          "claim": null,
+          "form": "undetermined",
+          "role": "unproven",
+          "host": "unresolved",
+          "reported_lines": [
+            0,
+            0
+          ],
+          "literal_matches": false
+        }
+      ],
+      "message_exposure": {
+        "requests": 2,
+        "registry_stem": 0,
+        "sample_sha256": 0
+      },
+      "kept": 0
+    },
+    {
+      "id": "3cd8e42db78244898ce8a9d415def3ba",
+      "journal_tip": "b5f67e3d2bd58165abd477e3251d3676ea7816e9e995b0ff4e7cfc9cf578c319",
+      "model_calls": 2,
+      "review_input": "vm_lines_api",
+      "decisions": [
+        {
+          "site": {
+            "value": "/logs.php?hwid=",
+            "literal_line": 3599,
+            "argument_line": 3603,
+            "evidence_id": "ev_98a9e5cedd7b4e5a",
+            "fact_id": "op_1c8af8d4259cc76c",
+            "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+          },
+          "claim": null,
+          "form": "absolute_url",
+          "role": "address_argument",
+          "host": "unresolved",
+          "reported_lines": [
+            3603,
+            3603
+          ],
+          "literal_matches": false
+        },
+        {
+          "site": {
+            "value": "/screen.php?hwid=",
+            "literal_line": 3677,
+            "argument_line": 3681,
+            "evidence_id": "ev_98a9e5cedd7b4e5a",
+            "fact_id": "op_6b813353c1b2584d",
+            "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5"
+          },
+          "claim": null,
+          "form": "absolute_url",
+          "role": "address_argument",
+          "host": "unresolved",
+          "reported_lines": [
+            3681,
+            3681
+          ],
+          "literal_matches": false
+        }
+      ],
+      "message_exposure": {
+        "requests": 2,
+        "registry_stem": 0,
+        "sample_sha256": 0
+      },
+      "kept": 0
+    }
+  ],
+  "researcher_readme": "https://github.com/jstrosch/malware-samples/blob/1b3add9538fc40c0e59bd7488d267b1ec796a43d/binaries/gomorrah/2020/April/README.md",
+  "external_observable": "/photos.php?hwid=",
+  "coverage": [
+    {
+      "run": "20261127T130645_f60cec20",
+      "journal_sha256": "7bd2cb512f0be3252f15676e88ac090536f7950ac976ff03abb4d464f3198716",
+      "ilspy_rows": 258,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T145127_bb612475",
+      "journal_sha256": "534d9b71a7a0010c6e14b4067af772986f8b0d7fee98ff03f8ea46f0a2223b4a",
+      "ilspy_rows": 36,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T145456_79a81a36",
+      "journal_sha256": "673eb45dbc623ee328b53803085bf379af91fef0f1ebf5f1c626dbf7be45aec5",
+      "ilspy_rows": 381,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T150251_d6b62b38",
+      "journal_sha256": "9120face539d69b1aae3d239ccd9570edd4e5f4b60016d286f9b2fdf9f1004a6",
+      "ilspy_rows": 497,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T151011_0717f844",
+      "journal_sha256": "18ad4a9ab00a52ddcf6b80a17f0606bc7e8fad5ecdbb666618cf6ec6c5cc4e9a",
+      "ilspy_rows": 613,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T153601_a3240ca6",
+      "journal_sha256": "f431d77e9596f13ed29706ac059b8a8cfa3925f0be28cf25dd5e3163dd5adfed",
+      "ilspy_rows": 129,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T163540_fed8503b",
+      "journal_sha256": "9d61262af48c1860de93139f4bc40d63dc67c65e4205b06cfb897f0457bcab62",
+      "ilspy_rows": 259,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T172625_ba003503",
+      "journal_sha256": "daa75301de096e2bfa97b325772cd2420738cba4a6de6fa1f7a322d722484086",
+      "ilspy_rows": 462,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T180215_b3a8ccf4",
+      "journal_sha256": "28a1b7b4d3c675bd4f7662cb448c6a0d3964a79e70d511cac045e3151accb234",
+      "ilspy_rows": 728,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T212209_478cc179",
+      "journal_sha256": "1c720cc642663cc7f594d6c50aa070a3a2f4bccbf5b6b4e97f8b4d2280a32e8d",
+      "ilspy_rows": 1267,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261127T234632_6e94cea6",
+      "journal_sha256": "67f83b349d730c4dc639394e954a267041a4418c9497965bf5abb8646708a2bf",
+      "ilspy_rows": 1367,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261128T020459_8c1f0720",
+      "journal_sha256": "424ac7ff06a1c01fa6a79394393a131f37f81d2d6c7cd6524d543c2311288d9f",
+      "ilspy_rows": 1312,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261128T030521_c76fc69a",
+      "journal_sha256": "b44cef1d0ff65dd4d4d72ec27b4a78843f1e7765cd6431768b3c6365c207b5f0",
+      "ilspy_rows": 1349,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261128T065309_3102f839",
+      "journal_sha256": "ecf1a90d14b2bcc2d075a18d26d62ab91bf0c0f0155e4c4b10054da3d8a19976",
+      "ilspy_rows": 1356,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261128T093604_7feb877d",
+      "journal_sha256": "b5fe3a60a78b99cd0ca4f6bb8088bbba3ef1f5af2aa664729617de1f20eb40f7",
+      "ilspy_rows": 1349,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    },
+    {
+      "run": "20261128T102315_837894d1",
+      "journal_sha256": "44ccb0cb850e5c3f1104cdc1ebb4440e521d53ad7947c6a9c85fdab340a9fecb",
+      "ilspy_rows": 1360,
+      "ilspy_matches": 0,
+      "other_tool_matches": 0
+    }
+  ],
+  "browser": {
+    "run": "20261128T030521_c76fc69a",
+    "trial": "3cd8e42db78244898ce8a9d415def3ba",
+    "journal_tip": "b5f67e3d2bd58165abd477e3251d3676ea7816e9e995b0ff4e7cfc9cf578c319",
+    "model_calls": 2,
+    "operation": "reopen_saved_review",
+    "widths": [
+      {
+        "width": 1360,
+        "opened": [
+          3599,
+          3603,
+          3677,
+          3681
+        ]
+      },
+      {
+        "width": 390,
+        "opened": [
+          3599,
+          3603,
+          3677,
+          3681
+        ]
+      }
+    ],
+    "errors": []
+  }
+}

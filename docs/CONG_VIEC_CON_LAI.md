@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+**Người phụ trách bộ mẫu và người chấm độc lập** cần chốt mẫu giữ riêng và các mục cần kiểm trước lượt chạy mới. Với đường dẫn, ghi riêng số lượt nhận ra chuỗi, số lượt xác nhận đúng đối số và số lượt có nguồn mạng độc lập. Người chạy agent giữ nhật ký để kiểm định danh nào Qwen đã thấy. Người tổng hợp cập nhật recall, F1, verdict và kết quả ba lần lặp cùng cấu hình sau khi có phiếu chấm. [Khoảng trống đã thấy ở mẫu .NET](DOI_CHIEU_URI.md)
+
 **Chấm báo cáo độc lập.** Trên máy lab có sáu phiếu trống của ba lượt phát triển trong `private/manual-review/`. Thành viên phụ trách đối chiếu từng câu và từng mục bỏ sót với nguồn đã chốt. Điểm cuối môn còn cần lặp lại trên mẫu giữ riêng. [Cách xuất phiếu từ lượt của nhóm và kiểm điểm](../eval/README.md#chấm-một-lượt-điều-tra-trên-máy-nhóm)
 
 **Phần nhãn người đọc** còn chờ thành viên đối chiếu nguồn và lưu phiếu thật. Người phụ trách dữ liệu chốt phân tập theo SHA-256 trước khi gán nhãn. Một thành viên khác chấm các mẫu giữ riêng. Người phụ trách agent so báo cáo đầu–cuối của hai phương án trên cùng mẫu và ngân sách. Hai ranker hiện cùng đạt 24/29 ở dòng đầu trên tệp sạch. [Cách nhập phiếu và xem bằng chứng train](HUAN_LUYEN_TRUY_VAN.md)
