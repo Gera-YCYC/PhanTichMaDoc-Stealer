@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3350,
-    "sha256": "40ee1647154a9194cec56ca0c5d9017c6d3b97e2fc39bcd7ebf6a79d98d363d6"
+    "bytes": 3448,
+    "sha256": "a61ae57dbb0f3c0627ccff37967c281e874e2e943c5a3eecb2c6d98646c293e7"
   },
   {
     "path": ".gitignore",
@@ -533,6 +533,21 @@
     "path": "deliverables/real-demo-evidence/cpython-class-sites.json",
     "bytes": 412219,
     "sha256": "b26e69b1ce55fbc9ffc48d2858e6020a01a07d4acf4867fcb63a100b8cda883e"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/credential-read-explicit-operations.json",
+    "bytes": 11711,
+    "sha256": "9415b63724ce089e37feda902fd8ef60ababe3be9218556f1aae3d92942534d5"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/credential-read-study.json",
+    "bytes": 10697,
+    "sha256": "eb30c680b79f0e0a2db1b7d2924d9f8ad139b7b68e8f44168f4ca02ff8b58211"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/credential-verdict-replay.json",
+    "bytes": 2646,
+    "sha256": "06b5332320db0825d42fe2b4c97eaeeab5d0c4163bce43c783ec7a8e84918e61"
   },
   {
     "path": "deliverables/real-demo-evidence/critic-v5-assessment-first.json",
@@ -1941,8 +1956,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 40824,
-    "sha256": "a2db304ad1d9464f73974fd485b006206d2ebd123507724de3c995f78b2f7285"
+    "bytes": 41569,
+    "sha256": "64ea699eb83ccf34b7f552ddf6a96eba90af691d2ed15c485083d6f0995b1156"
   },
   {
     "path": "docs/DATASET.md",
@@ -2056,8 +2071,8 @@
   },
   {
     "path": "docs/KIEM_VAI_TRO_VERDICT.md",
-    "bytes": 9567,
-    "sha256": "626c3828de70ef14aa041155c0baccc01c27e58e14d50af7b9688bb1191fc910"
+    "bytes": 15105,
+    "sha256": "6eb400bbe02a23f89779a48e9aaa240acae5509c29d0becb86523dde4370bd95"
   },
   {
     "path": "docs/KIEN_TRUC.md",
@@ -2126,8 +2141,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 28798,
-    "sha256": "f75547663de9177d0c710b04460e467294bfebdcb9ffa7a0c51b247d6e8a4324"
+    "bytes": 29282,
+    "sha256": "e42b79c82487228a35095d4250911f4ce401d7714149d85cfc9e45d771b99fa0"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2383,6 +2398,11 @@
     "path": "eval/adjudications/catch-argument-protocol.json",
     "bytes": 1405,
     "sha256": "7fcc5d4566b0c6ea85e65934f8ec234a145dcb195d1a48b8571e881cbeef6e52"
+  },
+  {
+    "path": "eval/adjudications/credential-read-protocol.json",
+    "bytes": 1164,
+    "sha256": "360cc37dc813da3f2b22542b3089867f1d70a5c93a6cfe19d891a101750b2968"
   },
   {
     "path": "eval/adjudications/dotnet-followup-reports.json",
@@ -2795,6 +2815,16 @@
     "sha256": "6ffd26663914e0b2ee75a0f5e12e386844e7edede55f767d3429180512f40fd4"
   },
   {
+    "path": "eval/credential_read_study.py",
+    "bytes": 15037,
+    "sha256": "b010d2954d11df20b466fb41be25db4a9669109b62d1e6c6d7f994b063d31638"
+  },
+  {
+    "path": "eval/credential_verdict_replay.py",
+    "bytes": 6195,
+    "sha256": "02c415faca167ccf36991e1cf3fd50a8450fbfad5ca58dbae5d7ef57e8e19b3e"
+  },
+  {
     "path": "eval/cross_format.py",
     "bytes": 4831,
     "sha256": "1eb6e9b6b0fbc037e026e67ce5174aa70923b0ef9d31cc9269993876ee2ad755"
@@ -2841,8 +2871,8 @@
   },
   {
     "path": "eval/link_source_study.py",
-    "bytes": 7282,
-    "sha256": "0a32205c64a10679e62ec98fefbaaebec8c9de768a914824111afc66da074cfb"
+    "bytes": 7320,
+    "sha256": "0e95fb2166987d07a23ab6dfe6c7840734fba0db7d890beb91d19e30bad1ada9"
   },
   {
     "path": "eval/model_identity.py",
@@ -3141,8 +3171,8 @@
   },
   {
     "path": "eval/role_line_study.py",
-    "bytes": 15931,
-    "sha256": "0da9ae9dd045cf7ef47c7a783c2ea0a359d5e05dd68bd489c472359f384af959"
+    "bytes": 16356,
+    "sha256": "1950d310133e895da2ab6f2609c8ee958379fe4cc7c2bea610fc657772baa389"
   },
   {
     "path": "eval/run_worksheet.py",
@@ -3216,8 +3246,8 @@
   },
   {
     "path": "eval/transfer_live_audit.py",
-    "bytes": 10868,
-    "sha256": "7b555cd56a71192f5461b49f0cf564e82abc25731c233b53eadf735cf8aaec77"
+    "bytes": 10889,
+    "sha256": "1636e9b714198186b9cff0db1fcaff7043d9a5dc98c3bd3831434efd0c92d100"
   },
   {
     "path": "eval/transfer_report_audit.py",
@@ -3296,8 +3326,8 @@
   },
   {
     "path": "lab_web/cases.py",
-    "bytes": 41391,
-    "sha256": "3bcbc5fd27d887fc5a4e84f2d797cc3d8492d3fa55d16f0aa5a295ec7adcb0e4"
+    "bytes": 42527,
+    "sha256": "2724de6933ca1800fef650334782de50fa9f3d74b58c04df94f8dde8c76cce74"
   },
   {
     "path": "lab_web/channels.py",
@@ -3336,8 +3366,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 29054,
-    "sha256": "01fdfa112086d6a8d988ddf80fe478c6292423f12a6db05e056f1db7924c5a0a"
+    "bytes": 29534,
+    "sha256": "4c63df866e1084bb72159ded8fe125644f027c960e56f91c262cba53965409c1"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3346,8 +3376,13 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 147390,
-    "sha256": "7e62f8f776ad43639f93063faa4fd91474e46cc0495188bbc4639b900d676bf8"
+    "bytes": 147836,
+    "sha256": "e3555a4eec1c8c5ecc2d2896c3cf532184e24b3644ae97a7ffe2aab8600311e3"
+  },
+  {
+    "path": "lab_web/static/credential-read.js",
+    "bytes": 4224,
+    "sha256": "7710cff395edb5ec89259b45882fb5b96bddd497113b25f04f24c31ad81139b7"
   },
   {
     "path": "lab_web/static/grading.js",
@@ -3401,8 +3436,8 @@
   },
   {
     "path": "lab_web/verdict.py",
-    "bytes": 2547,
-    "sha256": "76ebdf7a8ba0b306d418731a304b2d84cbed781e839894063608b141bf9ac92a"
+    "bytes": 2663,
+    "sha256": "76cc3b41b7aa113140839815e23e7a006a86bb63d67e68d0e69b89fd3e00182b"
   },
   {
     "path": "lab_web/yara_view.py",
@@ -3416,8 +3451,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 23316,
-    "sha256": "1e09ff9c7e86ac9cb1cd8cd0f6f0191ecdcec5f47704fecf596babb42abb2705"
+    "bytes": 23916,
+    "sha256": "9cef439b636dceb5ae1181fcfbff9449051190cf804ee942e2e393d89cb6c20a"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3516,8 +3551,8 @@
   },
   {
     "path": "scripts/export_investigation_receipt.py",
-    "bytes": 30082,
-    "sha256": "7d0a92dd7ed6dd78ebc110679d020aaef462dfb593d824c998d798587427d5da"
+    "bytes": 30248,
+    "sha256": "5b46dd3ce0c0553a82b2bff6cd6da3441063016792776bf3657d3f4faa8f57c9"
   },
   {
     "path": "scripts/export_progress_evidence.py",
@@ -3965,6 +4000,11 @@
     "sha256": "383a2be0327d8eea151ab3141b56ebedddcb6e8c55a175eaba8039ae40fce0d5"
   },
   {
+    "path": "scripts/verify_web_credential_read.mjs",
+    "bytes": 2735,
+    "sha256": "2911d48b81fcba4feeb3d4b5c079b82d18efd77122626187c7b143c6fc285c3e"
+  },
+  {
     "path": "scripts/verify_web_focus.mjs",
     "bytes": 3644,
     "sha256": "fea88726c7f8049c1131c61bfd1c10d87f425816dd9b1ba9e61a97595e427e28"
@@ -4070,6 +4110,11 @@
     "sha256": "93d896084d480279d0acce7373806e6ce543803cd7e5d61a81790e004c3b1fdf"
   },
   {
+    "path": "stealer_agent/collection_basis.py",
+    "bytes": 8794,
+    "sha256": "ba6a16c4e1486296d5781a4af8587d23bd335f74c329b50b61b5fcdda5455998"
+  },
+  {
     "path": "stealer_agent/column_review.py",
     "bytes": 2334,
     "sha256": "eac3963ca9439a3581f679ff2cd34bc3ab5d26e700d3a80dfd5396f612279bd4"
@@ -4101,8 +4146,8 @@
   },
   {
     "path": "stealer_agent/evidence_cards.py",
-    "bytes": 29117,
-    "sha256": "ca8bbc182e174d83f75c2d2eeb131abd8489cd032231aaebd86fe6bb59954012"
+    "bytes": 30328,
+    "sha256": "3b3b1a9e0d43cba7a47a77602cc497c5d00e5ef190008e6d904cfd7b8d5e5188"
   },
   {
     "path": "stealer_agent/flow_review.py",
@@ -4206,8 +4251,8 @@
   },
   {
     "path": "stealer_agent/role_evidence.py",
-    "bytes": 6389,
-    "sha256": "fe2b036cd89eafb2895ad7b3cb632baa9aa7238367a2ce85b6119a5950cee0f9"
+    "bytes": 6772,
+    "sha256": "c814ff2681dc613ac395d0c551425bf0081a4e06ee30ad024443956e08a9a3e8"
   },
   {
     "path": "stealer_agent/sample_binding.py",
@@ -4343,6 +4388,11 @@
     "path": "tests/test_code_ranker.py",
     "bytes": 2417,
     "sha256": "9cd359a566edad8e8caeaa77602b49797b15251815cf7776c3b6a7af40c094b4"
+  },
+  {
+    "path": "tests/test_collection_basis.py",
+    "bytes": 6004,
+    "sha256": "c0b8c7e85c890c22ea39e7f41ce8ecbf87847ce31ed3f8841949760195a4bd4e"
   },
   {
     "path": "tests/test_column_review.py",

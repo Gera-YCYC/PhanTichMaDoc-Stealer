@@ -69,9 +69,9 @@ def verify_live(run):
     response, = (e["action"] for e in events if e.get("phase") == "card_verdict" and e["event"] == "model_response")
     sha = outcome["sample_sha256"]
     support, checks, calls = replay_screen(run,events,analysis,sha,
-                                          require_link_read=analysis["report_method"] == "evidence-cards/17")
+                                          require_link_read=analysis["report_method"] in {"evidence-cards/17", "evidence-cards/18"})
     baseline = enforce_stealer_support({"claims": analysis["claims"],"verdict": response["verdict"],
-        "verdict_claim_ids": response["verdict_claim_ids"],"validation_notes":[]}, support)
+        "verdict_claim_ids": analysis["send_recovery"]["prior_citations"],"validation_notes":[]}, support)
     selected = {e["fact_id"]:e["claim_id"] for e in events if e["event"] == "operation_review_decision" and e["selected"]}
     replayed = recover(baseline,records_for(run),sha,selected)
     if (checks != analysis["role_checks"] or replayed != analysis["send_recovery"]

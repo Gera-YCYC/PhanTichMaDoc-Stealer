@@ -360,9 +360,11 @@ def export(run):
     recovery = (view["verdict_trace"] or {}).get("send_recovery")
     if recovery is not None:
         browser["send_recovery"] = recovery
+        if "collection_review" in view["verdict_trace"]:
+            browser["collection_review"] = view["verdict_trace"]["collection_review"]
         browser["evidence_kind"] = report["evidence_kind"]
         browser["report_method"] = report["analysis"]["report_method"]
-        if browser["report_method"] == "evidence-cards/17":
+        if browser["report_method"] in {"evidence-cards/17", "evidence-cards/18"}:
             browser["link_sources"] = view["link_sources"]
         browser["support_after_recovery"] = report["analysis"]["verdict_support"]
         budget = [e for e in events if e["event"] == "send_citation_budget"]

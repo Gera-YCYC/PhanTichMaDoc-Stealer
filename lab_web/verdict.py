@@ -41,4 +41,6 @@ def trace(analysis):
             if ids != analysis["verdict_support"][key]:
                 raise ValueError("Kết quả kiểm vai trò khác các câu dùng cho verdict.")
         result["checks"] = checks
+        if "collection_review" in analysis:
+            result["collection_review"] = analysis["collection_review"]
     return result

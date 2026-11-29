@@ -8,6 +8,49 @@ Một câu có thể mô tả đúng thao tác sao chép tệp nhưng vẫn bị
 2. Sau khi có báo cáo, mở **Nhận định → Vì sao báo cáo đưa ra verdict này?**. Mở một hàng theo mã câu, xem quyết định và bấm **Xem đoạn mã đã dẫn** ở từng vị trí Qwen chọn. **Đọc nhận định C…** đưa về nguyên câu. Những dòng mô tả đối số lỗi vẫn có thể đọc ở bản đồ.
 3. Dưới vai trò liên hệ dữ liệu với nơi gửi, bấm **Kiểm tra trên bản đồ** để truy tiếp mắt xích còn thiếu. Khi tác vụ hoàn tất, bấm **Tắt lab**. Thành viên mới có thể dựng lab và thử trên máy mình theo hướng dẫn. [Cài đặt](TEAM_SETUP.md)
 
+## Khi Qwen bỏ sót câu chứng minh việc đọc
+
+Trong lượt VM `20261128T144150_b8974286`, Qwen đưa C14 vào nhóm câu có thể chứng minh thu thập. Danh sách dẫn cho verdict có giới hạn mười câu. Bước tổng hợp dùng cả chín chỗ còn lại sau khi dành một chỗ kiểm điểm gửi. C14 nằm ngoài danh sách nên bị bỏ qua dù báo cáo đã chứa câu này. Dòng 142 truy vấn cột mật khẩu trong bảng đăng nhập, dòng 143 lấy các hàng kết quả qua cùng con trỏ. Đây là bằng chứng về thao tác trong mã. Việc truy vấn tìm được bản ghi trên máy nạn nhân và việc dữ liệu tới người nhận cần quan sát khác. [Biên nhận của lượt VM](../deliverables/real-demo-evidence/web-20261128T144150_b8974286.json)
+
+Bản cập nhật gửi cho Qwen danh sách ứng viên lấy từ các câu agent đã giữ. Mỗi lựa chọn mô tả thao tác, bảng và cột. Qwen có thể chọn một câu hoặc để trống. Bộ điều phối chỉ giữ chỗ trong danh sách dẫn khi mã mẫu, mã đầu ra, nội dung trích, truy vấn trường nhạy cảm và thao tác lấy kết quả trên cùng con trỏ đều khớp. Kiểm tra hiện hỗ trợ một nhóm truy vấn SQLite đơn giản với tên trường tường minh. Trong hai hồ sơ .NET đối chứng, bộ lọc tìm được 0 ứng viên. Phép thử này chưa đo khả năng phát hiện thu thập qua phương thức khác.
+
+### Qwen đã chọn gì?
+
+Nhóm dùng nhãn phát triển có trước cho C12 ở lượt `20261128T085636_4eaac445`. Phép so khớp xác nhận C14 ở lượt sau có cùng nội dung, tọa độ và nguyên văn các dòng trích. Hai lượt dùng cùng SHA-256 mẫu và cùng bản Qwen3 8B. Mỗi cách diễn đạt chạy bốn lượt chọn rồi một lượt tổng hợp qua Ollama cục bộ. Model nhận đặc trưng và danh sách câu, còn đáp án được giữ ở phía chấm. [Quy trình và đối chứng](../eval/adjudications/credential-read-protocol.json)
+
+| Điều kiện | Đáp án phát triển | Cách hỏi ban đầu | Mô tả riêng từng thao tác |
+|---|---|---|---|
+| Các lựa chọn của lượt trước | C12 | C14, loại | C12, giữ |
+| Các lựa chọn của lượt sau | C14 | C14, giữ | C14, giữ |
+| Đảo thứ tự của lượt sau | C14 | C15, loại | C14, giữ |
+| Bỏ đúng câu có cả truy vấn trường nhạy cảm và lấy kết quả | Để trống | C15, loại | C32, loại |
+
+Qwen chọn đúng 1/4 rồi 3/4 điều kiện. Cả ba điều kiện có đáp án dương đều xuất phát từ cùng một đoạn mã. Ở hàng cuối, Qwen vẫn chọn dù thiếu chứng cứ. Bộ kiểm nguồn loại lựa chọn ấy trong cả hai lần. Lần đổi cách hỏi giữ nguyên trọng số Qwen. [Phản hồi lần đầu](../deliverables/real-demo-evidence/credential-read-study.json) · [Phản hồi sau khi mô tả rõ thao tác](../deliverables/real-demo-evidence/credential-read-explicit-operations.json)
+
+### Từ lựa chọn đến verdict
+
+Bước tổng hợp mới nhận lại đúng 36 câu hành vi, dẫn tám câu. Bộ điều phối bổ sung C14 theo lần chọn riêng và giữ được C19 ở bước kiểm gửi. C11 rời danh sách dẫn cho verdict và vẫn nằm trong báo cáo gốc. Để kiểm hiệu ứng trên bước kết luận, chương trình chạy lại hàm xét verdict của sản phẩm, chỉ dùng phản hồi Qwen khi toàn bộ thông điệp, schema và mô tả chứng cứ đầu vào khớp. Có hai phản hồi từ phép thử mới và ba phản hồi duyệt vai trò từ lượt VM cũ. [Năm cặp sự kiện và kết quả](../deliverables/real-demo-evidence/credential-verdict-replay.json)
+
+| Kết quả | Lượt VM gốc | Tính lại bước verdict |
+|---|---|---|
+| Đọc dữ liệu nhạy cảm | Chưa có câu được giữ cho vai trò | C14 |
+| Có lời gọi gửi | C19 | C19 |
+| Dữ liệu đã đọc đi vào lần gửi | Chưa chứng minh | Chưa chứng minh |
+| Verdict | suspicious | suspicious |
+
+Nhật ký của lượt VM cũ vẫn giữ kết luận ban đầu. Chưa có lượt đầu–cuối mới cho bản sửa trên mẫu này. Mẫu số F1, độ ổn định và độ chính xác verdict của đồ án vẫn thuộc các báo cáo đã chấm. [Điểm trên ba mẫu cùng phiên bản](CHAM_BA_MAU_WEB.md)
+
+### Mở lại phép kiểm
+
+Tại thư mục gốc, khởi chạy `.\scripts\Start-Web.ps1 -HistoryOnly` để xem trên máy có nhật ký. Trong **Đánh giá**, chọn **PythonStealer → Vì sao agent giữ bằng chứng đọc dữ liệu?**. Bấm C12 hoặc C14, rồi **Xem đoạn mã đã dẫn** ở cả hai vị trí. Web đối chiếu mã băm của đầu ra với dòng tương ứng. Trên bản Git mới tải, bảng so sánh đọc được từ các biên nhận công khai. Chức năng mở dòng gốc cần nhật ký riêng ở máy lab.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.credential_read_study
+.\.venv\Scripts\python.exe -m eval.credential_verdict_replay
+```
+
+Trên máy lab có hai nhật ký thử Qwen và bốn nhật ký VM liên quan, thêm `--verify-private` vào từng lệnh để đối chiếu nội dung và tính lại từ nguồn. Các lệnh kiểm này chạy cục bộ, không khởi động model hay VM.
+
 ## Điều kiện xét một vai trò
 
 | Vai trò được đề xuất | Chứng cứ cần cho chính câu đang xét |

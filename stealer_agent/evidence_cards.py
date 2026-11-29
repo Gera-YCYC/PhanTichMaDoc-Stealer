@@ -334,6 +334,8 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
             receipt = recover(checked, evidence, digest, selected_operations)
             checked['send_recovery'] = receipt
             checked['report_method'] = 'evidence-cards/17'
+            if checked.get('collection_review'):
+                checked['report_method'] = 'evidence-cards/18'
             checked['verdict_support_scope'] += '; missing send citations checked against previously approved static operations'
             journal.append('send_recovery', receipt=receipt)
     checked['parser_operation_context'] = 'verified fact hashes and complete retrieved citation ranges; not automatic acceptance of prose'
@@ -368,12 +370,20 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
     eligible = [c for c in accepted if c['kind'] == 'behavior' and c['id'] not in context_only]
     verdict = {'verdict': 'inconclusive', 'verdict_claim_ids': []}
     support = {key: [] for key in SUPPORT_KEYS}
+    read_review = None
     if eligible:
         ids = [c['id'] for c in eligible]
         id_list = {'type': 'array', 'maxItems': 10, 'uniqueItems': True, 'items': {'enum': ids}}
         schema = object_schema({'verdict': {'enum': ['inconclusive', 'suspicious', 'malicious']},
                                 'verdict_claim_ids': id_list,
                                 **{key: id_list for key in SUPPORT_KEYS}})
+        if review_roles and send_candidates:
+            from . import collection_basis
+            options = collection_basis.choices(eligible, evidence, digest, send_candidates)
+            if options:
+                messages, choice_schema = collection_basis.request(options)
+                answer = call_model(messages, choice_schema, collection_basis.PHASE, [])
+                read_review = {**collection_basis.decision(options, answer), "options": options}
         if send_candidates:
             from .send_recovery import reviewed_sites
             reviewed = list(reviewed_sites(accepted, evidence, digest, send_candidates))
@@ -382,6 +392,8 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
             reserved = min(len(reviewed), id_list['maxItems'] // 2)
             schema['properties']['verdict_claim_ids'] = {**id_list, 'maxItems': id_list['maxItems'] - reserved}
             journal.append('send_citation_budget', eligible=len(reviewed), reserved=reserved)
+        if read_review:
+            collection_basis.reserve(schema, read_review)
         synthesis = call_model([
             {'role': 'system', 'content': 'Assess only these screened static-code claims. '
              'Use malicious only if their combination establishes sensitive-data collection and outbound '
@@ -407,10 +419,17 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
     checked = validate_report({**raw, 'claims': accepted}, evidence, digest)
     if review_roles:
         from .role_evidence import screen
+        if read_review:
+            read_review.update(synthesis_citations=list(checked['verdict_claim_ids']),
+                               synthesis_collection=list(support[SUPPORT_KEYS[0]]))
+            checked['verdict_claim_ids'], support[SUPPORT_KEYS[0]] = collection_basis.attach(
+                checked['verdict_claim_ids'], support[SUPPORT_KEYS[0]], read_review)
+            checked['collection_review'] = read_review
+            journal.append('collection_review', review=read_review)
         checked['proposed_roles'] = support
         support, checked['role_checks'] = screen(support, checked['verdict_claim_ids'], checked['claims'],
                                                 evidence, digest, call_model, journal,
-                                                require_link_read=send_candidates is not None)
+                                                require_link_read=send_candidates is not None, collection_review=read_review)
     checked = enforce_stealer_support(checked, support)
     if review_roles:
         checked['verdict_support_scope'] = 'Role-specific local model review with cited rows and parser-bound send sites; not independent proof'

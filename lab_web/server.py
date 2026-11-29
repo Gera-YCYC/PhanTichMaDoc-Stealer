@@ -377,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
-            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/styles.css",
+            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/credential-read.js", "/styles.css",
                      "/reference.html", "/reference-entry.js", "/reference.js"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
@@ -390,6 +390,7 @@ class Handler(BaseHTTPRequestHandler):
                     "reference-entry.js":"application/javascript",
                     "reference.js":"application/javascript",
                     "source-window.js": "application/javascript",
+                    "credential-read.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]
                 return self.reply(200, (STATIC / name).read_bytes(), mime)
@@ -438,6 +439,8 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.model_identity import published as identity_pairs
                 from eval.dispatch_origins import PUBLIC as dispatch_file, score as dispatch_score
                 from eval.static_trace_audit import PUBLIC as trace_file, verify as verify_trace, archive_comparison
+                from eval.credential_read_study import comparison as read_comparison
+                from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
                 from eval.search_report_pair import PAIR, compare as compare_search_reports
                 from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
                 from eval.section_coverage import web_results as source_sections
@@ -446,6 +449,8 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.guard_claims import OUT as guard_claim_receipt
 
                 base = ROOT / "deliverables/real-demo-evidence"
+                read_study = read_comparison()
+                read_study["replay"] = verify_replay(read(replay_file), read_study["explicit"])
                 parts = read(parts_receipt)
                 rubric = read(base / "coverage-v11-rubric.json")
                 paired = read(base / "web-comparison.json")
@@ -490,6 +495,7 @@ class Handler(BaseHTTPRequestHandler):
                             for row in paired["results"]
                         ],
                         "model_identity_pairs": identity_pairs(),
+                        "credential_read": read_study,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],
                         "dispatch_origins": [{**summary,"sample_sha256":row["sample_sha256"],

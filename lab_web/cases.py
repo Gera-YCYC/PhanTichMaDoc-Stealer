@@ -231,6 +231,8 @@ def source(run, fingerprint):
     link_audits = []
     uri_reviews = []
     uri_exchanges = []
+    collection_events = []
+    synthesis_answer = None
     column_reviews = {}
     reviewable = set()
     last = {}
@@ -241,6 +243,10 @@ def source(run, fingerprint):
             trace_search(attempts, e)
             last = e
             kind = e["event"]
+            if (kind in {"model_request", "model_response"} and e.get("phase") == "credential_read_choice") or kind == "collection_review":
+                collection_events.append(e)
+            if kind == "model_response" and e.get("phase") == "card_verdict":
+                synthesis_answer = e
             if bytecode_records and (kind in {"evidence_cards_selected", "bytecode_class_checked", "card_claim_proposed"}
                                      or e.get("phase") == "card_generate"):
                 bytecode_events.append(e)
@@ -252,7 +258,7 @@ def source(run, fingerprint):
             if kind == "operation_review_decision":
                 operation_reviews[e["fact_id"]] = e["claim_id"] if e["selected"] else None
             if kind == "verdict_role_checked":
-                role_decisions.append({k: e[k] for k in ("claim","role","status","witnesses")})
+                role_decisions.append({k: e[k] for k in ("claim","role","status","witnesses","basis") if k in e})
             if kind == "send_recovery":
                 recoveries.append(e["receipt"])
             if kind == "component_assessment" or e.get("phase") in {"component_function", "component_api_review"}:
@@ -389,7 +395,15 @@ def source(run, fingerprint):
     if component is not None or component_events:
         from stealer_agent.component_identity import verify_record
         verify_record(last["result"], records, component_events)
-    if analysis.get("report_method") == "evidence-cards/17":
+    if (analysis.get("report_method") == "evidence-cards/18" or "collection_review" in analysis
+            or (collection_events and finished_report)):
+        from stealer_agent.collection_basis import verify_run
+        if not synthesis_answer or json.loads(synthesis_answer["metrics"]["raw_response"]) != synthesis_answer["action"]:
+            raise ValueError("Phản hồi tổng hợp khác JSON gốc của model.")
+        verify_run(analysis, records, r["sample_sha256"], operation_reviews, collection_events, synthesis_answer["action"])
+        if analysis.get("collection_review") != r["analysis"].get("collection_review"):
+            raise ValueError("Phép duyệt câu thu thập khác báo cáo trên máy.")
+    if analysis.get("report_method") in {"evidence-cards/17", "evidence-cards/18"}:
         from stealer_agent.link_source import source_read
         from stealer_agent.role_evidence import LINK
         checks = analysis["role_checks"]

@@ -90,7 +90,7 @@ def review_pair(claim, role, evidence, sample_sha256, call_model):
     return result
 
 
-def screen(support, cited, claims, evidence, sample_sha256, call_model, journal, *, require_link_read=False):
+def screen(support, cited, claims, evidence, sample_sha256, call_model, journal, *, require_link_read=False, collection_review=None):
     behavior = {c["id"]: c for c in claims if c["kind"] == "behavior"}
     kept = {role: [] for role in SUPPORT_KEYS}
     checks = []
@@ -98,6 +98,10 @@ def screen(support, cited, claims, evidence, sample_sha256, call_model, journal,
         for cid in support[role]:
             if cid not in cited or cid not in behavior:
                 decision = {"role": role, "claim": cid, "status": "not_cited", "witnesses": []}
+            elif (role == COLLECT and collection_review and collection_review["status"] == "confirmed"
+                  and cid == collection_review["choice"]):
+                decision = {"role": role, "claim": cid, "status": "supported_by_review",
+                            "witnesses": collection_review["witnesses"], "basis": "credential_read_choice"}
             else:
                 decision = review_pair(behavior[cid], role, evidence, sample_sha256, call_model)
             if require_link_read and role == LINK and decision["status"] == "supported_by_review":

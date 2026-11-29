@@ -1,4 +1,5 @@
 import { renderGuardAudit } from "./guard-audit.js";
+import { renderReadComparison, renderReadReview } from "./credential-read.js";
 import { renderGrading } from "./grading.js";
 import { sourceWindow, sectionStudy } from "./source-window.js";
 import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
@@ -809,6 +810,9 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   const audited = data.dispatch_origins || [];
   const firstRun = audited.find(r => reports.some(report => report.run === r.run));
   const sampleFiles = {python:"public_python2024.bin", gomorrah:"public_gomorrah.bin", mercurial:"public_mercurial.bin"};
+  if (data.credential_read && sample === "python") {
+    renderReadComparison(panel, data.credential_read, init.history, {el, table, button, openReportClaim});
+  }
   const traceRows = (data.static_trace || []).filter(row => row.sample === sampleFiles[sample]);
   if (traceRows.length) {
     const block = el("details", undefined, "card");
@@ -2241,6 +2245,9 @@ async function render() {
           line.append(kept.has(id) ? button(name, () => openReportClaim(record.run, id)) : el("span", name));
         }
         section.append(role.ids.length ? line : el("p", v.checks ? "Chưa có câu qua bước kiểm cho vai trò này." : "Qwen để trống vai trò này."));
+        if (role.role === "sensitive_collection_claim_ids" && v.collection_review) {
+          renderReadReview(section, record.run, v.collection_review, {el, button, openReportClaim});
+        }
         if (role.role === "outbound_transfer_claim_ids" && v.send_recovery) {
           const review = v.send_recovery;
           const box = el("details", undefined, "card");

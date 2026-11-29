@@ -251,7 +251,15 @@ def verify_live(run):
 
 def replay_screen(run, events, analysis, sha, *, require_link_read=False):
     response, = [e["action"] for e in events if e["event"] == "model_response" and e.get("phase") == "card_verdict"]
-    require(all(response[k] == analysis["proposed_roles"][k] for k in SUPPORT_KEYS), "Different original roles")
+    from stealer_agent.collection_basis import attach
+    proposed = {k:response[k] for k in SUPPORT_KEYS}
+    cited = response["verdict_claim_ids"]
+    read_review = analysis.get("collection_review")
+    if read_review:
+        cited, proposed[SUPPORT_KEYS[0]] = attach(cited, proposed[SUPPORT_KEYS[0]], read_review)
+    require(proposed == analysis["proposed_roles"], "Different original roles")
+    if "send_recovery" in analysis:
+        require(cited == analysis["send_recovery"]["prior_citations"], "Different citations before send recovery")
     trace = iter(e for e in events if e.get("phase") == "verdict_role_evidence"
                  or e["event"] in ("verdict_role_checked", "link_source_checked"))
     calls = []
@@ -269,8 +277,8 @@ def replay_screen(run, events, analysis, sha, *, require_link_read=False):
             entry = next(trace)
             require(entry["event"] == kind and all(entry[k] == v for k,v in data.items()), "Different live decision")
 
-    kept, checks = screen(analysis["proposed_roles"], response["verdict_claim_ids"], analysis["claims"],
-                          records_for(run), sha, call, Decisions(), require_link_read=require_link_read)
+    kept, checks = screen(proposed, cited, analysis["claims"], records_for(run), sha, call, Decisions(),
+                          require_link_read=require_link_read, collection_review=read_review)
     require(next(trace,None) is None, "Unconsumed role decisions")
     return kept, checks, calls
 
