@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Ở **Đánh giá → EMBER2024 · .NET gộp theo SHA**, chọn một tệp để xem đặc trưng capa nào Qwen được đọc và ID nào nó dẫn. Thử nghiệm trên 20 tệp giữ riêng có nhãn từ nguồn công khai cho thấy xếp hạng tăng số câu trả lời có dẫn ID từ 9 lên 15, trong khi cả hai nhánh vẫn đạt 0/20 verdict lành/độc đúng. [Nguồn dữ liệu, cách train, lỗi đọc dữ liệu đã tìm ra và kết quả](docs/DOC_CAPA_EMBER.md)
+
 Trong PowerShell ở thư mục dự án đã cài, chạy `.\scripts\Start-Web.ps1`, mở [web trên máy thật](http://127.0.0.1:4180) rồi chọn mẫu và bấm **Chạy điều tra**. VM đọc mẫu. Ollama trên máy thật chỉ nhận phần đặc trưng do bộ điều phối chuyển tới. Khi xem lịch sử, có thể đối chiếu một bước theo thứ tự **yêu cầu gửi Qwen → JSON Qwen trả → lệnh gửi VM → quan sát → câu trong báo cáo**. Mỗi lớp có vai trò riêng: các bước thu thập, ghi, nén và gửi là câu hỏi điều tra có sẵn; trạng thái của từng bước và đường nối phụ thuộc vào chứng cứ của chính mẫu đang mở. [Cài lần đầu](docs/TEAM_SETUP.md) · [Đối số nào do Qwen chọn](docs/TU_QWEN_DEN_CHUNG_CU.md)
 
 Để xem một trường hợp Qwen còn bỏ sót, mở **Đánh giá → PythonStealer → Kiểm verdict trên mô-đun định dạng của Rich**. VM đọc hết tệp nguồn và kiểm đủ mười lệnh. Qwen nhận ra phạm vi toàn tệp khi có bảng opcode nhưng vẫn kết luận `inconclusive`. Bảng giữ nguyên kết quả đó và cho mở hai dòng chứng cứ trên máy lab. [Cách demo và kiểm lại từ bản phát hành](docs/DOI_CHIEU_URL_PYTHON.md#kiểm-verdict-trên-mô-đun-định-dạng-của-rich)

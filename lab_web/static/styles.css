@@ -429,3 +429,4 @@ textarea {
 #source-window select { max-width: 100%; }
 #source-window pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #cpython-class-sites code, #react-choices .logrow span { overflow-wrap: anywhere; }
+#ember-capa-study code, #ember-capa-study p { overflow-wrap: anywhere; }

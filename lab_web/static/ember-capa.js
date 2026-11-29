@@ -7,11 +7,12 @@ export function renderEmberStudy(panel, study, { el, table }) {
   const merged = Boolean(study.cases[0]?.source_rows);
   section.append(el("h2", merged ? "Capa theo SHA · 20 tệp giữ riêng tiếp theo" : "Capa từ dòng đầu · 20 tệp ban đầu"),
     el("p", "Mỗi tệp được hỏi hai lần với cùng câu hỏi. Qwen nhận tối đa tám đặc trưng. Nhãn đối chiếu do EMBER2024 công bố."));
-  table(["Đầu vào", "Đúng có dẫn nguồn", "Lành đúng", "Stealer đúng", "Bỏ ngỏ", "Sai lớp"],
+  table(["Đầu vào", "Đúng có dẫn nguồn", "Lành đúng", "Stealer đúng", "Bỏ ngỏ", "Có dẫn ID", "Tệp lành bị đánh dấu đáng ngờ"],
     Object.entries(study.counts).map(([arm, r]) => [names[arm], (r.correct || 0) + "/" + r.total,
       r.correct_benign + "/" + study.cases.filter(s => s.label === "benign").length,
       r.correct_malicious + "/" + study.cases.filter(s => s.label === "malicious").length,
-      r.abstained || 0, r.classified_as_other_class]), section);
+      r.abstained || 0, r.cited + "/" + r.total,
+      study.cases.filter(s => s.label === "benign" && s[arm].verdict === "suspicious").length]), section);
   const p = study.paired;
   section.append(el("p", "Khi đổi cách chọn đặc trưng, " + p.gained + " tệp chuyển sang đúng và " +
     p.lost + " tệp mất kết quả đúng. Danh sách hoặc thứ tự đặc trưng thay đổi trên " +

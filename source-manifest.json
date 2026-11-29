@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3581,
-    "sha256": "805c4c55cffdcd9e5eafb9b22b56f20fe7e16db1d590b6f0c5627a2cc672f31d"
+    "bytes": 3632,
+    "sha256": "f6a3c239322df5dcfb57acbe2b5bbe681d8a487d9333ee09195e33d2ed9904cf"
   },
   {
     "path": ".gitignore",
@@ -578,6 +578,11 @@
     "path": "deliverables/real-demo-evidence/die-floss-smoke.json",
     "bytes": 3577,
     "sha256": "c65bf903627cb8266d295ee7f18aa43725ed9461888151e94c8c116fd3343bb8"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/ember-capa-merged-study.json",
+    "bytes": 31336,
+    "sha256": "370bce695193d8ba3d801511a1605d5134eb042de326179878136676c274b29d"
   },
   {
     "path": "deliverables/real-demo-evidence/ember-capa-study.json",
@@ -1971,8 +1976,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 43038,
-    "sha256": "3431605c434aed70c1f61e071ab6589569ac6149c53c416979fb8d32036d06df"
+    "bytes": 43813,
+    "sha256": "c11e1b70c9e426458b4421d0b1fcc7178a492e6609a8a5c0f9e6bcfc76519013"
   },
   {
     "path": "docs/DATASET.md",
@@ -1996,8 +2001,8 @@
   },
   {
     "path": "docs/DOC_CAPA_EMBER.md",
-    "bytes": 6295,
-    "sha256": "6cd67a3c56d34402add185eae0d85970111abfcbd11fcdd0885f3cb1ca1d03db"
+    "bytes": 10713,
+    "sha256": "22b08dc06bcf0fe84da8a6c0c00903c2287630bf3a5126921f50363fa78074d9"
   },
   {
     "path": "docs/DOC_COT_NET.md",
@@ -2161,8 +2166,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 29282,
-    "sha256": "e42b79c82487228a35095d4250911f4ce401d7714149d85cfc9e45d771b99fa0"
+    "bytes": 29827,
+    "sha256": "08f32698142657d35d301ef731de5bb69e1a901520394a9e64c3d7af286e365e"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -3436,8 +3441,8 @@
   },
   {
     "path": "lab_web/static/ember-capa.js",
-    "bytes": 3239,
-    "sha256": "be60e9b698cf34605c3d56ae3347a4bf4e3016b7928de8baca7c789d37640139"
+    "bytes": 3379,
+    "sha256": "7f89e597598ced82a67bd63991b4103c52fe66e6531da08978d0935ac11b6c14"
   },
   {
     "path": "lab_web/static/grading.js",
@@ -3481,8 +3486,8 @@
   },
   {
     "path": "lab_web/static/styles.css",
-    "bytes": 7615,
-    "sha256": "811cb78cc9f3787881dd85625fa69a77f8fc20bb92f6bd3a282a8790fbe1ca9a"
+    "bytes": 7688,
+    "sha256": "9bf49c87a76c832ca6158ba7a03e9b5389510f644b709f4b380be75ab4ecb6f0"
   },
   {
     "path": "lab_web/uri_review.py",
@@ -3506,8 +3511,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 25297,
-    "sha256": "f7ca1e76d229c98b04fe2ffd5940cb8bae7b785ba7834601c68d0ae20e07e15c"
+    "bytes": 25800,
+    "sha256": "ef7591fd18db6e993f639043c65d0f5c924a6777c687fe3f68347c6f5be2694a"
   },
   {
     "path": "requirements-dev.lock.txt",

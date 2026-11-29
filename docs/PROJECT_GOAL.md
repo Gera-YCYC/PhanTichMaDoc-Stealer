@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi giới thiệu phần học từ dữ liệu, nhóm cần mở được SHA của tệp giữ riêng, vị trí đặc trưng gốc, phản hồi Qwen và nhãn công khai dùng để chấm. Với EMBER2024, hai tập 20 tệp đã được khóa trên Git trước lượt suy luận tương ứng. Việc đạt các ngưỡng chất lượng cuối môn còn cần lượt điều tra hai định dạng và đối chiếu từng nhận định với đáp án độc lập. [Điểm và hướng dẫn tái lập](DOC_CAPA_EMBER.md)
+
 Ở bước kết luận, người trình bày phải chỉ được câu do Qwen chọn, dòng nào công cụ xác minh và vai trò nào còn thiếu. Phép thử trên nhật ký thật phải hiển thị tách biệt với verdict của lần chạy VM gốc. Nhận định rằng dữ liệu thu thập đã được gửi cần dẫn chứng nối dữ liệu với lần gửi. [Kiểm chứng trên C14 và C19](KIEM_VAI_TRO_VERDICT.md#từ-lựa-chọn-đến-verdict)
 
 Mỗi thao tác được gán cho Qwen phải đối chiếu được với JSON phản hồi và lệnh đã gửi VM. Mỗi kết luận phải cho người chấm mở chứng cứ đủ để xác nhận hoặc bác bỏ. Khi phép thử chỉ đo một thành phần, ghi rõ mẫu số, cách lấy đáp án ngoài hệ thống và phần chưa được đo trên stealer. [Kiểm đối số](TU_QWEN_DEN_CHUNG_CU.md#đối-số-nào-đến-từ-qwen) · [Kiểm khai báo lớp](DOI_CHIEU_LOP_CPYTHON.md)
