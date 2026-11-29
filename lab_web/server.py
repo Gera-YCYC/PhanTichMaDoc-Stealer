@@ -439,6 +439,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.model_identity import published as identity_pairs
                 from eval.dispatch_origins import PUBLIC as dispatch_file, score as dispatch_score
                 from eval.static_trace_audit import PUBLIC as trace_file, verify as verify_trace, archive_comparison
+                from eval.archive_order_study import PUBLIC as order_file, score as score_order
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -450,6 +451,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.guard_claims import OUT as guard_claim_receipt
 
                 base = ROOT / "deliverables/real-demo-evidence"
+                order = read(order_file) if order_file.is_file() else None
                 read_study = read_comparison()
                 read_study["replay"] = verify_replay(read(replay_file), read_study["explicit"])
                 parts = read(parts_receipt)
@@ -498,6 +500,7 @@ class Handler(BaseHTTPRequestHandler):
                         "model_identity_pairs": identity_pairs(),
                         "credential_read": read_study,
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
+                        "archive_order": {**order, "scores": score_order(order)} if order else None,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],
                         "dispatch_origins": [{**summary,"sample_sha256":row["sample_sha256"],

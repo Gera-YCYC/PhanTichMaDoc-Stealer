@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3494,
-    "sha256": "3d2230c8bacb7065ed824f2f675a9d5d8525a55c4daf49fe2c1fac9e614df8f4"
+    "bytes": 3539,
+    "sha256": "8c655971c9d44ee5fdd332650449e392b729ac89c26dfffac4185a88bb72cec3"
   },
   {
     "path": ".gitignore",
@@ -373,6 +373,11 @@
     "path": "deliverables/real-demo-evidence/agenttesla-ranker-ablation.json",
     "bytes": 4475,
     "sha256": "9cc35e0c06d479b9a41dd98845606ed3f5953a0426da4d69fd9a520b7f094855"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/archive-order-questions.json",
+    "bytes": 10741,
+    "sha256": "983c93f16461978d541d7dff8f4fc319f3c08ad22e2c9d5002f6fc59319bf9c6"
   },
   {
     "path": "deliverables/real-demo-evidence/argument-cross-format.json",
@@ -1961,8 +1966,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 42274,
-    "sha256": "bca011511691c65f8fa829efd020d556a0d7deb8551b1cbe8a9244b3a200071e"
+    "bytes": 43038,
+    "sha256": "3431605c434aed70c1f61e071ab6589569ac6149c53c416979fb8d32036d06df"
   },
   {
     "path": "docs/DATASET.md",
@@ -2291,8 +2296,8 @@
   },
   {
     "path": "docs/TU_XU_LY_DEN_GHI_TEP.md",
-    "bytes": 12564,
-    "sha256": "ac5d069b825a2194c8f42f373d272d0b64c1042ffcf883cf460baef04b85fa50"
+    "bytes": 15692,
+    "sha256": "3dbb9461570367e0f5b7bed38b482f035ffcc9e7d9913646cdd6a0a8c1dc5bd3"
   },
   {
     "path": "docs/TYPED_OPERATIONS.md",
@@ -2703,6 +2708,11 @@
     "path": "eval/adjudications.example.json",
     "bytes": 136,
     "sha256": "e5fc496821f4eaf4544912a1a3e21f22e1042bcf073a785aeb754c7cbeb3df2b"
+  },
+  {
+    "path": "eval/archive_order_study.py",
+    "bytes": 6477,
+    "sha256": "e6ec0ba62b9913a2c0d382188031cc53897fd20d4e5548e36abefd3ffd44a93a"
   },
   {
     "path": "eval/argument_review.py",
@@ -3336,8 +3346,8 @@
   },
   {
     "path": "lab_web/cases.py",
-    "bytes": 44777,
-    "sha256": "3313d71c4d5a9660836e73d2adcfdf9bc7b61e7b2fcc2f326089a186cc32617c"
+    "bytes": 45840,
+    "sha256": "eca028eefcb86f06e70265c7f84f9e826ee4119c8842e22e08308ce5185a3fc1"
   },
   {
     "path": "lab_web/channels.py",
@@ -3348,6 +3358,11 @@
     "path": "lab_web/claim_review.py",
     "bytes": 6030,
     "sha256": "7ca7ca8ce61366c00944e2279c32844c82eb146bbaa8a105e6a3cee3fb246381"
+  },
+  {
+    "path": "lab_web/cleanup_question.py",
+    "bytes": 3407,
+    "sha256": "a745e4218639c5fb26d027403736e43c66921bf0082d367cd7c0d5e940673bbf"
   },
   {
     "path": "lab_web/dotnet_supplement.py",
@@ -3371,13 +3386,13 @@
   },
   {
     "path": "lab_web/review.py",
-    "bytes": 22271,
-    "sha256": "1d09a7327dc1820f02fa9165899073d1f8c035d2cb4e3f001dbd2de9d9ed21c9"
+    "bytes": 22991,
+    "sha256": "8935e0ed899174380b79e2f408612bb72e366c75227b2dbe8b33aa0ac6fdf890"
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 29754,
-    "sha256": "1b54a66b0c3f2376779f6a4298b08d3d6420bc5aae3cf67575fbe8786bb2832c"
+    "bytes": 30026,
+    "sha256": "59f3022abd45d39bfe0a96aa0fb5dd002e69a75d4dab4cb1087eda25dc5985fe"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3386,8 +3401,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 151421,
-    "sha256": "7399357e3fa49a44e832387e6869a7f3572d7e54a38cd56a35964cf2af92cc49"
+    "bytes": 155116,
+    "sha256": "7107198a47da3cf8f58be114ffd459f49d9493bcf3109f2382e2f98d6c11445d"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -4100,6 +4115,11 @@
     "sha256": "b2221306cde59f8ff28e3768f07d01d2d034748f5e9b06833956c90787c327c6"
   },
   {
+    "path": "stealer_agent/archive_order.py",
+    "bytes": 4420,
+    "sha256": "a319a2bb79d816a19eb483e44b22895d06512f7f833816d9c7bfe16a9ecaba70"
+  },
+  {
     "path": "stealer_agent/bytecode_classes.py",
     "bytes": 4559,
     "sha256": "a17a0220fd7d9d72740ccb7f0d095d2493cec2811f0be70908c6b9cd2a27bbb0"
@@ -4186,8 +4206,8 @@
   },
   {
     "path": "stealer_agent/investigation.py",
-    "bytes": 18516,
-    "sha256": "42b02e3e4f60a4fe724d7299587ff64933b63b0881ac1a7021e86dffa6438a84"
+    "bytes": 18667,
+    "sha256": "4f620376ffcd1d59033736fc62202513320e7876a5969dcb5ecf987c315c32be"
   },
   {
     "path": "stealer_agent/journal.py",
@@ -4246,8 +4266,8 @@
   },
   {
     "path": "stealer_agent/reporting.py",
-    "bytes": 8663,
-    "sha256": "731271ee1866ced171fbcf0dcbc0859f6256f3b577c9df822ffa6f936dd461a2"
+    "bytes": 8963,
+    "sha256": "9bc82a5cbea9caa658920a5244e1d87768ba2a1011c00e33c81fe25245d996a0"
   },
   {
     "path": "stealer_agent/resource_window.py",
@@ -4671,8 +4691,8 @@
   },
   {
     "path": "tests/test_staging_path.py",
-    "bytes": 7412,
-    "sha256": "4314990fa69b1b32428cb6e2dea6fe22f4cbfe5d6d4bb27360ae567db2b2e85c"
+    "bytes": 9112,
+    "sha256": "b1e94da56a3031f52220e92f11a6812d1785f69360f8c12ac7e82e82beee5f59"
   },
   {
     "path": "tests/test_syntax_context.py",

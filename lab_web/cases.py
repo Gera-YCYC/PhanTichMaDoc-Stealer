@@ -643,6 +643,24 @@ def writer_destination_review(records, graph, digest, *, terminal):
             "check": check, "refs": [{**base, "line": n, "end": n} for n in numbers]}
 
 
+def archive_cleanup_review(records, graph, digest, *, terminal):
+    from stealer_agent.archive_order import archive_cleanup
+
+    edge = next((e for e in graph["edges"] if e["id"] == "write-archive"), {})
+    path = edge.get("path_check")
+    check = None
+    if path:
+        record = records.get(path["refs"][0]["eid"])
+        if record is None or checked_path(record, digest) != path:
+            raise ValueError("Chứng cứ đường dẫn khác với nhật ký nguồn.")
+        check = archive_cleanup(record, path)
+    stored = "archive_cleanup" in edge
+    if stored and (not check or check != edge["archive_cleanup"]):
+        raise ValueError("Thứ tự lời gọi nén và xóa khác các dòng VM đã lưu.")
+    if check:
+        return {**check, "origin": "terminal" if terminal and stored else "journal_replay"}
+
+
 def display_claim(c, records, *, rejected=False):
     refs = []
     for ref in c.get("evidence", []):
@@ -777,6 +795,9 @@ def case(run):
     destinations = writer_destination_review(records, graph, r["sample_sha256"], terminal=frozen_graph is not None)
     if destinations:
         role_points.append(destinations)
+    cleanup = archive_cleanup_review(records, graph, r["sample_sha256"], terminal=frozen_graph is not None)
+    if cleanup:
+        role_points.append(cleanup)
     scope_view = None
     if scope := analysis.get("literal_module_scope"):
         scope_ref = {"eid": scope["evidence_id"], "line": scope["line"], "end": scope["line"],
@@ -863,6 +884,7 @@ def case(run):
         "graph": graph,
         "channel_evidence": channel_evidence,
         "writer_destination_review": destinations,
+        "archive_cleanup_review": cleanup,
         "reader_fields": fields,
         "other_send_sites": other_sends,
         "uri_sites":uri_rows,

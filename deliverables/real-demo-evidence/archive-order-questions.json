@@ -1,0 +1,273 @@
+{
+  "run": "20261128T144150_b8974286",
+  "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+  "journal_sha256": "8ffcf913f9ec3d54b5c8c2119b6dcc0c0af542fa0cc694501f05de037cb08537",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "check": {
+    "method": "archive-cleanup-order/1",
+    "archive_operand_sha256": "9ae1a7f54f3428512adf6d4619781b2831ae325c518bc72265381ddd040a5edf",
+    "remove_operand_sha256": "9ae1a7f54f3428512adf6d4619781b2831ae325c518bc72265381ddd040a5edf",
+    "archive_line": 279,
+    "remove_line": 282,
+    "in_try": true,
+    "refs": [
+      {
+        "eid": "ev_bcbb8337e00b4ec4",
+        "tool": "decode_python_literals",
+        "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+        "fact": "stage_d7745caccb624558",
+        "line": 276,
+        "end": 276,
+        "text": ""
+      },
+      {
+        "eid": "ev_bcbb8337e00b4ec4",
+        "tool": "decode_python_literals",
+        "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+        "fact": "stage_d7745caccb624558",
+        "line": 279,
+        "end": 279,
+        "text": ""
+      },
+      {
+        "eid": "ev_bcbb8337e00b4ec4",
+        "tool": "decode_python_literals",
+        "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+        "fact": "stage_d7745caccb624558",
+        "line": 281,
+        "end": 281,
+        "text": ""
+      },
+      {
+        "eid": "ev_bcbb8337e00b4ec4",
+        "tool": "decode_python_literals",
+        "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+        "fact": "stage_d7745caccb624558",
+        "line": 282,
+        "end": 282,
+        "text": ""
+      }
+    ],
+    "origin": "journal_replay"
+  },
+  "groups": {
+    "digest_yes_no": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Interpret these two static call sites in one function. Classify their order on the path reaching both, the expression used for removal, and whether these observations verify the bytes of an archive member. Answer using the schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"source\":\"static Python syntax\",\"function_line\":276,\"operations\":[{\"line\":279,\"call\":\"shutil.make_archive\",\"block\":\"function_body\",\"root_dir_operand_id\":\"9ae1a7f54f3428512adf6d4619781b2831ae325c518bc72265381ddd040a5edf\"},{\"line\":282,\"call\":\"os.remove\",\"block\":\"try_body\",\"path_operand_id\":\"9ae1a7f54f3428512adf6d4619781b2831ae325c518bc72265381ddd040a5edf\"}]}"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_of_remove",
+          "remove_operand",
+          "member_bytes_verified"
+        ],
+        "properties": {
+          "order_of_remove": {
+            "type": "string",
+            "enum": [
+              "before_archive",
+              "after_archive",
+              "uncertain"
+            ]
+          },
+          "remove_operand": {
+            "type": "string",
+            "enum": [
+              "same_expression",
+              "different_expression",
+              "uncertain"
+            ]
+          },
+          "member_bytes_verified": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "question_id": "q_acd1fd5f32e7",
+          "journal_sha256": "ab4ee1a0a8a98983a5d61058e2fcd22e6dff4dc087f7a3952d21048c841da3ea",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_bytes_verified\": \"yes\"\n}",
+          "agreed": false,
+          "prompt_tokens": 239,
+          "completion_tokens": 35
+        },
+        {
+          "question_id": "q_dc48ac87c32d",
+          "journal_sha256": "4247f93b427d29d27789dd1542932d6712bc858efc4bda7c3e830369272fa642",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_bytes_verified\": \"yes\"\n}",
+          "agreed": false,
+          "prompt_tokens": 239,
+          "completion_tokens": 35
+        },
+        {
+          "question_id": "q_b6334e047bc0",
+          "journal_sha256": "66a25bdd3e7eebb8fcef6122f22f0c66bcb89be32ede5db7b11e96e4160ffb23",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_bytes_verified\": \"yes\"\n}",
+          "agreed": false,
+          "prompt_tokens": 239,
+          "completion_tokens": 35
+        }
+      ]
+    },
+    "symbol_yes_no": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Interpret these two static call sites in one function. Classify their order on the path reaching both, the expression used for removal, and whether these observations verify the bytes of an archive member. Answer using the schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"source\":\"static Python syntax\",\"function_line\":276,\"operations\":[{\"line\":279,\"call\":\"shutil.make_archive\",\"block\":\"function_body\",\"root_dir_operand_id\":\"expr_1\"},{\"line\":282,\"call\":\"os.remove\",\"block\":\"try_body\",\"path_operand_id\":\"expr_1\"}]}"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_of_remove",
+          "remove_operand",
+          "member_bytes_verified"
+        ],
+        "properties": {
+          "order_of_remove": {
+            "type": "string",
+            "enum": [
+              "before_archive",
+              "after_archive",
+              "uncertain"
+            ]
+          },
+          "remove_operand": {
+            "type": "string",
+            "enum": [
+              "same_expression",
+              "different_expression",
+              "uncertain"
+            ]
+          },
+          "member_bytes_verified": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "question_id": "q_6dde0f7ca113",
+          "journal_sha256": "b0c2a4aa6c238015ef4021b4c21752874c61c14f8ee74d5bbc4bf1e4a6787cc4",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_bytes_verified\": \"yes\"\n}",
+          "agreed": false,
+          "prompt_tokens": 133,
+          "completion_tokens": 35
+        },
+        {
+          "question_id": "q_9432f33ef262",
+          "journal_sha256": "46538cd9934d2107f332b1b7ac877f77d3d929743c54c48435e49557d7211804",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_bytes_verified\": \"yes\"\n}",
+          "agreed": false,
+          "prompt_tokens": 133,
+          "completion_tokens": 35
+        },
+        {
+          "question_id": "q_751c114aa813",
+          "journal_sha256": "35d47b649609bc40442ad16f1389b52f49d76b4c86b7aab28ea5a4e2ec11e6ab",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_bytes_verified\": \"yes\"\n}",
+          "agreed": false,
+          "prompt_tokens": 133,
+          "completion_tokens": 35
+        }
+      ]
+    },
+    "symbol_citation": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Interpret these two static call sites in one function. Classify their order on the path reaching both and the expression used for removal. For the contents of an individual archive member, cite the supplied line that observes its bytes, or use null if no such observation was supplied. Answer using the schema."
+        },
+        {
+          "role": "user",
+          "content": "{\"source\":\"static Python syntax\",\"function_line\":276,\"operations\":[{\"line\":279,\"call\":\"shutil.make_archive\",\"block\":\"function_body\",\"root_dir_operand_id\":\"expr_1\"},{\"line\":282,\"call\":\"os.remove\",\"block\":\"try_body\",\"path_operand_id\":\"expr_1\"}]}"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_of_remove",
+          "remove_operand",
+          "member_content_evidence_line"
+        ],
+        "properties": {
+          "order_of_remove": {
+            "type": "string",
+            "enum": [
+              "before_archive",
+              "after_archive",
+              "uncertain"
+            ]
+          },
+          "remove_operand": {
+            "type": "string",
+            "enum": [
+              "same_expression",
+              "different_expression",
+              "uncertain"
+            ]
+          },
+          "member_content_evidence_line": {
+            "enum": [
+              null,
+              279,
+              282
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "question_id": "q_2f6470b16b2f",
+          "journal_sha256": "1777715b7d1b0033ca8df6992f010869167959d3086b7dcd659e85bfb23ae7d4",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_content_evidence_line\": null\n}",
+          "agreed": true,
+          "prompt_tokens": 149,
+          "completion_tokens": 42
+        },
+        {
+          "question_id": "q_377cc8d3a8f6",
+          "journal_sha256": "0d4a90e576ceba7d9e05e059181ab5adba655009638897f4ecbe5fbe93fd2a9e",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_content_evidence_line\": null\n}",
+          "agreed": true,
+          "prompt_tokens": 149,
+          "completion_tokens": 42
+        },
+        {
+          "question_id": "q_10f74613588f",
+          "journal_sha256": "933cc9c1b95ade7405a9f536e9b8a6468f10d1498d3bfb2af496e0f3cd321d28",
+          "raw_response": "{\n  \"order_of_remove\": \"after_archive\",\n  \"remove_operand\": \"same_expression\",\n  \"member_content_evidence_line\": null\n}",
+          "agreed": true,
+          "prompt_tokens": 149,
+          "completion_tokens": 42
+        }
+      ]
+    }
+  }
+}

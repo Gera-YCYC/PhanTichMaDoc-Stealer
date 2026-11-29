@@ -8,6 +8,7 @@ from stealer_agent.investigation import ledger
 from stealer_agent.staging_evidence import checked_path
 from stealer_agent.writer_destinations import compare_calls
 from lab_web.cases import writer_destination_review
+from lab_web.cases import archive_cleanup_review
 from vm_tools.evidence import EvidenceStore
 from vm_tools.operation_facts import extract_operations
 from vm_tools.staging_link import find_witness
@@ -175,3 +176,30 @@ def test_unsupported_basename_expression_gives_no_comparison(tmp_path):
     n = path["roles"]["open"]
     rec["line_map"][n] = rec["line_map"][n].replace("{title}", "{title!r}")
     assert compare_calls(rec, path) is None
+
+
+@pytest.mark.parametrize(("before", "same"), [(True, True), (False, True), (False, False)])
+def test_order_and_operand_of_adjacent_cleanup(tmp_path, before, same):
+    pack = '    shutil.make_archive(base + "/output", "zip", base + "/reports")'
+    cleanup = '    try:\n        os.remove(base + "/reports")\n    except OSError:\n        pass'
+    if not same:
+        cleanup = cleanup.replace("/reports", "/other")
+    code = "import os\n" + DOCUMENTS.replace(pack, "\n".join((cleanup, pack) if before else (pack, cleanup)))
+    rec = inspect(tmp_path, code)
+    records = {rec["evidence_id"]: rec}
+    graph = ledger(records, rec["sample_sha256"])
+    edge = next(e for e in graph["edges"] if e["id"] == "write-archive")
+    assert edge["status"] == "partial"
+    view = archive_cleanup_review(records, graph, rec["sample_sha256"], terminal=True)
+    assert view["origin"] == "terminal" and view["in_try"]
+    assert (view["remove_line"] < view["archive_line"]) == before
+    assert (view["remove_operand_sha256"] == view["archive_operand_sha256"]) == same
+    assert len(view["refs"]) == 4
+    saved = edge.pop("archive_cleanup")
+    assert archive_cleanup_review(records, graph, rec["sample_sha256"], terminal=True)["origin"] == "journal_replay"
+    # A missing line in the protected range must not resurrect a saved comparison.
+    del rec["line_map"][view["remove_line"]]
+    assert archive_cleanup_review(records, graph, rec["sample_sha256"], terminal=True) is None
+    edge["archive_cleanup"] = saved
+    with pytest.raises(ValueError, match="Thứ tự"):
+        archive_cleanup_review(records, graph, rec["sample_sha256"], terminal=True)

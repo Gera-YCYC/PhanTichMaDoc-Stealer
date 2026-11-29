@@ -9,6 +9,7 @@ from .operation_context import valid_operations
 from .search_queries import query_options
 from .staging_evidence import checked_path
 from .writer_destinations import compare_calls
+from .archive_order import archive_cleanup
 from .result_evidence import checked_flow
 
 # Each node describes a static operation. Its presence does not classify a sample.
@@ -329,6 +330,8 @@ def ledger(evidence, digest):
             edge.update(status="partial", path_check=check)
             if destinations := compare_calls(record,check):
                 edge["writer_destinations"] = destinations
+            if cleanup := archive_cleanup(record, check):
+                edge["archive_cleanup"] = cleanup
             break
     for record in evidence.values():
         check = checked_argument(record, digest)

@@ -509,6 +509,27 @@ function map(panel) {
         ". Đối chiếu các dòng " + s.open + "–" + s.write + " với lệnh nén ở dòng " + s.archive + "."));
       refs(proof, path.refs);
       detail.append(proof);
+      const cleanup = record.archive_cleanup_review;
+      if (cleanup) {
+        const box = el("details", undefined, "card");
+        box.id = "archive-cleanup";
+        const order = cleanup.remove_line > cleanup.archive_line ? "sau" : "trước";
+        const same = cleanup.archive_operand_sha256 === cleanup.remove_operand_sha256;
+        box.append(el("summary", "Lệnh xóa nằm ở đâu so với lệnh nén?"),
+          el("small", cleanup.origin === "terminal" ? "Phép kiểm được lưu trong lượt phân tích."
+            : "Phép kiểm đọc lại các dòng nguồn trong nhật ký VM."),
+          el("p", "Trong cùng hàm, dòng " + cleanup.remove_line + " gọi os.remove " + order +
+            " lệnh nén ở dòng " + cleanup.archive_line + " trên nhánh đi qua cả hai. Đối số xóa " +
+            (same ? "trùng" : "khác") + " biểu thức thư mục đầu vào. Nội dung tệp trong ZIP còn bỏ ngỏ."));
+        refs(box, cleanup.refs);
+        box.append(button("Hỏi Qwen về thứ tự nén và xóa", async () => {
+          questionDraft = {text:"Lệnh xóa ở trước hay sau lệnh nén và đối số xóa là gì?"};
+          view = "qa";
+          await render();
+          $("#panel textarea")?.focus();
+        }));
+        detail.append(box);
+      }
       const review = record.writer_destination_review;
       if (review) {
         const check = review.check;
@@ -814,6 +835,27 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
     renderReadComparison(panel, data.credential_read, init.history, {el, table, button, openReportClaim});
   }
   const traceRows = (data.static_trace || []).filter(row => row.sample === sampleFiles[sample]);
+  if (sample === "python" && data.archive_order) {
+    const order = data.archive_order;
+    const block = el("details", undefined, "card");
+    block.id = "archive-order-study";
+    block.append(el("summary", "Qwen có chứng minh được nội dung tệp ZIP?"),
+      el("p", "Cùng một hồ sơ PythonStealer và hai lời gọi trong mã. Mỗi cách hỏi được lặp ba lần."));
+    const labels = {digest_yes_no:"Mã băm · có/không", symbol_yes_no:"Ký hiệu · có/không",
+      symbol_citation:"Ký hiệu · chỉ dòng quan sát byte"};
+    table(["Cách hỏi", "Thứ tự đúng", "Đối số đúng", "Nội dung đúng", "Đúng đủ"],
+      Object.entries(order.scores).map(([k, values]) =>
+        [labels[k], ...values.map(n => n + "/" + order.groups[k].attempts.length)]), block);
+    for (const [id, group] of Object.entries(order.groups)) {
+      const details = el("details", undefined, "ref");
+      details.append(el("summary", labels[id] + " · đầu vào và phản hồi"));
+      for (const message of group.messages) details.append(el("pre", message.content));
+      for (const attempt of group.attempts)
+        details.append(el("small", attempt.question_id), el("pre", attempt.raw_response));
+      block.append(details);
+    }
+    panel.append(block);
+  }
   if (traceRows.length) {
     const block = el("details", undefined, "card");
     block.id = "static-trace";
@@ -2564,8 +2606,10 @@ async function render() {
     if (saved.length > 1) {
       const select = el("select");
       select.setAttribute("aria-label", "Câu hỏi đã lưu trong lượt này");
-      for (const previous of saved)
-        select.add(new Option(previous.question, previous.journal));
+      for (const previous of saved) {
+        const label = previous.cleanup_decision ? previous.question + " · " + previous.journal : previous.question;
+        select.add(new Option(label, previous.journal));
+      }
       select.value = answerResult?.journal ?? saved.at(-1).journal;
       select.onchange = () => {
         answerResult = saved.find((a) => a.journal === select.value);
@@ -2613,6 +2657,21 @@ async function render() {
         for (const id of answerResult.verdict_claim_ids)
           group.append(button(id, () => openReportClaim(record.run, id)));
         d.append(group);
+      }
+      if (answerResult.cleanup_decision) {
+        const decision = answerResult.cleanup_decision;
+        const check = el("details", undefined, "card");
+        check.append(el("summary", "Phản hồi Qwen trước khi đối chiếu"),
+          el("pre", JSON.stringify(decision.model_answer, null, 2)));
+        if (decision.matched_fields) {
+          const labels = {order_of_remove:"Thứ tự hai lời gọi", remove_operand:"Đối số đường dẫn",
+            member_bytes_verified:"Chứng cứ về nội dung tệp", member_content_evidence_line:"Dòng quan sát nội dung tệp"};
+          for (const key of Object.keys(decision.matched_fields)) {
+            const label = labels[key];
+            check.append(el("p", label + " · " + (decision.matched_fields[key] ? "Khớp" : "Chưa khớp")));
+          }
+        }
+        d.append(check);
       }
         refs(d, answerResult.refs, false, answerResult.windows || record.cited_windows);
         if (answerResult.search?.refs?.length) {

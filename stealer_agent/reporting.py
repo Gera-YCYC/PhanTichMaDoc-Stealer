@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from .journal import dump_json
 from .redaction import redact_document
+from .archive_order import description
 
 
 def write_report(directory: Path, result: dict, *, redaction_context=()) -> None:
@@ -23,6 +24,9 @@ def write_report(directory: Path, result: dict, *, redaction_context=()) -> None
              "Các trích dẫn được đối chiếu chuỗi/dòng; kiểm tra bằng cùng SLM vẫn chỉ là heuristic. Chưa có bảng chấm độc lập của nhóm.", ""]
     proof = report.get("component_assessment")
     for edge in shared.get("investigation",{}).get("edges",[]):
+        if order := edge.get("archive_cleanup"):
+            lines.extend(["## Thứ tự lời gọi nén và xóa", "", description(order),
+                          f"Nguồn `{order['refs'][0]['eid']}`, SHA-256 `{order['refs'][0]['output_sha256']}`.", ""])
         check = edge.get("writer_destinations")
         if not check:
             continue

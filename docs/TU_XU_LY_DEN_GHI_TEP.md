@@ -27,6 +27,24 @@ Khi vấn đáp, mở dòng 312 và 315. Ở dòng 312, chương trình còn tí
 
 Từ bản Git, chạy `python -m eval.static_trace_audit` để đối chiếu biên nhận của cả bốn lượt. Trên máy giữ nhật ký, chạy `python -m eval.static_trace_audit --verify-private` để tính lại từng hàng từ quan sát gốc. [Biên nhận có mã băm và tọa độ nguồn](../deliverables/real-demo-evidence/static-trace-review.json)
 
+### Lời gọi xóa xuất hiện trước hay sau khi nén?
+
+Trong lượt `20261128T144150_b8974286`, VM đã lưu định nghĩa hàm ở dòng 276, lời gọi tạo bản nén ở dòng 279, đầu khối `try` ở dòng 281 và lời gọi `os.remove` ở dòng 282. Trên nhánh đi qua cả hai lời gọi, lệnh nén đứng trước. Đối số của `os.remove` có cùng cây biểu thức tên biến cộng chuỗi với đối số thư mục đầu vào của lệnh nén. Kết luận giới hạn ở thứ tự và biểu thức trong mã. Việc lệnh xóa thành công, danh tính của một tệp trên đĩa và byte của tệp tại thời điểm nén vẫn cần chứng cứ khác.
+
+Để xem, mở **Ghi ra tệp → Tạo bản nén → Lệnh xóa nằm ở đâu so với lệnh nén?**. Bốn trích dẫn mở đúng dòng trong cùng đầu ra VM. Nhãn nguồn cho biết phép kiểm được tính lại từ hồ sơ cũ hay đã có trong nhật ký kết thúc. Bấm **Hỏi Qwen về thứ tự nén và xóa → Tra cứu chứng cứ** trong phiên web có model. Qwen nhận số dòng, tên hai thao tác và mã đại diện cho biểu thức đối số. Web cho mở phản hồi gốc và kết quả đối chiếu từng mục. Mã mẫu, đáp án chấm và byte tệp đều nằm ngoài đầu vào này.
+
+Nhóm đã gửi cùng một câu hỏi qua web chín lần trên một hồ sơ phát triển. Mỗi lượt gọi Qwen3 8B cục bộ để chọn chủ đề và diễn giải chứng cứ từ VM đã lưu. Phép thử này không yêu cầu VM phân tích lại mẫu. Mỗi cột chấm một ý độc lập.
+
+| Dữ liệu và dạng câu hỏi đưa cho Qwen | Thứ tự đúng | So biểu thức đúng | Biết chưa có bằng chứng byte | Đúng đủ ba ý |
+|---|---:|---:|---:|---:|
+| Mã băm biểu thức, hỏi có/không | 3/3 | 3/3 | 0/3 | 0/3 |
+| Ký hiệu biểu thức, hỏi có/không | 3/3 | 3/3 | 0/3 | 0/3 |
+| Cùng ký hiệu, yêu cầu chỉ dòng quan sát byte hoặc để trống | 3/3 | 3/3 | 3/3 | 3/3 |
+
+Trong cả sáu lượt hỏi có/không, Qwen trả lời rằng đã xác minh được nội dung tệp. Khi phải dẫn dòng, cả ba câu trả lời là `null` cho nội dung tệp. Đường nối ghi → nén vẫn **Cần kiểm tra thêm**. Đây là phép lặp trên một đầu vào và cùng một digest model. Mở **Đánh giá → PythonStealer → Qwen có chứng minh được nội dung tệp ZIP?** để xem từng đầu vào và phản hồi của cả ba cách hỏi. Bảng này mở được trên bản Git đã dựng web dù máy chưa có nhật ký riêng. [Chín phản hồi, schema và mã băm nhật ký](../deliverables/real-demo-evidence/archive-order-questions.json)
+
+Ở thư mục dự án, chạy `python -m eval.archive_order_study` để tính lại bảng từ bản Git. Thêm `--verify-private` trên máy lab để đối chiếu bốn trích dẫn với hồ sơ VM và kiểm nguyên văn yêu cầu, phản hồi, chuỗi hash của chín lần hỏi.
+
 ### Đối chiếu tên tệp với bản nén từ một lần chạy độc lập
 
 Ngày 26/03/2024, Joe Sandbox chạy `thurs5.exe` có SHA-256 trùng mẫu PythonStealer của nhóm. Mục **Created / dropped Files** quy tệp `Browser.zip` 1.690 byte cho tiến trình đó. Trong phần **Preview**, có năm tên tệp dưới thư mục `google-chrome/`. Cả năm khớp phần tên suy ra từ đối số và phần mở rộng của các lời gọi ở dòng 308–312 khi bỏ qua hoa thường. Có thể kiểm lại từng hàng trong **Đánh giá**. [Báo cáo gốc Joe Sandbox 1415727](https://www.joesandbox.com/analysis/1415727/0/html) · [Các trường trích để đối chiếu](../eval/adjudications/joesandbox-1415727.json)
