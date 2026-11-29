@@ -378,7 +378,7 @@ class Handler(BaseHTTPRequestHandler):
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
             if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/credential-read.js", "/styles.css",
-                     "/reference.html", "/reference-entry.js", "/reference.js"):
+                     "/reference.html", "/reference-entry.js", "/reference.js", "/ember-capa.js"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
@@ -391,6 +391,7 @@ class Handler(BaseHTTPRequestHandler):
                     "reference.js":"application/javascript",
                     "source-window.js": "application/javascript",
                     "credential-read.js": "application/javascript",
+                    "ember-capa.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]
                 return self.reply(200, (STATIC / name).read_bytes(), mime)
@@ -440,6 +441,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.dispatch_origins import PUBLIC as dispatch_file, score as dispatch_score
                 from eval.static_trace_audit import PUBLIC as trace_file, verify as verify_trace, archive_comparison
                 from eval.archive_order_study import PUBLIC as order_file, score as score_order
+                from eval.ember_capa_study import PUBLIC as ember_file, score as score_ember
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -501,6 +503,7 @@ class Handler(BaseHTTPRequestHandler):
                         "credential_read": read_study,
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
                         "archive_order": {**order, "scores": score_order(order)} if order else None,
+                        "ember_capa": score_ember(read(ember_file)) if ember_file.is_file() else None,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],
                         "dispatch_origins": [{**summary,"sample_sha256":row["sample_sha256"],

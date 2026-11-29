@@ -1,0 +1,44 @@
+export function renderEmberStudy(panel, study, { el, table }) {
+  const names = { source: "Thứ tự trong báo cáo", ranked: "Xếp hạng đã huấn luyện" };
+  const outcomes = { correct: "Đúng, có dẫn nguồn", wrong: "Sai", abstained: "Bỏ ngỏ",
+    uncited: "Thiếu dẫn nguồn", invalid: "Phản hồi sai cấu trúc", no_response: "Thiếu phản hồi" };
+  const section = el("section", undefined, "card");
+  section.id = "ember-capa-study";
+  section.append(el("h2", "Qwen đọc báo cáo capa trên tệp .NET"),
+    el("p", "Mỗi tệp được hỏi hai lần với cùng câu hỏi. Qwen nhận tối đa tám đặc trưng. Nhãn đối chiếu do EMBER2024 công bố."));
+  table(["Đầu vào", "Đúng có dẫn nguồn", "Lành đúng", "Stealer đúng", "Bỏ ngỏ", "Sai lớp"],
+    Object.entries(study.counts).map(([arm, r]) => [names[arm], (r.correct || 0) + "/" + r.total,
+      r.correct_benign + "/" + study.cases.filter(s => s.label === "benign").length,
+      r.correct_malicious + "/" + study.cases.filter(s => s.label === "malicious").length,
+      r.abstained || 0, r.classified_as_other_class]), section);
+  const p = study.paired;
+  section.append(el("p", "Khi đổi cách chọn đặc trưng, " + p.gained + " tệp chuyển sang đúng và " +
+    p.lost + " tệp mất kết quả đúng. Danh sách hoặc thứ tự đặc trưng thay đổi trên " +
+    p.changed_card_order_or_selection + "/" + study.cases.length + " tệp."));
+  const selector = el("select");
+  const label = el("label", "Mở kết quả của từng tệp");
+  study.cases.forEach((s, index) => selector.add(new Option("Tuần " + s.week + " · " +
+    (s.label === "benign" ? "lành" : "stealer") + " · " + s.sha256.slice(0, 12), index)));
+  label.append(selector);
+  const details = el("div");
+  function showCase() {
+    const row = study.cases[Number(selector.value)];
+    details.replaceChildren(el("p", row.member + " · dòng JSONL " + row.physical_line),
+      el("code", row.sha256));
+    for (const [arm, title] of Object.entries(names)) {
+      const item = row[arm];
+      const view = el("details", undefined, "ref");
+      view.append(el("summary", title + " · " + (item.verdict || "—") + " · " + outcomes[item.outcome]));
+      if (item.cards.length) {
+        table(["ID trong capa", "Không gian tên", "Khả năng", "Qwen trích"], item.cards.map(c =>
+          [c.id, c.namespace, c.capability, item.citations.includes(c.id) ? "Có" : "—"]), view);
+      } else view.append(el("p", "Bản ghi nguồn có 0 đặc trưng đủ điều kiện."));
+      view.append(el("pre", item.raw_response ?? "Chưa thu được phản hồi."));
+      details.append(view);
+    }
+  }
+  selector.onchange = showCase;
+  showCase();
+  section.append(label, details);
+  panel.append(section);
+}

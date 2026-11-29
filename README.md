@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Trong PowerShell ở thư mục dự án đã cài, chạy `.\scripts\Start-Web.ps1`, mở [web trên máy thật](http://127.0.0.1:4180) rồi chọn mẫu và bấm **Chạy điều tra**. VM đọc mẫu. Ollama trên máy thật chỉ nhận phần đặc trưng do bộ điều phối chuyển tới. Khi xem lịch sử, có thể đối chiếu một bước theo thứ tự **yêu cầu gửi Qwen → JSON Qwen trả → lệnh gửi VM → quan sát → câu trong báo cáo**. Mỗi lớp có vai trò riêng: các bước thu thập, ghi, nén và gửi là câu hỏi điều tra có sẵn; trạng thái của từng bước và đường nối phụ thuộc vào chứng cứ của chính mẫu đang mở. [Cài lần đầu](docs/TEAM_SETUP.md) · [Đối số nào do Qwen chọn](docs/TU_QWEN_DEN_CHUNG_CU.md)
+
 Để xem một trường hợp Qwen còn bỏ sót, mở **Đánh giá → PythonStealer → Kiểm verdict trên mô-đun định dạng của Rich**. VM đọc hết tệp nguồn và kiểm đủ mười lệnh. Qwen nhận ra phạm vi toàn tệp khi có bảng opcode nhưng vẫn kết luận `inconclusive`. Bảng giữ nguyên kết quả đó và cho mở hai dòng chứng cứ trên máy lab. [Cách demo và kiểm lại từ bản phát hành](docs/DOI_CHIEU_URL_PYTHON.md#kiểm-verdict-trên-mô-đun-định-dạng-của-rich)
 
 Để giải thích vì sao agent kết luận **đáng ngờ**, mở **Đánh giá → PythonStealer → Vì sao agent giữ bằng chứng đọc dữ liệu?**. Bảng cho thấy Qwen chọn gì khi còn hoặc thiếu một bằng chứng. Trên máy có nhật ký, bấm **Mở C14** rồi mở hai trích dẫn ở dòng 142 và 143. Bên dưới bảng là kết quả tính lại bước kết luận từ phản hồi thật, cùng báo cáo gốc để so sánh. [Cách đọc kết quả và tái lập](docs/KIEM_VAI_TRO_VERDICT.md#khi-qwen-bỏ-sót-câu-chứng-minh-việc-đọc)

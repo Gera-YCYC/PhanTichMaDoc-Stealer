@@ -1990,6 +1990,11 @@
     "sha256": "cff70c452f5031699b120efc736195d85d5011d9cea96efe32840bd0ccfb432c"
   },
   {
+    "path": "docs/DOC_CAPA_EMBER.md",
+    "bytes": 6295,
+    "sha256": "6cd67a3c56d34402add185eae0d85970111abfcbd11fcdd0885f3cb1ca1d03db"
+  },
+  {
     "path": "docs/DOC_COT_NET.md",
     "bytes": 8493,
     "sha256": "6cfdf3a4feb092130750e719845da9ce3f1b4049ebecd9581426f386a0504dd8"
@@ -2790,6 +2795,11 @@
     "sha256": "a080eab71e33808226b0ba5688642618eca8fac2a0c9037deaaf26f3014907dc"
   },
   {
+    "path": "eval/corpora/ember-capa-plan.json",
+    "bytes": 5962,
+    "sha256": "7f6ed38ef16aef535cd2f9ae06850ef60905664f39b6094a78d56b273f064055"
+  },
+  {
     "path": "eval/corpora/instaloader-repeat-v1.json",
     "bytes": 1253,
     "sha256": "50876d19dae26d64466344cb9ef94952eef8e244952f85d8dd7e36d813b2fe05"
@@ -2853,6 +2863,11 @@
     "path": "eval/dotnet_followup.py",
     "bytes": 16245,
     "sha256": "da55c3ac552f18813c0dcda303424660ea5c6f286fc981a9abda103bed11e2bf"
+  },
+  {
+    "path": "eval/ember_capa_study.py",
+    "bytes": 10353,
+    "sha256": "eae05d3141a7582fd6eacb5384f3ef8864fa354df7f4eba9a36ce16f079470ab"
   },
   {
     "path": "eval/exposure.py",
@@ -3391,8 +3406,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 30026,
-    "sha256": "59f3022abd45d39bfe0a96aa0fb5dd002e69a75d4dab4cb1087eda25dc5985fe"
+    "bytes": 30303,
+    "sha256": "d18bc38b5adf00cf9b45280de62ee3820109bdcf3fbc80631fd3b355e4027174"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3401,13 +3416,18 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 155116,
-    "sha256": "7107198a47da3cf8f58be114ffd459f49d9493bcf3109f2382e2f98d6c11445d"
+    "bytes": 155396,
+    "sha256": "7d70369025355608c7d6622bb4f2205c86933110820db5e88e4bf548dffffb34"
   },
   {
     "path": "lab_web/static/credential-read.js",
     "bytes": 4224,
     "sha256": "7710cff395edb5ec89259b45882fb5b96bddd497113b25f04f24c31ad81139b7"
+  },
+  {
+    "path": "lab_web/static/ember-capa.js",
+    "bytes": 2845,
+    "sha256": "053ebd46ea90c0cb9a10668ccebf85bde14afb5b5221a1272a5f0414b56f6b8f"
   },
   {
     "path": "lab_web/static/grading.js",
@@ -3476,8 +3496,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 24465,
-    "sha256": "d82c11d6a5b1e8b5c1b5b1d9883b0035de7760751cc09e90f1342e471843317e"
+    "bytes": 25297,
+    "sha256": "f7ca1e76d229c98b04fe2ffd5940cb8bae7b785ba7834601c68d0ae20e07e15c"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -4125,6 +4145,11 @@
     "sha256": "a17a0220fd7d9d72740ccb7f0d095d2493cec2811f0be70908c6b9cd2a27bbb0"
   },
   {
+    "path": "stealer_agent/capa_triage.py",
+    "bytes": 2764,
+    "sha256": "996d9bbe57ef878296e9b72b4419ab65dbdfa6e81242bac4a1b6f60a8d78724a"
+  },
+  {
     "path": "stealer_agent/card_journal.py",
     "bytes": 951,
     "sha256": "6b59abfe60c1be032618694d6084245aa842602bad6d342642f3e7263c80e2a0"
@@ -4336,8 +4361,8 @@
   },
   {
     "path": "stealer_agent/transport.py",
-    "bytes": 5872,
-    "sha256": "174730459752cd683c3cb26c9a073d44bf53ce35362a7afdb34651b481894dd6"
+    "bytes": 5952,
+    "sha256": "511ce80bf034163db4c7a7a9237afd5fff2c2540c614bb3bb97c417ef748fa8e"
   },
   {
     "path": "stealer_agent/uri_evidence.py",
@@ -4463,6 +4488,11 @@
     "path": "tests/test_dotnet_followup.py",
     "bytes": 921,
     "sha256": "9dda892d9cd7c6105190e5f1c03e8f264c5ff8147e03d0f8470c3e766359b3b8"
+  },
+  {
+    "path": "tests/test_ember_capa_study.py",
+    "bytes": 1409,
+    "sha256": "a8502c7be1600b097a061e197891f7dd13f0fc4fd492700375fd595b7d467d4b"
   },
   {
     "path": "tests/test_evaluation.py",
@@ -4873,6 +4903,11 @@
     "path": "training/status.json",
     "bytes": 1253,
     "sha256": "90d68e36f741f7c8ca171decff6e25d3dfc28b8eb51a858e14277fbd63d50e0e"
+  },
+  {
+    "path": "training/train_capa_ranker.py",
+    "bytes": 5330,
+    "sha256": "8a51e62addca88d4ef1d3f7414db3018c2102b3fef44f93126cad3ae03a21b5a"
   },
   {
     "path": "training/train_lora.py",

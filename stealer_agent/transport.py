@@ -79,6 +79,7 @@ class OllamaClient:
         data = self.http.request("/api/chat", payload)
         content = data.get("message", {}).get("content", "")
         metrics = {"latency_s": round(time.perf_counter() - start, 4),
+                   "served_model": data.get("model"), "done": data.get("done"),
                    "prompt_tokens": data.get("prompt_eval_count"), "completion_tokens": data.get("eval_count"),
                    "total_duration_ns": data.get("total_duration"), "done_reason": data.get("done_reason"),
                    "raw_response": content}

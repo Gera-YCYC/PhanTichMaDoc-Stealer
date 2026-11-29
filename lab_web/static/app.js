@@ -1,4 +1,5 @@
 import { renderGuardAudit } from "./guard-audit.js";
+import { renderEmberStudy } from "./ember-capa.js";
 import { renderReadComparison, renderReadReview } from "./credential-read.js";
 import { renderGrading } from "./grading.js";
 import { sourceWindow, sectionStudy } from "./source-window.js";
@@ -820,6 +821,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   for (const key of Object.keys(cohorts)) {
     selector.add(new Option(names[key], key));
   }
+  if (data.ember_capa) selector.add(new Option("EMBER2024 · tập .NET giữ riêng", "ember"));
   selector.value = sample;
   selector.onchange = () => {
     evaluationSample = selector.value;
@@ -828,6 +830,10 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "ember" && data.ember_capa) {
+    renderEmberStudy(panel, data.ember_capa, { el, table });
+    return;
+  }
   const audited = data.dispatch_origins || [];
   const firstRun = audited.find(r => reports.some(report => report.run === r.run));
   const sampleFiles = {python:"public_python2024.bin", gomorrah:"public_gomorrah.bin", mercurial:"public_mercurial.bin"};
