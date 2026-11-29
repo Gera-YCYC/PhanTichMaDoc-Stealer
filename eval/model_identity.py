@@ -10,12 +10,13 @@ from stealer_agent.journal import canonical
 from stealer_agent.sample_binding import SampleBinding
 
 
-def audit(run):
+def audit(run, *, include_choices=False):
     path = directory(run) / "events.jsonl"
     previous = "0" * 64
     journal_hash = sha256()
     requests, responses, dispatches, observations = {}, set(), {}, set()
     phases = Counter()
+    choices, query_options, selected_args, action_options = {}, {}, {}, {}
     fields = ("messages", "schema", "evidence")
     exposure = dict.fromkeys(fields, 0)
     receipt = None
@@ -73,6 +74,18 @@ def audit(run):
                         rule = args.get("properties", {}).get("sample")
                         if rule is not None and rule not in ({"const":model_id}, {"enum":[model_id]}):
                             raise ValueError("Schema cho phép chọn mã mẫu ngoài lượt.")
+                    if include_choices:
+                        branches = [b["properties"] for b in event["schema"].get("anyOf", [])]
+                        action_options[step] = {b["action"].get("const") for b in branches}
+                        options = action_options[step]
+                        choices[step] = {"step":step, "request":index, "allowed_actions":len(options) if options and None not in options else None,
+                                         "allowed_names":sorted(name for name in options if isinstance(name, str)),
+                                         "response":None, "dispatch":None, "observation":None}
+                        for b in branches:
+                            if b["action"].get("const") == "search_evidence":
+                                args = b["arguments"]["properties"]
+                                if "const" in args["evidence_id"] and "enum" in args["query"]:
+                                    query_options[step,args["evidence_id"]["const"]] = args["query"]["enum"]
                 phases[event["phase"]] += 1
                 requests[key] = None
             elif kind == "model_response":
@@ -83,11 +96,26 @@ def audit(run):
                 if key[0] == "react":
                     action = event["action"]
                     requests[key] = (action["action"], (action.get("arguments") or {}).get("sample"))
+                    if include_choices:
+                        selected_args[step] = action.get("arguments") or {}
+                        choices[step].update(response=index, action=action["action"])
             elif kind == "action_dispatched":
                 if (step in dispatches or requests.get(("react", step)) != (event["action"], model_id)
                         or event["arguments"].get("sample") != sample):
                     raise ValueError("Lệnh tới VM khác lựa chọn của model hoặc sai mẫu.")
                 dispatches[step] = event["action"]
+                if include_choices:
+                    row = choices[step]
+                    if row["allowed_actions"] is not None and event["action"] not in action_options[step]:
+                        raise ValueError("Công cụ đã gọi nằm ngoài schema của bước này.")
+                    row["dispatch"] = index
+                    if event["action"] == "search_evidence":
+                        args = event["arguments"]
+                        choices_for_source = query_options.get((step,args["evidence_id"]))
+                        row["query_options"] = len(set(choices_for_source)) if choices_for_source is not None else None
+                        row["query_matched"] = (selected_args[step].get("query") == args["query"]
+                                                and selected_args[step].get("evidence_id") == args["evidence_id"]
+                                                and args["query"] in choices_for_source) if choices_for_source is not None else None
             elif kind == "observation":
                 if step not in dispatches or step in observations:
                     raise ValueError("Quan sát VM thiếu lệnh tương ứng.")
@@ -95,6 +123,12 @@ def audit(run):
                     if (response["sample"], response["sample_sha256"]) != (sample, registered):
                         raise ValueError("Mẫu trong kết quả VM khác danh mục.")
                 observations.add(step)
+                if include_choices:
+                    choices[step]["observation"] = index
+            elif include_choices and kind == "hypothesis_result":
+                if step not in observations:
+                    raise ValueError("Kết quả kiểm giả thuyết thiếu quan sát của bước này.")
+                choices[step].update(gap_result=event["status"], gap_event=index)
             elif kind == "run_finished":
                 final = event["result"]
     if (not started or not final or not source_digest
@@ -111,7 +145,8 @@ def audit(run):
             "phases":dict(phases), "exposure":exposure, "dispatches":len(dispatches),
             "observations":len(observations), "status":final["status"], "verdict":final["analysis"]["verdict"],
             "seconds":final["metrics"]["elapsed_s"], "tool_errors":final["metrics"]["tool_errors"],
-            "journal_sha256":journal_hash.hexdigest()}
+            "journal_sha256":journal_hash.hexdigest(),
+            **({"react_choices":list(choices.values())} if include_choices else {})}
 
 
 def compare(before, after):
@@ -152,8 +187,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="*")
     parser.add_argument("--pair", action="store_true", help="Compare a named run with a subsequent neutral run")
+    parser.add_argument("--choices", action="store_true", help="Include constrained actions and matched VM dispatches for each ReAct step")
     args = parser.parse_args()
-    rows = [audit(run) for run in args.run]
+    rows = [audit(run, include_choices=args.choices) for run in args.run]
     if args.pair and len(rows) != 2:
         parser.error("--pair accepts two run IDs")
     print(json.dumps(compare(*rows) if args.pair else rows or published(), indent=2))

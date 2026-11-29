@@ -1,5 +1,6 @@
 import { renderGuardAudit } from "./guard-audit.js";
 import { renderGrading } from "./grading.js";
+import { sourceWindow, sectionStudy } from "./source-window.js";
 import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
 
 const $ = (s) => document.querySelector(s);
@@ -751,6 +752,18 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (data.source_sections?.[sample]) {
+    const study = data.source_sections[sample];
+    const openLine = init.history.some(item => item.run === study.run) ? async (n) => {
+      view = "qa";
+      await load(study.run);
+      if (record?.run === study.run && view === "qa") {
+        const box = document.querySelector("#source-window");
+        if (box) await box.showLine(study.eid, n);
+      }
+    } : null;
+    sectionStudy(panel, study, {el, button, table, openLine});
+  }
   if (data.guard_claims) renderGuardAudit(panel, data.guard_claims, el, table);
   if (data.reader_origin?.review?.[sample]) {
     const result = data.reader_origin;
@@ -2122,6 +2135,28 @@ async function render() {
             ", trong trích đoạn: " + data.exposure.evidence + ".",
           "VM trả " + data.observations + "/" + data.dispatches + " quan sát khớp SHA-256 của mẫu.",
         ].join(" ");
+        const picks = (data.react_choices || []).filter(row => row.dispatch !== null);
+        const traces = el("details");
+        traces.id = "react-choices";
+        traces.append(el("summary", "Ai chọn hành động ở từng bước?"),
+          el("p", "Trong " + picks.length + " lần gọi công cụ, " + picks.filter(r => r.allowed_actions === 1).length +
+            " lần bộ điều phối chỉ cho một loại hành động. Các phương án trong schema có thể gồm cả kết thúc lượt."));
+        for (const row of picks) {
+          const line = el("div", undefined, "logrow");
+          const query = row.query_options == null ? "" : " · " + row.query_options +
+            " truy vấn cho nguồn này · " + (row.query_matched ? "truy vấn khớp phản hồi Qwen" : "chưa khớp truy vấn");
+          line.append(el("code", "Bước " + row.step), el("span", row.action + " · " + (row.allowed_actions ?? "chưa rõ số") +
+            " loại hành động được phép" + query + " · yêu cầu #" + row.request + ", phản hồi #" + row.response +
+            ", gọi VM #" + row.dispatch + (row.observation == null ? ", thiếu quan sát" : ", quan sát #" + row.observation) +
+            (row.gap_event ? " · kiểm liên kết #" + row.gap_event + " · " + (states[row.gap_result] || row.gap_result) : "")));
+          if (row.allowed_names?.length) {
+            const options = el("details");
+            options.append(el("summary", "Các hành động được phép"), el("p", row.allowed_names.join(", ")));
+            line.lastChild.append(options);
+          }
+          traces.append(line);
+        }
+        identity.append(traces);
         identity.dataset.loaded = "true";
       } catch (error) {
         identityResult.textContent = "Chưa kiểm được nhật ký lượt này. " + error.message;
@@ -2172,6 +2207,7 @@ async function render() {
   }
   if (view === "qa") {
     panel.append(el("h2", "Hỏi trên hồ sơ này"));
+    if (record.code_sources?.length) panel.append(sourceWindow(record, {el, api, button}));
     const saved = record.questions ?? [];
     if (saved.length > 1) {
       const select = el("select");

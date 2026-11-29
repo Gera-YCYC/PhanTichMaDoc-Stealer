@@ -93,10 +93,10 @@ class Journal:
         return payload
 
 
-def verify_journal(path: Path) -> int:
+def verified_entries(lines):
+    """Verify each entry against its predecessor in the same snapshot being read."""
     previous = "0" * 64
-    count = 0
-    for count, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for count, line in enumerate(lines, 1):
         value = json.loads(line)
         expected = value.pop("sha256")
         if value["sequence"] != count or value["previous_sha256"] != previous:
@@ -104,4 +104,10 @@ def verify_journal(path: Path) -> int:
         if hashlib.sha256(canonical(value)).hexdigest() != expected:
             raise ValueError("Journal digest mismatch")
         previous = expected
-    return count
+        value["sha256"] = expected
+        yield value
+
+
+def verify_journal(path: Path) -> int:
+    with path.open("rb") as stream:
+        return sum(1 for _ in verified_entries(stream))

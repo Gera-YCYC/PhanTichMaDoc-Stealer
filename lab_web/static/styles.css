@@ -415,3 +415,8 @@ textarea {
 #grading textarea { box-sizing: border-box; }
 #grading button { margin: .4rem .4rem .2rem 0; }
 #grading pre, #grading small, #grading p { overflow-wrap: anywhere; }
+#source-window .actions { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+#source-window label { display: grid; gap: .25rem; max-width: 100%; }
+#source-window input { width: 7rem; }
+#source-window select { max-width: 100%; }
+#source-window pre { white-space: pre-wrap; overflow-wrap: anywhere; }

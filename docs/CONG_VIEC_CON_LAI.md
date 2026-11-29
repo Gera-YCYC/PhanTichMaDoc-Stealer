@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Sau hai thử nghiệm chọn đoạn cùng ngân sách, cả 18 mục mục tiêu vẫn còn thiếu dòng trong một đoạn viết câu. Người phụ trách agent cần kiểm cách chọn **nhiều vị trí có quan hệ ngữ nghĩa** trên nguồn độc lập, khóa cách chọn trước khi mở nhãn giữ riêng. Người chấm dùng nhật ký để xác định lỗi nằm ở lấy dòng, ghép quan hệ hay diễn giải của Qwen, rồi chấm chất lượng báo cáo mới theo cùng mẫu số. [Mốc so sánh hiện tại](TU_QWEN_DEN_CHUNG_CU.md)
+
 **Nhóm chấm độc lập** có thể làm trực tiếp trên web. Người lập đáp án giữ phiên bản nguồn, người chấm điền kết quả cho từng câu và từng mục bỏ sót, người tổng hợp chọn các lượt cùng điều kiện để tính bảng chung. Hiện còn 69 câu ở ba báo cáo cuối cần đối chiếu, cùng phần rà mục bỏ sót và verdict. Khi đánh giá trên tập giữ riêng, xuất bảng khác với bảng của ba mẫu phát triển này. [Quy trình trên máy lab](../eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)
 
 **Người phụ trách bộ mẫu và người chấm độc lập** cần chốt mẫu giữ riêng và các mục cần kiểm trước lượt chạy mới. Với đường dẫn, ghi riêng số lượt nhận ra chuỗi, số lượt xác nhận đúng đối số và số lượt có nguồn mạng độc lập. Người chạy agent giữ nhật ký để kiểm định danh nào Qwen đã thấy. Người tổng hợp cập nhật recall, F1, verdict và kết quả ba lần lặp cùng cấu hình sau khi có phiếu chấm. [Khoảng trống đã thấy ở mẫu .NET](DOI_CHIEU_URI.md)

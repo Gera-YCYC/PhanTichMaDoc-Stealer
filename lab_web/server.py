@@ -278,6 +278,9 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/grade-sheet":
                 from .grading import save_sheet
                 return self.reply(200, save_sheet(data))
+            if p == "/api/source-window":
+                from .source_window import lookup
+                return self.reply(200, lookup(data))
             if p == "/api/grade-batch":
                 from eval.review_batch import report
                 runs = data.get("runs")
@@ -376,7 +379,7 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
-            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/styles.css"):
+            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/styles.css"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
@@ -384,6 +387,7 @@ class Handler(BaseHTTPRequestHandler):
                     "guard-audit.js": "application/javascript",
                     "ranker-study.js": "application/javascript",
                     "grading.js": "application/javascript",
+                    "source-window.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]
                 return self.reply(200, (STATIC / name).read_bytes(), mime)
@@ -432,6 +436,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.model_identity import published as identity_pairs
                 from eval.search_report_pair import PAIR, compare as compare_search_reports
                 from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
+                from eval.section_coverage import web_results as source_sections
                 from eval.reader_origin_appendix import OUT as reader_appendix, TRIAL as reader_trial, score as reader_score
                 from eval.component_study import OUT as component_receipt, web_results as component_results
                 from eval.guard_claims import OUT as guard_claim_receipt
@@ -505,6 +510,7 @@ class Handler(BaseHTTPRequestHandler):
                         "search_reports": compare_search_reports(read(PAIR)) if PAIR.is_file() else [],
                         "reader_origin": reader_score(read(reader_appendix), read(reader_trial)) if reader_appendix.is_file() else {},
                         "uri_study": read(base / "uri-review-study.json"),
+                        "source_sections": source_sections(),
                         "omission_citations": omission_citations(read(search_study), read(citation_file))
                         if citation_file.is_file() else {},
                         "transfer_comparison": read(base / "transfer-report-comparison.json")["scores"],
@@ -526,7 +532,7 @@ class Handler(BaseHTTPRequestHandler):
             if p.startswith("/api/model-identity/"):
                 from eval.model_identity import audit
 
-                return self.reply(200, audit(p.removeprefix("/api/model-identity/")))
+                return self.reply(200, audit(p.removeprefix("/api/model-identity/"), include_choices=True))
             if p.startswith("/api/case/"):
                 return self.reply(200, case(p[len("/api/case/") :]))
         self.reply(404, {"error": "Không tìm thấy."})

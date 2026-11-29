@@ -708,6 +708,9 @@ def case(run):
         "status": r["status"],
         "verdict": analysis["verdict"],
         "component_assessment": analysis.get("component_assessment"),
+        "code_sources":[{"eid":eid,"tool":r["tool"],"rows":len(r["line_map"]),
+                         "first":min(r["line_map"]),"last":max(r["line_map"])} for eid,r in records.items()
+                        if r["status"] == "ok" and r.get("line_map")],
         "literal_module": scope_view,
         "verdict_trace": verdict_trace(analysis),
         "termination": termination,

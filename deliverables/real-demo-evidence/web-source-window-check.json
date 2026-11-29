@@ -1,0 +1,74 @@
+{
+  "run": "20261128T030521_c76fc69a",
+  "journal_sha256": "b44cef1d0ff65dd4d4d72ec27b4a78843f1e7765cd6431768b3c6365c207b5f0",
+  "source_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+  "evidence_id": "ev_98a9e5cedd7b4e5a",
+  "checks": [
+    {
+      "line": 1119,
+      "observed": true,
+      "projected": true,
+      "in_authoring": false,
+      "vm_sequences": [
+        61,
+        103
+      ],
+      "requests": []
+    },
+    {
+      "line": 3516,
+      "observed": true,
+      "projected": true,
+      "in_authoring": true,
+      "vm_sequences": [
+        33,
+        47,
+        54,
+        96,
+        110,
+        117
+      ],
+      "requests": [
+        {
+          "sequence": 127,
+          "phase": "card_generate",
+          "lines": [
+            3516
+          ],
+          "messages_sha256": "fad532c00411e70ee8b424fc95e7bc91680673139543788b82634d86f2a02ef6",
+          "response_sequence": 128
+        },
+        {
+          "sequence": 175,
+          "phase": "card_generate",
+          "lines": [
+            3516
+          ],
+          "messages_sha256": "12d14ab51365eb942a6bf51648d7b392235883e2ee084b640c5ed16bdf5155f8",
+          "response_sequence": 176
+        }
+      ]
+    },
+    {
+      "line": 37,
+      "observed": false,
+      "projected": false,
+      "in_authoring": false,
+      "vm_sequences": [],
+      "requests": []
+    }
+  ],
+  "choices": {
+    "dispatches": 17,
+    "constrained": 4,
+    "matched_queries": 15,
+    "partial": 15
+  },
+  "widths": [
+    390,
+    1360
+  ],
+  "external_requests": 0,
+  "page_errors": 0,
+  "mode": "history-only"
+}

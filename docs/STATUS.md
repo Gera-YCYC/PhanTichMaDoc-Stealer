@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 29/11/2026
 
+Đã đối chiếu 51 lệnh tới VM trên ba lượt phát triển. Ở 14 bước, bộ điều phối chỉ cho một loại hành động. Trình duyệt mở được bằng chứng cho dòng VM đã trả, yêu cầu Qwen chứa dòng đó và phản hồi nếu có. Hai phương án đổi cách chọn đoạn đều chưa bổ sung đủ dòng cho 18 mục bỏ sót cần kiểm. [Số liệu, giới hạn và cách kiểm trên web](TU_QWEN_DEN_CHUNG_CU.md)
+
 Đã kiểm tab **Chấm báo cáo** trên sáu phiếu lập từ nhật ký VM của ba mẫu thật. Edge mở được dòng nguồn ở cả hai giai đoạn, lưu và tải lại phiếu trắng 29 câu của PythonStealer. Bảng gộp hiện 0/3 mẫu đã được người chấm hoàn tất. Các điểm phát triển có từ trước vẫn mang nhãn đánh giá phát triển. [Hướng dẫn và biên bản](../eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)
 
 Trên nhật ký Gomorrah, bộ kiểm xác định hai chuỗi đường dẫn ở bốn vị trí. Ba phụ lục dùng Qwen3 8B có sáu phản hồi thật và giữ 0 nhận định mới. Trong báo cáo cũ, tên mẫu xuất hiện ở 18/49 yêu cầu gửi model. [Chứng cứ, giới hạn và đối chiếu mạng](DOI_CHIEU_URI.md)

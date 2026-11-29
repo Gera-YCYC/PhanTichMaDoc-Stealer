@@ -3,6 +3,7 @@
 from collections import Counter
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 
 from eval.web_report_quality import EVIDENCE, PROFILE, ROOT, read
@@ -32,6 +33,10 @@ def request_windows(journal, eid, lines, *, include_flow=False):
         present = set()
         if phase == "card_generate":
             code = set(payload["code"].splitlines())
+            numbered = {line for line in code if re.match(r"^\d+ \| ", line)}
+            logged = {f"{r['line']} | {r['text']}" for g in event["evidence"] for r in g["lines"]}
+            if not numbered or logged != numbered:
+                raise ValueError("Incomplete card row provenance")
             for group in event["evidence"]:
                 if group["evidence_id"] != eid:
                     continue
