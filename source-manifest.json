@@ -2301,8 +2301,8 @@
   },
   {
     "path": "docs/WEB_DIEU_TRA.md",
-    "bytes": 28622,
-    "sha256": "de7036509234eb7bcaee2fcf09ac34d84c4b1b9b13ee8d891b229c601f38af54"
+    "bytes": 30335,
+    "sha256": "a57bf88c07886d28e6a90db56b848b98253b6c44c3d7f8c56ce045e34824efa1"
   },
   {
     "path": "docs/YARA_REAL_CORPUS.md",
@@ -3386,8 +3386,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 151075,
-    "sha256": "4f57f38dbbd4883b1c543410df9b10238dbab2f2ceb88823b25c6d42acb8ea48"
+    "bytes": 151421,
+    "sha256": "7399357e3fa49a44e832387e6869a7f3572d7e54a38cd56a35964cf2af92cc49"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -3436,8 +3436,8 @@
   },
   {
     "path": "lab_web/static/styles.css",
-    "bytes": 7672,
-    "sha256": "514ddc3f820cd6a217386cc579ab44f8b4898cee820f6f0c89fdf379484c5288"
+    "bytes": 7615,
+    "sha256": "811cb78cc9f3787881dd85625fa69a77f8fc20bb92f6bd3a282a8790fbe1ca9a"
   },
   {
     "path": "lab_web/uri_review.py",

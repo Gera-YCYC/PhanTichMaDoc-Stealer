@@ -331,20 +331,27 @@ function map(panel) {
         el("span", undefined, "dot"),
         el("span", edge ? "↳ " + states[x.status] : x.label),
       );
-      if (!edge) b.title = states[x.status];
-      else b.setAttribute("aria-label", x.label + " · " + states[x.status]);
+      if (edge) {
+        b.setAttribute("aria-label", x.label + " · " + states[x.status]);
+      } else {
+        b.append(el("small", states[x.status], "node-status"));
+        b.setAttribute("aria-label", x.label);
+        b.setAttribute("aria-description", states[x.status]);
+      }
       list.append(b);
     };
     draw(n, false);
     if (record.graph.edges[i]) draw(record.graph.edges[i], true);
   }
-  const legend = el("div", undefined, "legend");
-  for (const [k, v] of Object.entries(states)) {
-    const s = el("span", undefined, k);
-    s.append(el("i", undefined, "dot"), document.createTextNode(v));
-    legend.append(s);
-  }
-  panel.append(legend);
+  const {nodes, edges} = record.graph;
+  const observed = items => items.filter(item => item.status === "supported").length;
+  const coverage = el("p", "Trong tuyến điều tra định sẵn, chứng cứ tĩnh của mẫu hỗ trợ " +
+    observed(nodes) + "/" + nodes.length + " thao tác và " +
+    observed(edges) + "/" + edges.length + " đường nối. Mỗi đường nối cần chứng cứ riêng.");
+  coverage.id = "map-coverage";
+  panel.append(coverage);
+  if (record.graph_origin === "reconstructed")
+    panel.append(el("p", "Lượt cũ chưa lưu bản đồ. Sơ đồ này được dựng lại từ nhật ký theo phiên bản đang mở."));
   if (record.catch_sites?.length) {
     const handlers = el("details", undefined, "card");
     handlers.id = "catch-sites";
@@ -387,13 +394,6 @@ function map(panel) {
     }
     panel.append(review);
   }
-  if (record.graph_origin === "reconstructed")
-    panel.append(
-      el(
-        "p",
-        "Lượt cũ chưa lưu bản đồ. Sơ đồ này được dựng lại từ nhật ký theo phiên bản đang mở.",
-      ),
-    );
   if (item) {
     detail.append(el("small", states[item.status]), el("h2", item.label));
     if (item.id === "send" && record.channel_evidence) {

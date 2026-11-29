@@ -1,5 +1,17 @@
 # Demo điều tra bằng trình duyệt
 
+**Đọc bản đồ khi demo.** Dòng đầu cho biết bao nhiêu thao tác và bao nhiêu đường nối trong tuyến điều tra có chứng cứ tĩnh trên mẫu đang mở. Mỗi nút ghi trạng thái ngay cạnh tên. Nếu hai thao tác đều có bằng chứng, hãy bấm vào đường nối giữa chúng để kiểm tra nguồn và nơi dùng dữ liệu. Trên PythonStealer, phép kiểm lại giữ C14 cho thao tác đọc và C19 cho lời gọi gửi. Phần dữ liệu đi từ C14 tới C19 vẫn để ngỏ. [Mở năm sự kiện dùng để kiểm verdict](KIEM_VAI_TRO_VERDICT.md#khi-qwen-bỏ-sót-câu-chứng-minh-việc-đọc)
+
+Nhập mã lượt ở ô lọc lịch sử để mở đúng bản đồ. Nhóm đã đối chiếu từng trạng thái nút và đường nối trên trình duyệt với sự kiện `run_finished` của ba lượt dưới đây.
+
+| Hồ sơ | Mã lượt | Thao tác có chứng cứ | Đường nối có chứng cứ |
+|---|---|---:|---:|
+| Rich, mô-đun Python đối chứng | `20261129T090931_acd8224c` | 0/8 | 0/7 |
+| PythonStealer, PyInstaller | `20261128T144150_b8974286` | 7/8 | 5/7 |
+| Gomorrah, .NET | `20261128T030521_c76fc69a` | 2/8 | 1/7 |
+
+Ví dụ, trên lượt PythonStealer này, cả hai nút **Ghi ra tệp** và **Tạo bản nén** đều có chứng cứ. Đường nối giữa chúng vẫn ghi **Cần kiểm tra thêm**. Trên Rich, 0/8 chỉ đếm các thao tác thuộc tuyến stealer. Kết quả kiểm toàn bộ tệp Python nằm trong tab **Nhận định**. [Đối chiếu tệp Rich với bản phát hành](DOI_CHIEU_URL_PYTHON.md#kiểm-verdict-trên-mô-đun-định-dạng-của-rich)
+
 Nếu giảng viên muốn kiểm tra liệu agent có đoán từ tên tệp, vào **Nhật ký → Model thấy tên mẫu nào?** của một lượt vừa chạy. Số liệu được tính lại từ nhật ký trên máy. Bản phân tích chính dùng cùng mã `case.bin` cho các mẫu nhị phân. Câu hỏi về verdict trong **Hỏi đáp** mở được các câu đang được dẫn và nguồn của chúng. [Quy trình và đối chứng](DOI_CHIEU_TEN_MAU.md)
 
 Để chạy một lượt mới và kiểm tra trường hợp Qwen bỏ sót lời gọi gửi, xem [kịch bản PythonStealer và tệp .NET đối chứng](KIEM_DIEM_GUI.md). Tab **Nhật ký** mở khi bấm **Chạy điều tra**. Mã lượt xuất hiện khi agent tạo nhật ký trên máy.
