@@ -1,0 +1,154 @@
+{
+  "first": {
+    "run": "20261129T052829_23f33f45",
+    "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+    "source": "b0d559b4c80275d5a8a9fd02aa49fa7dc8a5b5e52a48c395e3084495e8533b4c",
+    "journal": "989ac038587aaddbe2ef292b7094f84925b9fbf705e43d23c6c08b115c51b5b6",
+    "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+    "lines": 3896,
+    "pages": 154,
+    "misses": 11,
+    "offered_pages": [
+      0
+    ],
+    "reads": [],
+    "writing": [
+      {
+        "card": "K1",
+        "request": 99,
+        "response": 100,
+        "messages_sha256": "f099b274cfde13939a644a4c86b5b8f9ffe6aa5c58a08583ef84cb38ac9023c7",
+        "call_lines": []
+      }
+    ],
+    "model_calls": 19,
+    "tool_calls": 17,
+    "tool_errors": 2,
+    "seconds": 185.5387,
+    "claims": 0,
+    "rejected": 0,
+    "status": "incomplete",
+    "verdict": "inconclusive"
+  },
+  "after": {
+    "run": "20261129T060146_54ac10d4",
+    "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+    "source": "9d11544d2523e34bc5ca5701d3a73848b22eb77a400c2f331a6558df6f72210b",
+    "journal": "3ec6a0a05403d3260115a09bd7d34c01caede57b65d42766d2ab74cf2ec00dcf",
+    "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+    "lines": 3896,
+    "pages": 154,
+    "misses": 8,
+    "offered_pages": [
+      6,
+      9,
+      13,
+      18,
+      28,
+      39,
+      48,
+      147
+    ],
+    "reads": [
+      {
+        "page": 28,
+        "anchor": 790,
+        "choices": 8,
+        "request": 42,
+        "response": 43,
+        "dispatch": 44,
+        "observation": 45
+      },
+      {
+        "page": 13,
+        "anchor": 412,
+        "choices": 7,
+        "request": 58,
+        "response": 59,
+        "dispatch": 60,
+        "observation": 61
+      },
+      {
+        "page": 147,
+        "anchor": 3745,
+        "choices": 6,
+        "request": 74,
+        "response": 75,
+        "dispatch": 76,
+        "observation": 77
+      },
+      {
+        "page": 18,
+        "anchor": 532,
+        "choices": 5,
+        "request": 90,
+        "response": 91,
+        "dispatch": 92,
+        "observation": 93
+      }
+    ],
+    "writing": [
+      {
+        "card": "K1",
+        "request": 103,
+        "response": 104,
+        "messages_sha256": "208ece246989f4c5926509f43e59366274ef7602448c0946f45e65765e2b6254",
+        "call_lines": [
+          779,
+          790,
+          798
+        ]
+      },
+      {
+        "card": "K2",
+        "request": 114,
+        "response": 115,
+        "messages_sha256": "e40ef76b5c12181ab94d83c09cd235cd95bf95b871ab66ffe56743811916e459",
+        "call_lines": [
+          398,
+          399,
+          412
+        ]
+      },
+      {
+        "card": "K3",
+        "request": 125,
+        "response": 126,
+        "messages_sha256": "ac3babcc994e1084a29504b1e1b38027c9066c67be8c8786182dd7ee8690b252",
+        "call_lines": [
+          3745
+        ]
+      },
+      {
+        "card": "K4",
+        "request": 136,
+        "response": 137,
+        "messages_sha256": "5fb8b44016c488496e17cb8e78bc60e8c39c348042d07cf8d4e3b6e0f679cd33",
+        "call_lines": [
+          516,
+          532,
+          539
+        ]
+      },
+      {
+        "card": "K5",
+        "request": 147,
+        "response": 148,
+        "messages_sha256": "119f836039f781eec40d4f711fa3805bb89b8b4970ec0cf753e816da52a3a43b",
+        "call_lines": []
+      }
+    ],
+    "model_calls": 28,
+    "tool_calls": 17,
+    "tool_errors": 2,
+    "seconds": 254.1662,
+    "claims": 4,
+    "rejected": 0,
+    "status": "completed_needs_review",
+    "verdict": "inconclusive"
+  }
+}

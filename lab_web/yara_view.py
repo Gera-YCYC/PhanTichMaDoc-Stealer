@@ -57,6 +57,25 @@ def regression(root):
     if recovery.is_file():
         from eval.type_recovery import verify
         result["release_recovery"] = verify(json.loads(recovery.read_bytes()))
+    bytecode = base / "release-python-bytecode.json"
+    if bytecode.is_file():
+        from eval.bytecode_recovery import compare
+        result["release_bytecode"] = compare(json.loads(bytecode.read_bytes()))
+    review = base / "release-python-bytecode-review.json"
+    if review.is_file():
+        from eval.bytecode_review import WITNESSED, verify, verify_final
+        data = json.loads(review.read_bytes())
+        result["bytecode_review"] = {"matched_cards":verify(data), "original":data["original"]["cards"],
+                                     "revised":data["revised"]["cards"], "run":data["revised"]["trace"]["run"],
+                                     "source_facts":data["source_facts"], "source_url":data["source_url"]}
+        checked = base / WITNESSED.name
+        if checked.is_file():
+            final = json.loads(checked.read_bytes())
+            panel = result["bytecode_review"]
+            panel["matched_content"] = verify_final(final,data)
+            panel["final"] = final["analysis"]["cards"]
+            panel["final_run"] = final["analysis"]["trace"]["run"]
+            panel["checks"] = final["checks"]
     return result
 
 

@@ -32,6 +32,8 @@ Lượt sau khi sửa ILSpy dùng cùng tệp, digest Qwen và cấu hình với
 
 ### Các bước mở web và chạy lại
 
+Xem phần [Điều tra bytecode trên Instaloader](BYTECODE_INSTALOADER.md) để đối chiếu từng trang được VM trả, yêu cầu thực gửi cho Qwen và cách kiểm một kết luận sai bằng nguồn chính thức.
+
 1. Để xem số liệu đã lưu, chạy `.\scripts\Start-Web.ps1 -HistoryOnly` rồi mở tab **YARA → Quét hai bản phát hành giữ riêng**. Mở **Đối chiếu lựa chọn của Qwen** để xem số thứ tự yêu cầu, phản hồi, lệnh và quan sát, kèm hash nguồn. Máy giữ nhật ký gốc có thêm nút mở từng lượt để truy về bước công cụ.
 2. Để chạy mới trên một máy đã cài lab, khởi động `.\scripts\Start-Web.ps1`. Trong PowerShell thứ hai tại gốc dự án, chạy `.\.venv\Scripts\python.exe scripts/release_controls.py prepare`. Lệnh này tải hai bản phát hành chính thức vào cache riêng nếu cần, kiểm chữ ký hoặc hash và chuyển đúng byte vào VM. Git chỉ chứa thông số, mã và biên nhận.
 3. Trong web, chọn mã mẫu bắt đầu bằng `ref_0790bb7a` cho NuGet hoặc `ref_a4c6501f` cho Instaloader rồi bấm **Chạy điều tra**. Bản web hiện tại yêu cầu quét luật trên đúng file có SHA-256 đã xác minh sau khi kết thúc phân tích. Điều kiện quét dùng chung cho các nhãn. Một lần quét trên tệp gốc có thể khớp hoặc không khớp dù verdict còn bỏ ngỏ.

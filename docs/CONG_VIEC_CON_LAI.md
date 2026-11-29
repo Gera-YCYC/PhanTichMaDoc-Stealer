@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Người phụ trách PyInstaller đã kiểm khả năng phục hồi khi có bytecode nhưng pycdc thất bại trên Instaloader. Bước tiếp theo là chốt mẫu giữ riêng có cả khai báo lớp và lời gọi constructor thực, có thành viên khác xác nhận nguồn, rồi đo số câu đúng, sai, bỏ sót và verdict trên cùng bản agent. Kiểm thêm nhánh hành vi thật ngoài việc khai báo lớp và trường hợp bytecode khác 3.12. [Phạm vi kiểm hiện tại](BYTECODE_INSTALOADER.md)
+
 Hai tệp phát hành sạch mới đã được chấm theo kế hoạch khóa trước. Tiếp theo, người phụ trách đánh giá cần giữ riêng mẫu dương và đáp án hành vi trước khi nhóm chạy lại. Với PyInstaller, cần kiểm khả năng tìm chứng cứ từ bytecode khi decompiler trả lỗi. Giữ hai lượt bỏ ngỏ hiện tại trong bảng lần đầu. [Điểm và mã lượt](DOI_CHUNG_BAN_PHAT_HANH.md)
 
 Với .NET, người phụ trách agent đã kiểm đường phục hồi từ lỗi ILSpy tới một lớp trên NuGet. Người phụ trách đánh giá cần thử lại ở một assembly lớn chưa dùng phát triển và chấm xem dòng trích có thực sự hỗ trợ từng nhận định. Khi trình bày C6 của NuGet, mở cả dòng lấy tài nguyên lẫn dòng định dạng thông điệp. [Nguồn đối chiếu và kết quả lượt sau](DOI_CHUNG_BAN_PHAT_HANH.md#xem-vì-sao-lần-thứ-hai-đọc-được-mã-nuget)

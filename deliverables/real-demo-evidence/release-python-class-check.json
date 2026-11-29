@@ -1,0 +1,254 @@
+{
+  "analysis": {
+    "trace": {
+      "run": "20261129T061320_259e32c5",
+      "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "source": "9a181d89ddf52c56000632404609adf569790e1aad7fda68a4c7ff0f55bb0ad9",
+      "journal": "c9eecc0201cfb20ea51729d9347a34751a23a449d7b1c99cb9303981b26644b9",
+      "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+      "lines": 3896,
+      "pages": 154,
+      "misses": 8,
+      "offered_pages": [
+        6,
+        9,
+        13,
+        18,
+        28,
+        39,
+        48,
+        147
+      ],
+      "reads": [
+        {
+          "page": 13,
+          "anchor": 412,
+          "choices": 8,
+          "request": 42,
+          "response": 43,
+          "dispatch": 44,
+          "observation": 45
+        },
+        {
+          "page": 147,
+          "anchor": 3745,
+          "choices": 7,
+          "request": 58,
+          "response": 59,
+          "dispatch": 60,
+          "observation": 61
+        },
+        {
+          "page": 28,
+          "anchor": 790,
+          "choices": 6,
+          "request": 74,
+          "response": 75,
+          "dispatch": 76,
+          "observation": 77
+        },
+        {
+          "page": 18,
+          "anchor": 532,
+          "choices": 5,
+          "request": 90,
+          "response": 91,
+          "dispatch": 92,
+          "observation": 93
+        }
+      ],
+      "writing": [
+        {
+          "card": "K1",
+          "request": 103,
+          "response": 104,
+          "messages_sha256": "ad741969a4ae57763ea69a90ad6ffd3bf7e00b32d1e92e6f1dc740e8f12e849e",
+          "call_lines": [
+            398,
+            399,
+            412
+          ]
+        },
+        {
+          "card": "K2",
+          "request": 114,
+          "response": 115,
+          "messages_sha256": "4cf42e6788e55210f029be88faeb061e3abe58e059059c3df1fa97aee8064c51",
+          "call_lines": [
+            3745
+          ]
+        },
+        {
+          "card": "K3",
+          "request": 126,
+          "response": 127,
+          "messages_sha256": "37fc7d3d8c8bbe0268b9900c21d3dd96472c4496198b42b1092ef5f2ef289546",
+          "call_lines": [
+            779,
+            790,
+            798
+          ]
+        },
+        {
+          "card": "K4",
+          "request": 137,
+          "response": 138,
+          "messages_sha256": "be90593eebd416ab3ea8ffc8379000e79b7f5d4d78ef307af146a0697f06ed97",
+          "call_lines": [
+            516,
+            532,
+            539
+          ]
+        },
+        {
+          "card": "K5",
+          "request": 149,
+          "response": 150,
+          "messages_sha256": "119f836039f781eec40d4f711fa3805bb89b8b4970ec0cf753e816da52a3a43b",
+          "call_lines": []
+        }
+      ],
+      "model_calls": 28,
+      "tool_calls": 17,
+      "tool_errors": 2,
+      "seconds": 227.7896,
+      "claims": 4,
+      "rejected": 0,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive"
+    },
+    "cards": {
+      "K1": {
+        "payload_sha256": "56ba894146efc0eb13bbe789659bf2589604fc7215208252a50bf31950bcc938",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": [
+          {
+            "id": "C1",
+            "kind": "behavior",
+            "text": "The code calls the 'hasattr' function with the arguments 'item_type' and 'id' attribute of the 'node' object.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K2": {
+        "payload_sha256": "d7ed8f83bccde25a175d3339174de5fca75cb313ce00c62eba3ed18ed02e7371",
+        "prompt_sha256": "13870b9aff4d04e93f2fa4bb88721d37c35fefd2f9598c03e24ac5a3e95501a3",
+        "claims": [
+          {
+            "id": "C2",
+            "kind": "observation",
+            "text": "The bytecode defines the class ExitCode with base IntEnum.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K3": {
+        "payload_sha256": "cd9eb40fa54aad36dcd7a68b93876937f0075b58e3e4cfaa8a00a473c2a3987a",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": [
+          {
+            "id": "C3",
+            "kind": "behavior",
+            "text": "The code calls the print function with a formatted string that includes the username variable, indicating a logged-in state message.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K4": {
+        "payload_sha256": "97e16760b66727c15a56e92c1820ed8e29cd1373d62a75bc2a71d9b94e89709f",
+        "prompt_sha256": "13870b9aff4d04e93f2fa4bb88721d37c35fefd2f9598c03e24ac5a3e95501a3",
+        "claims": [
+          {
+            "id": "C4",
+            "kind": "observation",
+            "text": "The bytecode defines the class TransformFilterAst with base ast.NodeTransformer.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K5": {
+        "payload_sha256": "1655e3e336e621e91f2952c432bed4c7588ab4b9582cedde366be5094933b2ee",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": []
+      }
+    }
+  },
+  "checks": [
+    {
+      "card": "K2",
+      "witness": {
+        "class_name": "ExitCode",
+        "base_name": "IntEnum",
+        "first": 3740,
+        "call": 3745,
+        "last": 3746
+      },
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "ExitCode",
+        "base_name": "IntEnum"
+      },
+      "confirmed": true,
+      "request": 114,
+      "reply": 115,
+      "event": 116
+    },
+    {
+      "card": "K4",
+      "witness": {
+        "class_name": "TransformFilterAst",
+        "base_name": "ast.NodeTransformer",
+        "first": 524,
+        "call": 532,
+        "last": 533
+      },
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "TransformFilterAst",
+        "base_name": "ast.NodeTransformer"
+      },
+      "confirmed": true,
+      "request": 137,
+      "reply": 138,
+      "event": 139
+    }
+  ],
+  "matched_content": [
+    {
+      "content_sha256": "238fb892a2a9a3d7cd0016f8c088e1cbeb274f93760ed7982bbe8b34dfe1ebde",
+      "original": "K1",
+      "revised": "K1",
+      "final": "K3"
+    },
+    {
+      "content_sha256": "20eb5b3b8034477b1872d3e7357013a73b192f1dc79674a14f0b207c3cf5cf62",
+      "original": "K2",
+      "revised": "K2",
+      "final": "K1"
+    },
+    {
+      "content_sha256": "66582fcb2682143b3eb43afeecfae5732f7626c9c8796478ef9a97d32fbf38e2",
+      "original": "K3",
+      "revised": "K3",
+      "final": "K2"
+    },
+    {
+      "content_sha256": "2ce67b44e4991b80a3cdc704b1fa9c18ba36c629f30910fb706997d5aefe2768",
+      "original": "K4",
+      "revised": "K4",
+      "final": "K4"
+    },
+    {
+      "content_sha256": "3dcee4601fc2cd8dd078af7c58fe5dbbf2f820e72730a48642670d4d94fa4f93",
+      "original": "K5",
+      "revised": "K5",
+      "final": "K5"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ jobs:
         run: |
           python -m training.call_ranking --fetch --check-source
           python -m training.call_windows --check-source
+          python -m eval.bytecode_review --fetch-source
       - name: Tính lại điểm bốn mẫu từ bằng chứng trong Git
         run: python -m eval.score_public_batch
       - name: Chấm lại báo cáo web Python và .NET trước và sau tự duyệt
@@ -66,4 +67,6 @@ jobs:
           python -m eval.release_scan
           python -m eval.release_verdict
           python -m eval.type_recovery
+          python -m eval.bytecode_recovery
+          python -m eval.bytecode_review
       - run: python -m compileall -q stealer_agent vm_tools training

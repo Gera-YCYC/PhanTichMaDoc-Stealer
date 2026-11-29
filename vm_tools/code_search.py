@@ -74,12 +74,43 @@ def rank(record, query, model=None):
     return sorted(rows, key=lambda row: (-row['score'], row['line']))
 
 
-def navigation_pages(pages, limit=8):
+_INSTRUCTION = re.compile(r'^\s*\d+\s+([A-Z][A-Z_0-9]+)\b')
+_CALL_OPS = {'CALL', 'CALL_KW', 'CALL_METHOD', 'CALL_FUNCTION', 'CALL_FUNCTION_KW', 'CALL_FUNCTION_EX'}
+
+
+def bytecode_page(page):
+    """Find a CALL instruction with nearby operand loads within the same listing page."""
+    preceding = []
+    best, best_score = None, -1
+    for row in page:
+        instruction = _INSTRUCTION.match(row['text'])
+        if not instruction:
+            preceding.clear()
+            continue
+        opcode = instruction[1]
+        if opcode in _CALL_OPS:
+            loads = {op for op in preceding if op.startswith('LOAD_')}
+            if loads and len(loads) > best_score:
+                best, best_score = (row['line'], loads), len(loads)
+            preceding.clear()
+        else:
+            preceding.append(opcode)
+            preceding = preceding[-10:]
+    return best
+
+
+def navigation_pages(pages, limit=8, *, bytecode=False):
     """Find readable call sites on diverse pages. Only page/line numbers leave the VM."""
     ranked = []
     for index, page in enumerate(pages):
         if index > 1000:  # Largest page index accepted by the tool contract.
             break
+        if bytecode:
+            candidate = bytecode_page(page)
+            if candidate:
+                anchor, loads = candidate
+                ranked.append((index, anchor, loads))
+            continue
         names = set()
         anchor = None
         best = 0

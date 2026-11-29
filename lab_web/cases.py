@@ -276,6 +276,12 @@ def source(run, fingerprint):
                 desc = "Tìm liên kết " + e["edge"]
             elif kind == "dotnet_catalog_available":
                 desc = "ILSpy vượt giới hạn khi đọc toàn assembly. VM trả " + str(e["choices"]) + " tên lớp để chọn."
+            elif kind == "navigation_page_read":
+                desc = f"Đọc trang {e['page']} sau khi tìm chưa thấy · dòng {e['anchor']} · nguồn {e['evidence_id']}"
+            elif kind == "bytecode_class_checked":
+                w = e['witness']
+                status = "khớp" if e["confirmed"] else "chưa khớp"
+                desc = f"Kiểm lệnh tạo lớp ở dòng {w['call']} · phản hồi Qwen {status} với bytecode."
             elif kind == "dotnet_type_read":
                 desc = "ILSpy đã đọc lớp Qwen chọn: " + e["type_name"] + " · nguồn " + e["evidence_id"]
             elif kind == "hypothesis_result":

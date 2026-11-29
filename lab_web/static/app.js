@@ -1773,6 +1773,74 @@ async function render() {
           study.append(button("Mở lượt sau khi sửa ILSpy", async () => { view = "log"; await load(r.run); }));
         } else study.append(el("small", "Mã lượt trên máy lab " + r.run));
       }
+      if (comparison.release_bytecode) {
+        const pair = comparison.release_bytecode;
+        study.append(el("h3", "Instaloader khi pycdc không phục hồi được mã nguồn"));
+        for (const [label, r] of [["Lần đầu", pair.first], ["Sau khi sửa", pair.after]]) {
+          const opcodes = new Set(r.writing.flatMap(card => card.call_lines));
+          study.append(el("p", label + " · " + r.reads.length + " lần đọc trang gợi ý · " + opcodes.size +
+            " dòng lệnh gọi xuất hiện trong yêu cầu viết báo cáo · " + r.claims +
+            " nhận định được giữ · verdict " + r.verdict + "."));
+        }
+        const r = pair.after;
+        const proof = el("details", undefined, "ref");
+        proof.id = "bytecode-page-reads";
+        proof.append(el("summary", "Xem trang bytecode Qwen đã chọn"));
+        for (const read of r.reads) {
+          const cards = r.writing.filter(c => c.call_lines.includes(read.anchor));
+          proof.append(el("p", "Trang " + read.page + " · dòng " + read.anchor + " · Qwen chọn trong " +
+            read.choices + " trang · phản hồi #" + read.response + " · VM trả ở #" + read.observation +
+            (cards.length ? " · gửi lại khi viết ở " + cards.map(c => "#" + c.request).join(", ") :
+              " · chưa thấy dòng này trong yêu cầu viết.")));
+        }
+        proof.append(el("small", "SHA-256 bản phân rã bytecode " + r.bytecode));
+        study.append(proof);
+        if (init.history.some(item => item.run === r.run))
+          study.append(button("Mở lượt đọc bytecode Instaloader", async () => {view = "log"; await load(r.run);}));
+        else study.append(el("small", "Mã lượt trên máy lab " + r.run));
+      }
+      if (comparison.bytecode_review) {
+        const review = comparison.bytecode_review;
+        const proof = el("details", undefined, "ref");
+        proof.id = "bytecode-claim-check";
+        proof.append(el("summary", "So các lần Qwen viết từ cùng đoạn bytecode"),
+          el("p", "Mỗi nhóm có cùng nội dung gửi sau khi bỏ số thứ tự thẻ. Các lượt có thể đọc cùng trang ở các bước khác nhau."));
+        const arms = [["Sau khi sửa cách chọn trang","original"],["Thử hướng dẫn bằng prompt","revised"]];
+        if (review.final) arms.push(["Kiểm lệnh tạo lớp","final"]);
+        const groups = review.matched_content || review.matched_cards.map(k => ({original:k, revised:k}));
+        for (const match of groups) {
+          const group = el("div", undefined, "box");
+          group.append(el("strong", "Đoạn " + match.original + " của lượt đầu có trang bytecode"));
+          for (const [label, name] of arms) {
+            const cards = review[name], key = match[name], stage = label + " · " + key;
+            if (!cards[key].claims.length) group.append(el("p", stage + " · Đoạn này không có nhận định nào để duyệt."));
+            for (const claim of cards[key].claims)
+              group.append(el("p", stage + " · " + claim.id + " · " + claim.kind + " · " +
+                (claim.retained ? "giữ" : "loại") + " · " + claim.text));
+          }
+          proof.append(group);
+        }
+        for (const c of review.checks || []) {
+          const w = c.witness;
+          proof.append(el("p", c.card + " · bytecode dòng " + w.first + "–" + w.last +
+            " · VM có chuỗi lệnh tạo lớp " + w.class_name + " với lớp cha " + w.base_name +
+            " · phản hồi Qwen #" + c.reply + (c.confirmed ? " khớp." : " chưa khớp.")));
+        }
+        const facts = review.source_facts;
+        const upstream = el("a", "Mở khai báo lớp trong nguồn Instaloader 4.14.2");
+        upstream.href = review.source_url.replace("raw.githubusercontent.com/instaloader/instaloader/",
+          "github.com/instaloader/instaloader/blob/") + "#L" + facts.class_lines.TransformFilterAst;
+        upstream.target = "_blank";
+        upstream.rel = "noopener noreferrer";
+        proof.append(el("p", "Nguồn của dự án khai báo TransformFilterAst kế thừa ast.NodeTransformer ở dòng " +
+          facts.class_lines.TransformFilterAst + ". Số lời gọi trực tiếp có tên ast.NodeTransformer trong mô-đun: " +
+          facts.direct_ast_NodeTransformer_calls.length + "."), upstream);
+        if (init.history.some(item => item.run === review.run))
+          proof.append(button("Mở nhật ký thử hướng dẫn bằng prompt", async () => {view = "log"; await load(review.run);}));
+        if (review.final_run && init.history.some(item => item.run === review.final_run))
+          proof.append(button("Mở nhật ký kiểm lệnh tạo lớp", async () => {view = "log"; await load(review.final_run);}));
+        study.append(proof);
+      }
       panel.append(study);
     }
     for (const r of rows) {

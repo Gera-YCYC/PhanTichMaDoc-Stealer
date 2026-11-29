@@ -9,6 +9,9 @@ const base = "http://127.0.0.1:" + port;
 const read = async name => JSON.parse(await readFile("deliverables/real-demo-evidence/" + name, "utf8"));
 const first = await read("release-control-verdicts.json");
 const recovery = await read("release-dotnet-recovery.json");
+const bytecode = (await read("release-python-bytecode.json")).after;
+const review = await read("release-python-bytecode-review.json");
+const final = await read("release-python-class-check.json");
 const browser = await chromium.launch({executablePath:process.env.LAB_CHROMIUM});
 const checked = [], errors = [];
 try {
@@ -23,7 +26,7 @@ try {
   await page.getByText("Chế độ xem lịch sử", {exact:true}).waitFor();
   for (const width of [390,1360]) {
     await page.setViewportSize({width,height:850});
-    for (const row of [...first.rows,recovery]) {
+    for (const row of [...first.rows,recovery,bytecode,review.revised.trace,final.analysis.trace]) {
       await page.locator("[data-view=yara]").click();
       const study = page.locator("#release-controls");
       if (!await study.evaluate(el => el.open)) await study.locator(":scope > summary").click();
@@ -33,24 +36,47 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       const scoped = row.run === recovery.run;
       if (scoped) {
-        const proof = study.locator("details.ref");
+        const proof = study.locator("details.ref").filter({has:page.getByText("Đối chiếu lựa chọn của Qwen",{exact:true})});
         await proof.locator("summary").click();
         await proof.getByText("SHA-256 đầu ra ILSpy " + row.typed_output,{exact:true}).waitFor();
         await proof.getByText("Phản hồi #" + row.response_sequence + " chọn " + row.type_name,{exact:false}).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
       }
-      const trigger = scoped ? "Mở lượt sau khi sửa ILSpy" : "Mở nhật ký " + row.run;
+      let trigger = scoped ? "Mở lượt sau khi sửa ILSpy" : "Mở nhật ký " + row.run;
+      if (row.run === bytecode.run) {
+        const proof = study.locator("#bytecode-page-reads");
+        await proof.locator("summary").click();
+        for (const r of row.reads)
+          await proof.getByText("Trang " + r.page + " · dòng " + r.anchor + " ·",{exact:false}).waitFor();
+        trigger = "Mở lượt đọc bytecode Instaloader";
+      }
+      if (row.run === review.revised.trace.run || row.run === final.analysis.trace.run) {
+        const proof = study.locator("#bytecode-claim-check");
+        await proof.locator("summary").click();
+        const earlier = review.original.cards.K4.claims[0];
+        await proof.getByText(earlier.text,{exact:false}).first().waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
+        const last = row.run === final.analysis.trace.run;
+        if (last) for (const c of final.checks)
+          await proof.getByText("phản hồi Qwen #" + c.reply + (c.confirmed ? " khớp." : " chưa khớp."),{exact:false}).waitFor();
+        trigger = last ? "Mở nhật ký kiểm lệnh tạo lớp" : "Mở nhật ký thử hướng dẫn bằng prompt";
+      }
       const pending = page.waitForResponse(r => r.url() === base + "/api/case/" + row.run);
       await study.getByRole("button",{name:trigger,exact:true}).click();
       const response = await pending;
       assert.equal(response.status(),200);
       const record = await response.json();
-      assert.equal(record.sha,row.sample_sha256);
-      assert.equal(record.verdict,"inconclusive");
+      assert.equal(record.sha,row.sample_sha256 ?? row.sha256);
+      assert.equal(record.verdict,row.verdict);
       await page.locator("#run").getByText(row.run,{exact:true}).waitFor();
       if (scoped) {
         await page.locator(".logrow").getByText("ILSpy đã đọc lớp Qwen chọn: " + row.type_name,{exact:false}).waitFor();
       }
+      if (row.run === bytecode.run)
+        await page.locator(".logrow").getByText("Đọc trang " + row.reads[0].page + " sau khi tìm chưa thấy",{exact:false}).waitFor();
+      if (row.run === final.analysis.trace.run)
+        for (const c of final.checks) await page.locator(".logrow").getByText("Kiểm lệnh tạo lớp ở dòng " +
+          c.witness.call + " ·",{exact:false}).waitFor();
       checked.push({width,run:record.run,verdict:record.verdict});
     }
   }

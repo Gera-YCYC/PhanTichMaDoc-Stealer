@@ -1,0 +1,384 @@
+{
+  "original": {
+    "trace": {
+      "run": "20261129T060146_54ac10d4",
+      "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "source": "9d11544d2523e34bc5ca5701d3a73848b22eb77a400c2f331a6558df6f72210b",
+      "journal": "3ec6a0a05403d3260115a09bd7d34c01caede57b65d42766d2ab74cf2ec00dcf",
+      "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+      "lines": 3896,
+      "pages": 154,
+      "misses": 8,
+      "offered_pages": [
+        6,
+        9,
+        13,
+        18,
+        28,
+        39,
+        48,
+        147
+      ],
+      "reads": [
+        {
+          "page": 28,
+          "anchor": 790,
+          "choices": 8,
+          "request": 42,
+          "response": 43,
+          "dispatch": 44,
+          "observation": 45
+        },
+        {
+          "page": 13,
+          "anchor": 412,
+          "choices": 7,
+          "request": 58,
+          "response": 59,
+          "dispatch": 60,
+          "observation": 61
+        },
+        {
+          "page": 147,
+          "anchor": 3745,
+          "choices": 6,
+          "request": 74,
+          "response": 75,
+          "dispatch": 76,
+          "observation": 77
+        },
+        {
+          "page": 18,
+          "anchor": 532,
+          "choices": 5,
+          "request": 90,
+          "response": 91,
+          "dispatch": 92,
+          "observation": 93
+        }
+      ],
+      "writing": [
+        {
+          "card": "K1",
+          "request": 103,
+          "response": 104,
+          "messages_sha256": "208ece246989f4c5926509f43e59366274ef7602448c0946f45e65765e2b6254",
+          "call_lines": [
+            779,
+            790,
+            798
+          ]
+        },
+        {
+          "card": "K2",
+          "request": 114,
+          "response": 115,
+          "messages_sha256": "e40ef76b5c12181ab94d83c09cd235cd95bf95b871ab66ffe56743811916e459",
+          "call_lines": [
+            398,
+            399,
+            412
+          ]
+        },
+        {
+          "card": "K3",
+          "request": 125,
+          "response": 126,
+          "messages_sha256": "ac3babcc994e1084a29504b1e1b38027c9066c67be8c8786182dd7ee8690b252",
+          "call_lines": [
+            3745
+          ]
+        },
+        {
+          "card": "K4",
+          "request": 136,
+          "response": 137,
+          "messages_sha256": "5fb8b44016c488496e17cb8e78bc60e8c39c348042d07cf8d4e3b6e0f679cd33",
+          "call_lines": [
+            516,
+            532,
+            539
+          ]
+        },
+        {
+          "card": "K5",
+          "request": 147,
+          "response": 148,
+          "messages_sha256": "119f836039f781eec40d4f711fa3805bb89b8b4970ec0cf753e816da52a3a43b",
+          "call_lines": []
+        }
+      ],
+      "model_calls": 28,
+      "tool_calls": 17,
+      "tool_errors": 2,
+      "seconds": 254.1662,
+      "claims": 4,
+      "rejected": 0,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive"
+    },
+    "cards": {
+      "K1": {
+        "payload_sha256": "face5007414b6ee99c53c2617de28c849fb38eaa195a203d05fab5372ffc4145",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": [
+          {
+            "id": "C1",
+            "kind": "behavior",
+            "text": "The code calls the print function with a formatted string that includes the username variable.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K2": {
+        "payload_sha256": "c27513ed68da901f1e984ec36861352a3610dc3cac18c42d79b9b08cefd2c711",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": [
+          {
+            "id": "C2",
+            "kind": "behavior",
+            "text": "The code calls the 'hasattr' function with the arguments 'item_type' and 'id' attribute of the 'node' object.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K3": {
+        "payload_sha256": "6b48e9f297297ffd07ac29abc9c7485c35e7aadb82caf7bb1db3bb0396052428",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": [
+          {
+            "id": "C3",
+            "kind": "behavior",
+            "text": "The code imports the 'browser_cookie3' module.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K4": {
+        "payload_sha256": "97e16760b66727c15a56e92c1820ed8e29cd1373d62a75bc2a71d9b94e89709f",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": [
+          {
+            "id": "C4",
+            "kind": "behavior",
+            "text": "The code calls the 'NodeTransformer' class from the 'ast' module with three arguments.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K5": {
+        "payload_sha256": "1655e3e336e621e91f2952c432bed4c7588ab4b9582cedde366be5094933b2ee",
+        "prompt_sha256": "fda3e8329adcc99f642e124d0e6266d9a35e102dc9334e78147fece377febc7c",
+        "claims": []
+      }
+    }
+  },
+  "revised": {
+    "trace": {
+      "run": "20261129T060749_9c837829",
+      "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "source": "7829d91fc195b8809f45ac2c8314d3326e56f2e21dc542ba00c166f7fac9a1bc",
+      "journal": "394b46cb5df213b0eb6f24a317580079fc7305783db4f4810976600f87b79f2d",
+      "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+      "lines": 3896,
+      "pages": 154,
+      "misses": 8,
+      "offered_pages": [
+        6,
+        9,
+        13,
+        18,
+        28,
+        39,
+        48,
+        147
+      ],
+      "reads": [
+        {
+          "page": 28,
+          "anchor": 790,
+          "choices": 8,
+          "request": 42,
+          "response": 43,
+          "dispatch": 44,
+          "observation": 45
+        },
+        {
+          "page": 13,
+          "anchor": 412,
+          "choices": 7,
+          "request": 58,
+          "response": 59,
+          "dispatch": 60,
+          "observation": 61
+        },
+        {
+          "page": 147,
+          "anchor": 3745,
+          "choices": 6,
+          "request": 74,
+          "response": 75,
+          "dispatch": 76,
+          "observation": 77
+        },
+        {
+          "page": 18,
+          "anchor": 532,
+          "choices": 5,
+          "request": 90,
+          "response": 91,
+          "dispatch": 92,
+          "observation": 93
+        }
+      ],
+      "writing": [
+        {
+          "card": "K1",
+          "request": 103,
+          "response": 104,
+          "messages_sha256": "0e84a3730164e88b569bdfc0f2c60a43790904fa8a7a5082d955a0f2085505f2",
+          "call_lines": [
+            779,
+            790,
+            798
+          ]
+        },
+        {
+          "card": "K2",
+          "request": 114,
+          "response": 115,
+          "messages_sha256": "133d3894d1c2f77dd0503f174cc5add40ce2c13c5a1f439ffbe4ed0aed28e5ee",
+          "call_lines": [
+            398,
+            399,
+            412
+          ]
+        },
+        {
+          "card": "K3",
+          "request": 125,
+          "response": 126,
+          "messages_sha256": "62fad3ab34ffe90b727b6d96e2c52727c31816ab76d3a329a18e6307da7bbfdd",
+          "call_lines": [
+            3745
+          ]
+        },
+        {
+          "card": "K4",
+          "request": 136,
+          "response": 137,
+          "messages_sha256": "f5a41584851cbf7c12012c3300e4cbc66d0128f74977100755145bd7d1d9eaeb",
+          "call_lines": [
+            516,
+            532,
+            539
+          ]
+        },
+        {
+          "card": "K5",
+          "request": 147,
+          "response": 148,
+          "messages_sha256": "f036765ebe17d54b45cd4df10da5513eeabd0b59f6dbafb61b3619386bdcd49b",
+          "call_lines": []
+        }
+      ],
+      "model_calls": 28,
+      "tool_calls": 17,
+      "tool_errors": 2,
+      "seconds": 245.1532,
+      "claims": 1,
+      "rejected": 3,
+      "status": "completed_with_rejected_claims",
+      "verdict": "inconclusive"
+    },
+    "cards": {
+      "K1": {
+        "payload_sha256": "face5007414b6ee99c53c2617de28c849fb38eaa195a203d05fab5372ffc4145",
+        "prompt_sha256": "d562d53ed2b472b94603b2c8417c0d53a77d76c7af40d4f2f659493620bbef18",
+        "claims": [
+          {
+            "id": "C1",
+            "kind": "behavior",
+            "text": "The code calls the print function with a formatted string indicating that the username has been successfully logged in.",
+            "retained": false,
+            "model_supported": false
+          }
+        ]
+      },
+      "K2": {
+        "payload_sha256": "c27513ed68da901f1e984ec36861352a3610dc3cac18c42d79b9b08cefd2c711",
+        "prompt_sha256": "d562d53ed2b472b94603b2c8417c0d53a77d76c7af40d4f2f659493620bbef18",
+        "claims": [
+          {
+            "id": "C2",
+            "kind": "behavior",
+            "text": "The code calls a function with two arguments, one of which is the 'id' attribute of the 'node' variable.",
+            "retained": false,
+            "model_supported": false
+          }
+        ]
+      },
+      "K3": {
+        "payload_sha256": "6b48e9f297297ffd07ac29abc9c7485c35e7aadb82caf7bb1db3bb0396052428",
+        "prompt_sha256": "d562d53ed2b472b94603b2c8417c0d53a77d76c7af40d4f2f659493620bbef18",
+        "claims": [
+          {
+            "id": "C3",
+            "kind": "behavior",
+            "text": "The code defines a class named ExitCode by calling IntEnum with the argument 'ExitCode'.",
+            "retained": false,
+            "model_supported": false
+          }
+        ]
+      },
+      "K4": {
+        "payload_sha256": "97e16760b66727c15a56e92c1820ed8e29cd1373d62a75bc2a71d9b94e89709f",
+        "prompt_sha256": "d562d53ed2b472b94603b2c8417c0d53a77d76c7af40d4f2f659493620bbef18",
+        "claims": [
+          {
+            "id": "C4",
+            "kind": "behavior",
+            "text": "The code calls the NodeTransformer attribute of the ast module with three arguments.",
+            "retained": true,
+            "model_supported": true
+          }
+        ]
+      },
+      "K5": {
+        "payload_sha256": "1655e3e336e621e91f2952c432bed4c7588ab4b9582cedde366be5094933b2ee",
+        "prompt_sha256": "d562d53ed2b472b94603b2c8417c0d53a77d76c7af40d4f2f659493620bbef18",
+        "claims": []
+      }
+    }
+  },
+  "source_url": "https://raw.githubusercontent.com/instaloader/instaloader/0bc9ab55dde7020b9c6a9457bdce86b43fddc5d1/instaloader/__main__.py",
+  "source_sha256": "c12d0c8ebd6907b6843eb4637eb6bc57a8374e627ac0934c38b5826005d51031",
+  "source_facts": {
+    "print_username_lines": [
+      131,
+      132
+    ],
+    "hasattr_item_type_node_id": [
+      67
+    ],
+    "class_lines": {
+      "ExitCode": 25,
+      "TransformFilterAst": 61
+    },
+    "guarded_import_lines": [
+      19
+    ],
+    "direct_ast_NodeTransformer_calls": []
+  },
+  "changed_source_files": [
+    "stealer_agent/evidence_cards.py"
+  ]
+}

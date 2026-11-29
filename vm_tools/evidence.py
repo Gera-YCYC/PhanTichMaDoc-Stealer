@@ -80,7 +80,8 @@ class EvidenceStore:
         result = {k: v for k, v in record.items() if k != 'lines'}
         if code and not hit_count:
             if eid not in self.page_hints:
-                self.page_hints[eid] = navigation_pages(self._pages(record))
+                self.page_hints[eid] = navigation_pages(self._pages(record),
+                                                        bytecode=record['tool'] == 'disassemble_python')
             result['navigation_pages'] = self.page_hints[eid]
         result.update(lines=selected, search_query=query, hit_count=hit_count,
                       search_groups=groups, retrieval_model_sha256=model['sha256'] if model else None,

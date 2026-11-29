@@ -17,7 +17,7 @@ from .api_reference import reference_for, reference_prompt
 from .operation_context import enrich_card, model_operations
 from .contracts import ATTACK
 from .indicator_candidates import candidates as indicator_candidates
-from . import column_review
+from . import bytecode_classes, column_review
 
 CODE_TOOLS = {'decompile_dotnet', 'decompile_python', 'decode_python_literals',
               'disassemble_python', 'python_ast'}
@@ -244,9 +244,21 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
                        scope='Fact integrity and all binding/call ranges verified; not an automatic semantic grade of model claims')
         journal.append('card_api_reference', card_id=card['card_id'], reference=api_pack,
                        scope='Trusted offline API semantics, not sample-specific evidence or type binding')
-        response = call_model([{'role': 'system', 'content': CARD_PROMPT + api_context},
+        class_fact = bytecode_classes.witness(card, evidence)
+        prompt = bytecode_classes.PROMPT if class_fact else CARD_PROMPT + api_context
+        generation_schema = bytecode_classes.SCHEMA if class_fact else schema
+        response = call_model([{'role': 'system', 'content': prompt},
                                {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}],
-                              schema, 'card_generate', exposure)
+                              generation_schema, 'card_generate', exposure)
+        if class_fact:
+            confirmed = bytecode_classes.agree(response, class_fact)
+            journal.append('bytecode_class_checked', card_id=card['card_id'], witness=class_fact,
+                           evidence_id=ref['evidence_id'], answer=response, confirmed=confirmed)
+            claims_for_card = []
+            if confirmed:
+                claims_for_card.append({'kind':'observation','text':
+                    f"The bytecode defines the class {response['class_name']} with base {response['base_name']}."})
+            response = {'claims':claims_for_card, 'supplemental_claims':[]}
         if not Draft202012Validator(schema).is_valid(response):
             raise ValueError('Invalid card generation output; see model_response')
         for candidate in [*response['claims'], *response['supplemental_claims']]:
