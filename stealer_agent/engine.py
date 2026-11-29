@@ -27,6 +27,14 @@ class ResourceBudgetExceeded(RuntimeError):
     pass
 
 
+def limit_type_verdict(report, selected_type):
+    if selected_type and report['verdict'] == 'benign':
+        proof = report.get('component_assessment') or {}
+        if proof.get('status') != 'verified_component':
+            report['verdict'] = 'inconclusive'
+            report['limitations'].append('A single class cannot establish whole-file benignness.')
+
+
 def compact_evidence(evidence: dict, max_chars: int = 5000, code_budget: int = 1600) -> str:
     """Keep citations visible after history trimming; data remains explicitly untrusted."""
     priority = {"identify": -1, "decode_python_literals": -0.5, "decompile_python": 0, "disassemble_python": 0, "decompile_dotnet": 0, "python_ast": 1, "extract_ioc": 2, "detect_it_easy": 3, "floss": 4, "strings": 4}
@@ -123,6 +131,8 @@ class Agent:
         search_anchors = {}
         code_searches = set()
         failed_tools = set()
+        dotnet_types = []
+        scoped_dotnet_type = None
         file_facts = None
         card_report = self.config.get('report_mode') == 'evidence-cards-v1'
 
@@ -266,6 +276,10 @@ class Agent:
                 state['code_searches_completed'] = len(code_searches)
                 state['code_searches_required'] = self.config.get('min_code_searches', 0) if long_code else 0
                 state['search_query_hints'] = search_options
+                if dotnet_types and 'decompile_dotnet' in eligible:
+                    state['dotnet_scope'] = 'Whole-assembly output exceeded the bound. Choose one observed class name to read. Names alone do not prove behavior.'
+                    eligible = ['decompile_dotnet']
+                    state['available_next_tools'] = eligible
                 if gap:
                     state['investigation'] = {'missing_link':gap,'goal':'Find evidence for this link. A hit alone cannot establish it.'}
                 state['search_policy'] = 'Choose one literal substring from search_query_hints. Choices include untrusted identifiers in retrieved code, not findings. Follow missing helper bodies; do not repeat a query for the same evidence.'
@@ -292,7 +306,7 @@ class Agent:
                 action_schema=decision_schema(
                     model_sample, eligible, successful_eids, can_finish, unread_pages=unread,
                     ioc_sources=ioc_sources, python_entries=python_entries, citation_options=citations,
-                    search_options=search_options, card_report=card_report)
+                    search_options=search_options, card_report=card_report, dotnet_types=dotnet_types)
                 for branch in action_schema['anyOf']:
                     if branch['properties']['action'].get('const')=='decode_python_literals':
                         branch['properties']['arguments']['properties']['evidence_id']={'enum':python_sources}
@@ -337,6 +351,7 @@ class Agent:
                             if proof["status"] == "verified_component":
                                 checked["verdict"] = "benign"
                             journal.append("component_assessment", assessment=proof)
+                        limit_type_verdict(checked, scoped_dotnet_type)
                         dump_json(journal.directory / 'report.model-raw.json', raw)
                         report = checked
                         status = 'completed_needs_review' if not checked['rejected_claims'] else 'completed_with_rejected_claims'
@@ -370,6 +385,7 @@ class Agent:
                                 for key in ('prompt_tokens', 'completion_tokens'):
                                     value = review_metrics.get(key)
                                     metrics[key] = metrics[key] + value if isinstance(value, int) and metrics[key] is not None else None
+                        limit_type_verdict(checked, scoped_dotnet_type)
                         dump_json(journal.directory / "report.model-raw.json", action["report"])
                         report = checked
                         status = "completed_needs_review" if not checked["rejected_claims"] else "completed_with_rejected_claims"
@@ -383,6 +399,9 @@ class Agent:
                         raise ValueError("Model attempted to change the authorized sample ID")
                     else:
                         args = args.copy()
+                    if name == 'decompile_dotnet' and (dotnet_types or 'type_name' in args):
+                        if args.get('type_name') not in dotnet_types:
+                            raise ValueError('Select a class from the current ILSpy inventory')
                     if name == 'search_evidence':
                         query = args['query']
                         if not 3 <= len(query.strip()) <= 80 or any(c in query for c in '\r\n\x00'):
@@ -464,6 +483,16 @@ class Agent:
                     # Credential projection stays enabled in injection guard-off
                     # comparisons. Raw evidence is retained only in private logs.
                     clean = model_view.observation(clean)
+                    if name == 'decompile_dotnet' and clean.get('type_catalog') is True and clean['status'] == 'error':
+                        dotnet_types = [r['text'] for r in clean['lines'] if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.+`]{0,149}',r['text'])]
+                        if dotnet_types:
+                            failed_tools.discard(name)
+                            journal.append('dotnet_catalog_available',step=step,evidence_id=clean['evidence_id'],
+                                           choices=len(dotnet_types),output_sha256=clean['output_sha256'])
+                    elif name == 'decompile_dotnet' and args.get('type_name') and clean['status'] == 'ok':
+                        scoped_dotnet_type = args['type_name']
+                        journal.append('dotnet_type_read',step=step,type_name=scoped_dotnet_type,
+                                       evidence_id=clean['evidence_id'],output_sha256=clean['output_sha256'])
                     model_view.refresh(evidence)
                     if name == 'search_evidence':
                         searched.add((args['evidence_id'], args['query']))
@@ -593,6 +622,10 @@ class Agent:
             gaps=[e['id'] for e in result['investigation']['edges'] if e['status']!='supported']
             if gaps:
                 report['limitations'].append('Chưa chứng minh được các liên kết trong bản đồ tĩnh: '+', '.join(gaps)+'.')
+        if scoped_dotnet_type:
+            report['limitations'].append("ILSpy recovered only the selected class " + scoped_dotnet_type +
+                                         "; whole-assembly output exceeded the lab limit.")
+            result['dotnet_scope'] = {'kind':'selected_type','type_name':scoped_dotnet_type}
         journal.append("run_finished", result=result)
         dump_json(journal.directory / "model-replies.json", model_replies)
         write_report(journal.directory, result, redaction_context=(

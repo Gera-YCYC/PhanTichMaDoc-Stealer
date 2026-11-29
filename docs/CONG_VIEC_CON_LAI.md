@@ -1,5 +1,9 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Hai tệp phát hành sạch mới đã được chấm theo kế hoạch khóa trước. Tiếp theo, người phụ trách đánh giá cần giữ riêng mẫu dương và đáp án hành vi trước khi nhóm chạy lại. Với PyInstaller, cần kiểm khả năng tìm chứng cứ từ bytecode khi decompiler trả lỗi. Giữ hai lượt bỏ ngỏ hiện tại trong bảng lần đầu. [Điểm và mã lượt](DOI_CHUNG_BAN_PHAT_HANH.md)
+
+Với .NET, người phụ trách agent đã kiểm đường phục hồi từ lỗi ILSpy tới một lớp trên NuGet. Người phụ trách đánh giá cần thử lại ở một assembly lớn chưa dùng phát triển và chấm xem dòng trích có thực sự hỗ trợ từng nhận định. Khi trình bày C6 của NuGet, mở cả dòng lấy tài nguyên lẫn dòng định dạng thông điệp. [Nguồn đối chiếu và kết quả lượt sau](DOI_CHUNG_BAN_PHAT_HANH.md#xem-vì-sao-lần-thứ-hai-đọc-được-mã-nuget)
+
 Sau hai thử nghiệm chọn đoạn cùng ngân sách, cả 18 mục mục tiêu vẫn còn thiếu dòng trong một đoạn viết câu. Người phụ trách agent cần kiểm cách chọn **nhiều vị trí có quan hệ ngữ nghĩa** trên nguồn độc lập, khóa cách chọn trước khi mở nhãn giữ riêng. Người chấm dùng nhật ký để xác định lỗi nằm ở lấy dòng, ghép quan hệ hay diễn giải của Qwen, rồi chấm chất lượng báo cáo mới theo cùng mẫu số. [Mốc so sánh hiện tại](TU_QWEN_DEN_CHUNG_CU.md)
 
 **Nhóm chấm độc lập** có thể làm trực tiếp trên web. Người lập đáp án giữ phiên bản nguồn, người chấm điền kết quả cho từng câu và từng mục bỏ sót, người tổng hợp chọn các lượt cùng điều kiện để tính bảng chung. Hiện còn 69 câu ở ba báo cáo cuối cần đối chiếu, cùng phần rà mục bỏ sót và verdict. Khi đánh giá trên tập giữ riêng, xuất bảng khác với bảng của ba mẫu phát triển này. [Quy trình trên máy lab](../eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)

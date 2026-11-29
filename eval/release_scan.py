@@ -2,6 +2,8 @@
 from hashlib import sha256
 import json
 import re
+import argparse
+from stealer_agent.journal import canonical, verified_entries
 
 from stealer_agent.yara_case import ROOT, RULES, frozen_rule, read, validate_single
 
@@ -54,5 +56,57 @@ def score(result):
     return scores
 
 
+def verify_private(result):
+    """Reconstruct reported observations from original VM output, including their line hashes."""
+    if not re.fullmatch(r'release_scan_[0-9a-f]{12}',result['run']):
+        raise ValueError('Invalid release scan identifier')
+    raw = (ROOT/'runs'/result['run']/'events.jsonl').read_bytes()
+    events = list(verified_entries(raw.splitlines()))
+    if (sha256(raw).hexdigest() != result['journal_sha256'] or len(events) != result['journal_events']
+            or events[0]['event'] != 'plan' or events[0]['plan_sha256'] != result['plan_sha256']
+            or events[0]['rules'] != frozen_plan()['rules'] or events[-1]['event'] != 'finished'
+            or events[-1]['rows'] != result['rows']):
+        raise ValueError('Challenge journal differs from receipt')
+    groups = []
+    for e in events[1:-1]:
+        if e['event'] in ('identify','scan'):
+            groups.append([e['raw']])
+        elif e['event'] == 'evidence_page':
+            groups[-1].append(e['raw'])
+        else:
+            raise ValueError('Unexpected challenge event')
+    expected = []
+    for row in result['rows']:
+        expected.append((row,'identify',None))
+        for arm in row['scans'].values():
+            expected.extend((row,'test_yara',arm[key]) for key in ('scan','repeat'))
+    used = set()
+    for pages,(row,tool,answer) in zip(groups,expected,strict=True):
+        first = pages[0]
+        eid = first['evidence_id']
+        if eid in used or any((p['sample'],p['sample_sha256'],p['tool'],p['status'],p['evidence_id']) !=
+                              (row['sample'],row['sha256'],tool,'ok',eid) for p in pages):
+            raise ValueError('Unexpected or repeated VM observation')
+        used.add(eid)
+        lines = [line for p in pages for line in p['lines']]
+        digest = sha256(canonical(lines)).hexdigest()
+        if (any(p['output_sha256'] != digest for p in pages)
+                or [l['line'] for l in lines] != list(range(1,first['total_lines']+1))):
+            raise ValueError('Lines differ from original tool output')
+        obj = json.loads(''.join(l['text'] for l in lines))
+        if answer is not None:
+            if obj != answer:
+                raise ValueError('Receipt differs from YARA output')
+        elif (row['identifier_output'],row['is_dotnet'],row['pyinstaller_cookie_present'],row['sha256']) != (
+                digest,obj['is_dotnet'],obj.get('pyinstaller_cookie_present',False),obj['sha256']):
+            raise ValueError('Receipt differs from PE inspection')
+
+
 if __name__ == '__main__':
-    print(json.dumps(score(read(PUBLIC)),indent=2))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--verify-private',action='store_true')
+    args = cli.parse_args()
+    receipt = read(PUBLIC)
+    if args.verify_private:
+        verify_private(receipt)
+    print(json.dumps(score(receipt),indent=2))

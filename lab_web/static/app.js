@@ -1732,6 +1732,49 @@ async function render() {
       ),
     );
     panel.append(reference);
+    if (comparison.release_rules) {
+      const study = el("details", undefined, "card");
+      study.id = "release-controls";
+      study.append(el("summary", "Quét hai bản phát hành giữ riêng"),
+        el("p", "Nhóm khóa hai tệp đối chứng sạch và hai bộ luật trước khi chạy trong VM. Mỗi bộ luật được biên dịch và quét hai lần trên từng tệp."));
+      for (const [tag, r] of Object.entries(comparison.release_rules)) {
+        study.append(el("p", tag + " · " + r.false_positives + "/" + r.negatives + " tệp báo nhầm. Số mẫu độc trong phép thử: " + r.positives + "."));
+      }
+      if (comparison.release_verdicts) {
+        const grade = comparison.release_verdicts;
+        study.append(el("h3", "Verdict của lượt điều tra đầu tiên"),
+          el("p", "Agent kết luận đúng " + grade.correct + "/" + grade.attempts + " theo nhãn lành/độc. Lượt dừng và kết luận bỏ ngỏ vẫn nằm trong mẫu số."));
+        for (const r of grade.rows) {
+          const section = el("div", undefined, "box");
+          section.append(el("strong", r.product), el("p", r.branch + " · " + r.verdict + " · " + r.status),
+            el("small", r.model_calls + " lần gọi Qwen · " + r.tool_calls + " lần gọi công cụ · " + r.tool_errors + " lần công cụ trả lỗi."));
+          if (init.history.some(item => item.run === r.run))
+            section.append(button("Mở nhật ký " + r.run, async () => { view = "log"; await load(r.run); }));
+          else section.append(el("small", "Mã lượt trên máy lab " + r.run));
+          study.append(section);
+        }
+      }
+      if (comparison.release_recovery) {
+        const r = comparison.release_recovery;
+        study.append(el("h3", "NuGet sau khi sửa cách đọc assembly lớn"),
+          el("p", "ILSpy trả " + r.choices + " tên lớp. Qwen chọn " + r.type_name +
+            ". VM đọc được " + r.output_lines + " dòng của lớp này. Báo cáo giữ " + r.claims +
+            " nhận định, loại " + r.rejected_claims + ". Verdict toàn tệp: " + r.verdict + "."),
+          el("small", "Chạy lại trên tệp đã biết. Bảng điểm phía trên giữ kết quả lần đầu."));
+        const proof = el("details", undefined, "ref");
+        proof.append(el("summary", "Đối chiếu lựa chọn của Qwen"),
+          el("p", "VM trả danh sách ở sự kiện #" + r.catalog_sequence + ". Yêu cầu #" + r.request_sequence +
+            " cho phép chọn trong danh sách này. Phản hồi #" + r.response_sequence + " chọn " + r.type_name +
+            ". Lệnh sang VM ở #" + r.vm_call_sequence + ", kết quả đọc lớp ở #" + r.vm_observation_sequence + "."),
+          el("small", "SHA-256 đầu ra ILSpy " + r.typed_output),
+          el("small", "SHA-256 nhật ký " + r.journal_sha256));
+        study.append(proof);
+        if (init.history.some(item => item.run === r.run)) {
+          study.append(button("Mở lượt sau khi sửa ILSpy", async () => { view = "log"; await load(r.run); }));
+        } else study.append(el("small", "Mã lượt trên máy lab " + r.run));
+      }
+      panel.append(study);
+    }
     for (const r of rows) {
       const d = el("details", undefined, "card");
       d.append(

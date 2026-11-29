@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Mở **YARA → Quét hai bản phát hành giữ riêng** để xem vì sao kết quả luật và verdict có thể khác nhau. Hai bộ luật báo nhầm 0/2, còn agent bỏ ngỏ cả hai lượt đầu. Bảng có mã lượt Qwen, số lần gọi công cụ và nguồn đối chứng. [Demo NuGet CLI và Instaloader](docs/DOI_CHUNG_BAN_PHAT_HANH.md)
+
 Để trả lời “Qwen tự chọn gì và nhận được dòng nào?”, mở **Nhật ký → Model thấy tên mẫu nào?** để xem lựa chọn thực ở từng bước. Trong **Hỏi đáp → Tra dòng VM và yêu cầu gửi Qwen**, nhóm có thể đối chiếu cả vị trí được VM trả về nhưng chưa xuất hiện ở bước viết câu. [Demo ba dòng trên nhật ký thật và cách đọc số liệu](docs/TU_QWEN_DEN_CHUNG_CU.md)
 
 Để thầy xem nhóm chấm từng câu, chọn một lượt đã chạy → **Chấm báo cáo**. Chọn mã câu để mở dòng nguồn, ghi kết quả đối chiếu và các mục bỏ sót. Mục **Gộp phiếu cuối theo mẫu** chỉ hiện điểm khi đã chấm đủ những lượt được chọn và các lượt dùng cùng model, mã, cấu hình. [Cách chấm, lưu và gộp phiếu](eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)

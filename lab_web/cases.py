@@ -274,6 +274,10 @@ def source(run, fingerprint):
                 desc = f"Kiểm nguồn cho {e['claim']} · {e['role']} · {e['status']}"
             elif kind == "hypothesis_open":
                 desc = "Tìm liên kết " + e["edge"]
+            elif kind == "dotnet_catalog_available":
+                desc = "ILSpy vượt giới hạn khi đọc toàn assembly. VM trả " + str(e["choices"]) + " tên lớp để chọn."
+            elif kind == "dotnet_type_read":
+                desc = "ILSpy đã đọc lớp Qwen chọn: " + e["type_name"] + " · nguồn " + e["evidence_id"]
             elif kind == "hypothesis_result":
                 desc = (
                     e["edge"]

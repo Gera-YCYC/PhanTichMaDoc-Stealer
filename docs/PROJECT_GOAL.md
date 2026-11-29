@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi công cụ chạm giới hạn đọc, web phải giữ được lỗi, các lựa chọn thực mà VM trả về, lựa chọn của Qwen và phạm vi nguồn đọc được sau đó. Người chấm có thể so nhận định với nguồn bên ngoài mà model chưa được cung cấp. Độ chính xác verdict dùng lượt đầu của mỗi mẫu đã chốt, kể cả lượt phải dừng. [Phép kiểm NuGet và Instaloader](DOI_CHUNG_BAN_PHAT_HANH.md)
+
 Người trình bày phải phân biệt bước do bộ điều phối ràng buộc, lựa chọn có trong phản hồi Qwen và quan sát thực của VM. Khi bị hỏi về một dòng, cần truy được bằng mã lượt, nguồn, sự kiện và thông điệp đã gửi. Phép tra sau khi chấm và phương án chọn đoạn chưa chạy model chỉ dùng để kiểm tra quy trình. [Bằng chứng và giới hạn](TU_QWEN_DEN_CHUNG_CU.md)
 
 Khi trình bày kênh gửi hoặc IOC, web phải cho thấy công cụ đã đọc gì, Qwen nhận được gì và câu nào qua được bước kiểm nguồn. Hình lưu lượng của bên thứ ba có thể dùng đối chiếu độc lập và phải gắn đúng nguồn quan sát. [Phép thử trên nhật ký Gomorrah](DOI_CHIEU_URI.md)

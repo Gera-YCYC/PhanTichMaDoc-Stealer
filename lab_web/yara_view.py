@@ -34,7 +34,7 @@ def regression(root):
                     "matched_after": negatives[row["sha256"]]["matched"],
                 }
             )
-    return {
+    result = {
         "before_run": old["source_run"],
         "after_run": new["run_id"],
         "changes": changes,
@@ -45,6 +45,19 @@ def regression(root):
             r["matched"] for r in new["holdout"]["results"] if not r["positive"]
         ),
     }
+    controls = base / "release-control-scans.json"
+    verdicts = base / "release-control-verdicts.json"
+    if controls.is_file():
+        from eval.release_scan import score
+        result["release_rules"] = score(json.loads(controls.read_bytes()))
+    if verdicts.is_file():
+        from eval.release_verdict import score
+        result["release_verdicts"] = score(json.loads(verdicts.read_bytes()))
+    recovery = base / "release-dotnet-recovery.json"
+    if recovery.is_file():
+        from eval.type_recovery import verify
+        result["release_recovery"] = verify(json.loads(recovery.read_bytes()))
+    return result
 
 
 def attempts(path, summary):

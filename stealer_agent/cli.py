@@ -70,7 +70,7 @@ def main() -> int:
         print(json.dumps({k: result[k] for k in ("run_id", "status", "successful_tools", "acceptance", "run_directory")}, ensure_ascii=False, indent=2))
         if result["status"] == "incomplete":
             code = 2
-        elif args.with_yara:
+        if args.with_yara and result.get('sample_sha256') == config['expected_sample_sha256']:
             from .yara_case import scan_case
             output = scan_case(Path(result['run_directory']), vm)
             print('YARA: ' + str(output / 'ket-qua.md'))

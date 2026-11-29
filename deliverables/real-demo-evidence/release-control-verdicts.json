@@ -1,0 +1,100 @@
+{
+  "plan_sha256": "958711a279f8c7b89083cb0fbe72f412a03e3818719f0b8d9ab5e0862973ac51",
+  "rows": [
+    {
+      "run": "20261129T052550_0ee84117",
+      "sample": "ref_0790bb7a0c898e44.bin",
+      "sample_sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "other_config_sha256": "7683be10db6cc4d02257062ba74f258dadccc020aac7944bb66a2a4008fad1da",
+      "source_sha256": "b0d559b4c80275d5a8a9fd02aa49fa7dc8a5b5e52a48c395e3084495e8533b4c",
+      "report_method": null,
+      "neutral_id": true,
+      "model_id": "case.bin",
+      "requests": 7,
+      "responses": 7,
+      "phases": {
+        "react": 7
+      },
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "dispatches": 7,
+      "observations": 7,
+      "status": "incomplete",
+      "verdict": "inconclusive",
+      "seconds": 157.0695,
+      "tool_errors": 1,
+      "journal_sha256": "519021204445eef04b980f4862a41b42d9af508f768ec8bdccfa11537f12b16d",
+      "claims": 0,
+      "tools": [
+        "detect_it_easy",
+        "extract_ioc",
+        "floss",
+        "identify",
+        "strings"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "tool": "decompile_dotnet",
+          "status": "error"
+        }
+      ],
+      "terminal_sequence": 42,
+      "reference_verdict": "benign"
+    },
+    {
+      "run": "20261129T052829_23f33f45",
+      "sample": "ref_a4c6501fdd725546.bin",
+      "sample_sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "other_config_sha256": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "source_sha256": "b0d559b4c80275d5a8a9fd02aa49fa7dc8a5b5e52a48c395e3084495e8533b4c",
+      "report_method": "evidence-cards/17",
+      "neutral_id": true,
+      "model_id": "case.bin",
+      "requests": 19,
+      "responses": 19,
+      "phases": {
+        "react": 18,
+        "card_generate": 1
+      },
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "dispatches": 17,
+      "observations": 17,
+      "status": "incomplete",
+      "verdict": "inconclusive",
+      "seconds": 185.5387,
+      "tool_errors": 2,
+      "journal_sha256": "989ac038587aaddbe2ef292b7094f84925b9fbf705e43d23c6c08b115c51b5b6",
+      "claims": 0,
+      "tools": [
+        "detect_it_easy",
+        "disassemble_python",
+        "identify",
+        "unpack_pyinstaller"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "tool": "decompile_python",
+          "status": "error"
+        },
+        {
+          "step": 5,
+          "tool": "decode_python_literals",
+          "status": "error"
+        }
+      ],
+      "terminal_sequence": 107,
+      "reference_verdict": "benign"
+    }
+  ]
+}

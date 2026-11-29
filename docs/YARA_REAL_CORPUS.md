@@ -4,7 +4,7 @@ Luồng `stealer_agent.yara_corpus` là giai đoạn phát hiện riêng của s
 
 ## Dữ liệu và phạm vi kết luận
 
-Từ bản báo cáo v13, tùy chọn `-WithYara` chạy lại luật đã cố định trong VM sau phần phân tích một mẫu. Máy nhóm đã kiểm quy trình này trên Mercurial. SHA-256 của mẫu trong báo cáo và trong kết quả YARA trùng nhau. Luật `LabCorpus_05` khớp trong lần quét này. Việc sinh luật và đo FPR trên bộ sạch thuộc đợt đánh giá bên dưới. [Chạy demo và mở kết quả](DEMO_COVERAGE.md#demo-mercurial-với-chứng-cứ-ioc-và-attck).
+Trong lượt v13 trên Mercurial, VM quét phân vùng phát triển rồi lấy dòng trùng SHA-256. Luật `LabCorpus_05` khớp mẫu đó. Tùy chọn `-WithYara` hiện yêu cầu VM quét riêng đúng một tệp đã xác minh SHA-256, sau khi agent ghi verdict. Cùng một đường gọi áp dụng cho đối chứng sạch và mẫu độc đã đăng ký. Ở lượt NuGet sau khi sửa ILSpy, VM quét một tệp, luật không khớp và agent giữ verdict bỏ ngỏ. [So sánh hai phép đo trên tệp phát hành](DOI_CHUNG_BAN_PHAT_HANH.md)
 
 `eval/corpora/real-yara-v1.json` khóa năm mẫu độc public dùng phát triển và tám file sạch có chữ ký Microsoft. Profile `real-v1` trỏ đến manifest riêng trong VM. Profile `fixture` lịch sử vẫn còn và không được dùng để tính kết quả bộ thật. Nếu profile thật thiếu hoặc hash khác, chương trình từ chối chạy, không tự chuyển sang fixture.
 
@@ -94,3 +94,7 @@ Raw log và chuỗi chọn từ mẫu giữ cục bộ cho tới khi được ki
 API compile/match, timeout và chặn include theo [tài liệu yara-python](https://yara.readthedocs.io/en/stable/yarapython.html). Cú pháp chuỗi ASCII/wide, điều kiện đếm và filesize theo [tài liệu luật YARA](https://yara.readthedocs.io/en/stable/writingrules.html). Phiên bản backend thực tế được ghi trong từng kết quả VM.
 
 Định dạng cookie/TOC theo [PyInstaller CArchiveReader v6.7.0](https://github.com/pyinstaller/pyinstaller/blob/v6.7.0/PyInstaller/archive/readers.py). Nguồn build ứng dụng sạch: [yt-dlp 2024.08.06](https://github.com/yt-dlp/yt-dlp/blob/2024.08.06/.github/workflows/build.yml), [gallery-dl 1.27.5](https://github.com/mikf/gallery-dl/blob/v1.27.5/.github/workflows/executables.yml). Parser tự viết chỉ đọc metadata có giới hạn, không import thư viện từ mẫu.
+
+## Phép thử bổ sung trên ứng dụng Windows phát hành chính thức
+
+Hai bộ luật đã khóa đều báo nhầm 0/2 trên NuGet CLI 6.12.1 và Instaloader 4.14.2. Khi chấm riêng hành vi phân loại, Qwen3 8B cho verdict bỏ ngỏ trên cả hai lượt đầu. [Cách tái lập và nguồn tệp](DOI_CHUNG_BAN_PHAT_HANH.md)

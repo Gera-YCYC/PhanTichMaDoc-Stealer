@@ -140,7 +140,8 @@ def validate_action(value: dict) -> dict:
 def decision_schema(sample: str, allowed: list[str], evidence_ids: list[str], can_finish: bool,
                     unread_pages: dict | None = None, ioc_sources: list[str] | None = None,
                     python_entries: list[int] | None = None, citation_options: list[dict] | None = None,
-                    search_options: dict | None = None, card_report: bool = False) -> dict:
+                    search_options: dict | None = None, card_report: bool = False,
+                    dotnet_types: list[str] | None = None) -> dict:
     """Constrain decoding to executable actions while the model chooses their order."""
     branches = []
     for name in allowed:
@@ -176,6 +177,9 @@ def decision_schema(sample: str, allowed: list[str], evidence_ids: list[str], ca
             continue
         properties = {"sample": {"const": sample}}
         required = ["sample"]
+        if name == "decompile_dotnet" and dotnet_types:
+            properties["type_name"] = {"enum":dotnet_types}
+            required.append("type_name")
         if name in {"decompile_python", "disassemble_python"}:
             if not python_entries:
                 continue

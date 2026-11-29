@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -47,7 +48,6 @@ def release_bytes(entry):
         command = ("$ErrorActionPreference='Stop'; $s=Get-AuthenticodeSignature -LiteralPath $env:STEALER_CONTROL_FILE; "
                    "@{status=[string]$s.Status;subject=$s.SignerCertificate.Subject;"
                    "thumb=$s.SignerCertificate.Thumbprint}|ConvertTo-Json -Compress")
-        import os
         # Windows PowerShell must resolve its own modules when launched from PowerShell 7.
         env = {k:v for k,v in os.environ.items() if k.upper() != 'PSMODULEPATH'}
         signature = json.loads(subprocess.check_output(['powershell.exe','-NoProfile','-Command',command],
@@ -109,9 +109,9 @@ def collect(plan):
     print(json.dumps(score(result),ensure_ascii=False))
     dump_json(journal.directory/'receipt.json', result)
     # The first completed challenge remains the published observation on subsequent replays.
-    if not PUBLIC.exists():
-        dump_json(PUBLIC,result)
-    else:
+    try:
+        os.link(journal.directory/'receipt.json', PUBLIC)
+    except FileExistsError:
         if score(json.loads(PUBLIC.read_bytes())) != score(result):
             raise ValueError('This rerun differs from the first challenge. Retained both receipts.')
     return result
@@ -122,4 +122,7 @@ if __name__ == '__main__':
     cli.add_argument('action',choices=['prepare','scan'])
     args = cli.parse_args()
     plan = frozen_plan()
-    prepare(plan) if args.action == 'prepare' else collect(plan)
+    if args.action == 'prepare':
+        prepare(plan)
+    else:
+        collect(plan)

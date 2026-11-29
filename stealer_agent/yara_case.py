@@ -60,10 +60,11 @@ def scan_case(folder, vm):
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
     report = read(folder / 'report.private.json')
     if (events[-1]['event'] != 'run_finished' or events[-1]['result'] != report
-            or report['run_id'] != folder.name or not report['status'].startswith('completed')):
+            or report['run_id'] != folder.name):
         raise ValueError('A terminal journal and matching public-sample analysis are required')
     sample, digest = report['sample'], report['sample_sha256']
-    if registry(ROOT).get(sample, {}).get('sha256') != digest:
+    entry = registry(ROOT).get(sample)
+    if not entry or not digest or entry['sha256'] != digest:
         raise ValueError('Analysis sample is not in the hash-pinned project set')
     tag = report['model']['tag']
     origin, name = RULES[tag]

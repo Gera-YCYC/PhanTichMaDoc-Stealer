@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 29/11/2026
 
+Hai lượt đầu trên bản phát hành NuGet CLI và Instaloader đều bỏ ngỏ verdict, đúng **0/2** theo kế hoạch chốt trước. Hai bộ luật YARA đã khóa đều báo nhầm **0/2**. Sau khi sửa ILSpy, Qwen chọn một trong 16 lớp NuGet mà VM liệt kê, truy được 479 dòng và báo cáo 6 nhận định. Verdict vẫn bỏ ngỏ. Có thể đối chiếu C1 trực tiếp với mã nguồn của nhà phát hành. [Chứng cứ, phạm vi và cách mở demo](DOI_CHUNG_BAN_PHAT_HANH.md)
+
 Đã đối chiếu 51 lệnh tới VM trên ba lượt phát triển. Ở 14 bước, bộ điều phối chỉ cho một loại hành động. Trình duyệt mở được bằng chứng cho dòng VM đã trả, yêu cầu Qwen chứa dòng đó và phản hồi nếu có. Hai phương án đổi cách chọn đoạn đều chưa bổ sung đủ dòng cho 18 mục bỏ sót cần kiểm. [Số liệu, giới hạn và cách kiểm trên web](TU_QWEN_DEN_CHUNG_CU.md)
 
 Đã kiểm tab **Chấm báo cáo** trên sáu phiếu lập từ nhật ký VM của ba mẫu thật. Edge mở được dòng nguồn ở cả hai giai đoạn, lưu và tải lại phiếu trắng 29 câu của PythonStealer. Bảng gộp hiện 0/3 mẫu đã được người chấm hoàn tất. Các điểm phát triển có từ trước vẫn mang nhãn đánh giá phát triển. [Hướng dẫn và biên bản](../eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)

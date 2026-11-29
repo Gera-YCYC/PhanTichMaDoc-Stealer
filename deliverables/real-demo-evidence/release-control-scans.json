@@ -1,0 +1,154 @@
+{
+  "run": "release_scan_38934e228319",
+  "plan_sha256": "958711a279f8c7b89083cb0fbe72f412a03e3818719f0b8d9ab5e0862973ac51",
+  "rows": [
+    {
+      "sample": "ref_0790bb7a0c898e44.bin",
+      "sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+      "is_dotnet": true,
+      "pyinstaller_cookie_present": false,
+      "identifier_output": "23b8d613e09af007394bdfee590a6d89f5e5628c93a89970fd5807c275ac02ea",
+      "scans": {
+        "qwen3:8b": {
+          "generation": "yara_real_4054c42e1321",
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "scan": {
+            "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_0790bb7a0c898e44.bin",
+                "sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          },
+          "repeat": {
+            "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_0790bb7a0c898e44.bin",
+                "sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          }
+        },
+        "qwen2.5-coder:7b": {
+          "generation": "yara_real_67d77a7d68ac",
+          "rule_sha256": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262",
+          "scan": {
+            "rule_sha256": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_0790bb7a0c898e44.bin",
+                "sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          },
+          "repeat": {
+            "rule_sha256": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_0790bb7a0c898e44.bin",
+                "sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample": "ref_a4c6501fdd725546.bin",
+      "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "is_dotnet": false,
+      "pyinstaller_cookie_present": true,
+      "identifier_output": "e4093479f202498ebdc2e1bb22d8d165bb3348054b76d7495691c740910f35ba",
+      "scans": {
+        "qwen3:8b": {
+          "generation": "yara_real_4054c42e1321",
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "scan": {
+            "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_a4c6501fdd725546.bin",
+                "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          },
+          "repeat": {
+            "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_a4c6501fdd725546.bin",
+                "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          }
+        },
+        "qwen2.5-coder:7b": {
+          "generation": "yara_real_67d77a7d68ac",
+          "rule_sha256": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262",
+          "scan": {
+            "rule_sha256": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_a4c6501fdd725546.bin",
+                "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          },
+          "repeat": {
+            "rule_sha256": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262",
+            "yara_version": "4.5.4",
+            "corpus": "sample",
+            "target_representation": "original_file_bytes",
+            "results": [
+              {
+                "sample": "ref_a4c6501fdd725546.bin",
+                "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+                "matched": false,
+                "rules": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "journal_events": 12,
+  "journal_sha256": "ff23b5be36bc800a79929d5133d84d8adc0dfde175e0b3439165d2e034aed853"
+}

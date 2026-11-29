@@ -193,11 +193,31 @@ class ToolService:
                 if hashlib.sha256(snapshot.read_bytes()).hexdigest() != digest:
                     raise ValueError("Immutable input snapshot changed")
                 argv[-1] = str(snapshot.resolve())
-                text = bounded_process(argv, Path(self.config["evidence_dir"]) / "work",
-                                       timeout=self.config.get("tool_timeout_s", 90))
+                work = Path(self.config["evidence_dir"]) / "work"
+                try:
+                    text = bounded_process(argv, work, timeout=self.config.get("tool_timeout_s", 90))
+                    if not typename and sum(max(1,(len(s)+599)//600) for s in text.splitlines()) > 16000:
+                        raise ValueError("Evidence exceeds line-count bound")
+                except ValueError as exc:
+                    if typename or str(exc) not in {"Analysis tool output exceeded limit","Evidence exceeds line-count bound"}:
+                        raise
+                    from .type_catalog import candidates
+                    listing = bounded_process([str(executable),"--disable-updatecheck","-l","c",str(snapshot.resolve())],
+                                              work, timeout=30, max_bytes=1_000_000,strict_stderr=True)
+                    names = candidates(listing)
+                    if not names:
+                        raise ValueError("ILSpy output exceeded the limit and returned no usable class names") from exc
+                    # Catalogue rows carry error status and never enter a report as decompiled code.
+                    result = self.store.add(sample=sample,sample_sha256=digest,tool=action,backend=backend,
+                        text="\n".join(names), status="error",duration_s=time.perf_counter()-started,
+                        limitations=[str(exc),"ILSpy class list only. No method body recovered in this call."])
+                    result['type_catalog'] = True
+                    return result
                 if not text.strip():
                     raise RuntimeError("ILSpy returned empty output")
                 limits = ["Static decompilation; runtime behavior has not been observed"]
+                if typename:
+                    limits.append("Only the explicitly requested class is present: " + typename)
             result = self.store.add(sample=sample, sample_sha256=digest, tool=action, backend=backend,
                                     text=text, limitations=limits, duration_s=time.perf_counter() - started)
             if action in {'decompile_dotnet', 'decompile_python', 'decode_python_literals'} and '/webhooks/' in text.casefold():
