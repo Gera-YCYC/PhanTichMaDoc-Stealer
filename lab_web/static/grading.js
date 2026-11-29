@@ -103,6 +103,22 @@ export async function renderGrading(panel, record, helpers) {
     const item = [...record.claims, ...record.rejected_claims].find(r=>r.id === row.claim_key);
     refs(claim, item?.refs || [], false, record.cited_windows);
     if (!item?.refs.length) claim.append(el("p","Chưa có đoạn nguồn khớp để mở cho câu này."));
+    const shared = el("details", undefined, "ref");
+    shared.append(el("summary", "Nhận định khác dẫn cùng dòng"));
+    for (const other of form.claims) {
+      if (row === other) continue;
+      const common = new Set();
+      for (const a of row.citations) for (const b of other.citations) {
+        if (a.evidence_id !== b.evidence_id) continue;
+        const start = Math.max(a.line, b.line), end = Math.min(a.end, b.end);
+        if (start <= end) common.add(a.evidence_id + " · " + start + "–" + end);
+      }
+      if (common.size) action(shared, other.claim_key + " · " + [...common].join(", "), () => {
+        select.value = other.claim_key;
+        showClaim();
+      });
+    }
+    if (shared.childElementCount > 1) claim.append(shared);
     field(claim,"Thực tế đối chiếu",a,"actual");
     field(claim,"Nguồn đáp án hoặc vị trí chứng cứ",a,"truth_reference");
     field(claim,"Người chấm",a,"reviewer");

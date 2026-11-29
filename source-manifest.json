@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3671,
-    "sha256": "2449eed4ad8126365fa54d8fb60ef39d204b878ac01b0585393c1c595d42ab58"
+    "bytes": 3710,
+    "sha256": "33431e711c9f9ccd6c6566c7a824af17fdc8cf15ec0c8214e0c2861180586423"
   },
   {
     "path": ".gitignore",
@@ -388,6 +388,11 @@
     "path": "deliverables/real-demo-evidence/argument-stability.json",
     "bytes": 40774,
     "sha256": "1eded645791e45810eebc804e0d0630323cd84856c0147571ec6a9e59f932f7c"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/aspnet-claim-review.json",
+    "bytes": 20510,
+    "sha256": "ab601cfab70b4d730994acec41ccad890c8ec2fdc6e3852be35490a87cf23efb"
   },
   {
     "path": "deliverables/real-demo-evidence/atomic-report-stage/20261127T223237_eb2876a8/atomic-score.json",
@@ -1970,6 +1975,11 @@
     "sha256": "f75b1c27d92ae8b9569024f28e75bac814fdc8f9cc241b3127e7a71b3a33584b"
   },
   {
+    "path": "docs/CHAM_NHAN_DINH_ASPNET.md",
+    "bytes": 5640,
+    "sha256": "7585ef0f7e85f7ef480a178e5839cff51cb40558e6178be83c0f9a92e3791142"
+  },
+  {
     "path": "docs/CLAIM_AUDIT.md",
     "bytes": 16214,
     "sha256": "5fa310be9e769fbaa9200e19d333166c51fd438df185ba6f35d9ab3357c72201"
@@ -1981,8 +1991,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 44412,
-    "sha256": "e79d979cde2603191781ea74eafa19c7a36d28da5f7fb1946e9cf0154da88f0f"
+    "bytes": 44491,
+    "sha256": "d8235e71415da4b7c91d64935a30769f6b9bac0851545d6835ecf4711f8db74b"
   },
   {
     "path": "docs/DATASET.md",
@@ -2146,8 +2156,8 @@
   },
   {
     "path": "docs/NHAP_TEP_VM.md",
-    "bytes": 6269,
-    "sha256": "b4fc8f59b8998a0a8084ce761eb526c077a1b2eafb1b0d889070b83fe1268eca"
+    "bytes": 6351,
+    "sha256": "e4ae1dfb6573d4780d08c397f84b0725ad98a806495d75efbc8f9ab31064a19a"
   },
   {
     "path": "docs/OPERATIONS_CONTEXT_V8.md",
@@ -2743,6 +2753,16 @@
     "path": "eval/argument_review.py",
     "bytes": 3914,
     "sha256": "87b994d68e13a7b2bc8121a661021d60ddd7599bf5db6f0ea65c89ee76514489"
+  },
+  {
+    "path": "eval/aspnet_claims.py",
+    "bytes": 8078,
+    "sha256": "a304b3bb5f7e90867a08cbd08fc2ef620bf928d136348a08d99a19debd50a3c9"
+  },
+  {
+    "path": "eval/aspnet_il_reader.py",
+    "bytes": 3749,
+    "sha256": "11484cf3764ff39ff77f88ba9572a4ca2cb6e89376dad97859506cbb44396b54"
   },
   {
     "path": "eval/atomic_units.py",
@@ -3436,8 +3456,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 31416,
-    "sha256": "775543cc401da6ec0f7caa96b4487bbca9bc6f2da5ef6778cd283489b2cd2caa"
+    "bytes": 31620,
+    "sha256": "1049b13396df1f422c1fd5c4e77b3d0827a985a45fd5c4367ed57963ca34b160"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3446,8 +3466,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 158575,
-    "sha256": "7c288511b6e7922b2b04046d0667c11e22c16cf1af9cf46d55c1d8763284ce6c"
+    "bytes": 160899,
+    "sha256": "5c049ff45ee60cddb706faf675a5aa661c1b6fe3039ace033a435d3959b7c65e"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -3461,8 +3481,8 @@
   },
   {
     "path": "lab_web/static/grading.js",
-    "bytes": 13320,
-    "sha256": "7871fb01415e4c022bd93ed0cb31d6dd430177eb172d28ceb745d92826cfefcc"
+    "bytes": 14085,
+    "sha256": "676207746a254d238e17da80a5895a7555bb93c38cf2649cdc088b9c982e8c1f"
   },
   {
     "path": "lab_web/static/guard-audit.js",
@@ -3526,8 +3546,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 26161,
-    "sha256": "c85d65beae3f88a8fa348ad02e3921d0e6b75fdb3c1ddf8cd66c6973cf71f805"
+    "bytes": 26529,
+    "sha256": "f67f0efca9e0df0641e3e02cd811bea19adae84df48673fc6a42017d4a5422cd"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3838,6 +3858,11 @@
     "path": "scripts/Read-WindowsComponentReference.ps1",
     "bytes": 1585,
     "sha256": "d47b38adedf3e07253e86013967e3e2d0a12158983711c8a302750c7dd7fd5b0"
+  },
+  {
+    "path": "scripts/read_aspnet_il_vm.py",
+    "bytes": 2063,
+    "sha256": "b0934b34c294a34910a699fa2f1648fdad20bda442329c3ba28c9bd313ce4857"
   },
   {
     "path": "scripts/record_agenttesla_reference.py",

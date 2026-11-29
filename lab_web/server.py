@@ -456,6 +456,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.archive_order_study import PUBLIC as order_file, score as score_order
                 from eval.ember_capa_study import PUBLIC as ember_file, MERGED_PUBLIC as merged_file, score as score_ember
                 from eval.vm_input_runs import PUBLIC as intake_file, score as score_inputs
+                from eval.aspnet_claims import PUBLIC as aspnet_file, verify as verify_aspnet
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -519,6 +520,7 @@ class Handler(BaseHTTPRequestHandler):
                         "archive_order": {**order, "scores": score_order(order)} if order else None,
                         "ember_capa": score_ember(read(ember_file)) if ember_file.is_file() else None,
                         "vm_inputs": score_inputs(read(intake_file)) if intake_file.is_file() else None,
+                        "aspnet_claims": verify_aspnet(read(aspnet_file)) if aspnet_file.is_file() else None,
                         "ember_capa_merged": score_ember(read(merged_file)) if merged_file.is_file() else None,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],

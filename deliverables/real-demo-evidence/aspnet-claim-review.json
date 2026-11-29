@@ -1,0 +1,742 @@
+{
+  "run": "20261129T110710_03ee2386",
+  "sample_sha256": "a40dbc0d0d134a0095142008ad8d28d77b6491a14a737ed4d1baa856db4fdae8",
+  "journal_sha256": "928d0346567f354f3767502ca8c107e1ce855356cf559aa922ccb3931152e6f7",
+  "reader_sha256": "11484cf3764ff39ff77f88ba9572a4ca2cb6e89376dad97859506cbb44396b54",
+  "wheels": {
+    "dnfile-0.17.0-py3-none-any.whl": "d477f2b371e87bd66f916e0e68fbfb336fa797b915f3ae1d329c984914b80775",
+    "dncil-1.0.2-py3-none-any.whl": "69d389e9b850fa9afa2e37ca252b01476379991eee88fd33ab76f924d36dd68d"
+  },
+  "pefile": "2024.8.26",
+  "resources": [
+    {
+      "name": "System.Web.RegBrowsers.RegBrowsersResources.resources",
+      "entries": 15,
+      "brand": [
+        {
+          "value_sha256": "5e8aa24efb9779ece5275591a8fdfb4372eccc5f695e4dca4f27f365b66a759b",
+          "format_slots": [
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "windows": {
+    "brand": {
+      "method": "Main",
+      "token": 100663297,
+      "rva": 8264,
+      "code": [
+        {
+          "offset": 20,
+          "op": "call",
+          "arg": "System.Globalization.CultureInfo::get_CurrentCulture",
+          "signature": "0000128085"
+        },
+        {
+          "offset": 25,
+          "op": "call",
+          "arg": "System.Web.RegBrowsers.RegBrowsersResources::get_Brand_text",
+          "signature": "00000e"
+        },
+        {
+          "offset": 30,
+          "op": "ldc.i4.1",
+          "arg": null
+        },
+        {
+          "offset": 31,
+          "op": "newarr",
+          "arg": "System.Object"
+        },
+        {
+          "offset": 36,
+          "op": "dup",
+          "arg": null
+        },
+        {
+          "offset": 37,
+          "op": "ldc.i4.0",
+          "arg": null
+        },
+        {
+          "offset": 38,
+          "op": "ldstr",
+          "arg": "4.8.9221.0"
+        },
+        {
+          "offset": 43,
+          "op": "stelem.ref",
+          "arg": null
+        },
+        {
+          "offset": 44,
+          "op": "call",
+          "arg": "System.String::Format",
+          "signature": "00030e1280990e1d1c"
+        },
+        {
+          "offset": 49,
+          "op": "call",
+          "arg": "System.Console::WriteLine",
+          "signature": "0001010e"
+        }
+      ]
+    },
+    "culture": {
+      "method": "SetThreadUICulture",
+      "token": 100663302,
+      "rva": 9080,
+      "code": [
+        {
+          "offset": 0,
+          "op": "call",
+          "arg": "System.Threading.Thread::get_CurrentThread",
+          "signature": "00001280ad"
+        },
+        {
+          "offset": 5,
+          "op": "call",
+          "arg": "System.Globalization.CultureInfo::get_CurrentUICulture",
+          "signature": "0000128085"
+        },
+        {
+          "offset": 10,
+          "op": "callvirt",
+          "arg": "System.Globalization.CultureInfo::GetConsoleFallbackUICulture",
+          "signature": "2000128085"
+        },
+        {
+          "offset": 15,
+          "op": "callvirt",
+          "arg": "System.Threading.Thread::set_CurrentUICulture",
+          "signature": "200101128085"
+        }
+      ]
+    },
+    "culture_override": {
+      "method": "SetThreadUICulture",
+      "token": 100663302,
+      "rva": 9080,
+      "code": [
+        {
+          "offset": 20,
+          "op": "call",
+          "arg": "System.Console::get_OutputEncoding",
+          "signature": "00001280b1"
+        },
+        {
+          "offset": 25,
+          "op": "callvirt",
+          "arg": "System.Text.Encoding::get_CodePage",
+          "signature": "200008"
+        },
+        {
+          "offset": 30,
+          "op": "ldc.i4",
+          "arg": 65001
+        },
+        {
+          "offset": 35,
+          "op": "beq.s",
+          "arg": 121
+        },
+        {
+          "offset": 37,
+          "op": "call",
+          "arg": "System.Console::get_OutputEncoding",
+          "signature": "00001280b1"
+        },
+        {
+          "offset": 42,
+          "op": "callvirt",
+          "arg": "System.Text.Encoding::get_CodePage",
+          "signature": "200008"
+        },
+        {
+          "offset": 47,
+          "op": "call",
+          "arg": "System.Threading.Thread::get_CurrentThread",
+          "signature": "00001280ad"
+        },
+        {
+          "offset": 52,
+          "op": "callvirt",
+          "arg": "System.Threading.Thread::get_CurrentUICulture",
+          "signature": "2000128085"
+        },
+        {
+          "offset": 57,
+          "op": "callvirt",
+          "arg": "System.Globalization.CultureInfo::get_TextInfo",
+          "signature": "20001280b5"
+        },
+        {
+          "offset": 62,
+          "op": "callvirt",
+          "arg": "System.Globalization.TextInfo::get_OEMCodePage",
+          "signature": "200008"
+        },
+        {
+          "offset": 67,
+          "op": "beq.s",
+          "arg": 121
+        },
+        {
+          "offset": 69,
+          "op": "call",
+          "arg": "System.Console::get_OutputEncoding",
+          "signature": "00001280b1"
+        },
+        {
+          "offset": 74,
+          "op": "callvirt",
+          "arg": "System.Text.Encoding::get_CodePage",
+          "signature": "200008"
+        },
+        {
+          "offset": 79,
+          "op": "call",
+          "arg": "System.Threading.Thread::get_CurrentThread",
+          "signature": "00001280ad"
+        },
+        {
+          "offset": 84,
+          "op": "callvirt",
+          "arg": "System.Threading.Thread::get_CurrentUICulture",
+          "signature": "2000128085"
+        },
+        {
+          "offset": 89,
+          "op": "callvirt",
+          "arg": "System.Globalization.CultureInfo::get_TextInfo",
+          "signature": "20001280b5"
+        },
+        {
+          "offset": 94,
+          "op": "callvirt",
+          "arg": "System.Globalization.TextInfo::get_ANSICodePage",
+          "signature": "200008"
+        },
+        {
+          "offset": 99,
+          "op": "beq.s",
+          "arg": 121
+        },
+        {
+          "offset": 101,
+          "op": "call",
+          "arg": "System.Threading.Thread::get_CurrentThread",
+          "signature": "00001280ad"
+        },
+        {
+          "offset": 106,
+          "op": "ldstr",
+          "arg": "en-US"
+        },
+        {
+          "offset": 111,
+          "op": "newobj",
+          "arg": "System.Globalization.CultureInfo::.ctor",
+          "signature": "2001010e"
+        },
+        {
+          "offset": 116,
+          "op": "callvirt",
+          "arg": "System.Threading.Thread::set_CurrentUICulture",
+          "signature": "200101128085"
+        },
+        {
+          "offset": 121,
+          "op": "ret",
+          "arg": null
+        }
+      ]
+    },
+    "files": {
+      "method": "Main",
+      "token": 100663297,
+      "rva": 8264,
+      "code": [
+        {
+          "offset": 251,
+          "op": "ldloc.2",
+          "arg": null
+        },
+        {
+          "offset": 252,
+          "op": "ldstr",
+          "arg": "*.browser"
+        },
+        {
+          "offset": 257,
+          "op": "callvirt",
+          "arg": "System.IO.DirectoryInfo::GetFiles",
+          "signature": "20011d12650e"
+        },
+        {
+          "offset": 262,
+          "op": "stloc.3",
+          "arg": null
+        }
+      ]
+    },
+    "substring": {
+      "method": "ParseArguments",
+      "token": 100663301,
+      "rva": 8920,
+      "code": [
+        {
+          "offset": 47,
+          "op": "ldloc.1",
+          "arg": null
+        },
+        {
+          "offset": 48,
+          "op": "ldc.i4.1",
+          "arg": null
+        },
+        {
+          "offset": 49,
+          "op": "ldc.i4.1",
+          "arg": null
+        },
+        {
+          "offset": 50,
+          "op": "callvirt",
+          "arg": "System.String::Substring",
+          "signature": "20020e0808"
+        },
+        {
+          "offset": 55,
+          "op": "stloc.1",
+          "arg": null
+        }
+      ]
+    },
+    "brand_key": {
+      "method": "get_Brand_text",
+      "token": 100663313,
+      "rva": 9602,
+      "code": [
+        {
+          "offset": 0,
+          "op": "call",
+          "arg": "System.Web.RegBrowsers.RegBrowsersResources::get_ResourceManager",
+          "signature": "0000128081"
+        },
+        {
+          "offset": 5,
+          "op": "ldstr",
+          "arg": "Brand_text"
+        },
+        {
+          "offset": 10,
+          "op": "ldsfld",
+          "arg": "System.Web.RegBrowsers.RegBrowsersResources::resourceCulture",
+          "signature": "06128085"
+        },
+        {
+          "offset": 15,
+          "op": "callvirt",
+          "arg": "System.Resources.ResourceManager::GetString",
+          "signature": "20020e0e128085"
+        },
+        {
+          "offset": 20,
+          "op": "ret",
+          "arg": null
+        }
+      ]
+    },
+    "header_key": {
+      "method": "get_Header_text",
+      "token": 100663318,
+      "rva": 9712,
+      "code": [
+        {
+          "offset": 0,
+          "op": "call",
+          "arg": "System.Web.RegBrowsers.RegBrowsersResources::get_ResourceManager",
+          "signature": "0000128081"
+        },
+        {
+          "offset": 5,
+          "op": "ldstr",
+          "arg": "Header_text"
+        },
+        {
+          "offset": 10,
+          "op": "ldsfld",
+          "arg": "System.Web.RegBrowsers.RegBrowsersResources::resourceCulture",
+          "signature": "06128085"
+        },
+        {
+          "offset": 15,
+          "op": "callvirt",
+          "arg": "System.Resources.ResourceManager::GetString",
+          "signature": "20020e0e128085"
+        },
+        {
+          "offset": 20,
+          "op": "ret",
+          "arg": null
+        }
+      ]
+    },
+    "space": {
+      "method": "DisplayWordWrappedString",
+      "token": 100663305,
+      "rva": 9336,
+      "code": [
+        {
+          "offset": 75,
+          "op": "ldc.i4.s",
+          "arg": 32
+        },
+        {
+          "offset": 77,
+          "op": "call",
+          "arg": "System.Console::Write",
+          "signature": "00010103"
+        }
+      ]
+    },
+    "error": {
+      "method": "DumpError",
+      "token": 100663299,
+      "rva": 8807,
+      "code": [
+        {
+          "offset": 0,
+          "op": "ldarg.1",
+          "arg": null
+        },
+        {
+          "offset": 1,
+          "op": "brfalse.s",
+          "arg": 36
+        },
+        {
+          "offset": 3,
+          "op": "ldarg.1",
+          "arg": null
+        },
+        {
+          "offset": 4,
+          "op": "call",
+          "arg": "System.Console::Write",
+          "signature": "0001010e"
+        },
+        {
+          "offset": 9,
+          "op": "ldstr",
+          "arg": "("
+        },
+        {
+          "offset": 14,
+          "op": "ldarga.s",
+          "arg": 2
+        },
+        {
+          "offset": 16,
+          "op": "call",
+          "arg": "System.Int32::ToString",
+          "signature": "20000e"
+        },
+        {
+          "offset": 21,
+          "op": "ldstr",
+          "arg": "): "
+        },
+        {
+          "offset": 26,
+          "op": "call",
+          "arg": "System.String::Concat",
+          "signature": "00030e0e0e0e"
+        },
+        {
+          "offset": 31,
+          "op": "call",
+          "arg": "System.Console::Write",
+          "signature": "0001010e"
+        },
+        {
+          "offset": 36,
+          "op": "ldarg.0",
+          "arg": null
+        }
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The code calls Console.WriteLine to output the brand text with version \"4.8.9221.0\".",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 221,
+          "end": 236,
+          "role": "direct",
+          "quote_sha256": "c2988448fdc0df030b74deff709a1670fc42a8b4611919b25f571a21785fdf96",
+          "lines": [
+            [
+              226,
+              "Console.WriteLine(string.Format((IFormatProvider)(object)CultureInfo.CurrentCulture, RegBrowsersResources.Brand_text, new object[1] { \"4.8.9221.0\" }));"
+            ]
+          ]
+        },
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 371,
+          "end": 383,
+          "role": "other",
+          "quote_sha256": "438c10b86133805d637dab612be25d67c3427dbf0bb3563f374ebea2c19da7ae",
+          "lines": [
+            [
+              371,
+              "private static void ShowUsage()"
+            ],
+            [
+              375,
+              "Console.WriteLine(\"aspnet_regbrowsers [-? | -i | -u]\");"
+            ]
+          ]
+        },
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 385,
+          "end": 389,
+          "role": "other",
+          "quote_sha256": "403564fefcdceade9da1e6234685ee6d9341f1d9fe635a76baa7d29824ea7317",
+          "lines": [
+            [
+              385,
+              "private static void DisplaySwitchWithHelp(string switchString, string stringHelpString)"
+            ],
+            [
+              387,
+              "Console.Write(switchString);"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "brand",
+        "brand_key"
+      ],
+      "note": "Bản tài nguyên nhúng có ô {0}; Main đặt chuỗi phiên bản vào đối số số 0."
+    },
+    {
+      "id": "C2",
+      "text": "The code sets the current thread's UI culture to the console fallback UI culture using CultureInfo.CurrentUICulture.GetConsoleFallbackUICulture().",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 215,
+          "end": 230,
+          "role": "context",
+          "quote_sha256": "3072f59b71ad2267f6b5403f4d0109c4ffd755c2837a2baf484b4655cc0a27ea",
+          "lines": [
+            [
+              225,
+              "SetThreadUICulture();"
+            ]
+          ]
+        },
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 360,
+          "end": 369,
+          "role": "direct",
+          "quote_sha256": "3d975914b2fbecfe5ec5dbddefcf2cc2eace8704b32679f81605d02d4ebd718d",
+          "lines": [
+            [
+              364,
+              "Thread.CurrentThread.CurrentUICulture = CultureInfo.CurrentUICulture.GetConsoleFallbackUICulture();"
+            ],
+            [
+              367,
+              "Thread.CurrentThread.CurrentUICulture = new CultureInfo(\"en-US\");"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "culture",
+        "culture_override"
+      ],
+      "note": "Phép gán có thật. Khi các điều kiện về bảng mã thỏa, một nhánh sau gán lại en-US."
+    },
+    {
+      "id": "C3",
+      "text": "The code formats and writes a string to the console using the current culture's formatting provider and the RegBrowsersResources.Brand_text resource with the argument \"4.8.9221.0\".",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 215,
+          "end": 230,
+          "role": "direct",
+          "quote_sha256": "3072f59b71ad2267f6b5403f4d0109c4ffd755c2837a2baf484b4655cc0a27ea",
+          "lines": [
+            [
+              226,
+              "Console.WriteLine(string.Format((IFormatProvider)(object)CultureInfo.CurrentCulture, RegBrowsersResources.Brand_text, new object[1] { \"4.8.9221.0\" }));"
+            ]
+          ]
+        },
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 360,
+          "end": 369,
+          "role": "other",
+          "quote_sha256": "3d975914b2fbecfe5ec5dbddefcf2cc2eace8704b32679f81605d02d4ebd718d",
+          "lines": [
+            [
+              364,
+              "Thread.CurrentThread.CurrentUICulture = CultureInfo.CurrentUICulture.GetConsoleFallbackUICulture();"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "brand"
+      ],
+      "note": "Cùng lần in với C1. Câu này còn chỉ đúng nguồn culture và lời gọi Format."
+    },
+    {
+      "id": "C4",
+      "text": "The code retrieves files with the pattern '*.browser' using the GetFiles method.",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 264,
+          "end": 295,
+          "role": "direct",
+          "quote_sha256": "434b501d1f608712daa1b742d87fc42acf6255f4bba652e7ca94c5bef36d84e7",
+          "lines": [
+            [
+              264,
+              "FileInfo[] files = val2.GetFiles(\"*.browser\");"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "files"
+      ],
+      "note": "Chuỗi *.browser là đối số của DirectoryInfo.GetFiles."
+    },
+    {
+      "id": "C5",
+      "text": "The code modifies the `text` variable by taking a substring starting from index 1 with length 1.",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 337,
+          "end": 368,
+          "role": "direct",
+          "quote_sha256": "78dfd81335a474740391091faa7af63eb4b4563b94226d690cc94509bfb3eb0c",
+          "lines": [
+            [
+              341,
+              "text = text.Substring(1, 1);"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "substring"
+      ],
+      "note": "Hai số 1 được nạp liên tiếp. Kết quả được ghi lại vào biến cục bộ số 1. Tên text đến từ ILSpy."
+    },
+    {
+      "id": "C6",
+      "text": "The code retrieves localized strings using the ResourceManager.GetString method with specific resource keys.",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 469,
+          "end": 500,
+          "role": "direct",
+          "quote_sha256": "9eb05083edd2b7cd95d9361b4e320310c435a1090ebf996ebd627ff68b701391",
+          "lines": [
+            [
+              469,
+              "internal static string Brand_text => ResourceManager.GetString(\"Brand_text\", resourceCulture);"
+            ],
+            [
+              479,
+              "internal static string Header_text => ResourceManager.GetString(\"Header_text\", resourceCulture);"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "brand_key",
+        "header_key"
+      ],
+      "note": "Hai getter dùng hai khóa khác nhau và truyền resourceCulture cho GetString."
+    },
+    {
+      "id": "C7",
+      "text": "The code writes a space character to the console using Console.Write(' ').",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 406,
+          "end": 437,
+          "role": "direct",
+          "quote_sha256": "0492931533382ba4a9ed141f6ada29d24a36edc807f52a3e61b6b9df2cd6d552",
+          "lines": [
+            [
+              413,
+              "Console.Write(' ');"
+            ],
+            [
+              419,
+              "Console.Write(' ');"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "space"
+      ],
+      "note": "Giá trị 32 đi vào overload Console.Write(Char). Chữ ký phân biệt việc in dấu cách với in số 32."
+    },
+    {
+      "id": "C8",
+      "text": "The code writes the filename and line number to the console when a non-null filename is provided.",
+      "citations": [
+        {
+          "eid": "ev_8dfc58247f34420e",
+          "start": 292,
+          "end": 323,
+          "role": "direct",
+          "quote_sha256": "1fced1aab57a0ab158424ba03dac4958038e4432ae92b264ea98dba1262ef415",
+          "lines": [
+            [
+              305,
+              "if (filename != null)"
+            ],
+            [
+              307,
+              "Console.Write(filename);"
+            ],
+            [
+              308,
+              "Console.Write(\"(\" + line + \"): \");"
+            ]
+          ]
+        }
+      ],
+      "windows": [
+        "error"
+      ],
+      "note": "Nhánh khi đối số filename bằng null nhảy qua cả hai lần Write. Đối số line đi vào Int32.ToString."
+    }
+  ]
+}

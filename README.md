@@ -1,5 +1,7 @@
 # StealerLab — Đồ án Phân tích mã độc
 
+Để xem một ví dụ chấm từng câu, vào **Đánh giá → Tệp do người dùng chọn trong VM** và mở tám nhận định về tiện ích .NET. Với hồ sơ trên máy lab, mục **Chấm báo cáo** cho phép chuyển sang các câu dẫn cùng dòng. [Đối chiếu đoạn ILSpy, mã IL và phản hồi Qwen](docs/CHAM_NHAN_DINH_ASPNET.md)
+
 Muốn demo bằng một tệp do người xem chọn, mở **Thêm tệp đang ở trong VM** để xác minh tên và SHA-256 trước khi chạy. Muốn kiểm nguồn gốc từng bước, mở **Đánh giá → Tệp do người dùng chọn trong VM**. [Hướng dẫn chạy và kết quả thật trên hai tệp đối chứng](docs/NHAP_TEP_VM.md)
 
 StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAct. Trên Windows, người dùng mở web cục bộ và Qwen3 8B chọn phép tìm tiếp theo. VM Ubuntu giữ mẫu, chạy các công cụ đọc tĩnh và trả đặc trưng có tọa độ nguồn. Khi thiếu bằng chứng cho một đường nối, bản đồ giữ trạng thái chờ kiểm tra.

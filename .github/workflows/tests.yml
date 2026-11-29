@@ -82,4 +82,5 @@ jobs:
           python -m eval.ember_capa_study
           python -m eval.ember_capa_study --merged
           python -m eval.vm_input_runs
+          python -m eval.aspnet_claims
       - run: python -m compileall -q stealer_agent vm_tools training

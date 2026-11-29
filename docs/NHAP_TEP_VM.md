@@ -33,6 +33,6 @@ Mở **Đánh giá → Tệp do người dùng chọn trong VM**, chọn một m
 | aspnet_regbrowsers, `20261129T110710_03ee2386` | 383 MiB | 36 / 17 | 302,1 giây | Hoàn tất, 8 nhận định cần duyệt, verdict bỏ ngỏ |
 | yt-dlp chạy lại, `20261129T111455_79244c59` | 213 MiB | 12 / 12 | 191,9 giây | Dừng vì RAM, 0 nhận định, verdict bỏ ngỏ |
 
-Hai lượt đầu khởi chạy từ web, lượt lặp khởi chạy qua cùng API của web. Ngưỡng dừng ở cả ba là 256 MiB RAM trống trên máy thật. Theo quy ước bắt buộc kết luận lành hoặc độc, verdict đúng **0/2 tệp ở lần đầu**. Cả ba phép quét YARA sau phân tích đều không khớp. Muốn đánh giá độ đúng của tám nhận định .NET, người chấm còn phải đối chiếu từng câu.
+Hai lượt đầu khởi chạy từ web, lượt lặp khởi chạy qua cùng API của web. Ngưỡng dừng ở cả ba là 256 MiB RAM trống trên máy thật. Theo quy ước bắt buộc kết luận lành hoặc độc, verdict đúng **0/2 tệp ở lần đầu**. Cả ba phép quét YARA sau phân tích đều không khớp. Tám nhận định .NET đã được đối chiếu với mã IL bằng một bộ đọc thứ hai trong VM. [Kết quả từng câu và vai trò của 12 khoảng trích](CHAM_NHAN_DINH_ASPNET.md)
 
 Trên bản Git, chạy `python -m eval.vm_input_runs` để tính lại bảng từ bản trích đã công bố. Trên máy giữ nhật ký gốc và cơ sở dữ liệu đăng ký, thêm `--verify-private` để kiểm chuỗi băm, phản hồi Qwen, từng trang pefile và kết quả YARA. [Dữ liệu của ba lượt](../deliverables/real-demo-evidence/vm-input-runs.json)

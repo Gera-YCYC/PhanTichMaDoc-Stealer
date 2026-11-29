@@ -789,7 +789,49 @@ function showCurrentStability(panel, data, table, percent, title = "Độ ổn �
   panel.append(block);
 }
 
-function renderInputRuns(panel, rows, table) {
+function renderControlClaims(panel, review) {
+  const section = el("section", undefined, "card");
+  section.id = "aspnet-il-review";
+  const select = el("select");
+  select.setAttribute("aria-label", "Câu đối chiếu với IL");
+  for (const claim of review.claims) select.add(new Option(claim.id, claim.id));
+  section.append(el("h3", "Tám nhận định .NET đối chiếu với IL"),
+    el("p", "Trong 12 khoảng trích khớp nhật ký, " + review.counts.direct + " khoảng dẫn trực tiếp tới thao tác, " +
+      review.counts.context + " khoảng cho biết nơi gọi và " + review.counts.other + " khoảng nói về việc khác."),
+    select);
+  const detail = el("div");
+  section.append(detail);
+  const roles = { direct: "Dẫn trực tiếp", context: "Ngữ cảnh gọi hàm", other: "Khác thao tác" };
+  function show() {
+    const claim = review.claims.find(c => c.id === select.value);
+    detail.replaceChildren(el("p", claim.text), el("p", claim.note));
+    for (const span of claim.citations) {
+      const box = el("details", undefined, "ref");
+      box.append(el("summary", roles[span.role] + " · dòng " + span.start + "–" + span.end),
+        el("small", span.eid + " · SHA-256 đoạn trích " + span.quote_sha256),
+        el("pre", span.lines.map(([n, text]) => n + "  " + text).join("\n")));
+      detail.append(box);
+    }
+    for (const key of claim.windows) {
+      const w = review.windows[key];
+      const box = el("details", undefined, "ref");
+      box.append(el("summary", "IL · " + w.method + " · 0x" + w.token.toString(16)),
+        el("small", "RVA 0x" + w.rva.toString(16) + " · offset tính từ lệnh đầu hàm"),
+        el("pre", w.code.map(i => "IL_" + i.offset.toString(16).padStart(4, "0") + "  " + i.op +
+          (i.arg == null ? "" : "  " + i.arg) + (i.signature ? "  [" + i.signature + "]" : "")).join("\n")));
+      detail.append(box);
+    }
+    if (claim.id === "C1") {
+      const resource = review.resources[0];
+      detail.append(el("small", resource.name + " · Brand_text · ô {" + resource.brand[0].format_slots.join(", ") + "}"));
+    }
+  }
+  select.onchange = show;
+  show();
+  panel.append(section);
+}
+
+function renderInputRuns(panel, rows, table, review) {
   const block = el("section");
   block.id = "vm-input-runs";
   const first = rows.filter(r => r.first);
@@ -817,6 +859,7 @@ function renderInputRuns(panel, rows, table) {
     block.append(detail);
   }
   panel.append(block);
+  if (review) renderControlClaims(panel, review);
 }
 
 function renderEvaluation(panel, data, sample = evaluationSample) {
@@ -865,7 +908,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   label.append(selector);
   panel.append(label);
   if (sample === "vm-inputs") {
-    renderInputRuns(panel, data.vm_inputs, table);
+    renderInputRuns(panel, data.vm_inputs, table, data.aspnet_claims);
     return;
   }
   if (sample === "ember" || sample === "ember-merged") {
