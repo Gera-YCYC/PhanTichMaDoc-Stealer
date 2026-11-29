@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3539,
-    "sha256": "8c655971c9d44ee5fdd332650449e392b729ac89c26dfffac4185a88bb72cec3"
+    "bytes": 3581,
+    "sha256": "805c4c55cffdcd9e5eafb9b22b56f20fe7e16db1d590b6f0c5627a2cc672f31d"
   },
   {
     "path": ".gitignore",
@@ -578,6 +578,11 @@
     "path": "deliverables/real-demo-evidence/die-floss-smoke.json",
     "bytes": 3577,
     "sha256": "c65bf903627cb8266d295ee7f18aa43725ed9461888151e94c8c116fd3343bb8"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/ember-capa-study.json",
+    "bytes": 31270,
+    "sha256": "55eae278277dee0d9d5014bb364ca8a83eddaa1600086bdcd8dde36e8282d1b1"
   },
   {
     "path": "deliverables/real-demo-evidence/format-only-change.json",
@@ -2795,6 +2800,11 @@
     "sha256": "a080eab71e33808226b0ba5688642618eca8fac2a0c9037deaaf26f3014907dc"
   },
   {
+    "path": "eval/corpora/ember-capa-merged-plan.json",
+    "bytes": 1146,
+    "sha256": "bfe23c74265773a372cc6d239cae697207aa5e67957aa566b3f56b9d4789f3fc"
+  },
+  {
     "path": "eval/corpora/ember-capa-plan.json",
     "bytes": 5962,
     "sha256": "7f6ed38ef16aef535cd2f9ae06850ef60905664f39b6094a78d56b273f064055"
@@ -2866,8 +2876,8 @@
   },
   {
     "path": "eval/ember_capa_study.py",
-    "bytes": 10353,
-    "sha256": "eae05d3141a7582fd6eacb5384f3ef8864fa354df7f4eba9a36ce16f079470ab"
+    "bytes": 11405,
+    "sha256": "d3f778827b3f892249af1cabeca07f71737974b2c881a35fe2912e768e81b7fc"
   },
   {
     "path": "eval/exposure.py",
@@ -3406,8 +3416,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 30303,
-    "sha256": "d18bc38b5adf00cf9b45280de62ee3820109bdcf3fbc80631fd3b355e4027174"
+    "bytes": 30445,
+    "sha256": "ef24426fec29a763adf81f2054d52df0d9ccd8ba838bea5bde9a7065855c29cb"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3416,8 +3426,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 155396,
-    "sha256": "7d70369025355608c7d6622bb4f2205c86933110820db5e88e4bf548dffffb34"
+    "bytes": 155561,
+    "sha256": "5fc255661c85a39f9241fc4dd6dc9ad0db9bc418f106cdae3a236624ec449544"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -3426,8 +3436,8 @@
   },
   {
     "path": "lab_web/static/ember-capa.js",
-    "bytes": 2845,
-    "sha256": "053ebd46ea90c0cb9a10668ccebf85bde14afb5b5221a1272a5f0414b56f6b8f"
+    "bytes": 3239,
+    "sha256": "be60e9b698cf34605c3d56ae3347a4bf4e3016b7928de8baca7c789d37640139"
   },
   {
     "path": "lab_web/static/grading.js",
@@ -4491,8 +4501,8 @@
   },
   {
     "path": "tests/test_ember_capa_study.py",
-    "bytes": 1409,
-    "sha256": "a8502c7be1600b097a061e197891f7dd13f0fc4fd492700375fd595b7d467d4b"
+    "bytes": 2072,
+    "sha256": "dd30fcfad2ec1b571cc8248c5af370f6040e628ef7776daff846325985cde0eb"
   },
   {
     "path": "tests/test_evaluation.py",
@@ -4875,6 +4885,21 @@
     "sha256": "22e8e5486aefef495c8561212c4077fd3b27d41de56ef2cbedb6c2e4d5695af2"
   },
   {
+    "path": "training/experiments/ember-capa-merged/cohort.json",
+    "bytes": 119730,
+    "sha256": "4268671b0482c7db0f43281a254f404aaa0f1384985a1fb8f5fb019bf9214a94"
+  },
+  {
+    "path": "training/experiments/ember-capa-merged/first-cohort-source-audit.json",
+    "bytes": 10438,
+    "sha256": "fe4cf6e2f550be60de98c5bd6df76ea4445e9dc23bd821ee88c030ff9fac1399"
+  },
+  {
+    "path": "training/experiments/ember-capa-merged/model.json",
+    "bytes": 43504,
+    "sha256": "42bbc5b5f8c69811b98d3727914e9ca1ca8dde5655b92222bcc364f0fda8cd0e"
+  },
+  {
     "path": "training/experiments/ember-capa-v1/cohort.json",
     "bytes": 15880,
     "sha256": "560ff3a88aa0cf3a376a1e561929c7a1d43dae190ada015ae2291b9e999d829e"
@@ -4883,6 +4908,11 @@
     "path": "training/experiments/ember-capa-v1/model.json",
     "bytes": 39832,
     "sha256": "7cdbd57fe3e636e961603d6fb162cb2cb158981f3a5a7cb979315449e97440dc"
+  },
+  {
+    "path": "training/merge_capa_rows.py",
+    "bytes": 7240,
+    "sha256": "bcf475d2f14755c639c5be21b9583644dea5d6953cb88e34bbf640b90afd062e"
   },
   {
     "path": "training/MODEL_CARD.md",
@@ -4916,8 +4946,8 @@
   },
   {
     "path": "training/train_capa_ranker.py",
-    "bytes": 5330,
-    "sha256": "8a51e62addca88d4ef1d3f7414db3018c2102b3fef44f93126cad3ae03a21b5a"
+    "bytes": 5436,
+    "sha256": "8d7ad1680f88f80c2aa73bcaab90b1591eb69d72aa8e2164f134cd667e91221e"
   },
   {
     "path": "training/train_lora.py",

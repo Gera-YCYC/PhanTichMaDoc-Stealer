@@ -79,4 +79,5 @@ jobs:
           python -m eval.cpython_model_cards
           python -m eval.cpython_model_cards --arm builder
           python -m eval.bytecode_review
+          python -m eval.ember_capa_study
       - run: python -m compileall -q stealer_agent vm_tools training

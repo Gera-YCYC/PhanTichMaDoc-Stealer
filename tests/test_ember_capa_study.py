@@ -1,6 +1,6 @@
 import json
 
-from eval.ember_capa_study import decision
+from eval.ember_capa_study import decks, decision, materials
 from stealer_agent.capa_triage import capabilities, request, select
 
 
@@ -24,3 +24,15 @@ def test_invalid_citation_and_missing_evidence_never_earn_a_verdict_point():
     assert assess([]) == "uncited"
     assert assess([7]) == "correct"
     assert decision({"status": "no_response"}, schema, "malicious", "test")["outcome"] == "no_response"
+
+
+def test_merged_study_hides_physical_record_numbers_and_keeps_disjoint_files():
+    plan, model, cohort = materials("merged")
+    for sample, _, cards, messages, _ in decks(plan, model, cohort):
+        row_numbers = {r["line"] for r in sample["source_rows"]}
+        assert all(sample["locations"][str(c["id"])]["line"] in row_numbers for c in cards)
+        prompt = json.loads(messages[1]["content"])
+        assert set(prompt) == {"eligible_count", "records"}
+        assert prompt["records"] == cards
+        assert all(set(c) == {"id", "namespace", "capability"} for c in cards)
+    assert min(model["files_with_features"].values()) > 0

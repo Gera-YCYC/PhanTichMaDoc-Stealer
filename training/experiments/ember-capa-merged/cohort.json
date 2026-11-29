@@ -1,0 +1,4637 @@
+{
+  "model_sha256": "16a30b960a0390bd2ae563fde27f920b665f421145a70967aaa4a21a536828e6",
+  "eligible_counts": {
+    "benign": 24987,
+    "malicious": 685
+  },
+  "samples": [
+    {
+      "week": 58,
+      "member": "2024-11-03_2024-11-09_Dot_Net_test.jsonl",
+      "sha256": "000367ee39b52309e330a25e3a676225a62f2bdbe6d506fb3e1ee6ecc834013c",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 2,
+          "sha256": "2c0ed13d0d1a34183d739f8801607079fb72a4d5d7cee3c89c70362ebdd4abf3"
+        },
+        {
+          "line": 5002,
+          "sha256": "4bd71991168aee07ce0811ef62d4d611d9e16dbcd2cd7790f8b6c475974c776b"
+        }
+      ],
+      "physical_line": 2,
+      "locations": {
+        "1": {
+          "line": 2,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 2,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 2,
+          "cap_index": 3
+        },
+        "4": {
+          "line": 2,
+          "cap_index": 4
+        },
+        "5": {
+          "line": 2,
+          "cap_index": 5
+        },
+        "6": {
+          "line": 2,
+          "cap_index": 6
+        },
+        "7": {
+          "line": 2,
+          "cap_index": 7
+        },
+        "8": {
+          "line": 2,
+          "cap_index": 8
+        },
+        "9": {
+          "line": 2,
+          "cap_index": 9
+        },
+        "10": {
+          "line": 2,
+          "cap_index": 12
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/console",
+          "capability": "Manipulate console buffer"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/file-system/copy",
+          "capability": "Copy file"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file version info"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 7,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        },
+        {
+          "id": 8,
+          "namespace": "load-code/dotnet",
+          "capability": "Load .net assembly"
+        },
+        {
+          "id": 9,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        },
+        {
+          "id": 10,
+          "namespace": "executable/resource",
+          "capability": "Embed dependencies as resources using fody/costura"
+        }
+      ]
+    },
+    {
+      "week": 57,
+      "member": "2024-10-27_2024-11-02_Dot_Net_test.jsonl",
+      "sha256": "001870bb879ed02674cd2506f02d7a7a63d2889aae1c3949725bfe88ccfc9895",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 3,
+          "sha256": "567832cc1a4337d2ee9ae5504efbb0ca289002c2403d3b03110541b7ff175bf9"
+        },
+        {
+          "line": 5003,
+          "sha256": "fab4e966115eabe0a0607a184a0bf8e2f38f3e079bfe52d10d66e79073304355"
+        }
+      ],
+      "physical_line": 3,
+      "locations": {
+        "1": {
+          "line": 3,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 3,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 3,
+          "cap_index": 3
+        },
+        "4": {
+          "line": 3,
+          "cap_index": 4
+        },
+        "5": {
+          "line": 3,
+          "cap_index": 5
+        },
+        "6": {
+          "line": 3,
+          "cap_index": 6
+        },
+        "7": {
+          "line": 3,
+          "cap_index": 7
+        },
+        "8": {
+          "line": 3,
+          "cap_index": 8
+        },
+        "9": {
+          "line": 3,
+          "cap_index": 9
+        },
+        "10": {
+          "line": 3,
+          "cap_index": 10
+        },
+        "11": {
+          "line": 3,
+          "cap_index": 11
+        },
+        "12": {
+          "line": 3,
+          "cap_index": 12
+        },
+        "13": {
+          "line": 3,
+          "cap_index": 14
+        },
+        "14": {
+          "line": 3,
+          "cap_index": 15
+        },
+        "15": {
+          "line": 3,
+          "cap_index": 16
+        },
+        "16": {
+          "line": 3,
+          "cap_index": 17
+        },
+        "17": {
+          "line": 3,
+          "cap_index": 18
+        },
+        "18": {
+          "line": 3,
+          "cap_index": 19
+        },
+        "19": {
+          "line": 3,
+          "cap_index": 20
+        },
+        "20": {
+          "line": 3,
+          "cap_index": 21
+        },
+        "21": {
+          "line": 3,
+          "cap_index": 22
+        },
+        "22": {
+          "line": 3,
+          "cap_index": 23
+        },
+        "23": {
+          "line": 3,
+          "cap_index": 24
+        },
+        "24": {
+          "line": 3,
+          "cap_index": 25
+        },
+        "25": {
+          "line": 3,
+          "cap_index": 26
+        },
+        "26": {
+          "line": 3,
+          "cap_index": 27
+        },
+        "27": {
+          "line": 3,
+          "cap_index": 28
+        },
+        "28": {
+          "line": 3,
+          "cap_index": 29
+        },
+        "29": {
+          "line": 3,
+          "cap_index": 30
+        },
+        "30": {
+          "line": 3,
+          "cap_index": 31
+        },
+        "31": {
+          "line": 3,
+          "cap_index": 32
+        },
+        "32": {
+          "line": 3,
+          "cap_index": 33
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/thread/create",
+          "capability": "Create thread"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/file-system",
+          "capability": "Reference absolute stream path on windows"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create a process with modified i/o handles and window"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by pid"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/wmi",
+          "capability": "Access wmi data in .net"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry value"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 11,
+          "namespace": "host-interaction/file-system",
+          "capability": "Check file extension in .net"
+        },
+        {
+          "id": 12,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 13,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 14,
+          "namespace": "host-interaction/file-system/copy",
+          "capability": "Copy file"
+        },
+        {
+          "id": 15,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 16,
+          "namespace": "host-interaction/file-system",
+          "capability": "Generate random filename in .net"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 18,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 19,
+          "namespace": "host-interaction/session",
+          "capability": "Get session information"
+        },
+        {
+          "id": 20,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 21,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 22,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 23,
+          "namespace": "host-interaction/registry/create",
+          "capability": "Set registry value"
+        },
+        {
+          "id": 24,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 25,
+          "namespace": "load-code/powershell/",
+          "capability": "Run powershell expression"
+        },
+        {
+          "id": 26,
+          "namespace": "collection/credentials",
+          "capability": "Prompt user for credentials"
+        },
+        {
+          "id": 27,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 28,
+          "namespace": "host-interaction/registry/delete",
+          "capability": "Delete registry key"
+        },
+        {
+          "id": 29,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Encode data using base64"
+        },
+        {
+          "id": 30,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        },
+        {
+          "id": 31,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting virtualpc"
+        },
+        {
+          "id": 32,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings"
+        }
+      ]
+    },
+    {
+      "week": 60,
+      "member": "2024-11-17_2024-11-23_Dot_Net_test.jsonl",
+      "sha256": "0019a3b52923936dceb7a140c30472810c32b03672c2e5e3c42471c4ccb75986",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 2,
+          "sha256": "da5aae47d1aeeb8308a263e3619a6a1d9c9ce87baf1b02baa120b22e560a6eb8"
+        },
+        {
+          "line": 5002,
+          "sha256": "e62c5d1723faaf29265c5a59fd4ab992f3b847a73650ffd526f8d39762d734da"
+        }
+      ],
+      "physical_line": 2,
+      "locations": {},
+      "records": []
+    },
+    {
+      "week": 59,
+      "member": "2024-11-10_2024-11-16_Dot_Net_test.jsonl",
+      "sha256": "0031ad760d45b2ccb7af92e46dd9c01b2932352457a739dd87f36836d3d3f14a",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 3,
+          "sha256": "b7d76828f311ae878fbd8bc50b1a85c352be97cdcb0c8ca7ed96ac4fa523507d"
+        },
+        {
+          "line": 5003,
+          "sha256": "8e011bc0badaf480cb7b01080c6cf0becb0017c839d296a2a88c58e118a5c7c1"
+        }
+      ],
+      "physical_line": 3,
+      "locations": {
+        "1": {
+          "line": 3,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 3,
+          "cap_index": 3
+        },
+        "3": {
+          "line": 3,
+          "cap_index": 4
+        },
+        "4": {
+          "line": 3,
+          "cap_index": 5
+        },
+        "5": {
+          "line": 3,
+          "cap_index": 6
+        },
+        "6": {
+          "line": 3,
+          "cap_index": 7
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file attributes"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 6,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        }
+      ]
+    },
+    {
+      "week": 54,
+      "member": "2024-10-06_2024-10-12_Dot_Net_test.jsonl",
+      "sha256": "00322721698616ee37430342894cfe5bb41961567cbee1001ba20589babc6897",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 3,
+          "sha256": "76aea7cbd5033fbd0f8f2aac05451493ea1c62f1096e3765af37466a6818f663"
+        },
+        {
+          "line": 5003,
+          "sha256": "3a7a614de9fa638e389363b27bb331c44cd89f85e7db88ef023812ead5610a79"
+        }
+      ],
+      "physical_line": 3,
+      "locations": {},
+      "records": []
+    },
+    {
+      "week": 55,
+      "member": "2024-10-13_2024-10-19_Dot_Net_test.jsonl",
+      "sha256": "0046cb5f68231a47ed60928d55a2b91d88f1d261f9f509cabca6d2cbcecf7423",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 6,
+          "sha256": "d5e1aa9b1083ca0e0efc30685d5bbd6a13d91a85c0a049fbf2f15a2348f22859"
+        },
+        {
+          "line": 5006,
+          "sha256": "641ba88222393011f5da58998d387b3e4c0f4566386e043628fbd295cb90610a"
+        }
+      ],
+      "physical_line": 6,
+      "locations": {
+        "1": {
+          "line": 6,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 6,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 6,
+          "cap_index": 3
+        },
+        "4": {
+          "line": 6,
+          "cap_index": 4
+        },
+        "5": {
+          "line": 6,
+          "cap_index": 5
+        },
+        "6": {
+          "line": 6,
+          "cap_index": 6
+        },
+        "7": {
+          "line": 6,
+          "cap_index": 7
+        },
+        "8": {
+          "line": 6,
+          "cap_index": 8
+        },
+        "9": {
+          "line": 6,
+          "cap_index": 9
+        },
+        "10": {
+          "line": 6,
+          "cap_index": 11
+        },
+        "11": {
+          "line": 6,
+          "cap_index": 12
+        },
+        "12": {
+          "line": 6,
+          "cap_index": 13
+        },
+        "13": {
+          "line": 6,
+          "cap_index": 14
+        },
+        "14": {
+          "line": 6,
+          "cap_index": 15
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/network/connectivity",
+          "capability": "Check internet connectivity via wininet"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete file"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 11,
+          "namespace": "host-interaction/registry/create",
+          "capability": "Set registry value"
+        },
+        {
+          "id": 12,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 13,
+          "namespace": "host-interaction/registry/delete",
+          "capability": "Delete registry key"
+        },
+        {
+          "id": 14,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        }
+      ]
+    },
+    {
+      "week": 63,
+      "member": "2024-12-08_2024-12-14_Dot_Net_test.jsonl",
+      "sha256": "00560c59b53ad57447de288d60929c21220a700c5ba0876de3e5710a331a42db",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 8,
+          "sha256": "0afe4f08028cb4c85343ef67e747f8f3c4848a39eccdf77b34506986a806d947"
+        },
+        {
+          "line": 5008,
+          "sha256": "799a3bd636ee1f40d5213d31757579cd99dab524dec7b34ecb8c76eb4867a71e"
+        }
+      ],
+      "physical_line": 8,
+      "locations": {
+        "1": {
+          "line": 8,
+          "cap_index": 2
+        },
+        "2": {
+          "line": 8,
+          "cap_index": 3
+        },
+        "3": {
+          "line": 8,
+          "cap_index": 4
+        },
+        "4": {
+          "line": 8,
+          "cap_index": 5
+        },
+        "5": {
+          "line": 8,
+          "cap_index": 6
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 2,
+          "namespace": "load-code/dotnet",
+          "capability": "Invoke .net assembly method"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/environment-variable",
+          "capability": "Query environment variable"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/cli",
+          "capability": "Accept command line arguments"
+        }
+      ]
+    },
+    {
+      "week": 61,
+      "member": "2024-11-24_2024-11-30_Dot_Net_test.jsonl",
+      "sha256": "0064325415c18579acd90ff11e0270aa2938d5f469508e3f6d3d9523b4bc59b7",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 8,
+          "sha256": "1b10c93d5b897d0646ffd36cb35b96a22f859bad824af5c469221c53f52bca2d"
+        },
+        {
+          "line": 5008,
+          "sha256": "fffa31a8b9404e729be3fcf7f7a340108a355e5c1c049eb82284e3539c4a13df"
+        }
+      ],
+      "physical_line": 8,
+      "locations": {
+        "1": {
+          "line": 8,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 8,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 8,
+          "cap_index": 3
+        },
+        "4": {
+          "line": 8,
+          "cap_index": 4
+        },
+        "5": {
+          "line": 8,
+          "cap_index": 5
+        },
+        "6": {
+          "line": 8,
+          "cap_index": 6
+        },
+        "7": {
+          "line": 8,
+          "cap_index": 8
+        },
+        "8": {
+          "line": 8,
+          "cap_index": 9
+        },
+        "9": {
+          "line": 8,
+          "cap_index": 10
+        },
+        "10": {
+          "line": 8,
+          "cap_index": 11
+        },
+        "11": {
+          "line": 8,
+          "cap_index": 12
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file attributes"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file size"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/hardware/cpu",
+          "capability": "Get number of processors"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/thread/timer",
+          "capability": "Execute via timer in .net"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/hardware/memory",
+          "capability": "Get memory capacity"
+        },
+        {
+          "id": 8,
+          "namespace": "load-code/dotnet",
+          "capability": "Invoke .net assembly method"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 10,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random bytes in .net"
+        },
+        {
+          "id": 11,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        }
+      ]
+    },
+    {
+      "week": 62,
+      "member": "2024-12-01_2024-12-07_Dot_Net_test.jsonl",
+      "sha256": "006bdd7271263cea385d553715133effb8993ab04abf303a5f4981664c3a3860",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 12,
+          "sha256": "22a6769f7969c52572bcef58ae2ead7f30f1893289133f2729eada09678b80a7"
+        },
+        {
+          "line": 5012,
+          "sha256": "f8bfd5391ed8c61af9a5b6475582a3c249f69515aad8bd3972a7b0a4f7422277"
+        }
+      ],
+      "physical_line": 12,
+      "locations": {
+        "1": {
+          "line": 12,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 12,
+          "cap_index": 2
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/hardware/cpu",
+          "capability": "Get number of processors"
+        },
+        {
+          "id": 2,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        }
+      ]
+    },
+    {
+      "week": 56,
+      "member": "2024-10-20_2024-10-26_Dot_Net_test.jsonl",
+      "sha256": "007158343205b3f68d4d03b7a04165e19ab3bf76d9a7555250d3cd75c9e1f729",
+      "label": "benign",
+      "source_label": 0,
+      "behavior": [],
+      "source_rows": [
+        {
+          "line": 8,
+          "sha256": "d8f4694af2a7ac5bcb22442bb0106ce7b3a7d287159208cdfbfaff183373efe9"
+        },
+        {
+          "line": 5008,
+          "sha256": "d98bcebede97799817b36aff1ac33a31fc22b1b173490a00640675d590ea2caa"
+        }
+      ],
+      "physical_line": 8,
+      "locations": {
+        "1": {
+          "line": 8,
+          "cap_index": 1
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        }
+      ]
+    },
+    {
+      "week": 62,
+      "member": "2024-12-01_2024-12-07_Dot_Net_test.jsonl",
+      "sha256": "00b2a7341252cef219c7070853a4e7cf4ce086a69de1c10ceee91fe8a6add013",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "passwordstealer",
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 22,
+          "sha256": "49277d4e3fbdf6f7bd75ba7ab28014db720a6c2f53a293eeab3ea94745332e2c"
+        },
+        {
+          "line": 5022,
+          "sha256": "2c630c3ffde969e27b7e069a78d93b0a88925404e877174cbc485c7bd0c6b163"
+        }
+      ],
+      "physical_line": 22,
+      "locations": {
+        "1": {
+          "line": 5022,
+          "cap_index": 2
+        },
+        "2": {
+          "line": 5022,
+          "cap_index": 3
+        },
+        "3": {
+          "line": 5022,
+          "cap_index": 4
+        },
+        "4": {
+          "line": 5022,
+          "cap_index": 5
+        },
+        "5": {
+          "line": 5022,
+          "cap_index": 6
+        },
+        "6": {
+          "line": 5022,
+          "cap_index": 7
+        },
+        "7": {
+          "line": 5022,
+          "cap_index": 8
+        },
+        "8": {
+          "line": 5022,
+          "cap_index": 9
+        },
+        "9": {
+          "line": 5022,
+          "cap_index": 10
+        },
+        "10": {
+          "line": 5022,
+          "cap_index": 11
+        },
+        "11": {
+          "line": 5022,
+          "cap_index": 12
+        },
+        "12": {
+          "line": 5022,
+          "cap_index": 13
+        },
+        "13": {
+          "line": 5022,
+          "cap_index": 14
+        },
+        "14": {
+          "line": 5022,
+          "cap_index": 15
+        },
+        "15": {
+          "line": 5022,
+          "cap_index": 16
+        },
+        "16": {
+          "line": 5022,
+          "cap_index": 17
+        },
+        "17": {
+          "line": 5022,
+          "cap_index": 18
+        },
+        "18": {
+          "line": 5022,
+          "cap_index": 19
+        },
+        "19": {
+          "line": 5022,
+          "cap_index": 20
+        },
+        "20": {
+          "line": 5022,
+          "cap_index": 21
+        },
+        "21": {
+          "line": 5022,
+          "cap_index": 22
+        },
+        "22": {
+          "line": 5022,
+          "cap_index": 23
+        },
+        "23": {
+          "line": 5022,
+          "cap_index": 24
+        },
+        "24": {
+          "line": 5022,
+          "cap_index": 25
+        },
+        "25": {
+          "line": 5022,
+          "cap_index": 26
+        },
+        "26": {
+          "line": 5022,
+          "cap_index": 27
+        },
+        "27": {
+          "line": 5022,
+          "cap_index": 28
+        },
+        "28": {
+          "line": 5022,
+          "cap_index": 29
+        },
+        "29": {
+          "line": 5022,
+          "cap_index": 30
+        },
+        "30": {
+          "line": 5022,
+          "cap_index": 31
+        },
+        "31": {
+          "line": 5022,
+          "cap_index": 32
+        },
+        "32": {
+          "line": 5022,
+          "cap_index": 33
+        },
+        "33": {
+          "line": 5022,
+          "cap_index": 34
+        },
+        "34": {
+          "line": 5022,
+          "cap_index": 35
+        },
+        "35": {
+          "line": 5022,
+          "cap_index": 36
+        },
+        "36": {
+          "line": 5022,
+          "cap_index": 37
+        },
+        "37": {
+          "line": 5022,
+          "cap_index": 38
+        },
+        "38": {
+          "line": 5022,
+          "cap_index": 39
+        },
+        "39": {
+          "line": 5022,
+          "cap_index": 40
+        },
+        "40": {
+          "line": 5022,
+          "cap_index": 41
+        },
+        "41": {
+          "line": 5022,
+          "cap_index": 42
+        },
+        "42": {
+          "line": 5022,
+          "cap_index": 43
+        },
+        "43": {
+          "line": 5022,
+          "cap_index": 44
+        },
+        "44": {
+          "line": 5022,
+          "cap_index": 46
+        },
+        "45": {
+          "line": 5022,
+          "cap_index": 47
+        },
+        "46": {
+          "line": 5022,
+          "cap_index": 48
+        },
+        "47": {
+          "line": 5022,
+          "cap_index": 49
+        },
+        "48": {
+          "line": 5022,
+          "cap_index": 50
+        },
+        "49": {
+          "line": 5022,
+          "cap_index": 51
+        },
+        "50": {
+          "line": 5022,
+          "cap_index": 52
+        },
+        "51": {
+          "line": 5022,
+          "cap_index": 53
+        },
+        "52": {
+          "line": 5022,
+          "cap_index": 54
+        },
+        "53": {
+          "line": 5022,
+          "cap_index": 55
+        },
+        "54": {
+          "line": 5022,
+          "cap_index": 56
+        },
+        "55": {
+          "line": 5022,
+          "cap_index": 57
+        },
+        "56": {
+          "line": 5022,
+          "cap_index": 58
+        },
+        "57": {
+          "line": 5022,
+          "cap_index": 59
+        },
+        "58": {
+          "line": 5022,
+          "cap_index": 60
+        },
+        "59": {
+          "line": 5022,
+          "cap_index": 61
+        },
+        "60": {
+          "line": 5022,
+          "cap_index": 62
+        },
+        "61": {
+          "line": 5022,
+          "cap_index": 63
+        },
+        "62": {
+          "line": 5022,
+          "cap_index": 64
+        },
+        "63": {
+          "line": 5022,
+          "cap_index": 65
+        },
+        "64": {
+          "line": 5022,
+          "cap_index": 66
+        },
+        "65": {
+          "line": 5022,
+          "cap_index": 67
+        },
+        "66": {
+          "line": 5022,
+          "cap_index": 68
+        },
+        "67": {
+          "line": 5022,
+          "cap_index": 69
+        },
+        "68": {
+          "line": 5022,
+          "cap_index": 70
+        },
+        "69": {
+          "line": 5022,
+          "cap_index": 71
+        },
+        "70": {
+          "line": 5022,
+          "cap_index": 72
+        },
+        "71": {
+          "line": 5022,
+          "cap_index": 73
+        },
+        "72": {
+          "line": 5022,
+          "cap_index": 74
+        },
+        "73": {
+          "line": 5022,
+          "cap_index": 75
+        },
+        "74": {
+          "line": 5022,
+          "cap_index": 78
+        },
+        "75": {
+          "line": 5022,
+          "cap_index": 79
+        },
+        "76": {
+          "line": 5022,
+          "cap_index": 80
+        },
+        "77": {
+          "line": 5022,
+          "cap_index": 81
+        },
+        "78": {
+          "line": 5022,
+          "cap_index": 82
+        },
+        "79": {
+          "line": 5022,
+          "cap_index": 83
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/gui",
+          "capability": "Set application hook"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/mutex",
+          "capability": "Create or open mutex on windows"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/thread/create",
+          "capability": "Create thread"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file attributes"
+        },
+        {
+          "id": 7,
+          "namespace": "collection/keylog",
+          "capability": "Log keystrokes via application hook"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Set file attributes"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 11,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 12,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 13,
+          "namespace": "communication/http/client",
+          "capability": "Read data from internet"
+        },
+        {
+          "id": 14,
+          "namespace": "communication",
+          "capability": "Receive data"
+        },
+        {
+          "id": 15,
+          "namespace": "communication/http/client",
+          "capability": "Send data to internet"
+        },
+        {
+          "id": 16,
+          "namespace": "communication",
+          "capability": "Send data"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 18,
+          "namespace": "host-interaction/file-system/move",
+          "capability": "Move file"
+        },
+        {
+          "id": 19,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete file"
+        },
+        {
+          "id": 20,
+          "namespace": "host-interaction/file-system",
+          "capability": "Set current directory"
+        },
+        {
+          "id": 21,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 22,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 23,
+          "namespace": "host-interaction/file-system/copy",
+          "capability": "Copy file"
+        },
+        {
+          "id": 24,
+          "namespace": "data-manipulation/xml",
+          "capability": "Load xml in .net"
+        },
+        {
+          "id": 25,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 26,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 27,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete directory"
+        },
+        {
+          "id": 28,
+          "namespace": "host-interaction/console",
+          "capability": "Manipulate console buffer"
+        },
+        {
+          "id": 29,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 30,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry value"
+        },
+        {
+          "id": 31,
+          "namespace": "data-manipulation/encryption/dpapi",
+          "capability": "Encrypt data using dpapi"
+        },
+        {
+          "id": 32,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 33,
+          "namespace": "host-interaction/file-system",
+          "capability": "Check file extension in .net"
+        },
+        {
+          "id": 34,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 35,
+          "namespace": "host-interaction/file-system",
+          "capability": "Enumerate drives"
+        },
+        {
+          "id": 36,
+          "namespace": "host-interaction/hardware/storage",
+          "capability": "Get disk information"
+        },
+        {
+          "id": 37,
+          "namespace": "host-interaction/environment-variable",
+          "capability": "Query environment variable"
+        },
+        {
+          "id": 38,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file size"
+        },
+        {
+          "id": 39,
+          "namespace": "collection/database/wmi",
+          "capability": "Reference wmi statements"
+        },
+        {
+          "id": 40,
+          "namespace": "host-interaction/wmi",
+          "capability": "Access wmi data in .net"
+        },
+        {
+          "id": 41,
+          "namespace": "collection/database/sql",
+          "capability": "Reference sql statements"
+        },
+        {
+          "id": 42,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Clear clipboard data"
+        },
+        {
+          "id": 43,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Read clipboard data"
+        },
+        {
+          "id": 44,
+          "namespace": "collection",
+          "capability": "Save image in .net"
+        },
+        {
+          "id": 45,
+          "namespace": "collection/webcam",
+          "capability": "Capture webcam image"
+        },
+        {
+          "id": 46,
+          "namespace": "collection/screenshot",
+          "capability": "Capture screenshot"
+        },
+        {
+          "id": 47,
+          "namespace": "host-interaction/hardware/cpu",
+          "capability": "Get cpu information"
+        },
+        {
+          "id": 48,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 49,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 50,
+          "namespace": "host-interaction/network/interface",
+          "capability": "Get networking interfaces"
+        },
+        {
+          "id": 51,
+          "namespace": "communication/http",
+          "capability": "Read http header"
+        },
+        {
+          "id": 52,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by name"
+        },
+        {
+          "id": 53,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 54,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 55,
+          "namespace": "data-manipulation/encryption",
+          "capability": "Encrypt or decrypt data via bcrypt"
+        },
+        {
+          "id": 56,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by pid"
+        },
+        {
+          "id": 57,
+          "namespace": "collection/keylog",
+          "capability": "Log keystrokes via polling"
+        },
+        {
+          "id": 58,
+          "namespace": "host-interaction/hardware/keyboard",
+          "capability": "Get keyboard layout"
+        },
+        {
+          "id": 59,
+          "namespace": "collection/keylog",
+          "capability": "Log keystrokes"
+        },
+        {
+          "id": 60,
+          "namespace": "anti-analysis/anti-debugging/debugger-detection",
+          "capability": "Check for debugger via api"
+        },
+        {
+          "id": 61,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 62,
+          "namespace": "host-interaction/file-system",
+          "capability": "Generate random filename in .net"
+        },
+        {
+          "id": 63,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create a process with modified i/o handles and window"
+        },
+        {
+          "id": 64,
+          "namespace": "communication/c2/file-transfer",
+          "capability": "Write and execute a file"
+        },
+        {
+          "id": 65,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random numbers in .net"
+        },
+        {
+          "id": 66,
+          "namespace": "host-interaction/registry/create",
+          "capability": "Set registry value"
+        },
+        {
+          "id": 67,
+          "namespace": "data-manipulation/hashing/md5",
+          "capability": "Hash data with md5"
+        },
+        {
+          "id": 68,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Write clipboard data"
+        },
+        {
+          "id": 69,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        },
+        {
+          "id": 70,
+          "namespace": "load-code/dotnet",
+          "capability": "Load .net assembly"
+        },
+        {
+          "id": 71,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings"
+        },
+        {
+          "id": 72,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting xen"
+        },
+        {
+          "id": 73,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting virtualbox"
+        },
+        {
+          "id": 74,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting vmware"
+        },
+        {
+          "id": 75,
+          "namespace": "impact/cryptocurrency",
+          "capability": "Reference cryptocurrency strings"
+        },
+        {
+          "id": 76,
+          "namespace": "data-manipulation/encryption/aes",
+          "capability": "Encrypt data using aes via .net"
+        },
+        {
+          "id": 77,
+          "namespace": "anti-analysis",
+          "capability": "Reference analysis tools strings"
+        },
+        {
+          "id": 78,
+          "namespace": "data-manipulation/json",
+          "capability": "Use .net library newtonsoft.json"
+        },
+        {
+          "id": 79,
+          "namespace": "executable/resource",
+          "capability": "Embed dependencies as resources using fody/costura"
+        }
+      ]
+    },
+    {
+      "week": 58,
+      "member": "2024-11-03_2024-11-09_Dot_Net_test.jsonl",
+      "sha256": "0404b9addf506f9b143521aed1b3a1003c2c8f16828221946a4d06dac6e85bfd",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "spyware",
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 87,
+          "sha256": "bf8de24d1264abcd104611c1297b2f303bde6d1199a2dd5970dadec6d16c2061"
+        },
+        {
+          "line": 5087,
+          "sha256": "981201ca8647962774857bcf39de8e77884dc15f73269e6569faba05a69dd902"
+        }
+      ],
+      "physical_line": 87,
+      "locations": {
+        "1": {
+          "line": 5087,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 5087,
+          "cap_index": 3
+        },
+        "3": {
+          "line": 5087,
+          "cap_index": 4
+        },
+        "4": {
+          "line": 5087,
+          "cap_index": 6
+        },
+        "5": {
+          "line": 5087,
+          "cap_index": 7
+        },
+        "6": {
+          "line": 5087,
+          "cap_index": 8
+        },
+        "7": {
+          "line": 5087,
+          "cap_index": 9
+        },
+        "8": {
+          "line": 5087,
+          "cap_index": 10
+        },
+        "9": {
+          "line": 5087,
+          "cap_index": 11
+        },
+        "10": {
+          "line": 5087,
+          "cap_index": 12
+        },
+        "11": {
+          "line": 5087,
+          "cap_index": 13
+        },
+        "12": {
+          "line": 5087,
+          "cap_index": 14
+        },
+        "13": {
+          "line": 5087,
+          "cap_index": 15
+        },
+        "14": {
+          "line": 5087,
+          "cap_index": 16
+        },
+        "15": {
+          "line": 5087,
+          "cap_index": 17
+        },
+        "16": {
+          "line": 5087,
+          "cap_index": 18
+        },
+        "17": {
+          "line": 5087,
+          "cap_index": 19
+        },
+        "18": {
+          "line": 5087,
+          "cap_index": 20
+        },
+        "19": {
+          "line": 5087,
+          "cap_index": 21
+        },
+        "20": {
+          "line": 5087,
+          "cap_index": 22
+        },
+        "21": {
+          "line": 5087,
+          "cap_index": 23
+        },
+        "22": {
+          "line": 5087,
+          "cap_index": 24
+        },
+        "23": {
+          "line": 5087,
+          "cap_index": 25
+        },
+        "24": {
+          "line": 5087,
+          "cap_index": 26
+        },
+        "25": {
+          "line": 5087,
+          "cap_index": 27
+        },
+        "26": {
+          "line": 5087,
+          "cap_index": 28
+        },
+        "27": {
+          "line": 5087,
+          "cap_index": 29
+        },
+        "28": {
+          "line": 5087,
+          "cap_index": 31
+        },
+        "29": {
+          "line": 5087,
+          "cap_index": 32
+        },
+        "30": {
+          "line": 5087,
+          "cap_index": 33
+        },
+        "31": {
+          "line": 5087,
+          "cap_index": 34
+        },
+        "32": {
+          "line": 5087,
+          "cap_index": 35
+        },
+        "33": {
+          "line": 5087,
+          "cap_index": 36
+        },
+        "34": {
+          "line": 5087,
+          "cap_index": 37
+        },
+        "35": {
+          "line": 5087,
+          "cap_index": 38
+        },
+        "36": {
+          "line": 5087,
+          "cap_index": 39
+        },
+        "37": {
+          "line": 5087,
+          "cap_index": 40
+        },
+        "38": {
+          "line": 5087,
+          "cap_index": 41
+        },
+        "39": {
+          "line": 5087,
+          "cap_index": 42
+        },
+        "40": {
+          "line": 5087,
+          "cap_index": 43
+        },
+        "41": {
+          "line": 5087,
+          "cap_index": 44
+        },
+        "42": {
+          "line": 5087,
+          "cap_index": 45
+        },
+        "43": {
+          "line": 5087,
+          "cap_index": 46
+        },
+        "44": {
+          "line": 5087,
+          "cap_index": 47
+        },
+        "45": {
+          "line": 5087,
+          "cap_index": 48
+        },
+        "46": {
+          "line": 5087,
+          "cap_index": 49
+        },
+        "47": {
+          "line": 5087,
+          "cap_index": 50
+        },
+        "48": {
+          "line": 5087,
+          "cap_index": 51
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/mutex",
+          "capability": "Create or open mutex on windows"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/thread/create",
+          "capability": "Create thread"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system",
+          "capability": "Check file extension in .net"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 11,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 12,
+          "namespace": "communication/tcp/client",
+          "capability": "Act as tcp client"
+        },
+        {
+          "id": 13,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random bytes in .net"
+        },
+        {
+          "id": 14,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 15,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 16,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry value"
+        },
+        {
+          "id": 18,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file size"
+        },
+        {
+          "id": 19,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 20,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 21,
+          "namespace": "communication/http/client",
+          "capability": "Read data from internet"
+        },
+        {
+          "id": 22,
+          "namespace": "communication",
+          "capability": "Receive data"
+        },
+        {
+          "id": 23,
+          "namespace": "host-interaction/wmi",
+          "capability": "Access wmi data in .net"
+        },
+        {
+          "id": 24,
+          "namespace": "collection/network",
+          "capability": "Get mac address in .net"
+        },
+        {
+          "id": 25,
+          "namespace": "data-manipulation/hashing/md5",
+          "capability": "Hash data with md5"
+        },
+        {
+          "id": 26,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Open clipboard"
+        },
+        {
+          "id": 27,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Read clipboard data"
+        },
+        {
+          "id": 28,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 29,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 30,
+          "namespace": "collection",
+          "capability": "Save image in .net"
+        },
+        {
+          "id": 31,
+          "namespace": "collection/screenshot",
+          "capability": "Capture screenshot"
+        },
+        {
+          "id": 32,
+          "namespace": "communication/http/client",
+          "capability": "Create http request"
+        },
+        {
+          "id": 33,
+          "namespace": "communication/http/client",
+          "capability": "Send http request"
+        },
+        {
+          "id": 34,
+          "namespace": "communication",
+          "capability": "Send data"
+        },
+        {
+          "id": 35,
+          "namespace": "communication/http/client",
+          "capability": "Receive http response"
+        },
+        {
+          "id": 36,
+          "namespace": "communication/http",
+          "capability": "Set http user-agent in .net"
+        },
+        {
+          "id": 37,
+          "namespace": "data-manipulation/encryption/rsa",
+          "capability": "Encrypt data using rsa via winapi"
+        },
+        {
+          "id": 38,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 39,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by pid"
+        },
+        {
+          "id": 40,
+          "namespace": "host-interaction/process",
+          "capability": "Create restart manager session"
+        },
+        {
+          "id": 41,
+          "namespace": "host-interaction/process",
+          "capability": "Enumerate processes that use resource"
+        },
+        {
+          "id": 42,
+          "namespace": "host-interaction/hardware/storage",
+          "capability": "Get disk information"
+        },
+        {
+          "id": 43,
+          "namespace": "host-interaction/os/info",
+          "capability": "Get system information on windows"
+        },
+        {
+          "id": 44,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 45,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file via mapping"
+        },
+        {
+          "id": 46,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random numbers in .net"
+        },
+        {
+          "id": 47,
+          "namespace": "data-manipulation/hashing/sha1",
+          "capability": "Hash data using sha1"
+        },
+        {
+          "id": 48,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create a process with modified i/o handles and window"
+        }
+      ]
+    },
+    {
+      "week": 59,
+      "member": "2024-11-10_2024-11-16_Dot_Net_test.jsonl",
+      "sha256": "05729074f8e339784f13e72d3929366ba08eb288a8d93c95816daccfb9e9f935",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "spyware",
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 115,
+          "sha256": "c95b45626f561608ed7fb1a3e65abf375ae7933eca21972e9da277d09e2bceaa"
+        },
+        {
+          "line": 5115,
+          "sha256": "2779df24ff31363f3b2542b28b8852d6171691d77d0f9c1ee81db7ae4b04ad8f"
+        }
+      ],
+      "physical_line": 115,
+      "locations": {},
+      "records": []
+    },
+    {
+      "week": 55,
+      "member": "2024-10-13_2024-10-19_Dot_Net_test.jsonl",
+      "sha256": "061921e20936b5cad3582233ac1ebb80dd32025d92fe80816648e6436374a859",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 132,
+          "sha256": "da7cd6e9e562e75f2aa12e4f7beebb0cf7280fcedf775dc53cd7e3ae911fc888"
+        },
+        {
+          "line": 5132,
+          "sha256": "9ef70552d0e352772eae3a1f542dab1fb22a70ffa72fe768b3af87d9f7db598b"
+        }
+      ],
+      "physical_line": 132,
+      "locations": {
+        "1": {
+          "line": 5132,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 5132,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 5132,
+          "cap_index": 3
+        },
+        "4": {
+          "line": 5132,
+          "cap_index": 4
+        },
+        "5": {
+          "line": 5132,
+          "cap_index": 5
+        },
+        "6": {
+          "line": 5132,
+          "cap_index": 6
+        },
+        "7": {
+          "line": 5132,
+          "cap_index": 7
+        },
+        "8": {
+          "line": 5132,
+          "cap_index": 8
+        },
+        "9": {
+          "line": 5132,
+          "cap_index": 9
+        },
+        "10": {
+          "line": 5132,
+          "cap_index": 10
+        },
+        "11": {
+          "line": 5132,
+          "cap_index": 11
+        },
+        "12": {
+          "line": 5132,
+          "cap_index": 12
+        },
+        "13": {
+          "line": 5132,
+          "cap_index": 13
+        },
+        "14": {
+          "line": 5132,
+          "cap_index": 14
+        },
+        "15": {
+          "line": 5132,
+          "cap_index": 15
+        },
+        "16": {
+          "line": 5132,
+          "cap_index": 16
+        },
+        "17": {
+          "line": 5132,
+          "cap_index": 17
+        },
+        "18": {
+          "line": 5132,
+          "cap_index": 18
+        },
+        "19": {
+          "line": 5132,
+          "cap_index": 19
+        },
+        "20": {
+          "line": 5132,
+          "cap_index": 20
+        },
+        "21": {
+          "line": 5132,
+          "cap_index": 21
+        },
+        "22": {
+          "line": 5132,
+          "cap_index": 22
+        },
+        "23": {
+          "line": 5132,
+          "cap_index": 23
+        },
+        "24": {
+          "line": 5132,
+          "cap_index": 24
+        },
+        "25": {
+          "line": 5132,
+          "cap_index": 25
+        },
+        "26": {
+          "line": 5132,
+          "cap_index": 26
+        },
+        "27": {
+          "line": 5132,
+          "cap_index": 28
+        },
+        "28": {
+          "line": 5132,
+          "cap_index": 29
+        },
+        "29": {
+          "line": 5132,
+          "cap_index": 30
+        },
+        "30": {
+          "line": 5132,
+          "cap_index": 31
+        },
+        "31": {
+          "line": 5132,
+          "cap_index": 32
+        },
+        "32": {
+          "line": 5132,
+          "cap_index": 33
+        },
+        "33": {
+          "line": 5132,
+          "cap_index": 34
+        },
+        "34": {
+          "line": 5132,
+          "cap_index": 35
+        },
+        "35": {
+          "line": 5132,
+          "cap_index": 36
+        },
+        "36": {
+          "line": 5132,
+          "cap_index": 37
+        },
+        "37": {
+          "line": 5132,
+          "cap_index": 38
+        },
+        "38": {
+          "line": 5132,
+          "cap_index": 39
+        },
+        "39": {
+          "line": 5132,
+          "cap_index": 40
+        },
+        "40": {
+          "line": 5132,
+          "cap_index": 41
+        },
+        "41": {
+          "line": 5132,
+          "cap_index": 42
+        },
+        "42": {
+          "line": 5132,
+          "cap_index": 45
+        },
+        "43": {
+          "line": 5132,
+          "cap_index": 46
+        },
+        "44": {
+          "line": 5132,
+          "cap_index": 47
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/mutex",
+          "capability": "Create or open mutex on windows"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 4,
+          "namespace": "data-manipulation/compression",
+          "capability": "Create zip archive in .net"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/console",
+          "capability": "Manipulate console buffer"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/environment-variable",
+          "capability": "Query environment variable"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 11,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete file"
+        },
+        {
+          "id": 12,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete directory"
+        },
+        {
+          "id": 13,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 14,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 15,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create a process with modified i/o handles and window"
+        },
+        {
+          "id": 16,
+          "namespace": "collection",
+          "capability": "Get geographical location"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 18,
+          "namespace": "load-code/dotnet",
+          "capability": "Invoke .net assembly method"
+        },
+        {
+          "id": 19,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 20,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 21,
+          "namespace": "host-interaction/file-system/copy",
+          "capability": "Copy file"
+        },
+        {
+          "id": 22,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random numbers in .net"
+        },
+        {
+          "id": 23,
+          "namespace": "host-interaction/gui",
+          "capability": "Enumerate gui resources"
+        },
+        {
+          "id": 24,
+          "namespace": "collection/screenshot",
+          "capability": "Capture screenshot"
+        },
+        {
+          "id": 25,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 26,
+          "namespace": "collection",
+          "capability": "Save image in .net"
+        },
+        {
+          "id": 27,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 28,
+          "namespace": "host-interaction/session",
+          "capability": "Get session integrity level"
+        },
+        {
+          "id": 29,
+          "namespace": "anti-analysis/anti-forensic/self-deletion",
+          "capability": "Self delete"
+        },
+        {
+          "id": 30,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 31,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 32,
+          "namespace": "data-manipulation/encryption/dpapi",
+          "capability": "Encrypt data using dpapi"
+        },
+        {
+          "id": 33,
+          "namespace": "host-interaction/file-system",
+          "capability": "Check file extension in .net"
+        },
+        {
+          "id": 34,
+          "namespace": "anti-analysis/anti-debugging/debugger-detection",
+          "capability": "Check for debugger via api"
+        },
+        {
+          "id": 35,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 36,
+          "namespace": "communication/http/client",
+          "capability": "Read data from internet"
+        },
+        {
+          "id": 37,
+          "namespace": "communication",
+          "capability": "Receive data"
+        },
+        {
+          "id": 38,
+          "namespace": "data-manipulation/encryption",
+          "capability": "Encrypt or decrypt data via bcrypt"
+        },
+        {
+          "id": 39,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting xen"
+        },
+        {
+          "id": 40,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting qemu"
+        },
+        {
+          "id": 41,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting virtualbox"
+        },
+        {
+          "id": 42,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting vmware"
+        },
+        {
+          "id": 43,
+          "namespace": "impact/cryptocurrency",
+          "capability": "Reference cryptocurrency strings"
+        },
+        {
+          "id": 44,
+          "namespace": "anti-analysis",
+          "capability": "Reference analysis tools strings"
+        }
+      ]
+    },
+    {
+      "week": 60,
+      "member": "2024-11-17_2024-11-23_Dot_Net_test.jsonl",
+      "sha256": "06f4ab624f220b6384b7c3590e006838c4ae150c9dcc1054d67a35b3d3623e8a",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "passwordstealer"
+      ],
+      "source_rows": [
+        {
+          "line": 131,
+          "sha256": "2db7661d83ea5dc4481971da20d4472e0ba9528c27f58533e5f622e45344e533"
+        },
+        {
+          "line": 5131,
+          "sha256": "1b3f7095be48d99abee556ccb486d7f83c774ff56f7b69d0fc08ce37be3c18f1"
+        }
+      ],
+      "physical_line": 131,
+      "locations": {
+        "1": {
+          "line": 5131,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 5131,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 5131,
+          "cap_index": 3
+        },
+        "4": {
+          "line": 5131,
+          "cap_index": 5
+        },
+        "5": {
+          "line": 5131,
+          "cap_index": 6
+        },
+        "6": {
+          "line": 5131,
+          "cap_index": 7
+        },
+        "7": {
+          "line": 5131,
+          "cap_index": 8
+        },
+        "8": {
+          "line": 5131,
+          "cap_index": 9
+        },
+        "9": {
+          "line": 5131,
+          "cap_index": 10
+        },
+        "10": {
+          "line": 5131,
+          "cap_index": 11
+        },
+        "11": {
+          "line": 5131,
+          "cap_index": 12
+        },
+        "12": {
+          "line": 5131,
+          "cap_index": 13
+        },
+        "13": {
+          "line": 5131,
+          "cap_index": 14
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/os/info",
+          "capability": "Get system information on windows"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 4,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete directory"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 11,
+          "namespace": "communication/c2/file-transfer",
+          "capability": "Write and execute a file"
+        },
+        {
+          "id": 12,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        },
+        {
+          "id": 13,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        }
+      ]
+    },
+    {
+      "week": 57,
+      "member": "2024-10-27_2024-11-02_Dot_Net_test.jsonl",
+      "sha256": "0839d9df7297eda3c7b3e2e3a0d1303d553d6b79eb6079b5eacff7427fd91a6c",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "spyware",
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 187,
+          "sha256": "ac43aa0512516200eec86ceb2fa000ad4a42c8e143cd8b46261af9a1bd40bd23"
+        },
+        {
+          "line": 5187,
+          "sha256": "bf076ecd6de6f1544f2d82ae26afd15a6ed3242d059ac19b041c13f2be5204ed"
+        }
+      ],
+      "physical_line": 187,
+      "locations": {},
+      "records": []
+    },
+    {
+      "week": 61,
+      "member": "2024-11-24_2024-11-30_Dot_Net_test.jsonl",
+      "sha256": "097f77ec50371fba40bb061aac3e728b24562ffcdab2163e0235a52449008a1a",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "injector",
+        "passwordstealer"
+      ],
+      "source_rows": [
+        {
+          "line": 210,
+          "sha256": "3a755f95bb3fa71e7d0b7ffabd05f7d24583b77323fb8985329253b2831ab9ec"
+        },
+        {
+          "line": 5210,
+          "sha256": "d89b835f0fd6761c76dcfe89f0b008e180d9019a0c1566b42e846ebdbb3f3527"
+        }
+      ],
+      "physical_line": 210,
+      "locations": {
+        "1": {
+          "line": 5210,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 5210,
+          "cap_index": 2
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "load-code/dotnet",
+          "capability": "Invoke .net assembly method"
+        },
+        {
+          "id": 2,
+          "namespace": "load-code/dotnet",
+          "capability": "Load .net assembly"
+        }
+      ]
+    },
+    {
+      "week": 54,
+      "member": "2024-10-06_2024-10-12_Dot_Net_test.jsonl",
+      "sha256": "09b86532080d0afa9b30a94e46278e229b5e9431a875590b6d68310863e89a28",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "passwordstealer",
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 221,
+          "sha256": "f4185f86c69af74235fd605aa5cdb27d65160c4b3aa14a4221853af3be5093f5"
+        },
+        {
+          "line": 5221,
+          "sha256": "af5492a661175c601f3e61ac7ac3a1c5e542bbf7b9ec744d28bdb3bdec2f8011"
+        }
+      ],
+      "physical_line": 221,
+      "locations": {
+        "1": {
+          "line": 5221,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 5221,
+          "cap_index": 2
+        },
+        "3": {
+          "line": 5221,
+          "cap_index": 4
+        },
+        "4": {
+          "line": 5221,
+          "cap_index": 5
+        },
+        "5": {
+          "line": 5221,
+          "cap_index": 6
+        },
+        "6": {
+          "line": 5221,
+          "cap_index": 7
+        },
+        "7": {
+          "line": 5221,
+          "cap_index": 8
+        },
+        "8": {
+          "line": 5221,
+          "cap_index": 9
+        },
+        "9": {
+          "line": 5221,
+          "cap_index": 10
+        },
+        "10": {
+          "line": 5221,
+          "cap_index": 11
+        },
+        "11": {
+          "line": 5221,
+          "cap_index": 12
+        },
+        "12": {
+          "line": 5221,
+          "cap_index": 13
+        },
+        "13": {
+          "line": 5221,
+          "cap_index": 14
+        },
+        "14": {
+          "line": 5221,
+          "cap_index": 15
+        },
+        "15": {
+          "line": 5221,
+          "cap_index": 16
+        },
+        "16": {
+          "line": 5221,
+          "cap_index": 17
+        },
+        "17": {
+          "line": 5221,
+          "cap_index": 18
+        },
+        "18": {
+          "line": 5221,
+          "cap_index": 19
+        },
+        "19": {
+          "line": 5221,
+          "cap_index": 20
+        },
+        "20": {
+          "line": 5221,
+          "cap_index": 22
+        },
+        "21": {
+          "line": 5221,
+          "cap_index": 23
+        },
+        "22": {
+          "line": 5221,
+          "cap_index": 24
+        },
+        "23": {
+          "line": 5221,
+          "cap_index": 25
+        },
+        "24": {
+          "line": 5221,
+          "cap_index": 26
+        },
+        "25": {
+          "line": 5221,
+          "cap_index": 27
+        },
+        "26": {
+          "line": 5221,
+          "cap_index": 28
+        },
+        "27": {
+          "line": 5221,
+          "cap_index": 29
+        },
+        "28": {
+          "line": 5221,
+          "cap_index": 30
+        },
+        "29": {
+          "line": 5221,
+          "cap_index": 31
+        },
+        "30": {
+          "line": 5221,
+          "cap_index": 32
+        },
+        "31": {
+          "line": 5221,
+          "cap_index": 33
+        },
+        "32": {
+          "line": 5221,
+          "cap_index": 34
+        },
+        "33": {
+          "line": 5221,
+          "cap_index": 35
+        },
+        "34": {
+          "line": 5221,
+          "cap_index": 36
+        },
+        "35": {
+          "line": 5221,
+          "cap_index": 37
+        },
+        "36": {
+          "line": 5221,
+          "cap_index": 38
+        },
+        "37": {
+          "line": 5221,
+          "cap_index": 39
+        },
+        "38": {
+          "line": 5221,
+          "cap_index": 40
+        },
+        "39": {
+          "line": 5221,
+          "cap_index": 41
+        },
+        "40": {
+          "line": 5221,
+          "cap_index": 42
+        },
+        "41": {
+          "line": 5221,
+          "cap_index": 43
+        },
+        "42": {
+          "line": 5221,
+          "cap_index": 44
+        },
+        "43": {
+          "line": 5221,
+          "cap_index": 45
+        },
+        "44": {
+          "line": 5221,
+          "cap_index": 46
+        },
+        "45": {
+          "line": 5221,
+          "cap_index": 47
+        },
+        "46": {
+          "line": 5221,
+          "cap_index": 48
+        },
+        "47": {
+          "line": 5221,
+          "cap_index": 49
+        },
+        "48": {
+          "line": 5221,
+          "cap_index": 50
+        },
+        "49": {
+          "line": 5221,
+          "cap_index": 51
+        },
+        "50": {
+          "line": 5221,
+          "cap_index": 52
+        },
+        "51": {
+          "line": 5221,
+          "cap_index": 53
+        },
+        "52": {
+          "line": 5221,
+          "cap_index": 54
+        },
+        "53": {
+          "line": 5221,
+          "cap_index": 55
+        },
+        "54": {
+          "line": 5221,
+          "cap_index": 56
+        },
+        "55": {
+          "line": 5221,
+          "cap_index": 57
+        },
+        "56": {
+          "line": 5221,
+          "cap_index": 58
+        },
+        "57": {
+          "line": 5221,
+          "cap_index": 59
+        },
+        "58": {
+          "line": 5221,
+          "cap_index": 60
+        },
+        "59": {
+          "line": 5221,
+          "cap_index": 61
+        },
+        "60": {
+          "line": 5221,
+          "cap_index": 62
+        },
+        "61": {
+          "line": 5221,
+          "cap_index": 63
+        },
+        "62": {
+          "line": 5221,
+          "cap_index": 64
+        },
+        "63": {
+          "line": 5221,
+          "cap_index": 65
+        },
+        "64": {
+          "line": 5221,
+          "cap_index": 66
+        },
+        "65": {
+          "line": 5221,
+          "cap_index": 67
+        },
+        "66": {
+          "line": 5221,
+          "cap_index": 68
+        },
+        "67": {
+          "line": 5221,
+          "cap_index": 69
+        },
+        "68": {
+          "line": 5221,
+          "cap_index": 72
+        },
+        "69": {
+          "line": 5221,
+          "cap_index": 73
+        },
+        "70": {
+          "line": 5221,
+          "cap_index": 74
+        },
+        "71": {
+          "line": 5221,
+          "cap_index": 75
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/gui",
+          "capability": "Set application hook"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/mutex",
+          "capability": "Create or open mutex on windows"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/thread/create",
+          "capability": "Create thread"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 5,
+          "namespace": "collection/keylog",
+          "capability": "Log keystrokes via application hook"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file attributes"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Set file attributes"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/process",
+          "capability": "Get process image filename"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 11,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 12,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 13,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 14,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 15,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete file"
+        },
+        {
+          "id": 16,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Encode data using base64"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 18,
+          "namespace": "host-interaction/file-system",
+          "capability": "Set current directory"
+        },
+        {
+          "id": 19,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by pid"
+        },
+        {
+          "id": 20,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 21,
+          "namespace": "collection/keylog",
+          "capability": "Log keystrokes via polling"
+        },
+        {
+          "id": 22,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 23,
+          "namespace": "host-interaction/hardware/keyboard",
+          "capability": "Get keyboard layout"
+        },
+        {
+          "id": 24,
+          "namespace": "collection/keylog",
+          "capability": "Log keystrokes"
+        },
+        {
+          "id": 25,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 26,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 27,
+          "namespace": "collection/database/wmi",
+          "capability": "Reference wmi statements"
+        },
+        {
+          "id": 28,
+          "namespace": "host-interaction/wmi",
+          "capability": "Access wmi data in .net"
+        },
+        {
+          "id": 29,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 30,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 31,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry value"
+        },
+        {
+          "id": 32,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 33,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create a process with modified i/o handles and window"
+        },
+        {
+          "id": 34,
+          "namespace": "anti-analysis/anti-forensic/self-deletion",
+          "capability": "Self delete"
+        },
+        {
+          "id": 35,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random numbers in .net"
+        },
+        {
+          "id": 36,
+          "namespace": "host-interaction/registry/create",
+          "capability": "Set registry value"
+        },
+        {
+          "id": 37,
+          "namespace": "host-interaction/file-system/copy",
+          "capability": "Copy file"
+        },
+        {
+          "id": 38,
+          "namespace": "persistence/registry/run",
+          "capability": "Persist via run registry key"
+        },
+        {
+          "id": 39,
+          "namespace": "data-manipulation/hashing/md5",
+          "capability": "Hash data with md5"
+        },
+        {
+          "id": 40,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 41,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 42,
+          "namespace": "data-manipulation/xml",
+          "capability": "Load xml in .net"
+        },
+        {
+          "id": 43,
+          "namespace": "data-manipulation/encryption/dpapi",
+          "capability": "Encrypt data using dpapi"
+        },
+        {
+          "id": 44,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 45,
+          "namespace": "host-interaction/file-system",
+          "capability": "Enumerate drives"
+        },
+        {
+          "id": 46,
+          "namespace": "host-interaction/hardware/storage",
+          "capability": "Get disk information"
+        },
+        {
+          "id": 47,
+          "namespace": "host-interaction/environment-variable",
+          "capability": "Query environment variable"
+        },
+        {
+          "id": 48,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file size"
+        },
+        {
+          "id": 49,
+          "namespace": "host-interaction/console",
+          "capability": "Manipulate console buffer"
+        },
+        {
+          "id": 50,
+          "namespace": "collection/database/sql",
+          "capability": "Reference sql statements"
+        },
+        {
+          "id": 51,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Clear clipboard data"
+        },
+        {
+          "id": 52,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Read clipboard data"
+        },
+        {
+          "id": 53,
+          "namespace": "collection",
+          "capability": "Save image in .net"
+        },
+        {
+          "id": 54,
+          "namespace": "collection/webcam",
+          "capability": "Capture webcam image"
+        },
+        {
+          "id": 55,
+          "namespace": "collection/screenshot",
+          "capability": "Capture screenshot"
+        },
+        {
+          "id": 56,
+          "namespace": "host-interaction/hardware/cpu",
+          "capability": "Get cpu information"
+        },
+        {
+          "id": 57,
+          "namespace": "host-interaction/network/interface",
+          "capability": "Get networking interfaces"
+        },
+        {
+          "id": 58,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by name"
+        },
+        {
+          "id": 59,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 60,
+          "namespace": "data-manipulation/encryption",
+          "capability": "Encrypt or decrypt data via bcrypt"
+        },
+        {
+          "id": 61,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete directory"
+        },
+        {
+          "id": 62,
+          "namespace": "host-interaction/file-system",
+          "capability": "Generate random filename in .net"
+        },
+        {
+          "id": 63,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Write clipboard data"
+        },
+        {
+          "id": 64,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        },
+        {
+          "id": 65,
+          "namespace": "load-code/dotnet",
+          "capability": "Load .net assembly"
+        },
+        {
+          "id": 66,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings"
+        },
+        {
+          "id": 67,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting virtualbox"
+        },
+        {
+          "id": 68,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting vmware"
+        },
+        {
+          "id": 69,
+          "namespace": "impact/cryptocurrency",
+          "capability": "Reference cryptocurrency strings"
+        },
+        {
+          "id": 70,
+          "namespace": "data-manipulation/json",
+          "capability": "Use .net library newtonsoft.json"
+        },
+        {
+          "id": 71,
+          "namespace": "executable/resource",
+          "capability": "Embed dependencies as resources using fody/costura"
+        }
+      ]
+    },
+    {
+      "week": 63,
+      "member": "2024-12-08_2024-12-14_Dot_Net_test.jsonl",
+      "sha256": "115d9ceae94660ee3cab7bc302cb36532c5b424d2ab8349e18bd57d2434d218f",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "passwordstealer",
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 338,
+          "sha256": "ad0ed7c268e7f8e32b1108abd3e70dccbc7cfa09b59b5843021c574f36391374"
+        },
+        {
+          "line": 5338,
+          "sha256": "7c258d680251737cf1710aaaf2dc9001a006169d17cc5225305f3a6b143fa4db"
+        }
+      ],
+      "physical_line": 338,
+      "locations": {
+        "1": {
+          "line": 5338,
+          "cap_index": 2
+        },
+        "2": {
+          "line": 5338,
+          "cap_index": 3
+        },
+        "3": {
+          "line": 5338,
+          "cap_index": 4
+        },
+        "4": {
+          "line": 5338,
+          "cap_index": 5
+        },
+        "5": {
+          "line": 5338,
+          "cap_index": 6
+        },
+        "6": {
+          "line": 5338,
+          "cap_index": 7
+        },
+        "7": {
+          "line": 5338,
+          "cap_index": 8
+        },
+        "8": {
+          "line": 5338,
+          "cap_index": 9
+        },
+        "9": {
+          "line": 5338,
+          "cap_index": 10
+        },
+        "10": {
+          "line": 5338,
+          "cap_index": 11
+        },
+        "11": {
+          "line": 5338,
+          "cap_index": 12
+        },
+        "12": {
+          "line": 5338,
+          "cap_index": 13
+        },
+        "13": {
+          "line": 5338,
+          "cap_index": 14
+        },
+        "14": {
+          "line": 5338,
+          "cap_index": 15
+        },
+        "15": {
+          "line": 5338,
+          "cap_index": 16
+        },
+        "16": {
+          "line": 5338,
+          "cap_index": 17
+        },
+        "17": {
+          "line": 5338,
+          "cap_index": 18
+        },
+        "18": {
+          "line": 5338,
+          "cap_index": 19
+        },
+        "19": {
+          "line": 5338,
+          "cap_index": 20
+        },
+        "20": {
+          "line": 5338,
+          "cap_index": 21
+        },
+        "21": {
+          "line": 5338,
+          "cap_index": 22
+        },
+        "22": {
+          "line": 5338,
+          "cap_index": 23
+        },
+        "23": {
+          "line": 5338,
+          "cap_index": 24
+        },
+        "24": {
+          "line": 5338,
+          "cap_index": 25
+        },
+        "25": {
+          "line": 5338,
+          "cap_index": 26
+        },
+        "26": {
+          "line": 5338,
+          "cap_index": 27
+        },
+        "27": {
+          "line": 5338,
+          "cap_index": 28
+        },
+        "28": {
+          "line": 5338,
+          "cap_index": 29
+        },
+        "29": {
+          "line": 5338,
+          "cap_index": 30
+        },
+        "30": {
+          "line": 5338,
+          "cap_index": 31
+        },
+        "31": {
+          "line": 5338,
+          "cap_index": 32
+        },
+        "32": {
+          "line": 5338,
+          "cap_index": 33
+        },
+        "33": {
+          "line": 5338,
+          "cap_index": 34
+        },
+        "34": {
+          "line": 5338,
+          "cap_index": 35
+        },
+        "35": {
+          "line": 5338,
+          "cap_index": 37
+        },
+        "36": {
+          "line": 5338,
+          "cap_index": 38
+        },
+        "37": {
+          "line": 5338,
+          "cap_index": 39
+        },
+        "38": {
+          "line": 5338,
+          "cap_index": 40
+        },
+        "39": {
+          "line": 5338,
+          "cap_index": 41
+        },
+        "40": {
+          "line": 5338,
+          "cap_index": 42
+        },
+        "41": {
+          "line": 5338,
+          "cap_index": 43
+        },
+        "42": {
+          "line": 5338,
+          "cap_index": 44
+        },
+        "43": {
+          "line": 5338,
+          "cap_index": 45
+        },
+        "44": {
+          "line": 5338,
+          "cap_index": 46
+        },
+        "45": {
+          "line": 5338,
+          "cap_index": 47
+        },
+        "46": {
+          "line": 5338,
+          "cap_index": 48
+        },
+        "47": {
+          "line": 5338,
+          "cap_index": 49
+        },
+        "48": {
+          "line": 5338,
+          "cap_index": 50
+        },
+        "49": {
+          "line": 5338,
+          "cap_index": 51
+        },
+        "50": {
+          "line": 5338,
+          "cap_index": 52
+        },
+        "51": {
+          "line": 5338,
+          "cap_index": 53
+        },
+        "52": {
+          "line": 5338,
+          "cap_index": 54
+        },
+        "53": {
+          "line": 5338,
+          "cap_index": 55
+        },
+        "54": {
+          "line": 5338,
+          "cap_index": 56
+        },
+        "55": {
+          "line": 5338,
+          "cap_index": 57
+        },
+        "56": {
+          "line": 5338,
+          "cap_index": 58
+        },
+        "57": {
+          "line": 5338,
+          "cap_index": 59
+        },
+        "58": {
+          "line": 5338,
+          "cap_index": 60
+        },
+        "59": {
+          "line": 5338,
+          "cap_index": 61
+        },
+        "60": {
+          "line": 5338,
+          "cap_index": 62
+        },
+        "61": {
+          "line": 5338,
+          "cap_index": 63
+        },
+        "62": {
+          "line": 5338,
+          "cap_index": 66
+        },
+        "63": {
+          "line": 5338,
+          "cap_index": 67
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file attributes"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Set file attributes"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/thread/create",
+          "capability": "Create thread"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file size"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 8,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/console",
+          "capability": "Manipulate console buffer"
+        },
+        {
+          "id": 11,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 12,
+          "namespace": "host-interaction/hardware/cpu",
+          "capability": "Get number of processors"
+        },
+        {
+          "id": 13,
+          "namespace": "host-interaction/file-system",
+          "capability": "Generate random filename in .net"
+        },
+        {
+          "id": 14,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 15,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete file"
+        },
+        {
+          "id": 16,
+          "namespace": "host-interaction/file-system/move",
+          "capability": "Move file"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/file-system/create",
+          "capability": "Create directory"
+        },
+        {
+          "id": 18,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random numbers in .net"
+        },
+        {
+          "id": 19,
+          "namespace": "executable/resource",
+          "capability": "Access .net resource"
+        },
+        {
+          "id": 20,
+          "namespace": "load-code/dotnet",
+          "capability": "Compile .net assembly"
+        },
+        {
+          "id": 21,
+          "namespace": "load-code/dotnet/csharp",
+          "capability": "Compile csharp in .net"
+        },
+        {
+          "id": 22,
+          "namespace": "host-interaction/file-system/delete",
+          "capability": "Delete directory"
+        },
+        {
+          "id": 23,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Encode data using base64"
+        },
+        {
+          "id": 24,
+          "namespace": "host-interaction/file-system/copy",
+          "capability": "Copy file"
+        },
+        {
+          "id": 25,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 26,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 27,
+          "namespace": "data-manipulation/xml",
+          "capability": "Load xml in .net"
+        },
+        {
+          "id": 28,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 29,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 30,
+          "namespace": "communication/http/client",
+          "capability": "Read data from internet"
+        },
+        {
+          "id": 31,
+          "namespace": "communication",
+          "capability": "Receive data"
+        },
+        {
+          "id": 32,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 33,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry value"
+        },
+        {
+          "id": 34,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by name"
+        },
+        {
+          "id": 35,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Open clipboard"
+        },
+        {
+          "id": 36,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Read clipboard data"
+        },
+        {
+          "id": 37,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 38,
+          "namespace": "host-interaction/wmi",
+          "capability": "Access wmi data in .net"
+        },
+        {
+          "id": 39,
+          "namespace": "collection",
+          "capability": "Save image in .net"
+        },
+        {
+          "id": 40,
+          "namespace": "collection/screenshot",
+          "capability": "Capture screenshot"
+        },
+        {
+          "id": 41,
+          "namespace": "collection",
+          "capability": "Get geographical location"
+        },
+        {
+          "id": 42,
+          "namespace": "host-interaction/hardware/cpu",
+          "capability": "Get cpu information"
+        },
+        {
+          "id": 43,
+          "namespace": "collection/database/wmi",
+          "capability": "Reference wmi statements"
+        },
+        {
+          "id": 44,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 45,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 46,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 47,
+          "namespace": "data-manipulation/encryption/dpapi",
+          "capability": "Encrypt data using dpapi"
+        },
+        {
+          "id": 48,
+          "namespace": "host-interaction/file-system",
+          "capability": "Check file extension in .net"
+        },
+        {
+          "id": 49,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 50,
+          "namespace": "host-interaction/environment-variable",
+          "capability": "Query environment variable"
+        },
+        {
+          "id": 51,
+          "namespace": "data-manipulation/encryption",
+          "capability": "Encrypt or decrypt data via bcrypt"
+        },
+        {
+          "id": 52,
+          "namespace": "communication/http/client",
+          "capability": "Create http request"
+        },
+        {
+          "id": 53,
+          "namespace": "communication/http/client",
+          "capability": "Send http request"
+        },
+        {
+          "id": 54,
+          "namespace": "communication",
+          "capability": "Send data"
+        },
+        {
+          "id": 55,
+          "namespace": "communication/http",
+          "capability": "Set http cookie"
+        },
+        {
+          "id": 56,
+          "namespace": "communication/http/client",
+          "capability": "Send request in .net"
+        },
+        {
+          "id": 57,
+          "namespace": "communication/http/client",
+          "capability": "Receive http response"
+        },
+        {
+          "id": 58,
+          "namespace": "communication/http",
+          "capability": "Set http user-agent in .net"
+        },
+        {
+          "id": 59,
+          "namespace": "host-interaction/network/interface",
+          "capability": "Get networking interfaces"
+        },
+        {
+          "id": 60,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings"
+        },
+        {
+          "id": 61,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        },
+        {
+          "id": 62,
+          "namespace": "impact/cryptocurrency",
+          "capability": "Reference cryptocurrency strings"
+        },
+        {
+          "id": 63,
+          "namespace": "data-manipulation/encryption/aes",
+          "capability": "Encrypt data using aes via .net"
+        }
+      ]
+    },
+    {
+      "week": 56,
+      "member": "2024-10-20_2024-10-26_Dot_Net_test.jsonl",
+      "sha256": "13330290c14731096e4afddc29e6e4452b36e9104a2ad8f70e664137c5b754d9",
+      "label": "malicious",
+      "source_label": 1,
+      "behavior": [
+        "stealer"
+      ],
+      "source_rows": [
+        {
+          "line": 389,
+          "sha256": "f118d2b0bf08cbc9b767c555ed58e554aab1169eaf154ba48ffa746f0d54eefc"
+        },
+        {
+          "line": 5389,
+          "sha256": "5845a7d8979c06222a492dd823e9c5b7427c8a2b32bad527a4870bc005277391"
+        }
+      ],
+      "physical_line": 389,
+      "locations": {
+        "1": {
+          "line": 5389,
+          "cap_index": 1
+        },
+        "2": {
+          "line": 5389,
+          "cap_index": 3
+        },
+        "3": {
+          "line": 5389,
+          "cap_index": 5
+        },
+        "4": {
+          "line": 5389,
+          "cap_index": 6
+        },
+        "5": {
+          "line": 5389,
+          "cap_index": 7
+        },
+        "6": {
+          "line": 5389,
+          "cap_index": 8
+        },
+        "7": {
+          "line": 5389,
+          "cap_index": 9
+        },
+        "8": {
+          "line": 5389,
+          "cap_index": 10
+        },
+        "9": {
+          "line": 5389,
+          "cap_index": 11
+        },
+        "10": {
+          "line": 5389,
+          "cap_index": 12
+        },
+        "11": {
+          "line": 5389,
+          "cap_index": 13
+        },
+        "12": {
+          "line": 5389,
+          "cap_index": 14
+        },
+        "13": {
+          "line": 5389,
+          "cap_index": 15
+        },
+        "14": {
+          "line": 5389,
+          "cap_index": 16
+        },
+        "15": {
+          "line": 5389,
+          "cap_index": 17
+        },
+        "16": {
+          "line": 5389,
+          "cap_index": 18
+        },
+        "17": {
+          "line": 5389,
+          "cap_index": 19
+        },
+        "18": {
+          "line": 5389,
+          "cap_index": 20
+        },
+        "19": {
+          "line": 5389,
+          "cap_index": 21
+        },
+        "20": {
+          "line": 5389,
+          "cap_index": 22
+        },
+        "21": {
+          "line": 5389,
+          "cap_index": 23
+        },
+        "22": {
+          "line": 5389,
+          "cap_index": 24
+        },
+        "23": {
+          "line": 5389,
+          "cap_index": 25
+        },
+        "24": {
+          "line": 5389,
+          "cap_index": 26
+        },
+        "25": {
+          "line": 5389,
+          "cap_index": 27
+        },
+        "26": {
+          "line": 5389,
+          "cap_index": 28
+        },
+        "27": {
+          "line": 5389,
+          "cap_index": 29
+        },
+        "28": {
+          "line": 5389,
+          "cap_index": 30
+        },
+        "29": {
+          "line": 5389,
+          "cap_index": 31
+        },
+        "30": {
+          "line": 5389,
+          "cap_index": 32
+        },
+        "31": {
+          "line": 5389,
+          "cap_index": 34
+        },
+        "32": {
+          "line": 5389,
+          "cap_index": 35
+        },
+        "33": {
+          "line": 5389,
+          "cap_index": 36
+        },
+        "34": {
+          "line": 5389,
+          "cap_index": 37
+        },
+        "35": {
+          "line": 5389,
+          "cap_index": 38
+        },
+        "36": {
+          "line": 5389,
+          "cap_index": 39
+        },
+        "37": {
+          "line": 5389,
+          "cap_index": 40
+        },
+        "38": {
+          "line": 5389,
+          "cap_index": 41
+        },
+        "39": {
+          "line": 5389,
+          "cap_index": 42
+        },
+        "40": {
+          "line": 5389,
+          "cap_index": 43
+        },
+        "41": {
+          "line": 5389,
+          "cap_index": 44
+        },
+        "42": {
+          "line": 5389,
+          "cap_index": 45
+        },
+        "43": {
+          "line": 5389,
+          "cap_index": 46
+        },
+        "44": {
+          "line": 5389,
+          "cap_index": 47
+        },
+        "45": {
+          "line": 5389,
+          "cap_index": 48
+        },
+        "46": {
+          "line": 5389,
+          "cap_index": 49
+        },
+        "47": {
+          "line": 5389,
+          "cap_index": 50
+        },
+        "48": {
+          "line": 5389,
+          "cap_index": 51
+        },
+        "49": {
+          "line": 5389,
+          "cap_index": 52
+        },
+        "50": {
+          "line": 5389,
+          "cap_index": 53
+        },
+        "51": {
+          "line": 5389,
+          "cap_index": 54
+        },
+        "52": {
+          "line": 5389,
+          "cap_index": 55
+        },
+        "53": {
+          "line": 5389,
+          "cap_index": 56
+        },
+        "54": {
+          "line": 5389,
+          "cap_index": 57
+        },
+        "55": {
+          "line": 5389,
+          "cap_index": 58
+        },
+        "56": {
+          "line": 5389,
+          "cap_index": 59
+        },
+        "57": {
+          "line": 5389,
+          "cap_index": 60
+        },
+        "58": {
+          "line": 5389,
+          "cap_index": 63
+        },
+        "59": {
+          "line": 5389,
+          "cap_index": 64
+        },
+        "60": {
+          "line": 5389,
+          "cap_index": 65
+        }
+      },
+      "records": [
+        {
+          "id": 1,
+          "namespace": "host-interaction/mutex",
+          "capability": "Create or open mutex on windows"
+        },
+        {
+          "id": 2,
+          "namespace": "host-interaction/os/version",
+          "capability": "Get os version in .net"
+        },
+        {
+          "id": 3,
+          "namespace": "host-interaction/thread/suspend",
+          "capability": "Suspend thread"
+        },
+        {
+          "id": 4,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create process on windows"
+        },
+        {
+          "id": 5,
+          "namespace": "host-interaction/thread/create",
+          "capability": "Create thread"
+        },
+        {
+          "id": 6,
+          "namespace": "host-interaction/file-system",
+          "capability": "Get common file path"
+        },
+        {
+          "id": 7,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if directory exists"
+        },
+        {
+          "id": 8,
+          "namespace": "host-interaction/file-system/files/list",
+          "capability": "Enumerate files in .net"
+        },
+        {
+          "id": 9,
+          "namespace": "host-interaction/file-system",
+          "capability": "Check file extension in .net"
+        },
+        {
+          "id": 10,
+          "namespace": "host-interaction/file-system/exists",
+          "capability": "Check if file exists"
+        },
+        {
+          "id": 11,
+          "namespace": "communication/tcp/client",
+          "capability": "Act as tcp client"
+        },
+        {
+          "id": 12,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random bytes in .net"
+        },
+        {
+          "id": 13,
+          "namespace": "host-interaction/file-system/write",
+          "capability": "Write file on windows"
+        },
+        {
+          "id": 14,
+          "namespace": "data-manipulation/encoding/base64",
+          "capability": "Decode data using base64 in .net"
+        },
+        {
+          "id": 15,
+          "namespace": "host-interaction/console",
+          "capability": "Manipulate console buffer"
+        },
+        {
+          "id": 16,
+          "namespace": "data-manipulation/regex",
+          "capability": "Find data using regex in .net"
+        },
+        {
+          "id": 17,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry key"
+        },
+        {
+          "id": 18,
+          "namespace": "host-interaction/registry",
+          "capability": "Query or enumerate registry value"
+        },
+        {
+          "id": 19,
+          "namespace": "host-interaction/file-system/meta",
+          "capability": "Get file size"
+        },
+        {
+          "id": 20,
+          "namespace": "host-interaction/session",
+          "capability": "Get session user name"
+        },
+        {
+          "id": 21,
+          "namespace": "host-interaction/os/hostname",
+          "capability": "Get hostname"
+        },
+        {
+          "id": 22,
+          "namespace": "collection",
+          "capability": "Get geographical location"
+        },
+        {
+          "id": 23,
+          "namespace": "communication/http/client",
+          "capability": "Read data from internet"
+        },
+        {
+          "id": 24,
+          "namespace": "communication",
+          "capability": "Receive data"
+        },
+        {
+          "id": 25,
+          "namespace": "host-interaction/wmi",
+          "capability": "Access wmi data in .net"
+        },
+        {
+          "id": 26,
+          "namespace": "collection/network",
+          "capability": "Get mac address in .net"
+        },
+        {
+          "id": 27,
+          "namespace": "collection/database/wmi",
+          "capability": "Reference wmi statements"
+        },
+        {
+          "id": 28,
+          "namespace": "data-manipulation/hashing/md5",
+          "capability": "Hash data with md5"
+        },
+        {
+          "id": 29,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Open clipboard"
+        },
+        {
+          "id": 30,
+          "namespace": "host-interaction/clipboard",
+          "capability": "Read clipboard data"
+        },
+        {
+          "id": 31,
+          "namespace": "host-interaction/memory",
+          "capability": "Manipulate unmanaged memory in .net"
+        },
+        {
+          "id": 32,
+          "namespace": "host-interaction/process/list",
+          "capability": "Enumerate processes"
+        },
+        {
+          "id": 33,
+          "namespace": "collection/database/sql",
+          "capability": "Reference sql statements"
+        },
+        {
+          "id": 34,
+          "namespace": "collection",
+          "capability": "Save image in .net"
+        },
+        {
+          "id": 35,
+          "namespace": "collection/screenshot",
+          "capability": "Capture screenshot"
+        },
+        {
+          "id": 36,
+          "namespace": "communication/http/client",
+          "capability": "Create http request"
+        },
+        {
+          "id": 37,
+          "namespace": "communication/http/client",
+          "capability": "Send http request"
+        },
+        {
+          "id": 38,
+          "namespace": "communication",
+          "capability": "Send data"
+        },
+        {
+          "id": 39,
+          "namespace": "communication/http/client",
+          "capability": "Receive http response"
+        },
+        {
+          "id": 40,
+          "namespace": "communication/http",
+          "capability": "Reference http user-agent string"
+        },
+        {
+          "id": 41,
+          "namespace": "communication/http",
+          "capability": "Set http user-agent in .net"
+        },
+        {
+          "id": 42,
+          "namespace": "data-manipulation/encryption/rsa",
+          "capability": "Encrypt data using rsa via winapi"
+        },
+        {
+          "id": 43,
+          "namespace": "host-interaction/process/list",
+          "capability": "Find process by pid"
+        },
+        {
+          "id": 44,
+          "namespace": "host-interaction/process",
+          "capability": "Create restart manager session"
+        },
+        {
+          "id": 45,
+          "namespace": "host-interaction/process",
+          "capability": "Enumerate processes that use resource"
+        },
+        {
+          "id": 46,
+          "namespace": "host-interaction/hardware/storage",
+          "capability": "Get disk information"
+        },
+        {
+          "id": 47,
+          "namespace": "host-interaction/os/info",
+          "capability": "Get system information on windows"
+        },
+        {
+          "id": 48,
+          "namespace": "host-interaction/memory",
+          "capability": "Allocate unmanaged memory in .net"
+        },
+        {
+          "id": 49,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file via mapping"
+        },
+        {
+          "id": 50,
+          "namespace": "data-manipulation/prng",
+          "capability": "Generate random numbers in .net"
+        },
+        {
+          "id": 51,
+          "namespace": "data-manipulation/hashing/sha1",
+          "capability": "Hash data using sha1"
+        },
+        {
+          "id": 52,
+          "namespace": "host-interaction/process/create",
+          "capability": "Create a process with modified i/o handles and window"
+        },
+        {
+          "id": 53,
+          "namespace": "host-interaction/process/terminate",
+          "capability": "Terminate process"
+        },
+        {
+          "id": 54,
+          "namespace": "host-interaction/file-system/read",
+          "capability": "Read file on windows"
+        },
+        {
+          "id": 55,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings"
+        },
+        {
+          "id": 56,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting virtualbox"
+        },
+        {
+          "id": 57,
+          "namespace": "executable/pe/pdb",
+          "capability": "Contains pdb path"
+        },
+        {
+          "id": 58,
+          "namespace": "anti-analysis/anti-vm/vm-detection",
+          "capability": "Reference anti-vm strings targeting vmware"
+        },
+        {
+          "id": 59,
+          "namespace": "impact/cryptocurrency",
+          "capability": "Reference cryptocurrency strings"
+        },
+        {
+          "id": 60,
+          "namespace": "anti-analysis",
+          "capability": "Reference analysis tools strings"
+        }
+      ]
+    }
+  ]
+}

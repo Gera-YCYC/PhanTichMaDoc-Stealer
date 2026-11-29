@@ -4,7 +4,8 @@ export function renderEmberStudy(panel, study, { el, table }) {
     uncited: "Thiếu dẫn nguồn", invalid: "Phản hồi sai cấu trúc", no_response: "Thiếu phản hồi" };
   const section = el("section", undefined, "card");
   section.id = "ember-capa-study";
-  section.append(el("h2", "Qwen đọc báo cáo capa trên tệp .NET"),
+  const merged = Boolean(study.cases[0]?.source_rows);
+  section.append(el("h2", merged ? "Capa theo SHA · 20 tệp giữ riêng tiếp theo" : "Capa từ dòng đầu · 20 tệp ban đầu"),
     el("p", "Mỗi tệp được hỏi hai lần với cùng câu hỏi. Qwen nhận tối đa tám đặc trưng. Nhãn đối chiếu do EMBER2024 công bố."));
   table(["Đầu vào", "Đúng có dẫn nguồn", "Lành đúng", "Stealer đúng", "Bỏ ngỏ", "Sai lớp"],
     Object.entries(study.counts).map(([arm, r]) => [names[arm], (r.correct || 0) + "/" + r.total,
@@ -23,15 +24,19 @@ export function renderEmberStudy(panel, study, { el, table }) {
   const details = el("div");
   function showCase() {
     const row = study.cases[Number(selector.value)];
-    details.replaceChildren(el("p", row.member + " · dòng JSONL " + row.physical_line),
+    const lines = row.source_rows?.map(r => r.line).join(", ") || row.physical_line;
+    details.replaceChildren(el("p", row.member + " · dòng JSONL " + lines),
       el("code", row.sha256));
     for (const [arm, title] of Object.entries(names)) {
       const item = row[arm];
       const view = el("details", undefined, "ref");
       view.append(el("summary", title + " · " + (item.verdict || "—") + " · " + outcomes[item.outcome]));
       if (item.cards.length) {
-        table(["ID trong capa", "Không gian tên", "Khả năng", "Qwen trích"], item.cards.map(c =>
-          [c.id, c.namespace, c.capability, item.citations.includes(c.id) ? "Có" : "—"]), view);
+        table(["ID gửi Qwen", "Dòng JSONL · vị trí capa", "Không gian tên", "Khả năng", "Qwen trích"], item.cards.map(c => {
+          const source = row.locations?.[c.id] || {line: row.physical_line, cap_index: c.id};
+          return [c.id, source.line + " · " + source.cap_index, c.namespace, c.capability,
+            item.citations.includes(c.id) ? "Có" : "—"];
+        }), view);
       } else view.append(el("p", "Bản ghi nguồn có 0 đặc trưng đủ điều kiện."));
       view.append(el("pre", item.raw_response ?? "Chưa thu được phản hồi."));
       details.append(view);

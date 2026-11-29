@@ -1,0 +1,1485 @@
+{
+  "method": "merged-capa-file-prevalence/1",
+  "plan_sha256": "bfe23c74265773a372cc6d239cae697207aa5e67957aa566b3f56b9d4789f3fc",
+  "counts": {
+    "benign": 20000,
+    "malicious": 633
+  },
+  "files_with_features": {
+    "benign": 13385,
+    "malicious": 615
+  },
+  "terms": {
+    "anti-analysis | Reference analysis tools strings": {
+      "benign": 890,
+      "malicious": 190,
+      "weight": 2.75539107
+    },
+    "anti-analysis/anti-av | Check for sandbox and av modules": {
+      "benign": 0,
+      "malicious": 31,
+      "weight": 9.97724386
+    },
+    "anti-analysis/anti-debugging/debugger-detection | Check for debugger via api": {
+      "benign": 394,
+      "malicious": 125,
+      "weight": 3.32881494
+    },
+    "anti-analysis/anti-debugging/debugger-detection | Check for time delay via queryperformancecounter": {
+      "benign": 8,
+      "malicious": 0,
+      "weight": 1.80731886
+    },
+    "anti-analysis/anti-forensic/self-deletion | Self delete": {
+      "benign": 44,
+      "malicious": 83,
+      "weight": 5.87770819
+    },
+    "anti-analysis/anti-vm/vm-detection | Check for sandbox username or hostname": {
+      "benign": 11,
+      "malicious": 9,
+      "weight": 4.71420945
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings": {
+      "benign": 108,
+      "malicious": 116,
+      "weight": 5.07942425
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings targeting parallels": {
+      "benign": 172,
+      "malicious": 3,
+      "weight": -0.45738437
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings targeting qemu": {
+      "benign": 42,
+      "malicious": 97,
+      "weight": 6.16568895
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings targeting virtualbox": {
+      "benign": 142,
+      "malicious": 127,
+      "weight": 4.81737252
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings targeting virtualpc": {
+      "benign": 17,
+      "malicious": 0,
+      "weight": 0.80731886
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings targeting vmware": {
+      "benign": 111,
+      "malicious": 116,
+      "weight": 5.04025366
+    },
+    "anti-analysis/anti-vm/vm-detection | Reference anti-vm strings targeting xen": {
+      "benign": 320,
+      "malicious": 87,
+      "weight": 3.11024599
+    },
+    "anti-analysis/obfuscation | Obfuscated with babel obfuscator": {
+      "benign": 10,
+      "malicious": 1,
+      "weight": 2.51781224
+    },
+    "anti-analysis/obfuscation | Obfuscated with dotfuscator": {
+      "benign": 199,
+      "malicious": 3,
+      "weight": -0.66661233
+    },
+    "anti-analysis/obfuscation | Obfuscated with smartassembly": {
+      "benign": 64,
+      "malicious": 8,
+      "weight": 2.12480105
+    },
+    "anti-analysis/packer/confuser | Packed with confuser": {
+      "benign": 45,
+      "malicious": 44,
+      "weight": 4.945535
+    },
+    "collection | Acquire credentials from windows credential manager": {
+      "benign": 4,
+      "malicious": 8,
+      "weight": 5.82524077
+    },
+    "collection | Get geographical location": {
+      "benign": 614,
+      "malicious": 142,
+      "weight": 2.8726726
+    },
+    "collection | Save image in .net": {
+      "benign": 494,
+      "malicious": 266,
+      "weight": 4.08665508
+    },
+    "collection/browser | Gather chrome based browser login information": {
+      "benign": 0,
+      "malicious": 29,
+      "weight": 9.88413446
+    },
+    "collection/browser | Gather firefox profile information": {
+      "benign": 0,
+      "malicious": 18,
+      "weight": 9.22517137
+    },
+    "collection/credentials | Prompt user for credentials": {
+      "benign": 12,
+      "malicious": 0,
+      "weight": 1.27680414
+    },
+    "collection/database/sql | Reference sql statements": {
+      "benign": 628,
+      "malicious": 47,
+      "weight": 1.26529015
+    },
+    "collection/database/wmi | Reference wmi statements": {
+      "benign": 128,
+      "malicious": 108,
+      "weight": 4.73420093
+    },
+    "collection/keylog | Log keystrokes": {
+      "benign": 49,
+      "malicious": 29,
+      "weight": 4.24027827
+    },
+    "collection/keylog | Log keystrokes via application hook": {
+      "benign": 33,
+      "malicious": 42,
+      "weight": 5.31604577
+    },
+    "collection/keylog | Log keystrokes via input method manager": {
+      "benign": 7,
+      "malicious": 0,
+      "weight": 1.97724386
+    },
+    "collection/keylog | Log keystrokes via polling": {
+      "benign": 99,
+      "malicious": 42,
+      "weight": 3.75965243
+    },
+    "collection/microphone | Capture microphone audio": {
+      "benign": 5,
+      "malicious": 8,
+      "weight": 5.56220636
+    },
+    "collection/network | Get mac address in .net": {
+      "benign": 88,
+      "malicious": 13,
+      "weight": 2.30886535
+    },
+    "collection/network | List tcp connections and listeners": {
+      "benign": 16,
+      "malicious": 0,
+      "weight": 0.88978102
+    },
+    "collection/network | List udp connections and listeners": {
+      "benign": 8,
+      "malicious": 0,
+      "weight": 1.80731886
+    },
+    "collection/screenshot | Capture screenshot": {
+      "benign": 62,
+      "malicious": 210,
+      "weight": 6.72106313
+    },
+    "collection/webcam | Capture webcam image": {
+      "benign": 2,
+      "malicious": 15,
+      "weight": 7.39228136
+    },
+    "communication | Receive data": {
+      "benign": 556,
+      "malicious": 264,
+      "weight": 3.90555889
+    },
+    "communication | Send data": {
+      "benign": 883,
+      "malicious": 248,
+      "weight": 3.14934323
+    },
+    "communication/authentication | Manipulate network credentials in .net": {
+      "benign": 460,
+      "malicious": 56,
+      "weight": 1.96151093
+    },
+    "communication/c2/file-transfer | Download and write a file": {
+      "benign": 12,
+      "malicious": 54,
+      "weight": 7.05816386
+    },
+    "communication/c2/file-transfer | Read and send data from client to server": {
+      "benign": 13,
+      "malicious": 4,
+      "weight": 3.49181703
+    },
+    "communication/c2/file-transfer | Receive and write data from server to client": {
+      "benign": 12,
+      "malicious": 54,
+      "weight": 7.05816386
+    },
+    "communication/c2/file-transfer | Upload file to onedrive": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "communication/c2/file-transfer | Write and execute a file": {
+      "benign": 132,
+      "malicious": 104,
+      "weight": 4.63620694
+    },
+    "communication/dns | Reference cloudflare dns server": {
+      "benign": 10,
+      "malicious": 0,
+      "weight": 1.51781224
+    },
+    "communication/dns | Reference google public dns server": {
+      "benign": 13,
+      "malicious": 0,
+      "weight": 1.16988894
+    },
+    "communication/dns | Resolve dns": {
+      "benign": 178,
+      "malicious": 18,
+      "weight": 1.7413556
+    },
+    "communication/ftp/send | Send file using ftp": {
+      "benign": 10,
+      "malicious": 0,
+      "weight": 1.51781224
+    },
+    "communication/http | Connect network resource": {
+      "benign": 11,
+      "malicious": 0,
+      "weight": 1.39228136
+    },
+    "communication/http | Get system web proxy": {
+      "benign": 78,
+      "malicious": 2,
+      "weight": 0.25842561
+    },
+    "communication/http | Initialize winhttp library": {
+      "benign": 14,
+      "malicious": 0,
+      "weight": 1.07035326
+    },
+    "communication/http | Read http header": {
+      "benign": 129,
+      "malicious": 88,
+      "weight": 4.43060948
+    },
+    "communication/http | Reference http user-agent string": {
+      "benign": 113,
+      "malicious": 46,
+      "weight": 3.6989427
+    },
+    "communication/http | Send http request with host header": {
+      "benign": 5,
+      "malicious": 6,
+      "weight": 5.19963628
+    },
+    "communication/http | Set http cookie": {
+      "benign": 129,
+      "malicious": 112,
+      "weight": 4.77505501
+    },
+    "communication/http | Set http header": {
+      "benign": 126,
+      "malicious": 7,
+      "weight": 0.98855917
+    },
+    "communication/http | Set http user-agent in .net": {
+      "benign": 183,
+      "malicious": 123,
+      "weight": 4.40787821
+    },
+    "communication/http | Set web proxy in .net": {
+      "benign": 209,
+      "malicious": 7,
+      "weight": 0.26299834
+    },
+    "communication/http/client | Create http request": {
+      "benign": 706,
+      "malicious": 186,
+      "weight": 3.05857192
+    },
+    "communication/http/client | Download url": {
+      "benign": 190,
+      "malicious": 135,
+      "weight": 4.48727787
+    },
+    "communication/http/client | Read data from internet": {
+      "benign": 249,
+      "malicious": 242,
+      "weight": 4.93627208
+    },
+    "communication/http/client | Receive http response": {
+      "benign": 591,
+      "malicious": 173,
+      "weight": 3.21073399
+    },
+    "communication/http/client | Send data to internet": {
+      "benign": 117,
+      "malicious": 74,
+      "weight": 4.3234195
+    },
+    "communication/http/client | Send http request": {
+      "benign": 648,
+      "malicious": 176,
+      "weight": 3.10277474
+    },
+    "communication/http/client | Send request in .net": {
+      "benign": 137,
+      "malicious": 74,
+      "weight": 4.09753809
+    },
+    "communication/http/server | Receive http request": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "communication/http/server | Register http server url": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "communication/http/server | Send http response": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "communication/http/server | Start http server": {
+      "benign": 64,
+      "malicious": 12,
+      "weight": 2.65531577
+    },
+    "communication/icmp | Send icmp echo request": {
+      "benign": 7,
+      "malicious": 0,
+      "weight": 1.97724386
+    },
+    "communication/named-pipe/connect | Connect pipe": {
+      "benign": 101,
+      "malicious": 1,
+      "weight": -0.69518148
+    },
+    "communication/named-pipe/create | Create pipe": {
+      "benign": 139,
+      "malicious": 1,
+      "weight": -1.15203916
+    },
+    "communication/smtp/send | Send email in .net": {
+      "benign": 11,
+      "malicious": 0,
+      "weight": 1.39228136
+    },
+    "communication/socket | Connect socket": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "communication/socket | Get socket information": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "communication/socket | Get socket status": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "communication/socket | Initialize winsock library": {
+      "benign": 17,
+      "malicious": 0,
+      "weight": 0.80731886
+    },
+    "communication/socket | Set socket configuration": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "communication/socket/receive | Receive data on socket": {
+      "benign": 211,
+      "malicious": 12,
+      "weight": 0.94976312
+    },
+    "communication/socket/send | Send data on socket": {
+      "benign": 260,
+      "malicious": 59,
+      "weight": 2.85622846
+    },
+    "communication/socket/tcp | Create tcp socket": {
+      "benign": 316,
+      "malicious": 72,
+      "weight": 2.85872939
+    },
+    "communication/socket/udp/send | Create udp socket": {
+      "benign": 276,
+      "malicious": 64,
+      "weight": 2.88586951
+    },
+    "communication/tcp/client | Act as tcp client": {
+      "benign": 219,
+      "malicious": 88,
+      "weight": 3.67161758
+    },
+    "communication/tcp/serve | Start tcp server": {
+      "benign": 152,
+      "malicious": 2,
+      "weight": -0.69518148
+    },
+    "communication/websocket | Use .net library websocket-sharp": {
+      "benign": 22,
+      "malicious": 0,
+      "weight": 0.4536819
+    },
+    "data-manipulation/compression | Compress data using gzip in .net": {
+      "benign": 388,
+      "malicious": 97,
+      "weight": 2.98832736
+    },
+    "data-manipulation/compression | Create zip archive in .net": {
+      "benign": 52,
+      "malicious": 64,
+      "weight": 5.27169122
+    },
+    "data-manipulation/compression | Extract zip archive in .net": {
+      "benign": 116,
+      "malicious": 13,
+      "weight": 1.91423406
+    },
+    "data-manipulation/database/sql | Execute sqlite statement in .net": {
+      "benign": 74,
+      "malicious": 22,
+      "weight": 3.27198713
+    },
+    "data-manipulation/encoding/base64 | Decode data using base64 in .net": {
+      "benign": 1695,
+      "malicious": 400,
+      "weight": 2.89678183
+    },
+    "data-manipulation/encoding/base64 | Encode data using base64": {
+      "benign": 1738,
+      "malicious": 225,
+      "weight": 2.03338061
+    },
+    "data-manipulation/encoding/base64 | Reference base64 string": {
+      "benign": 178,
+      "malicious": 17,
+      "weight": 1.66335308
+    },
+    "data-manipulation/encoding/url | Decode data using url encoding": {
+      "benign": 138,
+      "malicious": 5,
+      "weight": 0.44326529
+    },
+    "data-manipulation/encryption | Create new key via cryptacquirecontext": {
+      "benign": 19,
+      "malicious": 0,
+      "weight": 0.65531577
+    },
+    "data-manipulation/encryption | Decrypt data via sspi": {
+      "benign": 22,
+      "malicious": 0,
+      "weight": 0.4536819
+    },
+    "data-manipulation/encryption | Encrypt data via sspi": {
+      "benign": 22,
+      "malicious": 0,
+      "weight": 0.4536819
+    },
+    "data-manipulation/encryption | Encrypt or decrypt data via bcrypt": {
+      "benign": 21,
+      "malicious": 162,
+      "weight": 7.8665404
+    },
+    "data-manipulation/encryption | Encrypt or decrypt via wincrypt": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "data-manipulation/encryption | Get inbound credentials handle via credssp": {
+      "benign": 23,
+      "malicious": 0,
+      "weight": 0.39228136
+    },
+    "data-manipulation/encryption | Get outbound credentials handle via credssp": {
+      "benign": 17,
+      "malicious": 0,
+      "weight": 0.80731886
+    },
+    "data-manipulation/encryption/aes | Encrypt data using aes via .net": {
+      "benign": 346,
+      "malicious": 174,
+      "weight": 3.98966312
+    },
+    "data-manipulation/encryption/dpapi | Encrypt data using dpapi": {
+      "benign": 130,
+      "malicious": 218,
+      "weight": 5.71860792
+    },
+    "data-manipulation/encryption/rsa | Decrypt data using rsa via winapi": {
+      "benign": 98,
+      "malicious": 3,
+      "weight": 0.34788724
+    },
+    "data-manipulation/encryption/rsa | Encrypt data using rsa via winapi": {
+      "benign": 113,
+      "malicious": 14,
+      "weight": 2.05124444
+    },
+    "data-manipulation/encryption/salsa20 | Encrypt data using salsa20 or chacha": {
+      "benign": 18,
+      "malicious": 2,
+      "weight": 2.31427885
+    },
+    "data-manipulation/hashing | Hash data via bcrypt": {
+      "benign": 16,
+      "malicious": 0,
+      "weight": 0.88978102
+    },
+    "data-manipulation/hashing | Hash data via wincrypt": {
+      "benign": 17,
+      "malicious": 0,
+      "weight": 0.80731886
+    },
+    "data-manipulation/hashing | Initialize hashing via wincrypt": {
+      "benign": 20,
+      "malicious": 0,
+      "weight": 0.58492644
+    },
+    "data-manipulation/hashing/md5 | Hash data with md5": {
+      "benign": 742,
+      "malicious": 188,
+      "weight": 3.00226788
+    },
+    "data-manipulation/hashing/sha1 | Hash data using sha1": {
+      "benign": 115,
+      "malicious": 61,
+      "weight": 4.07345918
+    },
+    "data-manipulation/hashing/sha256 | Hash data using sha256": {
+      "benign": 280,
+      "malicious": 34,
+      "weight": 1.97210056
+    },
+    "data-manipulation/hashing/sha512 | Hash data using sha512managed in .net": {
+      "benign": 19,
+      "malicious": 0,
+      "weight": 0.65531577
+    },
+    "data-manipulation/json | Deserialize json in .net": {
+      "benign": 283,
+      "malicious": 55,
+      "weight": 2.63485166
+    },
+    "data-manipulation/json | Serialize json in .net": {
+      "benign": 289,
+      "malicious": 41,
+      "weight": 2.18965219
+    },
+    "data-manipulation/json | Use .net library newtonsoft.json": {
+      "benign": 1645,
+      "malicious": 51,
+      "weight": -0.00706504
+    },
+    "data-manipulation/prng | Generate random bytes in .net": {
+      "benign": 431,
+      "malicious": 26,
+      "weight": 0.97724386
+    },
+    "data-manipulation/prng | Generate random numbers in .net": {
+      "benign": 1348,
+      "malicious": 287,
+      "weight": 2.74949423
+    },
+    "data-manipulation/prng | Generate random numbers via winapi": {
+      "benign": 18,
+      "malicious": 0,
+      "weight": 0.72931635
+    },
+    "data-manipulation/prng/mersenne | Generate random numbers using a mersenne twister": {
+      "benign": 8,
+      "malicious": 0,
+      "weight": 1.80731886
+    },
+    "data-manipulation/regex | Find data using regex in .net": {
+      "benign": 3112,
+      "malicious": 342,
+      "weight": 1.79521876
+    },
+    "data-manipulation/svg | Use .net library sharpvectors": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "data-manipulation/xml | Load xml in .net": {
+      "benign": 1137,
+      "malicious": 132,
+      "weight": 1.88024145
+    },
+    "executable/pe/pdb | Contains pdb path": {
+      "benign": 9180,
+      "malicious": 162,
+      "weight": -0.83846357
+    },
+    "executable/resource | Access .net resource": {
+      "benign": 4393,
+      "malicious": 401,
+      "weight": 1.5269764
+    },
+    "executable/resource | Embed dependencies as resources using fody/costura": {
+      "benign": 36,
+      "malicious": 21,
+      "weight": 4.22722211
+    },
+    "executable/resource | Extract resource via kernel32 functions": {
+      "benign": 17,
+      "malicious": 3,
+      "weight": 2.80731886
+    },
+    "host-interaction/accounts | Change user account password": {
+      "benign": 7,
+      "malicious": 0,
+      "weight": 1.97724386
+    },
+    "host-interaction/accounts | List user accounts": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "host-interaction/accounts | List user accounts for group": {
+      "benign": 9,
+      "malicious": 0,
+      "weight": 1.65531577
+    },
+    "host-interaction/cli | Accept command line arguments": {
+      "benign": 370,
+      "malicious": 8,
+      "weight": -0.38810651
+    },
+    "host-interaction/clipboard | Check clipboard data": {
+      "benign": 72,
+      "malicious": 57,
+      "weight": 4.6454003
+    },
+    "host-interaction/clipboard | Clear clipboard data": {
+      "benign": 44,
+      "malicious": 22,
+      "weight": 4.00895272
+    },
+    "host-interaction/clipboard | Monitor clipboard content": {
+      "benign": 3,
+      "malicious": 5,
+      "weight": 5.56220636
+    },
+    "host-interaction/clipboard | Open clipboard": {
+      "benign": 20,
+      "malicious": 47,
+      "weight": 6.16988894
+    },
+    "host-interaction/clipboard | Read clipboard data": {
+      "benign": 175,
+      "malicious": 143,
+      "weight": 4.68773724
+    },
+    "host-interaction/clipboard | Write clipboard data": {
+      "benign": 301,
+      "malicious": 89,
+      "weight": 3.23069222
+    },
+    "host-interaction/com | Access unmanaged com objects in .net": {
+      "benign": 124,
+      "malicious": 1,
+      "weight": -0.98854042
+    },
+    "host-interaction/console | Manipulate console buffer": {
+      "benign": 1594,
+      "malicious": 315,
+      "weight": 2.6416839
+    },
+    "host-interaction/console | Manipulate console window": {
+      "benign": 20,
+      "malicious": 2,
+      "weight": 2.16988894
+    },
+    "host-interaction/domain | List domain servers": {
+      "benign": 9,
+      "malicious": 0,
+      "weight": 1.65531577
+    },
+    "host-interaction/driver | Interact with driver via ioctl": {
+      "benign": 42,
+      "malicious": 0,
+      "weight": -0.44902089
+    },
+    "host-interaction/environment-variable | Query environment variable": {
+      "benign": 1078,
+      "malicious": 230,
+      "weight": 2.75351375
+    },
+    "host-interaction/environment-variable | Set environment variable": {
+      "benign": 188,
+      "malicious": 12,
+      "weight": 1.11544115
+    },
+    "host-interaction/file-system | Bypass mark of the web": {
+      "benign": 10,
+      "malicious": 2,
+      "weight": 3.10277474
+    },
+    "host-interaction/file-system | Change file permission on linux": {
+      "benign": 11,
+      "malicious": 0,
+      "weight": 1.39228136
+    },
+    "host-interaction/file-system | Check file extension in .net": {
+      "benign": 1269,
+      "malicious": 181,
+      "weight": 2.17442572
+    },
+    "host-interaction/file-system | Enumerate drives": {
+      "benign": 139,
+      "malicious": 120,
+      "weight": 4.76682408
+    },
+    "host-interaction/file-system | Generate random filename in .net": {
+      "benign": 589,
+      "malicious": 175,
+      "weight": 3.23210433
+    },
+    "host-interaction/file-system | Get common file path": {
+      "benign": 1772,
+      "malicious": 371,
+      "weight": 2.72442585
+    },
+    "host-interaction/file-system | Get file system object information": {
+      "benign": 57,
+      "malicious": 1,
+      "weight": 0.11926287
+    },
+    "host-interaction/file-system | Read raw disk data": {
+      "benign": 0,
+      "malicious": 5,
+      "weight": 7.56220636
+    },
+    "host-interaction/file-system | Set current directory": {
+      "benign": 114,
+      "malicious": 10,
+      "weight": 1.59118543
+    },
+    "host-interaction/file-system/copy | Copy file": {
+      "benign": 956,
+      "malicious": 272,
+      "weight": 3.16762589
+    },
+    "host-interaction/file-system/create | Create directory": {
+      "benign": 2253,
+      "malicious": 293,
+      "weight": 2.0386444
+    },
+    "host-interaction/file-system/delete | Delete directory": {
+      "benign": 843,
+      "malicious": 209,
+      "weight": 2.97039019
+    },
+    "host-interaction/file-system/delete | Delete file": {
+      "benign": 2127,
+      "malicious": 342,
+      "weight": 2.34402619
+    },
+    "host-interaction/file-system/exists | Check if directory exists": {
+      "benign": 2453,
+      "malicious": 328,
+      "weight": 2.0782681
+    },
+    "host-interaction/file-system/exists | Check if file exists": {
+      "benign": 3830,
+      "malicious": 391,
+      "weight": 1.68844839
+    },
+    "host-interaction/file-system/files/list | Enumerate files in .net": {
+      "benign": 1833,
+      "malicious": 339,
+      "weight": 2.54585687
+    },
+    "host-interaction/file-system/files/list | Enumerate files on windows": {
+      "benign": 45,
+      "malicious": 0,
+      "weight": -0.5463181
+    },
+    "host-interaction/file-system/files/list | Enumerate files recursively": {
+      "benign": 33,
+      "malicious": 0,
+      "weight": -0.11021898
+    },
+    "host-interaction/file-system/meta | Get file attributes": {
+      "benign": 798,
+      "malicious": 153,
+      "weight": 2.60197871
+    },
+    "host-interaction/file-system/meta | Get file size": {
+      "benign": 841,
+      "malicious": 195,
+      "weight": 2.87427728
+    },
+    "host-interaction/file-system/meta | Get file version info": {
+      "benign": 457,
+      "malicious": 94,
+      "weight": 2.70789568
+    },
+    "host-interaction/file-system/meta | Set file attributes": {
+      "benign": 523,
+      "malicious": 169,
+      "weight": 3.35321179
+    },
+    "host-interaction/file-system/move | Move directory": {
+      "benign": 132,
+      "malicious": 55,
+      "weight": 3.72931635
+    },
+    "host-interaction/file-system/move | Move file": {
+      "benign": 768,
+      "malicious": 138,
+      "weight": 2.50934514
+    },
+    "host-interaction/file-system/read | Read .ini file": {
+      "benign": 97,
+      "malicious": 11,
+      "weight": 1.94749652
+    },
+    "host-interaction/file-system/read | Read file on windows": {
+      "benign": 1712,
+      "malicious": 343,
+      "weight": 2.66119918
+    },
+    "host-interaction/file-system/read | Read file via mapping": {
+      "benign": 19,
+      "malicious": 0,
+      "weight": 0.65531577
+    },
+    "host-interaction/file-system/write | Write file on windows": {
+      "benign": 1546,
+      "malicious": 234,
+      "weight": 2.25850333
+    },
+    "host-interaction/gui | Display service notification message box": {
+      "benign": 28,
+      "malicious": 13,
+      "weight": 3.92661779
+    },
+    "host-interaction/gui | Enumerate gui resources": {
+      "benign": 174,
+      "malicious": 124,
+      "weight": 4.49181703
+    },
+    "host-interaction/gui | Set application hook": {
+      "benign": 69,
+      "malicious": 48,
+      "weight": 4.46267069
+    },
+    "host-interaction/gui | Set global application hook": {
+      "benign": 3,
+      "malicious": 7,
+      "weight": 5.97724386
+    },
+    "host-interaction/gui/console | Set console window title": {
+      "benign": 16,
+      "malicious": 0,
+      "weight": 0.88978102
+    },
+    "host-interaction/gui/session | Change the wallpaper": {
+      "benign": 0,
+      "malicious": 18,
+      "weight": 9.22517137
+    },
+    "host-interaction/gui/session/lock | Lock the desktop": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "host-interaction/gui/taskbar/find | Find taskbar": {
+      "benign": 22,
+      "malicious": 16,
+      "weight": 4.54114475
+    },
+    "host-interaction/gui/taskbar/hide | Hide the windows taskbar": {
+      "benign": 2,
+      "malicious": 5,
+      "weight": 5.97724386
+    },
+    "host-interaction/gui/window/find | Find graphical window": {
+      "benign": 135,
+      "malicious": 35,
+      "weight": 3.05970602
+    },
+    "host-interaction/gui/window/get-text | Get graphical window text": {
+      "benign": 108,
+      "malicious": 93,
+      "weight": 4.76364839
+    },
+    "host-interaction/gui/window/hide | Hide graphical window": {
+      "benign": 88,
+      "malicious": 55,
+      "weight": 4.30886535
+    },
+    "host-interaction/hardware/cdrom | Manipulate cd-rom drive": {
+      "benign": 0,
+      "malicious": 5,
+      "weight": 7.56220636
+    },
+    "host-interaction/hardware/cpu | Get cpu information": {
+      "benign": 10,
+      "malicious": 94,
+      "weight": 8.08766785
+    },
+    "host-interaction/hardware/cpu | Get number of processor cores": {
+      "benign": 9,
+      "malicious": 11,
+      "weight": 5.24027827
+    },
+    "host-interaction/hardware/cpu | Get number of processors": {
+      "benign": 435,
+      "malicious": 117,
+      "weight": 3.09170258
+    },
+    "host-interaction/hardware/keyboard | Get keyboard layout": {
+      "benign": 21,
+      "malicious": 39,
+      "weight": 5.83974034
+    },
+    "host-interaction/hardware/keyboard | Send keystrokes": {
+      "benign": 89,
+      "malicious": 53,
+      "weight": 4.24027827
+    },
+    "host-interaction/hardware/memory | Get memory capacity": {
+      "benign": 53,
+      "malicious": 2,
+      "weight": 0.80731886
+    },
+    "host-interaction/hardware/monitor | Power down monitor": {
+      "benign": 0,
+      "malicious": 9,
+      "weight": 8.29917196
+    },
+    "host-interaction/hardware/mouse | Swap mouse buttons": {
+      "benign": 1,
+      "malicious": 15,
+      "weight": 7.97724386
+    },
+    "host-interaction/hardware/storage | Get disk information": {
+      "benign": 215,
+      "malicious": 134,
+      "weight": 4.29917196
+    },
+    "host-interaction/hardware/storage | Get disk size": {
+      "benign": 149,
+      "malicious": 109,
+      "weight": 4.52978488
+    },
+    "host-interaction/hardware/storage | Get storage device properties": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "host-interaction/internet/cache | Enumerate internet cache": {
+      "benign": 4,
+      "malicious": 6,
+      "weight": 5.46267069
+    },
+    "host-interaction/log/debug/write-event | Print debug messages": {
+      "benign": 54,
+      "malicious": 0,
+      "weight": -0.80411585
+    },
+    "host-interaction/log/winevt/access | Access the windows event log": {
+      "benign": 15,
+      "malicious": 0,
+      "weight": 0.97724386
+    },
+    "host-interaction/memory | Allocate unmanaged memory in .net": {
+      "benign": 890,
+      "malicious": 239,
+      "weight": 3.08485283
+    },
+    "host-interaction/memory | Change memory permission on linux": {
+      "benign": 15,
+      "malicious": 0,
+      "weight": 0.97724386
+    },
+    "host-interaction/memory | Create new application domain in .net": {
+      "benign": 19,
+      "malicious": 2,
+      "weight": 2.24027827
+    },
+    "host-interaction/memory | Manipulate unmanaged memory in .net": {
+      "benign": 2677,
+      "malicious": 356,
+      "weight": 2.07008388
+    },
+    "host-interaction/memory | Map or unmap memory on linux": {
+      "benign": 17,
+      "malicious": 0,
+      "weight": 0.80731886
+    },
+    "host-interaction/mutex | Create or open mutex on windows": {
+      "benign": 456,
+      "malicious": 133,
+      "weight": 3.2072827
+    },
+    "host-interaction/network | Get networking parameters": {
+      "benign": 22,
+      "malicious": 0,
+      "weight": 0.4536819
+    },
+    "host-interaction/network/address | Get local ipv4 addresses": {
+      "benign": 21,
+      "malicious": 0,
+      "weight": 0.51781224
+    },
+    "host-interaction/network/connectivity | Check internet connectivity via wininet": {
+      "benign": 34,
+      "malicious": 3,
+      "weight": 1.84796084
+    },
+    "host-interaction/network/domain | Get domain controller name": {
+      "benign": 18,
+      "malicious": 0,
+      "weight": 0.72931635
+    },
+    "host-interaction/network/domain | Get domain information": {
+      "benign": 86,
+      "malicious": 6,
+      "weight": 1.34165529
+    },
+    "host-interaction/network/interface | Get networking interfaces": {
+      "benign": 163,
+      "malicious": 98,
+      "weight": 4.24904848
+    },
+    "host-interaction/network/proxy | Get proxy": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "host-interaction/os | Shutdown system": {
+      "benign": 19,
+      "malicious": 0,
+      "weight": 0.65531577
+    },
+    "host-interaction/os/hostname | Get hostname": {
+      "benign": 627,
+      "malicious": 198,
+      "weight": 3.31924773
+    },
+    "host-interaction/os/info | Get os version in .net on android": {
+      "benign": 14,
+      "malicious": 0,
+      "weight": 1.07035326
+    },
+    "host-interaction/os/info | Get system information on windows": {
+      "benign": 72,
+      "malicious": 5,
+      "weight": 1.3723818
+    },
+    "host-interaction/os/version | Get kernel version": {
+      "benign": 25,
+      "malicious": 5,
+      "weight": 2.86176664
+    },
+    "host-interaction/os/version | Get os version in .net": {
+      "benign": 1138,
+      "malicious": 235,
+      "weight": 2.70633488
+    },
+    "host-interaction/process | Create restart manager session": {
+      "benign": 21,
+      "malicious": 15,
+      "weight": 4.51781224
+    },
+    "host-interaction/process | Enumerate processes that use resource": {
+      "benign": 19,
+      "malicious": 15,
+      "weight": 4.65531577
+    },
+    "host-interaction/process | Get current pid on linux": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "host-interaction/process | Get process image filename": {
+      "benign": 242,
+      "malicious": 33,
+      "weight": 2.1398942
+    },
+    "host-interaction/process/create | Create a process with modified i/o handles and window": {
+      "benign": 993,
+      "malicious": 201,
+      "weight": 2.6783533
+    },
+    "host-interaction/process/create | Create process on linux": {
+      "benign": 2,
+      "malicious": 4,
+      "weight": 5.71420945
+    },
+    "host-interaction/process/create | Create process on windows": {
+      "benign": 1685,
+      "malicious": 292,
+      "weight": 2.45261189
+    },
+    "host-interaction/process/create | Create process suspended": {
+      "benign": 25,
+      "malicious": 10,
+      "weight": 3.73623576
+    },
+    "host-interaction/process/dump | Create process memory minidump": {
+      "benign": 20,
+      "malicious": 3,
+      "weight": 2.58492644
+    },
+    "host-interaction/process/inject | Allocate or change rwx memory": {
+      "benign": 25,
+      "malicious": 26,
+      "weight": 5.03169164
+    },
+    "host-interaction/process/inject | Use process replacement": {
+      "benign": 0,
+      "malicious": 7,
+      "weight": 7.97724386
+    },
+    "host-interaction/process/list | Enumerate processes": {
+      "benign": 200,
+      "malicious": 197,
+      "weight": 4.95554879
+    },
+    "host-interaction/process/list | Enumerate processes via ntquerysysteminformation": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    },
+    "host-interaction/process/list | Find process by name": {
+      "benign": 365,
+      "malicious": 166,
+      "weight": 3.84524831
+    },
+    "host-interaction/process/list | Find process by pid": {
+      "benign": 237,
+      "malicious": 106,
+      "weight": 3.82389308
+    },
+    "host-interaction/process/modify | Acquire debug privileges": {
+      "benign": 14,
+      "malicious": 1,
+      "weight": 2.07035326
+    },
+    "host-interaction/process/modify | Enter debug mode in .net": {
+      "benign": 1,
+      "malicious": 17,
+      "weight": 8.14716886
+    },
+    "host-interaction/process/modify | Modify access privileges": {
+      "benign": 51,
+      "malicious": 2,
+      "weight": 0.86176664
+    },
+    "host-interaction/process/modules/list | Enumerate process modules": {
+      "benign": 18,
+      "malicious": 7,
+      "weight": 3.72931635
+    },
+    "host-interaction/process/terminate | Terminate process": {
+      "benign": 1177,
+      "malicious": 377,
+      "weight": 3.33736246
+    },
+    "host-interaction/process/terminate | Terminate process by name in .net": {
+      "benign": 113,
+      "malicious": 60,
+      "weight": 4.07509118
+    },
+    "host-interaction/registry | Query or enumerate registry key": {
+      "benign": 1110,
+      "malicious": 256,
+      "weight": 2.86522531
+    },
+    "host-interaction/registry | Query or enumerate registry value": {
+      "benign": 1168,
+      "malicious": 255,
+      "weight": 2.78618465
+    },
+    "host-interaction/registry/create | Set registry value": {
+      "benign": 593,
+      "malicious": 136,
+      "weight": 2.86095682
+    },
+    "host-interaction/registry/delete | Delete registry key": {
+      "benign": 198,
+      "malicious": 22,
+      "weight": 1.8641812
+    },
+    "host-interaction/registry/delete | Delete registry value": {
+      "benign": 247,
+      "malicious": 76,
+      "weight": 3.28983409
+    },
+    "host-interaction/service | Continue service": {
+      "benign": 14,
+      "malicious": 0,
+      "weight": 1.07035326
+    },
+    "host-interaction/service | Pause service": {
+      "benign": 11,
+      "malicious": 0,
+      "weight": 1.39228136
+    },
+    "host-interaction/service | Query service status": {
+      "benign": 20,
+      "malicious": 0,
+      "weight": 0.58492644
+    },
+    "host-interaction/service | Run as service": {
+      "benign": 101,
+      "malicious": 0,
+      "weight": -1.69518148
+    },
+    "host-interaction/service/create | Create service": {
+      "benign": 22,
+      "malicious": 0,
+      "weight": 0.4536819
+    },
+    "host-interaction/service/delete | Delete service": {
+      "benign": 27,
+      "malicious": 0,
+      "weight": 0.16988894
+    },
+    "host-interaction/service/modify | Modify service": {
+      "benign": 23,
+      "malicious": 0,
+      "weight": 0.39228136
+    },
+    "host-interaction/service/start | Start service": {
+      "benign": 23,
+      "malicious": 0,
+      "weight": 0.39228136
+    },
+    "host-interaction/service/stop | Stop service": {
+      "benign": 20,
+      "malicious": 0,
+      "weight": 0.58492644
+    },
+    "host-interaction/session | Get current user on linux": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "host-interaction/session | Get session information": {
+      "benign": 25,
+      "malicious": 0,
+      "weight": 0.27680414
+    },
+    "host-interaction/session | Get session integrity level": {
+      "benign": 147,
+      "malicious": 82,
+      "weight": 4.14282993
+    },
+    "host-interaction/session | Get session user name": {
+      "benign": 783,
+      "malicious": 260,
+      "weight": 3.39044001
+    },
+    "host-interaction/session | Get token membership": {
+      "benign": 9,
+      "malicious": 0,
+      "weight": 1.65531577
+    },
+    "host-interaction/session | Get token privileges": {
+      "benign": 6,
+      "malicious": 3,
+      "weight": 4.16988894
+    },
+    "host-interaction/session | Get user security identifier": {
+      "benign": 34,
+      "malicious": 2,
+      "weight": 1.43292334
+    },
+    "host-interaction/shortcut | Interact with shortcut via iwshshortcut in .net": {
+      "benign": 26,
+      "malicious": 0,
+      "weight": 0.22235636
+    },
+    "host-interaction/thread/create | Create thread": {
+      "benign": 1403,
+      "malicious": 227,
+      "weight": 2.35480665
+    },
+    "host-interaction/thread/resume | Resume thread": {
+      "benign": 20,
+      "malicious": 57,
+      "weight": 6.44290743
+    },
+    "host-interaction/thread/suspend | Suspend thread": {
+      "benign": 2035,
+      "malicious": 323,
+      "weight": 2.32557202
+    },
+    "host-interaction/thread/task | Execute via asynchronous task in .net": {
+      "benign": 237,
+      "malicious": 54,
+      "weight": 2.86378581
+    },
+    "host-interaction/thread/timer | Execute via timer in .net": {
+      "benign": 647,
+      "malicious": 76,
+      "weight": 1.9041804
+    },
+    "host-interaction/ui/automation | Implement ui automation client in .net": {
+      "benign": 87,
+      "malicious": 0,
+      "weight": -1.48218776
+    },
+    "host-interaction/user | Impersonate user": {
+      "benign": 90,
+      "malicious": 0,
+      "weight": -1.53055078
+    },
+    "host-interaction/user | Manipulate user privileges": {
+      "benign": 10,
+      "malicious": 0,
+      "weight": 1.51781224
+    },
+    "host-interaction/wmi | Access wmi data in .net": {
+      "benign": 353,
+      "malicious": 234,
+      "weight": 4.38615526
+    },
+    "host-interaction/wmi | Create process via wmi in .net": {
+      "benign": 5,
+      "malicious": 6,
+      "weight": 5.19963628
+    },
+    "host-interaction/wsh | Interact with windows scripting host in .net": {
+      "benign": 39,
+      "malicious": 0,
+      "weight": -0.34468423
+    },
+    "impact/cryptocurrency | Reference cryptocurrency strings": {
+      "benign": 203,
+      "malicious": 96,
+      "weight": 3.90473136
+    },
+    "impact/features | Disable system features via registry on windows": {
+      "benign": 3,
+      "malicious": 9,
+      "weight": 6.29917196
+    },
+    "load-code/dotnet | Compile .net assembly": {
+      "benign": 67,
+      "malicious": 88,
+      "weight": 5.36551445
+    },
+    "load-code/dotnet | Execute .net assembly": {
+      "benign": 18,
+      "malicious": 0,
+      "weight": 0.72931635
+    },
+    "load-code/dotnet | Generate method via reflection in .net": {
+      "benign": 475,
+      "malicious": 52,
+      "weight": 1.81034655
+    },
+    "load-code/dotnet | Invoke .net assembly method": {
+      "benign": 2533,
+      "malicious": 244,
+      "weight": 1.60668099
+    },
+    "load-code/dotnet | Load .net assembly": {
+      "benign": 1124,
+      "malicious": 222,
+      "weight": 2.64243447
+    },
+    "load-code/dotnet/csharp | Compile csharp in .net": {
+      "benign": 45,
+      "malicious": 51,
+      "weight": 5.15412162
+    },
+    "load-code/dotnet/vb | Compile visual basic in .net": {
+      "benign": 3,
+      "malicious": 11,
+      "weight": 6.56220636
+    },
+    "load-code/pe | Enumerate pe sections in .net": {
+      "benign": 6,
+      "malicious": 6,
+      "weight": 4.97724386
+    },
+    "load-code/pe | Inspect section memory permissions": {
+      "benign": 107,
+      "malicious": 3,
+      "weight": 0.22235636
+    },
+    "load-code/powershell/ | Run powershell expression": {
+      "benign": 46,
+      "malicious": 3,
+      "weight": 1.42265501
+    },
+    "load-code/shellcode | Spawn thread to rwx shellcode": {
+      "benign": 1,
+      "malicious": 6,
+      "weight": 6.78459878
+    },
+    "persistence | Persist via application shimming": {
+      "benign": 7,
+      "malicious": 0,
+      "weight": 1.97724386
+    },
+    "persistence/file-system | Persist via lnk shortcut": {
+      "benign": 4,
+      "malicious": 12,
+      "weight": 6.35575548
+    },
+    "persistence/office | Act as office com add-in": {
+      "benign": 6,
+      "malicious": 0,
+      "weight": 2.16988894
+    },
+    "persistence/registry | Persist via default file association registry key": {
+      "benign": 5,
+      "malicious": 1,
+      "weight": 3.39228136
+    },
+    "persistence/registry/run | Persist via run registry key": {
+      "benign": 34,
+      "malicious": 54,
+      "weight": 5.62932056
+    },
+    "persistence/registry/winlogon-helper | Persist via winlogon helper dll registry key": {
+      "benign": 4,
+      "malicious": 6,
+      "weight": 5.46267069
+    },
+    "persistence/scheduled-tasks | Schedule task via at": {
+      "benign": 10,
+      "malicious": 7,
+      "weight": 4.51781224
+    },
+    "persistence/scheduled-tasks | Schedule task via schtasks": {
+      "benign": 2,
+      "malicious": 18,
+      "weight": 7.64020887
+    },
+    "persistence/service | Persist via windows service": {
+      "benign": 39,
+      "malicious": 0,
+      "weight": -0.34468423
+    },
+    "persistence/startup-folder | Reference startup folder": {
+      "benign": 4,
+      "malicious": 7,
+      "weight": 5.65531577
+    },
+    "targeting/language | Identify system language via api": {
+      "benign": 5,
+      "malicious": 0,
+      "weight": 2.39228136
+    }
+  },
+  "training_sha256_set_digest": "a9acf19ba7c1c9e88659c64a5a2f3ee34f52a06f9bf8032402d0685c311dfc5a"
+}

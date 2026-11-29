@@ -15,9 +15,11 @@ from stealer_agent.capa_triage import request, select
 from stealer_agent.journal import Journal, canonical, dump_json, record_model_request, verified_entries
 from stealer_agent.transport import OllamaClient, TransportError
 from training.train_capa_ranker import BASE, PLAN, ROOT
+from training.merge_capa_rows import MERGED, PROTOCOL, merged_plan
 
 
 PUBLIC = ROOT / "deliverables/real-demo-evidence/ember-capa-study.json"
+MERGED_PUBLIC = PUBLIC.with_name("ember-capa-merged-study.json")
 PRIVATE = ROOT / "private/ember-features/first-attempts"
 
 
@@ -38,13 +40,20 @@ def exclusive_study(directory):
         yield
 
 
-def materials():
-    plan = json.loads(PLAN.read_bytes())
-    model = json.loads((BASE / "model.json").read_bytes())
-    cohort = json.loads((BASE / "cohort.json").read_bytes())
-    require(model["plan_sha256"] == sha256(PLAN.read_bytes()).hexdigest(), "Plan digest differs")
+def materials(study="first"):
+    require(study in ("first", "merged"), "Unknown experiment")
+    merged = study == "merged"
+    base = MERGED if merged else BASE
+    protocol = PROTOCOL if merged else PLAN
+    plan = merged_plan() if merged else json.loads(PLAN.read_bytes())
+    model = json.loads((base / "model.json").read_bytes())
+    cohort = json.loads((base / "cohort.json").read_bytes())
+    require(model["plan_sha256"] == sha256(protocol.read_bytes()).hexdigest(), "Plan digest differs")
     require(cohort["model_sha256"] == digest(model), "Ranker digest differs")
     hashes = {r["sha256"] for r in cohort["samples"]}
+    if merged:
+        previous = json.loads((BASE / "cohort.json").read_bytes())
+        require(hashes.isdisjoint(r["sha256"] for r in previous["samples"]), "Previously evaluated file")
     strata = {(r["week"], r["label"]) for r in cohort["samples"]}
     require(len(hashes) == len(cohort["samples"]) == 2 * len(plan["test_weeks"]) and
             strata == {(w, k) for w in plan["test_weeks"] for k in ("benign", "malicious")} and
@@ -117,7 +126,10 @@ def collect(plan, model, cohort, directory):
             else:
                 item["error"] = last["error"]
         attempts.append(item)
-    return {"cohort_sha256": digest(cohort), "model_digest": plan["model_digest"], "attempts": attempts}
+    receipt = {"cohort_sha256": digest(cohort), "model_digest": plan["model_digest"], "attempts": attempts}
+    if "study" in plan:
+        receipt["study"] = plan["study"]
+    return receipt
 
 
 def decision(attempt, schema, label, model):
@@ -144,7 +156,7 @@ def decision(attempt, schema, label, model):
 
 
 def score(receipt):
-    plan, model, cohort = materials()
+    plan, model, cohort = materials(receipt.get("study", "first"))
     require(receipt["cohort_sha256"] == digest(cohort) and receipt["model_digest"] == plan["model_digest"],
             "Evidence belongs to a different experiment")
     cases = {}
@@ -168,6 +180,8 @@ def score(receipt):
                 count[key] += attempt[key]
                 count[key + "_measurements"] += 1
         case = cases.setdefault(s["sha256"], {k: s[k] for k in ("sha256", "label", "member", "physical_line", "week")})
+        if "locations" in s:
+            case.update(locations=s["locations"], source_rows=s["source_rows"])
         case[arm] = {**result, "cards": cards, "raw_response": attempt.get("raw_response"),
                      "latency_s": attempt.get("latency_s")}
     paired = Counter()
@@ -184,20 +198,24 @@ if __name__ == "__main__":
     parser.add_argument("--run", action="store_true", help="send each new request once to local Ollama")
     parser.add_argument("--collect", action="store_true", help="publish or verify the local first attempts")
     parser.add_argument("--repeat", metavar="NAME", help="keep a replication in its own local directory")
+    parser.add_argument("--merged", action="store_true", help="use reconciled source rows and the second cohort")
     args = parser.parse_args()
     directory, receipt = PRIVATE, PUBLIC
+    study = "merged" if args.merged else "first"
+    if args.merged:
+        directory, receipt = PRIVATE.parent / "merged-first-attempts", MERGED_PUBLIC
     if args.repeat:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", args.repeat):
             parser.error("Use a short lowercase name for the replication")
-        directory = PRIVATE.parent / "replications" / args.repeat
+        directory = PRIVATE.parent / "replications" / study / args.repeat
         receipt = directory / "receipt.json"
-    if args.run and receipt == PUBLIC and receipt.exists() and not directory.is_dir():
+    if args.run and not args.repeat and receipt.exists() and not directory.is_dir():
         parser.error("Use --repeat NAME to keep new results separate from the published run")
     with exclusive_study(directory) if args.run or args.collect else nullcontext():
         if args.run:
-            run(*materials(), directory)
+            run(*materials(study), directory)
         if args.collect:
-            measured = collect(*materials(), directory)
+            measured = collect(*materials(study), directory)
             score(measured)
             if not receipt.exists():
                 dump_json(receipt, measured)

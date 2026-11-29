@@ -1,0 +1,8 @@
+{
+  "study": "merged",
+  "first_plan_sha256": "7f6ed38ef16aef535cd2f9ae06850ef60905664f39b6094a78d56b273f064055",
+  "first_cohort_sha256": "33af1a0f876e497cd1570057727f3aaa8747b08801b483f7ad0e151197a1b2f2",
+  "changes": "Source audit of the first cohort revealed class-dependent missingness in the first physical row. Group all physical rows in the same week by SHA. Check file-label agreement and union behavior tags and distinct eligible capabilities in first-occurrence order. Use the first eligible week if repeated across weeks. Assign sequential IDs after merging and retain exact physical row and original capability index separately.",
+  "selection": "Same chronological train/test weeks and balanced per-week SHA selection as the first study, after excluding every hash of the first cohort. Keep empty inputs and first attempts. Lock new weights and roster in Git before inference.",
+  "interpretation": "Different files in the same weeks, chosen after observing a data-quality problem. Compare the two selection arms on the same new files. Differences across cohorts are descriptive and do not isolate the effect of merging."
+}
