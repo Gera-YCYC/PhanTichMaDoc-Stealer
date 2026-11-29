@@ -25,6 +25,8 @@ def trace(analysis):
         if [(d["role"], d["claim"]) for d in checks] != [(k,i) for k in SUPPORT_KEYS for i in proposed[k]]:
             raise ValueError("Thiếu lần kiểm vai trò đã đề xuất.")
         recovery = analysis.get("send_recovery")
+        program = analysis.get("literal_program_assessment") or {}
+        file_citations = program["claim_ids"] if program.get("status") == "confirmed" else []
         for key in SUPPORT_KEYS:
             ids = [d["claim"] for d in checks if d["role"] == key and d["status"] == "supported_by_review"]
             if recovery and key == SUPPORT_KEYS[1]:
@@ -33,7 +35,7 @@ def trace(analysis):
                 if (recovery["outcome"] not in ("already_supported", "searched")
                         or recovery["outcome"] == "already_supported" and (not ids or sites)
                         or set(ids).intersection(added)
-                        or list(dict.fromkeys(recovery["prior_citations"] + added)) != cited
+                        or list(dict.fromkeys(recovery["prior_citations"] + added + file_citations)) != cited
                         or len(cited) > 10 or any(c not in valid for c in added)):
                     raise ValueError("Các câu gửi được bổ sung khác với dấu vết kiểm chứng.")
                 ids += added

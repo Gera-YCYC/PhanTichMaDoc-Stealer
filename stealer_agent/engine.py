@@ -344,7 +344,15 @@ class Agent:
                             checked['limitations'].append('pycdc did not recover the full module; decoded candidates do not prove whole-module reachability.')
                             if 'decode_python_literals' not in successful:
                                 checked['verdict'] = 'inconclusive'
-                        if self.config.get("verify_windows_components"):
+                        from .source_verdict import assess as assess_source
+                        program = assess_source(checked, evidence, digest, file_facts, report_call)
+                        if program:
+                            checked["literal_program_assessment"] = program
+                            if program["status"] == "confirmed":
+                                checked["verdict"] = "benign"
+                                checked["verdict_claim_ids"] = list(program["claim_ids"])
+                            journal.append("literal_program_checked", assessment=program)
+                        elif self.config.get("verify_windows_components"):
                             from .component_identity import assess
                             proof = assess(checked, evidence, file_facts, self.component_references, report_call)
                             checked["component_assessment"] = proof

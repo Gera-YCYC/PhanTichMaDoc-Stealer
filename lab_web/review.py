@@ -214,6 +214,13 @@ def answer(data, cfg, key):
                 if ref not in refs:
                     refs.append(ref)
         text = text.strip()
+    elif topic == "verdict" and (r.get("literal_module") or {}).get("program"):
+        program = r["literal_module"]["program"]
+        text = (f"Verdict toàn tệp là {r['verdict']}. VM nhận dạng tệp nguồn Python, phân tích cây cú pháp và "
+                f"biên dịch đủ {program['file_bytes']} byte. Bộ kiểm đối chiếu được {program['stores']} lần gán chuỗi "
+                f"và lệnh trả về. Qwen chọn {program['decision']['verdict']} trong phạm vi {program['decision']['scope']}. "
+                "Kết luận giới hạn ở mô-đun độc lập. Tệp thực thi chứa nó và chương trình sử dụng chuỗi cần kiểm riêng.")
+        refs.extend(program["refs"])
     elif topic == "verdict" and (r.get("component_assessment") or {}).get("status") == "verified_component":
         component = r["component_assessment"]
         name = component["reference"]["filename"]

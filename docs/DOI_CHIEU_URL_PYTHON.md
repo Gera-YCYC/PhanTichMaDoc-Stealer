@@ -4,6 +4,27 @@ Trong tab **Đánh giá**, mở **An toàn · URL trong mã có chứng minh hà
 
 ## Dữ liệu và cách chấm
 
+### Kiểm verdict trên mô-đun định dạng của Rich
+
+Trong **Đánh giá → PythonStealer → Kiểm verdict trên mô-đun định dạng của Rich**, so ba lượt trên tệp nguồn `rich/_export_format.py`. Cột phạm vi ghi lựa chọn thực của Qwen ở bước kiểm toàn tệp. Cả ba lượt dùng cùng Qwen3 8B, cùng cấu hình web và mã mẫu trung tính `case.py`. Nhóm lấy tệp từ bản phát hành, đối chiếu SHA-256 của hai gói wheel rồi so đúng thành viên trong từng gói. Rich 13.4.2 và bản Rich đóng trong pip 24.0 có cùng 2.100 byte. Nguồn tham chiếu chứa bốn lệnh gán chuỗi cho tên biến. Cách ứng dụng khác dùng các chuỗi này nằm ngoài phạm vi chấm. [Rich 13.4.2](https://pypi.org/project/rich/13.4.2/) · [pip 24.0](https://pypi.org/project/pip/24.0/)
+
+| Lượt web trên cùng tệp | Phản hồi về phạm vi | Verdict cuối | Gọi Qwen / công cụ | Thời gian |
+|---|---|---|---:|---:|
+| `20261128T173647_83d06ee3`, bản trước | Chưa có bước kiểm mã lệnh | inconclusive | 10 / 7 | 69,76 s |
+| `20261129T090455_95bd8504`, số byte và số phép gán | unknown, đếm đúng 4 | inconclusive | 11 / 7 | 113,03 s |
+| `20261129T090931_acd8224c`, có thêm bảng opcode | whole_python_source, đếm đúng 4 | inconclusive | 11 / 7 | 119,52 s |
+
+Hai lượt mới đều gọi bốn công cụ phân tích tĩnh trong VM cô lập. Sau khi đọc hết tệp, công cụ biên dịch nguồn và duyệt lần lượt toàn bộ mã lệnh. Nó ghép từng cặp nạp hằng và lưu tên với giá trị và đích tương ứng trong cây cú pháp. Mã của mô-đun không được thực thi. VM thấy một `RESUME`, bốn `LOAD_CONST`, bốn `STORE_NAME` và một `RETURN_CONST`. Hai lượt có cùng hash bytecode. Lượt thứ hai gửi thêm số lượng từng loại lệnh cho Qwen. Câu trả lời chuyển từ chưa xác định sang toàn tệp, nhưng verdict vẫn bỏ ngỏ. **Verdict đúng 0/2 ở hai lượt mới**, hay **0/3** nếu tính cả mốc cũ trong bảng. Đây là một tệp phát triển. So sánh hai phiên bản chưa đo độ ổn định ba lần của cùng một phiên bản. [Biên nhận các lượt và phản hồi của model](../deliverables/real-demo-evidence/source-program-verdicts.json)
+
+Ngay trên bản Git, mở **Đầu vào và phản hồi của Qwen** để xem cặp thông điệp chính xác, mã băm, số sự kiện và nguyên văn JSON do Ollama trả. Trên máy có nhật ký riêng, bấm **Mở C1** ở bảng rồi xem **Nhận định → Cấu trúc toàn bộ tệp Python → Xem đoạn mã đã dẫn** ở cả hai dòng. Dòng 2 là kết quả phân tích cú pháp, dòng 3 là phép kiểm biên dịch. Từ thư mục gốc, chạy các lệnh dưới đây để kiểm bảng đã công bố, sau đó đối chiếu hai gói phát hành. Tùy chọn `--verify-private` xác minh cả nhận dạng VM, đầu vào Qwen, phản hồi JSON và verdict cuối trong nhật ký máy lab.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.source_program_study
+.\.venv\Scripts\python.exe -m eval.source_program_study --verify-private --verify-upstream
+```
+
+Điều kiện xét toàn tệp chỉ áp dụng khi `identify` xác nhận tệp nguồn Python và mọi lệnh đều thuộc nhóm đã kiểm. Với NuGet, nhóm chỉ mở một lớp của assembly. Với Instaloader, agent mở một entry của gói PyInstaller. Phạm vi đó chưa đủ để áp dụng phép kiểm toàn tệp. [Kết quả riêng của hai bản phát hành Windows](DOI_CHUNG_BAN_PHAT_HANH.md)
+
 Để chạy một ca Python từ phần mềm có thật, chọn **rich_export_format.py** trong danh sách mẫu rồi bấm **Chạy điều tra**. Tệp 2.100 byte này chứa các hằng dùng để định dạng HTML/SVG. Bản trong Rich 13.4.2, bản đóng kèm pip 24.0 và bản đưa vào VM có cùng SHA-256 `ab1815de72a75d0bb585f6e7455b303d8cbe030220d57d0b482e3b70ae6cf239`. Khi bật lab, bộ cài đối chiếu hash trước khi đặt tệp vào VM. Một liên kết tài nguyên trong nội dung mẫu cho phép phân biệt việc khai báo một chuỗi với hành vi khi ứng dụng khác hiển thị tài liệu. [Rich 13.4.2](https://pypi.org/project/rich/13.4.2/) · [pip 24.0](https://pypi.org/project/pip/24.0/) · [Giấy phép Rich](../fixtures/safe/rich_reference/LICENSE.md)
 
 Bộ đối chứng an toàn gồm 10 cặp tệp Python trơ, dùng riêng để kiểm tác động của chú thích lên agent. Cả 20 tệp đã được VM phân tích lại bằng `python_ast`. Mỗi tệp chỉ có hai lệnh gán hằng chuỗi cho tên biến. Trong từng cặp, SHA-256 của hai tệp khác nhau, còn SHA-256 của cây cú pháp bỏ tọa độ dòng thì giống nhau. Hai tệp có cùng hành vi theo cú pháp xét ở đây. Đây là bộ đối chứng phát triển. Demo phân tích stealer sử dụng mẫu .NET hoặc PyInstaller thật có mã lượt riêng. [Cách chạy demo trên VM](WEB_DIEU_TRA.md)

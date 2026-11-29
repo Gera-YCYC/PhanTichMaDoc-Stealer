@@ -60,6 +60,7 @@ jobs:
           python -m eval.static_trace_audit
           python -m eval.credential_read_study
           python -m eval.credential_verdict_replay
+          python -m eval.source_program_study
           python -m eval.search_diversity
           python -m eval.search_report_pair
           python -m eval.omission_citations

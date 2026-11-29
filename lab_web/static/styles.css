@@ -416,7 +416,7 @@ textarea {
 #guard-claim-audit code, #guard-claim-audit small {
   overflow-wrap: anywhere;
 }
-#guard-claim-audit pre {
+#guard-claim-audit pre, #source-program-study pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

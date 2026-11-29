@@ -228,6 +228,8 @@ def source(run, fingerprint):
     role_decisions = []
     recoveries = []
     component_events = []
+    program_events = []
+    identified_source = None
     link_audits = []
     uri_reviews = []
     uri_exchanges = []
@@ -263,6 +265,8 @@ def source(run, fingerprint):
                 recoveries.append(e["receipt"])
             if kind == "component_assessment" or e.get("phase") in {"component_function", "component_api_review"}:
                 component_events.append(e)
+            if kind == "literal_program_checked" or e.get("phase") == "literal_program_verdict":
+                program_events.append(e)
             if kind == "link_source_checked":
                 link_audits.append({k: e[k] for k in ("claim", "model_status", "read")})
             if kind == "column_review":
@@ -281,6 +285,18 @@ def source(run, fingerprint):
                 termination["model_unloaded"] = True
             if kind == "observation":
                 o = e["model_visible"]
+                raw = e["raw"]
+                if raw["tool"] == "identify" and raw["status"] == "ok" and raw["backend"] == "stdlib-header-inspection":
+                    identified_source = None
+                    try:
+                        facts = json.loads("".join(row["text"] for row in raw["lines"]))
+                    except ValueError:
+                        facts = {}
+                    if (facts.get("sha256") == raw["sample_sha256"] == r["sample_sha256"]
+                            and facts.get("format") == "Python source"):
+                        identified_source = {"origin":"identify tool output, not an SLM conclusion",
+                            "evidence_id":raw["evidence_id"],"backend":raw["backend"],
+                            **{k:facts[k] for k in ("sha256","size_bytes","format","is_dotnet","pyinstaller_cookie_present") if k in facts}}
                 if o["sample_sha256"] != r["sample_sha256"]:
                     raise ValueError("Mẫu trong nhật ký không khớp báo cáo.")
                 if o.get("tool") == "disassemble_python":
@@ -384,6 +400,14 @@ def source(run, fingerprint):
         if observed != last["result"].get("relative_uri_sites") or observed != r.get("relative_uri_sites"):
             raise ValueError("Bảng URI khác kết quả kiểm từ chứng cứ gốc.")
     component = analysis.get("component_assessment")
+    program = analysis.get("literal_program_assessment")
+    if program != r["analysis"].get("literal_program_assessment"):
+        raise ValueError("Bản công bố khác phép kiểm mã lệnh toàn tệp.")
+    if program or (program_events and finished_report):
+        from stealer_agent.source_verdict import verify
+        if not identified_source or identified_source != last["result"].get("file_facts"):
+            raise ValueError("Định danh của tệp nguồn khác kết quả identify trong VM.")
+        verify(last["result"], records, program_events, identified_source)
     if scope := analysis.get("literal_module_scope"):
         from stealer_agent.module_scope import literal_scope
         if scope != literal_scope(records, r["sample_sha256"]) or scope != r["analysis"].get("literal_module_scope"):
@@ -462,6 +486,11 @@ def source(run, fingerprint):
         if eid in records:
             raise ValueError("Đầu ra bytecode trùng định danh với một nguồn khác.")
         records[eid] = {**record, "reader_fields":[], "other_send_sites":[], "catch_sites":[]}
+    card_decision = None
+    if synthesis_answer:
+        raw_json = synthesis_answer.get("metrics", {}).get("raw_response")
+        if raw_json and json.loads(raw_json) == synthesis_answer["action"]:
+            card_decision = {"sequence":synthesis_answer["sequence"], "verdict":synthesis_answer["action"]["verdict"]}
     return (
         records,
         timeline,
@@ -470,6 +499,7 @@ def source(run, fingerprint):
         list(attempts.values()),
         reviewable,
         termination if last["result"]["status"] == "incomplete" else None,
+        card_decision,
     )
 
 
@@ -691,7 +721,7 @@ def recent_reviews(folder, run, sample_digest, model_digest, *, parts=False):
 def case(run):
     r = trusted_report(run)
     log = directory(run) / "events.jsonl"
-    records, timeline, anchors, frozen_graph, attempts, reviewable, termination = source(
+    records, timeline, anchors, frozen_graph, attempts, reviewable, termination, card_decision = source(
         run, (log.stat().st_size, log.stat().st_mtime_ns)
     )
     graph = (
@@ -752,6 +782,9 @@ def case(run):
         scope_ref = {"eid": scope["evidence_id"], "line": scope["line"], "end": scope["line"],
                      "tool": "python_ast", "output_sha256": scope["output_sha256"]}
         scope_view = {"assignments":scope["assignments"], "refs":[scope_ref]}
+        program = analysis.get("literal_program_assessment")
+        if program:
+            scope_view.update(program=program, refs=program["refs"])
         role_points.append(scope_view)
     if analysis.get("component_assessment"):
         role_points.append({"refs": analysis["component_assessment"]["refs"]})
@@ -808,6 +841,7 @@ def case(run):
                         if r["status"] == "ok" and r.get("line_map")],
         "literal_module": scope_view,
         "verdict_trace": verdict_trace(analysis),
+        "card_verdict_response": card_decision,
         "termination": termination,
         "metrics": {
             k: r["metrics"].get(k)

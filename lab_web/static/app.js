@@ -883,6 +883,36 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
     sectionStudy(panel, study, {el, button, table, openLine});
   }
   if (data.guard_claims) renderGuardAudit(panel, data.guard_claims, el, table);
+  if (sample === "python" && data.source_programs) {
+    const {reference, runs} = data.source_programs;
+    const block = el("details", undefined, "card");
+    block.id = "source-program-study";
+    block.append(el("summary", "Kiểm verdict trên mô-đun định dạng của Rich"),
+      el("p", "Ba lượt trên cùng tệp Python " + reference.bytes + " byte. Đáp án lành áp dụng cho chính mô-đun này khi được diễn giải độc lập."));
+    const labels = ["Trước khi kiểm mã lệnh", "Số byte và số phép gán", "Thêm số lượng theo từng opcode"];
+    const scopes = {whole_python_source:"Toàn tệp nguồn", part_of_file:"Một phần tệp", unknown:"Chưa xác định"};
+    table(["Lượt", "Phạm vi Qwen chọn", "Verdict cuối", "Gọi model / công cụ", "Giây"], runs.map((r,i) =>
+      [labels[i], r.program ? scopes[r.program.decision.scope] : "Chưa hỏi", r.verdict,
+        r.requests + " / " + r.dispatches, r.seconds.toLocaleString("vi",{maximumFractionDigits:2})]), block);
+    const correct = runs.filter(r => r.verdict === reference.expected_verdict).length;
+    block.append(el("p", "Số lượt kết luận đúng lành/độc: " + correct + "/" + runs.length +
+      ". Mẫu số gồm các phiên bản phát triển trên một tệp. Hai bản phân phối Rich và pip chứa cùng các byte nguồn."));
+    for (const r of runs) {
+      const claim = r.program?.claim_ids[0];
+      if (r.exchange) {
+        const pair = el("details", undefined, "card");
+        pair.append(el("summary", "Đầu vào và phản hồi của Qwen · " + r.run),
+          el("small", "Yêu cầu #" + r.exchange.request_sequence + " · " + r.exchange.messages_sha256),
+          el("pre", r.exchange.messages[0].content), el("pre", r.exchange.messages[1].content),
+          el("small", "Phản hồi #" + r.exchange.response_sequence), el("pre", r.exchange.raw_response));
+        block.append(pair);
+      }
+      if (claim && init.history.some(h => h.run === r.run)) {
+        block.append(button("Mở " + claim + " · " + r.run, () => openReportClaim(r.run,claim)));
+      }
+    }
+    panel.append(block);
+  }
   if (data.reader_origin?.review?.[sample]) {
     const result = data.reader_origin;
     const section = el("details", undefined, "card");
@@ -2190,6 +2220,14 @@ async function render() {
       scope.append(el("h2", "Cấu trúc toàn bộ tệp Python"), el("p",
         "VM xác nhận toàn bộ mô-đun gồm " + record.literal_module.assignments +
         " phép gán hằng chuỗi. Có thể mở dòng AST để kiểm lại phạm vi của nhận định."));
+      const program = record.literal_module.program;
+      if (program) {
+        scope.append(el("p", "CPython đã biên dịch toàn bộ " + program.file_bytes + " byte. Trong " +
+          program.instructions + " lệnh, bộ kiểm đối chiếu được " + program.stores + " lần lưu chuỗi vào tên và lệnh trả về."),
+          el("p", "Qwen chọn " + program.decision.verdict + " cho phạm vi " + program.decision.scope +
+            ". Kết luận trước khi kiểm toàn tệp là " + program.behavior_verdict + ", kết luận cuối là " + record.verdict + "."),
+          el("p", "Phép kiểm xét hành vi của tệp nguồn khi đọc như một mô-đun Python độc lập. Cách phần mềm khác dùng các chuỗi cần chứng cứ riêng."));
+      }
       refs(scope, record.literal_module.refs);
       panel.append(scope);
     }
@@ -2224,7 +2262,9 @@ async function render() {
         panel.append(box);
       }
       section.append(el("summary", "Vì sao báo cáo đưa ra verdict này?"),
-        el("p", "Qwen đề xuất " + v.proposed + ". Báo cáo sau kiểm tra ghi " + v.final + "."),
+        el("p", (record.card_verdict_response
+          ? "Phản hồi Qwen #" + record.card_verdict_response.sequence + " ở bước tổng hợp hành vi ghi " + record.card_verdict_response.verdict
+          : "Bước tổng hợp hành vi ghi " + v.proposed) + ". Báo cáo sau kiểm tra ghi " + v.final + "."),
         el("p", v.checks ? "Mỗi hàng ghi một vai trò Qwen đề xuất. Mở hàng để xem quyết định sau kiểm tra và những dòng Qwen đã chọn. Dòng được chọn trong một hàng thiếu chứng cứ vẫn cần đối chiếu."
           : "Qwen gán vai trò cho các câu dưới đây. Một ID hợp lệ cho biết câu hành vi đã được giữ và được verdict trích dẫn. Bấm vào câu để kiểm tra ý nghĩa trên nguồn."));
       const labels = {sensitive_collection_claim_ids: "Thu thập dữ liệu nhạy cảm",

@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Để xem một trường hợp Qwen còn bỏ sót, mở **Đánh giá → PythonStealer → Kiểm verdict trên mô-đun định dạng của Rich**. VM đọc hết tệp nguồn và kiểm đủ mười lệnh. Qwen nhận ra phạm vi toàn tệp khi có bảng opcode nhưng vẫn kết luận `inconclusive`. Bảng giữ nguyên kết quả đó và cho mở hai dòng chứng cứ trên máy lab. [Cách demo và kiểm lại từ bản phát hành](docs/DOI_CHIEU_URL_PYTHON.md#kiểm-verdict-trên-mô-đun-định-dạng-của-rich)
+
 Để giải thích vì sao agent kết luận **đáng ngờ**, mở **Đánh giá → PythonStealer → Vì sao agent giữ bằng chứng đọc dữ liệu?**. Bảng cho thấy Qwen chọn gì khi còn hoặc thiếu một bằng chứng. Trên máy có nhật ký, bấm **Mở C14** rồi mở hai trích dẫn ở dòng 142 và 143. Bên dưới bảng là kết quả tính lại bước kết luận từ phản hồi thật, cùng báo cáo gốc để so sánh. [Cách đọc kết quả và tái lập](docs/KIEM_VAI_TRO_VERDICT.md#khi-qwen-bỏ-sót-câu-chứng-minh-việc-đọc)
 
 Trên bản Git, mở **Đánh giá → Đối chiếu phản hồi Qwen với lệnh thật gửi VM** để kiểm 68 bước trên ba mẫu stealer. Trên máy giữ nhật ký, mở **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?** để tra sự kiện gốc. Để xem một lỗi mô hình cụ thể, mở **YARA → Quét hai bản phát hành giữ riêng → Kiểm khai báo lớp bằng nguồn CPython 3.12.10**. Bấm vào từng trường hợp để so câu trả lời với các dòng Qwen nhận và khai báo gốc. [Đối chiếu trên stealer](docs/TU_QWEN_DEN_CHUNG_CU.md#đối-số-nào-đến-từ-qwen) · [Thực nghiệm bytecode](docs/DOI_CHIEU_LOP_CPYTHON.md)

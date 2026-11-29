@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import dis
 import hashlib
 import importlib.metadata
 import ipaddress
@@ -103,5 +104,35 @@ def python_ast(data: bytes) -> tuple[str, str, list[str]]:
         rows.append({"node":"LiteralAssignmentModule", "assignments":len(tree.body),
                      "ast_sha256":hashlib.sha256(ast.dump(tree, include_attributes=False).encode()).hexdigest(),
                      "scope":"Every module statement assigns a string constant to one name. No calls or imports."})
+        proof = literal_instructions(data, tree)
+        if proof:
+            rows.append(proof)
     return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) or "No selected AST features.", \
-        "python-ast/2", ["Static syntax features; does not prove reachability, execution, or malicious intent"]
+        "python-ast/3", ["Static syntax features; does not prove reachability, execution, or malicious intent"]
+
+
+def literal_instructions(data, tree):
+    """Check the entire compiled module, including return, without evaluating any instruction."""
+    try:
+        code = compile(data, "<source>", "exec", dont_inherit=True, optimize=0)
+    except (SyntaxError, ValueError):
+        return None
+    instructions = list(dis.get_instructions(code))
+    ops = instructions
+    names = [stmt.targets[0].id for stmt in tree.body]
+    if code.co_flags or any(name.startswith("__") for name in names):
+        return None
+    if ops and ops[0].opname == "RESUME":
+        ops = ops[1:]
+    for i, stmt in enumerate(tree.body):
+        pair = ops[2*i:2*i+2]
+        if (len(pair) != 2 or pair[0].opname != "LOAD_CONST" or pair[0].argval != stmt.value.value
+                or pair[1].opname != "STORE_NAME" or pair[1].argval != names[i]):
+            return None
+    tail = ops[2*len(names):]
+    if [o.opname for o in tail] not in (["RETURN_CONST"], ["LOAD_CONST","RETURN_VALUE"]) or tail[0].argval is not None:
+        return None
+    return {"node":"LiteralStoreProgram", "bytes_compiled":len(data), "string_stores":len(names),
+            "returns_none":True, "bytecode_sha256":hashlib.sha256(code.co_code).hexdigest(),
+            "instruction_count":len(instructions),
+            "opcode_counts":dict(Counter(instruction.opname for instruction in instructions))}

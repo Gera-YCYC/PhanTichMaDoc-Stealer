@@ -440,6 +440,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.dispatch_origins import PUBLIC as dispatch_file, score as dispatch_score
                 from eval.static_trace_audit import PUBLIC as trace_file, verify as verify_trace, archive_comparison
                 from eval.credential_read_study import comparison as read_comparison
+                from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
                 from eval.search_report_pair import PAIR, compare as compare_search_reports
                 from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
@@ -496,6 +497,7 @@ class Handler(BaseHTTPRequestHandler):
                         ],
                         "model_identity_pairs": identity_pairs(),
                         "credential_read": read_study,
+                        "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
                         "static_trace": [{**row, "external_archive": archive_comparison(row)}
                                          for row in verify_trace(read(trace_file))] if trace_file.is_file() else [],
                         "dispatch_origins": [{**summary,"sample_sha256":row["sample_sha256"],
