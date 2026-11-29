@@ -4572,7 +4572,7 @@
   {
     "path": "training/experiments/call-ranking/windows.json",
     "bytes": 29547,
-    "sha256": "ef591dbab39d86e7e2e2e4d53d15bfd210abb4adf7f33d5de6dcfebf4c5f2eed"
+    "sha256": "22e8e5486aefef495c8561212c4077fd3b27d41de56ef2cbedb6c2e4d5695af2"
   },
   {
     "path": "training/MODEL_CARD.md",

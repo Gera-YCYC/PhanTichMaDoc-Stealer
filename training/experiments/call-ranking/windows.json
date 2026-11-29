@@ -1,6 +1,6 @@
 {
   "ranker_receipt_sha256": "853dafd79c08c9922ea0401d4f74e4a4de511abcd57b5e11b23bf84d521ffc36",
-  "retriever_sha256": "5aa9f428bfc2befcb8a4968338fa58b8d3fb7e4d74af251d14b8696910ca1e36",
+  "retriever_sha256": "fecd076ad89e021b1075add9db689abd22d50d6783c83f7f7ad779fbe47e9ab9",
   "sets": {
     "system-version": [
       {
