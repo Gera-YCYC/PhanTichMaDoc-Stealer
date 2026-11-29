@@ -20,6 +20,8 @@ Mỗi hàng đếm những bước đã gửi lệnh tới VM. Số loại hành
 
 ### Đối số nào đến từ Qwen?
 
+Trên máy chỉ có bản Git của nhóm, chạy `.\scripts\Start-Web.ps1 -HistoryOnly`, mở **Đánh giá**, chọn mẫu rồi mở **Đối chiếu phản hồi Qwen với lệnh thật gửi VM**. Chọn mã lượt để xem từng bước, tên tham số và số sự kiện. Với PythonStealer, so lượt đầu với lượt sử dụng mã trung tính. Các bản ghi chi tiết riêng tư nằm trên máy lab.
+
 Trên máy có nhật ký, chọn lượt PythonStealer `20261128T132617_7af6d50a` rồi mở **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?**. Mỗi hàng cho biết số lựa chọn hợp lệ khi đó, thứ tự bốn sự kiện và tên tham số của từng bên. Ví dụ trong lượt này, VM nhận thêm tùy chọn kiểm tra dòng dữ liệu một lần và tùy chọn kiểm tra ghi/nén hai lần. Bộ điều phối thêm các cờ này sau khi đọc kết quả bước trước. Qwen chọn hành động và đối số trong phạm vi schema. Chữ “khớp” cho biết những giá trị Qwen đề xuất đã tới lệnh VM sau khi phân giải mã mẫu và chuẩn hóa khoảng trắng ngoài truy vấn.
 
 | Nhật ký được kiểm lại | JSON Ollama khớp quyết định đã ghi | Lệnh VM giữ đủ giá trị model đã chọn | Lệnh có thêm trường từ bộ điều phối |

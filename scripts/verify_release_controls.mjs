@@ -15,6 +15,7 @@ const final = await read("release-python-class-check.json");
 const repeat = await read("instaloader-repeat.json");
 const classSites = await read("cpython-class-sites.json");
 const modelArms = await Promise.all(["cpython-class-model.json","cpython-class-model-focused.json"].map(read));
+const dispatches = await read("stealer-dispatch-origins.json");
 const browser = await chromium.launch({executablePath:process.env.LAB_CHROMIUM});
 const checked = [], errors = [];
 try {
@@ -29,6 +30,24 @@ try {
   await page.getByText("Chế độ xem lịch sử", {exact:true}).waitFor();
   for (const width of [390,1360]) {
     await page.setViewportSize({width,height:850});
+    await page.locator("[data-view=evaluation]").click();
+    for (const [i,sample] of ["python","gomorrah","mercurial"].entries()) {
+      await page.locator(".evaluation-sample").selectOption(sample);
+      const block = page.locator("#stealer-dispatch-origins");
+      if (!await block.evaluate(el => el.open)) await block.locator(":scope > summary").click();
+      for (const run of dispatches.filter(r => r.sample_sha256 === dispatches[i].sample_sha256)) {
+        const group = block.locator('[data-run="' + run.run + '"]');
+        await group.locator(":scope > summary").click();
+        const rows = group.locator("tbody tr");
+        assert.equal(await rows.count(),run.steps.length);
+        for (const [j,s] of run.steps.entries()) {
+          const cells = rows.nth(j).locator("td");
+          assert.equal(await cells.nth(3).innerText(),s.arguments.added_by_controller.join(", ") || "—");
+          assert.equal(await cells.nth(5).innerText(),[s.request,s.response,s.dispatch,s.observation ?? "thiếu"].join(" / "));
+        }
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
+    }
     await page.locator("[data-view=yara]").click();
     const controls = page.locator("#release-controls");
     if (!await controls.evaluate(el => el.open)) await controls.locator(":scope > summary").click();
@@ -60,7 +79,8 @@ try {
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
     }
-    checked.push({width,class_sites:876,model_replies:modelArms.reduce((n,m) => n+m.rows.length,0)});
+    checked.push({width,class_sites:876,model_replies:modelArms.reduce((n,m) => n+m.rows.length,0),
+      verified_stealer_steps:dispatches.reduce((n,r) => n+r.steps.length,0)});
     if (process.argv.includes("--portable")) continue;
     for (const row of [...first.rows,recovery,bytecode,review.revised.trace,final.analysis.trace]) {
       await page.locator("[data-view=yara]").click();

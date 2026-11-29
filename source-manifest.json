@@ -2261,8 +2261,8 @@
   },
   {
     "path": "docs/TU_QWEN_DEN_CHUNG_CU.md",
-    "bytes": 9634,
-    "sha256": "2d451ba7c7ab2413abe0f792bed0001f3e34e1b7f8e98465c5d67b65dfe83d2e"
+    "bytes": 10062,
+    "sha256": "5a29a171c8142724225eae1942e5e5d82cbe56d1080beedfc4407a76099a7191"
   },
   {
     "path": "docs/TU_XU_LY_DEN_GHI_TEP.md",
@@ -3316,8 +3316,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 28157,
-    "sha256": "168fcad1a173ac2d29921fa3cdb649e6be3a73360899060afff5ec0a9b1b6547"
+    "bytes": 28726,
+    "sha256": "a6612eb5b28faa7f1deab7f300856b5776fec1e5829a8502c590da87b2e961a0"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3326,8 +3326,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 139139,
-    "sha256": "464c6f9018385e378292ca7b5f35383fa035b87f6be7114e7d45a59cbb50a6cb"
+    "bytes": 140801,
+    "sha256": "6bf536d29fefc0db9650ab74383ba4e2e5bbeb81fa78af9705e942c9825f8012"
   },
   {
     "path": "lab_web/static/grading.js",
@@ -3396,8 +3396,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 22893,
-    "sha256": "cdac0b26cbde0e85da7c065393b0f5eafb3ffc8d2aeaaafea8c558fadc2620b4"
+    "bytes": 22948,
+    "sha256": "70d37a8c99e35fe02afacef8640aa7c02f6a52a156796dcbe596c16b4c1647b3"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3906,8 +3906,8 @@
   },
   {
     "path": "scripts/verify_release_controls.mjs",
-    "bytes": 9321,
-    "sha256": "ea6f2e2d6dcab9f136d603a2f9a6aef1055c801b7a55b1f1ee6b93a1d5ea3bb7"
+    "bytes": 10611,
+    "sha256": "4f766d848761147165a67456b7ff142425bdca55220e66a60afaeb13489e7b52"
   },
   {
     "path": "scripts/verify_report_redaction.py",

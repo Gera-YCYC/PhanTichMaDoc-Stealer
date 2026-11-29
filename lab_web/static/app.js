@@ -752,6 +752,30 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  const audited = data.dispatch_origins || [];
+  const firstRun = audited.find(r => reports.some(report => report.run === r.run));
+  if (firstRun) {
+    const block = el("details",undefined,"card");
+    block.id = "stealer-dispatch-origins";
+    block.append(el("summary","Đối chiếu phản hồi Qwen với lệnh thật gửi VM"),
+      el("p","Biên nhận của " + names[sample] + ". Tên tham số và số sự kiện cho phép tra lại giá trị trên máy giữ nhật ký."));
+    for (const r of audited.filter(r => r.sample_sha256 === firstRun.sample_sha256)) {
+      const group = el("details",undefined,"ref");
+      group.dataset.run = r.run;
+      group.append(el("summary",r.run + " · " + r.verdict),
+        el("p","Khớp phản hồi JSON của Ollama " + r.raw_matches + "/" + r.calls +
+          ". Giữ đủ đối số model đã chọn " + r.all_model_arguments_match + "/" + r.calls +
+          ". Bộ điều phối thêm tham số trong " + r.controller_augmented_calls + " lần gọi. Đổi mã mẫu trong " +
+          r.resolved_alias + " lần gọi."));
+      table(["Bước","Công cụ","Đối số trong phản hồi","Bộ điều phối thêm","Đối số khác hoặc thiếu",
+        "Yêu cầu / phản hồi / gọi VM / quan sát"], r.steps.map(s => [
+        s.step,s.action,s.arguments.model_keys.join(", "),s.arguments.added_by_controller.join(", ") || "—",
+        s.arguments.changed_or_missing.join(", ") || "—",
+        [s.request,s.response,s.dispatch,s.observation ?? "thiếu"].join(" / ")]),group);
+      block.append(group);
+    }
+    panel.append(block);
+  }
   if (data.source_sections?.[sample]) {
     const study = data.source_sections[sample];
     const openLine = init.history.some(item => item.run === study.run) ? async (n) => {

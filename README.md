@@ -4,7 +4,7 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
-Để kiểm xem kết luận xuất phát từ đâu, mở **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?**. Web ghi tên đối số Qwen chọn và những trường bộ điều phối thêm khi gọi VM. Để xem một lỗi mô hình cụ thể, mở **YARA → Quét hai bản phát hành giữ riêng → Kiểm khai báo lớp bằng nguồn CPython 3.12.10**. Bấm vào từng trường hợp để so câu trả lời với các dòng Qwen nhận và khai báo gốc. [Đối chiếu trên stealer](docs/TU_QWEN_DEN_CHUNG_CU.md#đối-số-nào-đến-từ-qwen) · [Thực nghiệm bytecode](docs/DOI_CHIEU_LOP_CPYTHON.md)
+Trên bản Git, mở **Đánh giá → Đối chiếu phản hồi Qwen với lệnh thật gửi VM** để kiểm 68 bước trên ba mẫu stealer. Trên máy giữ nhật ký, mở **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?** để tra sự kiện gốc. Để xem một lỗi mô hình cụ thể, mở **YARA → Quét hai bản phát hành giữ riêng → Kiểm khai báo lớp bằng nguồn CPython 3.12.10**. Bấm vào từng trường hợp để so câu trả lời với các dòng Qwen nhận và khai báo gốc. [Đối chiếu trên stealer](docs/TU_QWEN_DEN_CHUNG_CU.md#đối-số-nào-đến-từ-qwen) · [Thực nghiệm bytecode](docs/DOI_CHIEU_LOP_CPYTHON.md)
 
 Người lập đáp án có thể mở riêng [trang lập đáp án ở máy local](http://127.0.0.1:4180/reference.html) khi web đang chạy. Người chấm nhận tệp JSON và mã băm, mở báo cáo thật để đối chiếu từng mục. [Hướng dẫn và ba phiếu đang chờ](eval/README.md#lập-đáp-án-trước-khi-mở-báo-cáo)
 

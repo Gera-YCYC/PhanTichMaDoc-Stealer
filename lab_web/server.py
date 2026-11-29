@@ -436,6 +436,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.verdict_trial import PUBLIC as verdict_receipt, score as score_verdict
                 from eval.web_report_quality import current_batch, dotnet_profiles, reports
                 from eval.model_identity import published as identity_pairs
+                from eval.dispatch_origins import PUBLIC as dispatch_file, score as dispatch_score
                 from eval.search_report_pair import PAIR, compare as compare_search_reports
                 from eval.omission_citations import OUT as citation_file, PUBLIC as search_study, summarize as omission_citations
                 from eval.section_coverage import web_results as source_sections
@@ -447,6 +448,7 @@ class Handler(BaseHTTPRequestHandler):
                 parts = read(parts_receipt)
                 rubric = read(base / "coverage-v11-rubric.json")
                 paired = read(base / "web-comparison.json")
+                dispatch_rows = read(dispatch_file) if dispatch_file.is_file() else []
                 repeats = base / "web-stability-python.json"
                 staging = read(base / "staging-path-python.json")
                 path_trials = []
@@ -487,6 +489,10 @@ class Handler(BaseHTTPRequestHandler):
                             for row in paired["results"]
                         ],
                         "model_identity_pairs": identity_pairs(),
+                        "dispatch_origins": [{**summary,"sample_sha256":row["sample_sha256"],
+                                              "verdict":row["verdict"],"steps":row["steps"]}
+                                             for summary,row in zip(dispatch_score(dispatch_rows),dispatch_rows,strict=True)]
+                                            if dispatch_rows else [],
                         "component_study": component_results() if component_receipt.is_file() else None,
                         "guard_claims": read(guard_claim_receipt) if guard_claim_receipt.is_file() else None,
                         "stability": read(repeats) if repeats.exists() else None,
