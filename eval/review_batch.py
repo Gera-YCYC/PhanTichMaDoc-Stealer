@@ -18,7 +18,7 @@ def pool(dossiers):
     if not dossiers:
         raise ValueError("Chọn các lượt cần chấm.")
     seen = set()
-    claims, missed, verdicts, progress = [], [], [], []
+    claims, missed, verdicts, progress, inventories = [], [], [], [], []
     configs = set()
     for receipt, sheet in dossiers:
         form = sheet["form"]
@@ -31,6 +31,8 @@ def pool(dossiers):
         progress.append({"run":form["run_id"],"sample_sha256":sample,"journal_tip":form["journal_tip"],
                          "revision":sheet["revision"],"claims":len(form["claims"]),"ready":ready})
         if ready:
+            if "reference_coverage" in sheet["score"]:
+                inventories.append(sheet["score"]["reference_coverage"])
             claims.extend(form["claims"])
             missed.extend(form["missed_ground_truth_items"])
             verdicts.extend(form["verdicts"])
@@ -41,6 +43,12 @@ def pool(dossiers):
         grade = calculate({"claims":claims,"missed_ground_truth_items":missed,"verdicts":verdicts,
                            "dataset_origin":"local_coursework_review"})
         result["score"] = grade
+        if len(inventories) == len(progress):
+            total = sum(c["total"] for c in inventories)
+            covered = sum(c["covered"] for c in inventories)
+            result["reference_coverage"] = {"total":total, "covered":covered, "missed":total-covered,
+                                            "ratio":covered/total if total else None,
+                                            "sha256":[c["sha256"] for c in inventories]}
         comparisons = {}
         for name, threshold in TARGETS.items():
             value = grade["metrics"][name]

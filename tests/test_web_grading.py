@@ -122,3 +122,85 @@ def test_published_browser_receipt_matches_the_six_real_worksheets():
     assert batch["same_model_source_config"] and batch["reviewed"] == 0
     assert batch["score"] is None and batch["meets_target_on_selected_samples"] is None
     assert not browser["errors"] and not browser["persisted"]["has_grade"]
+
+
+def locked_edits(sheet):
+    from hashlib import sha256
+    from stealer_agent.journal import canonical
+
+    doc = {"format":"stealerlab-reference/1", "sample_sha256":"a"*64, "reviewer":"test-author",
+           "scope":"test scope", "expected_verdict":"benign","verdict_source":"reference A",
+           "units":[{"id":"U1","kind":"ioc","proposition":"first test finding","source":"line 1"},
+                    {"id":"U2","kind":"behavior","proposition":"second test finding","source":"line 2"}]}
+    link = {"sha256":sha256(canonical(doc)).hexdigest(),"document":doc,"mapping":{}}
+    ed = sheet["edits"]
+    ed["reference_set"] = link
+    ed["reference"].update(complete=True, reviewer="test-grader")
+    ed["claims"]["C1"] = {"label":"correct","grounded":True,"actual":"test","truth_reference":"line 1","reviewer":"test-grader"}
+    return link
+
+
+def test_lock_counts_each_unit_and_retains_pending(sheet):
+    link = locked_edits(sheet)
+    pending = grading.save_sheet(sheet)
+    assert pending["score"] is None and "0/2" in pending["pending"]
+    sheet["revision"] = pending["revision"]
+    link["mapping"].update(U1="C1",U2="missed")
+    saved = grading.save_sheet(sheet)
+    assert saved == grading.load_sheet(sheet["run"],sheet["stage"])
+    score, form = saved["score"], saved["form"]
+    assert score["reference_coverage"] == {"sha256":link["sha256"],"total":2,"covered":1,"missed":1,"ratio":.5}
+    assert form["missed_ground_truth_items"][0]["actual"] == link["document"]["units"][1]["proposition"]
+    assert form["verdicts"][0]["expected"] == "benign"
+    original = deepcopy(form)
+    form["missed_ground_truth_items"].clear()
+    with pytest.raises(ValueError,match="bỏ sót"):
+        grading.grade(form,original)
+    del sheet["edits"]["reference_set"]
+    sheet["revision"] = saved["revision"]
+    with pytest.raises(ValueError,match="đã gắn"):
+        grading.save_sheet(sheet)
+
+
+@pytest.mark.parametrize("change", ["altered", "other_sample", "nonexistent_claim", "unverified_claim"])
+def test_locked_reference_checks_its_source_and_mapping(sheet,change):
+    link = locked_edits(sheet)
+    link["mapping"].update(U1="C1",U2="missed")
+    if change == "unverified_claim":
+        sheet["edits"]["claims"]["C1"].update(label="incorrect",grounded=False)
+        assert grading.save_sheet(sheet)["score"] is None
+        return
+    if change == "altered":
+        link["document"]["units"][0]["source"] = "changed"
+    elif change == "other_sample":
+        link["document"]["sample_sha256"] = "b"*64
+    else:
+        link["mapping"]["U1"] = "C99"
+    with pytest.raises(ValueError):
+        grading.save_sheet(sheet)
+    assert not grading.DB.exists()
+
+
+def test_verdict_only_reference_cannot_yield_full_recall(sheet):
+    from hashlib import sha256
+    from stealer_agent.journal import canonical
+    link = locked_edits(sheet)
+    link["document"]["units"] = []
+    link["sha256"] = sha256(canonical(link["document"])).hexdigest()
+    saved = grading.save_sheet(sheet)
+    assert saved["score"] is None and "chỉ chốt nhãn" in saved["pending"]
+    assert saved["form"]["verdicts"][0]["expected"] == "benign"
+
+
+def test_author_page_receipt_matches_real_control_without_human_grade():
+    import json
+    from eval.bytecode_review import SOURCE_SHA
+    from lab_web.cases import ROOT
+    folder = ROOT/"deliverables/real-demo-evidence"
+    imported = json.loads((folder/"reference-import-check.json").read_bytes())
+    case = json.loads((folder/f"web-{imported['run']}.json").read_bytes())
+    assert (imported["journal_sha256"], imported["sample_sha256"]) == (case["journal_sha256"], case["sha256"])
+    assert imported["source_sha256"] == SOURCE_SHA
+    assert imported["author_api_requests"] == [] and imported["errors"] == []
+    assert imported["wrong_digest_rejected"] and imported["draft_reloaded"]
+    assert imported["human_labels_saved"] == 0 and imported["score"] is None

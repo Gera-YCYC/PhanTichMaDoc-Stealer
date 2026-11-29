@@ -1,5 +1,27 @@
 # Đánh giá theo giảng viên
 
+## Lập đáp án trước khi mở báo cáo
+
+Người lập đáp án và người chấm có thể làm trên hai máy. Người lập chỉ cần mã SHA-256 của mẫu và nguồn dùng để đối chiếu. Người chấm cần nhật ký gốc của lượt được giao. Cả hai có thể dùng web ở chế độ lịch sử khi VM và Ollama đã tắt.
+
+1. Từ gốc dự án trên Windows, chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. Người lập mở trực tiếp `http://127.0.0.1:4180/reference.html`. Để gửi đúng mẫu cho đồng đội, thêm dấu `#` và SHA-256 vào cuối địa chỉ. Trang chỉ dùng phần sau dấu `#` để điền hash. Người điều phối gửi riêng tài liệu tham chiếu và phạm vi cần rà.
+2. Ghi mã người lập, phạm vi, nhãn lành/độc và nguồn có phiên bản. Với mỗi hành vi, IOC, kỹ thuật ATT&CK hoặc quan sát, thêm một mục và ghi vị trí có thể kiểm lại trong nguồn. Ví dụ, để mô tả một quan hệ giữa hai thao tác, người lập cần ghi cả vị trí thể hiện mối liên hệ. Để trống danh sách nếu nguồn chỉ đủ để xác nhận nhãn toàn tệp.
+3. Bấm **Tạo tệp đáp án và SHA-256**, tải JSON và giữ mã băm trong biên bản có ngày trước khi xem báo cáo. Có thể kiểm lại tệp vừa tải bằng `Get-FileHash -Algorithm SHA256 <đường-dẫn-tệp>`. Gửi tệp riêng cho người chấm. Mã băm kiểm nội dung. Việc xác nhận ai đã lập, lập khi nào và người đó có từng xem kết quả hay chưa dựa vào biên bản của nhóm.
+4. Người chấm mở **Lịch sử → Chấm báo cáo → Đối chiếu với đáp án đã chốt**, chọn JSON, nhập SHA-256 từ biên bản rồi bấm **Gắn đáp án vào phiếu**. Web so SHA-256 của mẫu với lượt thật, lấy nhãn từ bản đã chốt và đặt cạnh verdict của agent. Mỗi mục U1, U2… cần gắn với câu C1, C2… có bằng chứng, hoặc chọn **Bỏ sót**. Mục chưa chọn giữ trạng thái chờ. Nếu một câu hỗ trợ hai mục, người chấm có thể ghi cùng mã câu cho cả hai và giải thích trong **Thực tế đối chiếu**.
+5. Chấm từng câu và dẫn chứng, ghi người rà toàn bộ đáp án rồi lưu. Khi lưu lần đầu có đáp án, phiếu của lượt và giai đoạn đó giữ SHA-256 này ở các lần sửa sau. Nút **Đọc lại phiếu trên máy** khôi phục bản đã lưu. Có thể tải JSON phiếu sau khi chấm và kiểm với bản ghi riêng bằng `python -m eval.run_worksheet score phieu.json --reference-sha256 <mã-băm>` trên máy có nhật ký gốc.
+
+**Cách đọc hai mẫu số.** *Phủ mục đáp án* đếm mỗi đơn vị U một lần. Một mục được tính khi người chấm gắn nó với một câu đã chấm Đúng, có dẫn chứng và ghi điều thực tế. *Recall trên phiếu môn học* tiếp tục dùng Đúng / (Đúng + Bỏ sót), trong đó Đúng là số câu trên phiếu. Hai giá trị có thể khác nhau khi một câu chứa nhiều ý. Bảng gộp hiển thị tỷ lệ phủ khi tất cả các phiếu được chọn đều có bộ đáp án gắn mã băm và chấm xong. Danh sách mục trống có mẫu số bằng 0 và tỷ lệ phủ chưa xác định.
+
+**Ba phiếu phát triển đang chờ nhóm chấm.** Người lập dùng đường dẫn ở cột đầu trên máy của mình sau khi bật web chế độ lịch sử. Người điều phối giữ bảng mã lượt để người chấm mở sau khi nhận mã băm. Vì nhóm đã dùng ba mẫu này để phát triển agent, phép chấm hồi cứu vẫn thuộc bộ phát triển. Với tập giữ riêng mới, chốt cả thành phần bộ mẫu và mã băm đáp án trước lần chạy đầu.
+
+| Phiếu chỉ hiện hash của mẫu | Mã lượt cho người chấm | Số câu cuối |
+|---|---|---:|
+| [Mẫu A](http://127.0.0.1:4180/reference.html#7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db) | `20261128T021511_bec5b2e5` | 29 |
+| [Mẫu B](http://127.0.0.1:4180/reference.html#93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d) | `20261128T030521_c76fc69a` | 24 |
+| [Mẫu C](http://127.0.0.1:4180/reference.html#926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc) | `20261128T031606_ca91de35` | 16 |
+
+Nhóm có thể kiểm thao tác lập và nhập đáp án bằng `python scripts/verify_reference_web.py` trên máy lab đã có nhật ký Instaloader, bản nguồn 4.14.2, Edge và playwright-core. Kịch bản lấy vị trí khai báo lớp từ bản nguồn đã ghim, mở trình duyệt ở hai mức rộng, thử mã băm sai rồi nhập đúng vào phiếu của lượt thật. Nó lưu một bản dở vào cơ sở dữ liệu tạm. Phiếu thử có 0 nhãn do người chấm và điểm còn trống. [Biên nhận kiểm giao diện](../deliverables/real-demo-evidence/reference-import-check.json)
+
 ## Chấm trên web cùng dòng chứng cứ
 
 Trên máy giữ nhật ký, mở PowerShell trong thư mục dự án và chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. Vào `http://127.0.0.1:4180`, chọn một lượt ở **Lịch sử** rồi mở **Chấm báo cáo**. Việc chấm dùng dữ liệu đã lưu trên máy. VM và Ollama có thể tắt trong suốt quá trình.

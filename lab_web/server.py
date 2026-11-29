@@ -377,7 +377,8 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
-            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/styles.css"):
+            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/styles.css",
+                     "/reference.html", "/reference-entry.js", "/reference.js"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
@@ -385,6 +386,9 @@ class Handler(BaseHTTPRequestHandler):
                     "guard-audit.js": "application/javascript",
                     "ranker-study.js": "application/javascript",
                     "grading.js": "application/javascript",
+                    "reference.html":"text/html",
+                    "reference-entry.js":"application/javascript",
+                    "reference.js":"application/javascript",
                     "source-window.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]

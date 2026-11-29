@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Người điều phối có thể chuyển ba đường dẫn chỉ chứa hash cho người lập đáp án. Trên máy lab, ba phiếu cuối còn 29, 24 và 16 câu cần rà. Người lập chốt mục và nguồn ở trang riêng, người chấm nhập đúng tệp và mã băm trước khi gắn từng mục với câu hoặc ghi Bỏ sót. [Đường dẫn và quy trình cho hai vai trò](../eval/README.md#lập-đáp-án-trước-khi-mở-báo-cáo)
+
 Trên Instaloader, ba lượt cùng phiên bản đạt 3/5 câu trùng (60%), 4/4 khoảng trích trùng và 0/3 verdict đúng. Khi chấm tiếp, thành viên phụ trách đánh giá cần chỉ rõ hai câu khác chữ có cùng nội dung ở điểm nào, mở dòng nguồn và ghi quyết định riêng. Giữ nguyên số đo 60% để so những phiên bản sau. Thành viên phụ trách agent cần thử khả năng kết luận hoặc bỏ ngỏ trên tệp giữ riêng, có nhãn được chốt trước khi chạy. [Cách đọc ba nhật ký thật](BYTECODE_INSTALOADER.md)
 
 Người phụ trách PyInstaller đã kiểm khả năng phục hồi khi có bytecode nhưng pycdc thất bại trên Instaloader. Bước tiếp theo là chốt mẫu giữ riêng có cả khai báo lớp và lời gọi constructor thực, có thành viên khác xác nhận nguồn, rồi đo số câu đúng, sai, bỏ sót và verdict trên cùng bản agent. Kiểm thêm nhánh hành vi thật ngoài việc khai báo lớp và trường hợp bytecode khác 3.12. [Phạm vi kiểm hiện tại](BYTECODE_INSTALOADER.md)

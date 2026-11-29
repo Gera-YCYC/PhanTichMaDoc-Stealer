@@ -5,6 +5,7 @@ import json
 import sqlite3
 
 from eval.run_worksheet import grade, worksheet
+from eval.reference_sheet import apply_reference
 from .cases import ROOT, trusted_report
 
 
@@ -25,7 +26,10 @@ def require_keys(obj, keys):
 
 
 def reconstruct(source, edits):
-    require_keys(edits, {"claims","missed","reference","verdict"})
+    keys = {"claims","missed","reference","verdict"}
+    if isinstance(edits, dict) and "reference_set" in edits:
+        keys.add("reference_set")
+    require_keys(edits, keys)
     form = deepcopy(source)
     rows = edits["claims"]
     ids = {r["claim_key"] for r in form["claims"]}
@@ -63,6 +67,8 @@ def reconstruct(source, edits):
     if verdict["expected"] not in (None, "benign", "malicious"):
         raise ValueError("Nhãn đối chiếu verdict không hợp lệ.")
     form["verdicts"][0].update(expected=verdict["expected"], truth_reference=text_field(verdict["truth_reference"]))
+    if "reference_set" in edits:
+        apply_reference(form, edits["reference_set"])
     return form
 
 
@@ -117,6 +123,10 @@ def save_sheet(data):
         entry = db.execute("SELECT revision, tip, edits FROM sheets WHERE run=? AND stage=?", (run,stage)).fetchone()
         if entry and entry[1] != data["tip"]:
             raise ValueError("Phiếu đã thuộc phiên bản nhật ký khác.")
+        if entry:
+            prior = json.loads(entry[2]).get("reference_set")
+            if prior and form.get("reference_set", {}).get("sha256") != prior["sha256"]:
+                raise ValueError("Phiếu đã gắn một đáp án. Mã băm của lần lưu mới phải khớp.")
         if entry and entry[2] == payload:
             return response(form, source, entry[0])
         if rev != (entry[0] if entry else 0):

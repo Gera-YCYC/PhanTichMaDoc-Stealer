@@ -1,3 +1,4 @@
+import {referencePanel} from "./reference.js";
 // Keep unfinished annotations in memory when switching tabs. Only explicit saves reach disk.
 const drafts = new Map();
 const stages = new Map();
@@ -16,7 +17,8 @@ function annotations(form) {
   }
   return {claims, reference:{...form.reference_review},
     verdict:{expected:form.verdicts[0].expected, truth_reference:form.verdicts[0].truth_reference},
-    missed:form.missed_ground_truth_items.map(({claim_key, kind, actual, reviewer, truth_reference}) =>
+    ...(form.reference_set ? {reference_set:structuredClone(form.reference_set)} : {}),
+    missed:form.reference_set ? [] : form.missed_ground_truth_items.map(({claim_key, kind, actual, reviewer, truth_reference}) =>
       ({claim_key, kind, actual, reviewer, truth_reference}))};
 }
 
@@ -109,8 +111,9 @@ export async function renderGrading(panel, record, helpers) {
   }
   select.onchange = showClaim;
   showClaim();
-  const omissions = el("div");
-  fields.append(el("h3","Mục đáp án bị bỏ sót"), omissions);
+  const manual = el("div"), omissions = el("div"), attach = el("div");
+  fields.append(attach,manual);
+  manual.append(el("h3","Mục đáp án bị bỏ sót"), omissions);
   function showMissed() {
     omissions.replaceChildren();
     for (const row of edits.missed) {
@@ -125,21 +128,28 @@ export async function renderGrading(panel, record, helpers) {
     }
   }
   showMissed();
-  action(fields,"Thêm mục bỏ sót",()=>{
+  action(manual,"Thêm mục bỏ sót",()=>{
     let i=1;
     while (edits.missed.some(r=>r.claim_key === "M"+i)) i++;
     edits.missed.push({claim_key:"M"+i, kind:"behavior", actual:"", reviewer:"", truth_reference:""});
     changed(); showMissed(); omissions.lastElementChild.open = true;
   });
   fields.append(el("h3","Kết luận toàn mẫu"),el("p","Verdict của agent · " + form.verdicts[0].predicted));
-  field(fields,"Nhãn của mẫu theo đáp án",edits.verdict,"expected",[["","Chưa chấm"],["benign","Lành"],["malicious","Độc"]]);
-  field(fields,"Nguồn xác nhận nhãn mẫu",edits.verdict,"truth_reference");
+  const manualVerdict = el("div"), manualSource = el("div");
+  fields.append(manualVerdict);
+  field(manualVerdict,"Nhãn của mẫu theo đáp án",edits.verdict,"expected",[["","Chưa chấm"],["benign","Lành"],["malicious","Độc"]]);
+  field(manualVerdict,"Nguồn xác nhận nhãn mẫu",edits.verdict,"truth_reference");
   field(fields,"Người rà toàn bộ đáp án",edits.reference,"reviewer");
-  field(fields,"Nguồn của bộ đáp án",edits.reference,"truth_reference");
+  fields.append(manualSource);
+  field(manualSource,"Nguồn của bộ đáp án",edits.reference,"truth_reference");
   const checked = el("input"), checkLabel = el("label","Đã đối chiếu hết các mục trong đáp án ");
   checked.type = "checkbox"; checked.checked = edits.reference.complete;
   checked.onchange = () => { edits.reference.complete = checked.checked; changed(); };
   checkLabel.append(checked); fields.append(checkLabel);
+  referencePanel(attach,form,edits,{el,changed,usingReference(bound) {
+    manual.hidden = manualSource.hidden = manualVerdict.hidden = bound;
+    checked.checked = edits.reference.complete;
+  }});
   function showScore() {
     result.replaceChildren();
     if (draft.dirty) return;
@@ -150,6 +160,10 @@ export async function renderGrading(panel, record, helpers) {
     const counts = score.counts;
     result.append(el("h3","Điểm trên phiếu này"), el("p", "Đúng " + counts.correct + " · Sai " + counts.incorrect +
       " · Bịa " + counts.unsupported + " · Bỏ sót " + counts.missed));
+    if (score.reference_coverage) {
+      const c = score.reference_coverage;
+      result.append(el("p","Phủ mục trong đáp án đã chốt · " + (c.total ? c.covered+"/"+c.total : "Chưa xác định")));
+    }
     for (const [k,title] of Object.entries(names)) {
       const val = score.metrics[k];
       result.append(el("p", title + " · " + (val == null ? "Chưa xác định" : (100*val).toFixed(2)+"%")));
@@ -158,7 +172,7 @@ export async function renderGrading(panel, record, helpers) {
       const summary = el("table");
       const head = summary.createTHead().insertRow();
       for (const title of ["Nhóm","Đúng","Sai","Bịa","Bỏ sót","F1"]) head.append(el("th",title));
-      const body = summary.createTBody(), kinds = {behavior:"Hành vi",ioc:"IOC",attack:"ATT&CK"};
+      const body = summary.createTBody(), kinds = {behavior:"Hành vi",ioc:"IOC",attack:"ATT&CK",observation:"Quan sát"};
       for (const [k,s] of Object.entries(score.by_kind)) {
         const row = body.insertRow(), c = s.counts;
         for (const v of [kinds[k],c.correct,c.incorrect,c.unsupported,c.missed,
@@ -207,6 +221,10 @@ export async function renderGrading(panel, record, helpers) {
       const data = await api("grade-batch",{runs});
       outcome.replaceChildren(el("h3","Đã chấm đủ " + data.reviewed + "/" + data.cases.length + " mẫu"));
       for (const c of data.cases) outcome.append(el("p",c.run+" · "+c.claims+" câu · "+(c.ready?"Đã chấm đủ":"Chờ chấm")));
+      if (data.reference_coverage) {
+        const c = data.reference_coverage;
+        outcome.append(el("p","Phủ mục trên các đáp án đã chốt · " + (c.total ? c.covered+"/"+c.total : "Chưa xác định")));
+      }
       if (!data.same_model_source_config) outcome.append(el("p","Các lượt khác phiên bản mã, model hoặc cấu hình."));
       if (!data.score) { outcome.append(el("p","Chưa có điểm chung cho các lượt đã chọn.")); return; }
       const names = {precision:"Precision", recall:"Recall", f1:"F1", grounding_rate:"Có dẫn chứng",

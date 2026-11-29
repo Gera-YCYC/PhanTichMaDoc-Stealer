@@ -1,0 +1,26 @@
+{
+  "sha256": "adc522a87107c21b98f5aeb0e9a36bb1db8032025953003f1ce1936e75b9bf00",
+  "widths": [
+    390,
+    1360
+  ],
+  "author_assets": [
+    "/reference-entry.js",
+    "/reference.html",
+    "/reference.js",
+    "/styles.css"
+  ],
+  "author_api_requests": [],
+  "wrong_digest_rejected": true,
+  "draft_reloaded": true,
+  "errors": [],
+  "run": "20261129T061320_259e32c5",
+  "sample_sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+  "source_sha256": "c12d0c8ebd6907b6843eb4637eb6bc57a8374e627ac0934c38b5826005d51031",
+  "journal_sha256": "c9eecc0201cfb20ea51729d9347a34751a23a449d7b1c99cb9303981b26644b9",
+  "journal_tip": "6b722f71283c2f67264afa0bfaac959c4da579e8090f3db1a83c92d1508e1110",
+  "pending_units": 1,
+  "human_labels_saved": 0,
+  "score": null,
+  "scope": "Software verification on a known release, disposable review database."
+}

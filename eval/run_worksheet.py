@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from eval.score import calculate
+from eval.reference_sheet import coverage, reference_units
 from lab_web.cases import ROOT, directory, read
 from stealer_agent.journal import verify_journal
 from stealer_agent.redaction import redact_document
@@ -60,6 +61,8 @@ def grade(form, source):
     rows = form["claims"]
     if len(rows) != len(source["claims"]):
         raise ValueError("Số nhận định khác nhật ký của lượt chạy.")
+    if "reference_set" in form and not reference_units(form["reference_set"], form):
+        raise ValueError("Đáp án chỉ chốt nhãn toàn tệp. Chưa có bộ mục để chấm chất lượng nhận định.")
     for row, original in zip(rows, source["claims"], strict=True):
         if any(row.get(k) != v for k,v in original.items() if k not in {"label","grounded","reviewer","truth_reference"}):
             raise ValueError("Nội dung nhận định hoặc trích dẫn đã thay đổi.")
@@ -71,6 +74,7 @@ def grade(form, source):
         if "actual" in row and (not isinstance(row["actual"], str) or not row["actual"].strip()):
             raise ValueError("Cần ghi điều thực tế đối chiếu.")
     reference = form["reference_review"]
+    bound = coverage(form) if "reference_set" in form else None
     if reference.get("complete") is not True or not all(isinstance(reference.get(k),str) and reference[k].strip()
                                                         for k in ("reviewer","truth_reference")):
         raise ValueError("Cần đối chiếu đủ mục bỏ sót với đáp án có nguồn.")
@@ -84,12 +88,15 @@ def grade(form, source):
                         "missed_ground_truth_items":form["missed_ground_truth_items"], "verdicts":[verdict]})
     marked = [*rows, *({**r, "label":"missed"} for r in form["missed_ground_truth_items"])]
     kinds = ("behavior", "ioc", "attack")
+    if any(r.get("kind") == "observation" for r in marked):
+        kinds += ("observation",)
     if all(r.get("kind") in kinds for r in marked):
         result["by_kind"] = {}
         for kind in kinds:
             scored = calculate({"claims":[r for r in marked if r["kind"] == kind]})
             result["by_kind"][kind] = {"counts":scored["counts"], "metrics":scored["metrics"]}
-    return {**result, "run_id":source["run_id"], "stage":source["stage"], "journal_tip":source["journal_tip"]}
+    return {**result, "run_id":source["run_id"], "stage":source["stage"], "journal_tip":source["journal_tip"],
+            **({"reference_coverage":bound} if bound is not None else {})}
 
 
 def main():
@@ -100,10 +107,13 @@ def main():
     export.add_argument("--stage", choices=("raw","final"), default="final")
     score = modes.add_parser("score")
     score.add_argument("file", type=Path)
+    score.add_argument("--reference-sha256", help="Đối chiếu với mã băm do người lập đáp án cung cấp riêng.")
     args = parser.parse_args()
     if args.action == "score":
         form = read(args.file)
         try:
+            if args.reference_sha256 and form.get("reference_set", {}).get("sha256") != args.reference_sha256.lower():
+                raise ValueError("Phiếu thiếu đáp án hoặc mã băm khác biên bản đã chốt.")
             result = grade(form, worksheet(form["run_id"],form["stage"]))
         except (ValueError, KeyError, TypeError) as error:
             parser.exit(1, f"Phiếu chưa chấm được. {error}\n")

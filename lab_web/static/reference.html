@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Lập đáp án · StealerLab</title>
+  <script type="module" src="/reference-entry.js"></script>
+</head>
+<body>
+  <header><b class="brand">StealerLab</b><span class="context">Đối chiếu nguồn</span></header>
+  <main class="reference-page">
+    <h1>Lập đáp án trước khi xem báo cáo</h1>
+    <p>Nhập SHA-256 của tệp được giao. Ghi mỗi phát hiện cùng vị trí mà người thứ hai có thể kiểm lại.</p>
+    <form id="reference-entry">
+      <label>SHA-256 của mẫu<input id="sample-hash" required pattern="[A-Fa-f0-9]{64}" maxlength="64" spellcheck="false"></label>
+      <label>Mã người lập đáp án<input id="author" required maxlength="600"></label>
+      <label>Phạm vi đã kiểm<textarea id="scope" required maxlength="600"></textarea></label>
+      <label>Nhãn toàn tệp<select id="expected" required><option value="">Chọn nhãn</option><option value="benign">Lành</option><option value="malicious">Độc</option></select></label>
+      <label>Nguồn xác nhận nhãn và phiên bản<textarea id="verdict-source" required maxlength="600"></textarea></label>
+      <h2>Các mục cần tìm trong báo cáo</h2>
+      <div id="units"></div>
+      <button type="button" id="add-unit">Thêm mục có nguồn</button>
+      <p>Mỗi mục là một ý có thể chấm. Khi chỉ đối chiếu nhãn toàn tệp, có thể để danh sách trống.</p>
+      <button type="submit" class="primary">Tạo tệp đáp án và SHA-256</button>
+    </form>
+    <section id="exported" aria-live="polite"></section>
+  </main>
+</body>
+</html>
