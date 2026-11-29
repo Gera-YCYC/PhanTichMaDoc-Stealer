@@ -4875,6 +4875,16 @@
     "sha256": "22e8e5486aefef495c8561212c4077fd3b27d41de56ef2cbedb6c2e4d5695af2"
   },
   {
+    "path": "training/experiments/ember-capa-v1/cohort.json",
+    "bytes": 15880,
+    "sha256": "560ff3a88aa0cf3a376a1e561929c7a1d43dae190ada015ae2291b9e999d829e"
+  },
+  {
+    "path": "training/experiments/ember-capa-v1/model.json",
+    "bytes": 39832,
+    "sha256": "7cdbd57fe3e636e961603d6fb162cb2cb158981f3a5a7cb979315449e97440dc"
+  },
+  {
     "path": "training/MODEL_CARD.md",
     "bytes": 2256,
     "sha256": "166f82ebc921c2b3f5d0e7e8d6f97baf47c1e44aa94b976debccf13f6afa00ea"
