@@ -1,0 +1,14 @@
+{
+  "cohort": "Instaloader 4.14.2, known clean development control",
+  "sample": "ref_a4c6501fdd725546.bin",
+  "sample_sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_sha256": "9a181d89ddf52c56000632404609adf569790e1aad7fda68a4c7ff0f55bb0ad9",
+  "other_config_sha256": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+  "neutral_id": true,
+  "initial_run": "20261129T061320_259e32c5",
+  "initial_journal_sha256": "c9eecc0201cfb20ea51729d9347a34751a23a449d7b1c99cb9303981b26644b9",
+  "selection": "The initial result is already known. Include the next two ordinary web analyze attempts on this release in chronological order, including failures. Do not replace an attempt. Score only if all three completed under the pinned identities.",
+  "primary": "Exact intersection / union of distinct accepted claim keys (eval.stability.claim_key). Undefined on an empty union. Target >= 0.8.",
+  "secondary": "Compare selected page order, cited disassembly ranges keyed by output SHA and coordinates, and strict benign verdict. These do not contribute to primary agreement. No independent grading of report quality."
+}

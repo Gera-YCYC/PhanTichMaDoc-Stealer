@@ -2685,6 +2685,11 @@
     "sha256": "ff4ac2a192acab669031655a5cd9cf5d27d305d486f0ee9d3872e9a2de4c42c3"
   },
   {
+    "path": "eval/corpora/instaloader-repeat-v1.json",
+    "bytes": 1253,
+    "sha256": "50876d19dae26d64466344cb9ef94952eef8e244952f85d8dd7e36d813b2fe05"
+  },
+  {
     "path": "eval/corpora/real-yara-challenge-v2.json",
     "bytes": 31283,
     "sha256": "734adf4b0c55e484e33ed8a1f7301f0749e8ffe5ef75e9f0c196c51680a9b367"
