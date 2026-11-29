@@ -1,0 +1,346 @@
+[
+  {
+    "run": "20261128T021511_bec5b2e5",
+    "sample": "public_python2024.bin",
+    "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+    "verdict": "suspicious",
+    "journal_sha256": "85b542cd68669e7e99bc7425cf41f853ace7612b6601e35b832c3586afb64256",
+    "channel_evidence": {
+      "calls": [
+        {
+          "operation": "smtp_send",
+          "api": "smtplib.SMTP.sendmail",
+          "fact": "op_45659d493d18d320",
+          "refs": [
+            {
+              "eid": "ev_5163775067da451a",
+              "output_sha256": "d2bb751dcc60b61215a93f9bd5044b055b03e719cef2d8a2d589b570cd1ea339",
+              "tool": "decode_python_literals",
+              "line": 14,
+              "end": 14
+            },
+            {
+              "eid": "ev_5163775067da451a",
+              "output_sha256": "d2bb751dcc60b61215a93f9bd5044b055b03e719cef2d8a2d589b570cd1ea339",
+              "tool": "decode_python_literals",
+              "line": 106,
+              "end": 106
+            },
+            {
+              "eid": "ev_5163775067da451a",
+              "output_sha256": "d2bb751dcc60b61215a93f9bd5044b055b03e719cef2d8a2d589b570cd1ea339",
+              "tool": "decode_python_literals",
+              "line": 109,
+              "end": 109
+            }
+          ],
+          "report_claim": {
+            "id": "C23",
+            "cited_for_send": false
+          }
+        }
+      ],
+      "configurations": []
+    },
+    "writer_check": null,
+    "writer_origin": null,
+    "observed_names": []
+  },
+  {
+    "run": "20261128T030521_c76fc69a",
+    "sample": "public_gomorrah.bin",
+    "sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+    "verdict": "suspicious",
+    "journal_sha256": "b44cef1d0ff65dd4d4d72ec27b4a78843f1e7765cd6431768b3c6365c207b5f0",
+    "channel_evidence": {
+      "calls": [
+        {
+          "operation": "file_upload",
+          "api": "System.Net.WebClient.UploadFile(String,String)",
+          "fact": "op_399b85766bb6df9a",
+          "refs": [
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 15,
+              "end": 15
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3574,
+              "end": 3574
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3577,
+              "end": 3577
+            }
+          ],
+          "report_claim": {
+            "id": "C25",
+            "cited_for_send": false
+          }
+        },
+        {
+          "operation": "file_upload",
+          "api": "System.Net.WebClient.UploadFile(String,String)",
+          "fact": "op_1c8af8d4259cc76c",
+          "refs": [
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 15,
+              "end": 15
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3600,
+              "end": 3600
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3603,
+              "end": 3603
+            }
+          ],
+          "report_claim": {
+            "id": "C22",
+            "cited_for_send": false
+          }
+        },
+        {
+          "operation": "file_upload",
+          "api": "System.Net.WebClient.UploadFile(String,String)",
+          "fact": "op_b27a1073d16646b6",
+          "refs": [
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 15,
+              "end": 15
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3626,
+              "end": 3626
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3629,
+              "end": 3629
+            }
+          ],
+          "report_claim": {
+            "id": "C27",
+            "cited_for_send": false
+          }
+        },
+        {
+          "operation": "file_upload",
+          "api": "System.Net.WebClient.UploadFile(String,String)",
+          "fact": "op_0b7a4cd990ddb428",
+          "refs": [
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 15,
+              "end": 15
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3652,
+              "end": 3652
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3655,
+              "end": 3655
+            }
+          ],
+          "report_claim": {
+            "id": "C21",
+            "cited_for_send": false
+          }
+        },
+        {
+          "operation": "file_upload",
+          "api": "System.Net.WebClient.UploadFile(String,String)",
+          "fact": "op_6b813353c1b2584d",
+          "refs": [
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 15,
+              "end": 15
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3678,
+              "end": 3678
+            },
+            {
+              "eid": "ev_98a9e5cedd7b4e5a",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "tool": "decompile_dotnet",
+              "line": 3681,
+              "end": 3681
+            }
+          ],
+          "report_claim": {
+            "id": "C18",
+            "cited_for_send": false
+          }
+        }
+      ],
+      "configurations": []
+    },
+    "writer_check": null,
+    "writer_origin": null,
+    "observed_names": []
+  },
+  {
+    "run": "20261128T031606_ca91de35",
+    "sample": "public_mercurial.bin",
+    "sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+    "verdict": "suspicious",
+    "journal_sha256": "0b8079cfaab6dec85f7288d7d6ef5062b2cebdae1a7361e7771f803cd397e69e",
+    "channel_evidence": {
+      "calls": [],
+      "configurations": [
+        {
+          "kind": "discord_webhook_literal",
+          "credential_shape_present": true,
+          "evidence_id": "ev_9c1fe7f89a594a3d",
+          "line": 37,
+          "sample_sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+          "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+          "line_in_returned_pages": false
+        }
+      ]
+    },
+    "writer_check": null,
+    "writer_origin": null,
+    "observed_names": []
+  },
+  {
+    "run": "20261128T144150_b8974286",
+    "sample": "public_python2024.bin",
+    "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+    "verdict": "suspicious",
+    "journal_sha256": "8ffcf913f9ec3d54b5c8c2119b6dcc0c0af542fa0cc694501f05de037cb08537",
+    "channel_evidence": {
+      "calls": [
+        {
+          "operation": "smtp_send",
+          "api": "smtplib.SMTP.sendmail",
+          "fact": "op_9c9143cf1f86d83a",
+          "refs": [
+            {
+              "eid": "ev_bcbb8337e00b4ec4",
+              "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+              "tool": "decode_python_literals",
+              "line": 14,
+              "end": 14
+            },
+            {
+              "eid": "ev_bcbb8337e00b4ec4",
+              "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+              "tool": "decode_python_literals",
+              "line": 106,
+              "end": 106
+            },
+            {
+              "eid": "ev_bcbb8337e00b4ec4",
+              "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+              "tool": "decode_python_literals",
+              "line": 109,
+              "end": 109
+            }
+          ],
+          "report_claim": {
+            "id": "C19",
+            "cited_for_send": true
+          }
+        }
+      ],
+      "configurations": []
+    },
+    "writer_check": {
+      "method": "writer-basename/1",
+      "evidence_id": "ev_bcbb8337e00b4ec4",
+      "output_sha256": "3778b963fdfedaeb2e23b73f037380ff7438f32d07e71b904ba82675bd85d924",
+      "path_id": "stage_d7745caccb624558",
+      "rows_sha256": "98fc0947e9459d069dfa717f3957f416e660ea4ec055ac50f0649df4ed85395b",
+      "definition": 116,
+      "open": 123,
+      "first": 308,
+      "archive_call": 315,
+      "argument_position": 2,
+      "calls": [
+        {
+          "line": 309,
+          "same_basename": false
+        },
+        {
+          "line": 310,
+          "same_basename": false
+        },
+        {
+          "line": 311,
+          "same_basename": false
+        },
+        {
+          "line": 312,
+          "same_basename": false
+        }
+      ],
+      "unresolved_lines": []
+    },
+    "writer_origin": "journal_replay",
+    "observed_names": [
+      {
+        "line": 308,
+        "basename_sha256": "ad67dd9a39ee872a2a8525fe9fcc2dfc17038bd8e2378e6bc743685350e8e4df"
+      },
+      {
+        "line": 309,
+        "basename_sha256": "97c7c2c3a099f240f58715bdd739c0208b27f4260e8fad6696faa416a9ac837e"
+      },
+      {
+        "line": 310,
+        "basename_sha256": "b14b6fc7fb85d969c5666301ff752454cb4ce22d5f88e4afe6118e009b7ef3b4"
+      },
+      {
+        "line": 311,
+        "basename_sha256": "2a5a82f9d898c4b810c971bc1b67c0a37aebcbce1f59cba684b93660a0fe68f2"
+      },
+      {
+        "line": 312,
+        "basename_sha256": "8a41c46e1f18fe160dce2a241538b57a43d132f06dbc80c8d1866e3f68cac36e"
+      }
+    ]
+  }
+]

@@ -22,6 +22,19 @@ def write_report(directory: Path, result: dict, *, redaction_context=()) -> None
              "Bản xem cục bộ đã che các literal/pattern được hỗ trợ; chưa được duyệt để công bố. Trích dẫn đã che không thay thế chứng cứ nguyên bản trong report.private.json.", "",
              "Các trích dẫn được đối chiếu chuỗi/dòng; kiểm tra bằng cùng SLM vẫn chỉ là heuristic. Chưa có bảng chấm độc lập của nhóm.", ""]
     proof = report.get("component_assessment")
+    for edge in shared.get("investigation",{}).get("edges",[]):
+        check = edge.get("writer_destinations")
+        if not check:
+            continue
+        lines.extend(["## Các lần gọi hàm ghi trước khi nén", "",
+                      f"Ở lời gọi dòng {check['first']}, đối số thứ {check['argument_position']} cung cấp phần tên tệp cho lệnh mở ở dòng {check['open']}. "
+                      f"Công cụ đã đọc nguồn `{check['evidence_id']}`, SHA-256 `{check['output_sha256']}`.", "",
+                      "| Dòng gọi tiếp theo | So tên tệp với lần ghi đang xét, bỏ qua hoa thường |", "|---:|---|"])
+        for call in check["calls"]:
+            lines.append(f"| {call['line']} | " + ("Trùng" if call["same_basename"] else "Khác") + " |")
+        if check["unresolved_lines"]:
+            lines.append("\nCác dòng thiếu hoặc ngoài dạng so được: " + ", ".join(map(str,check["unresolved_lines"])) + ".")
+        lines.extend(["",f"Lệnh gọi tạo bản nén ở dòng {check['archive_call']}. Sự hiện diện và nội dung của tệp trong bản nén vẫn chưa xác định.",""])
     if shared.get("relative_uri_sites"):
         lines.extend(["## Phần đường dẫn trong đối số địa chỉ", "",
                       "Các vị trí sau do bộ kiểm nguồn tìm thấy trong kết quả ILSpy. "

@@ -6,6 +6,8 @@ import pytest
 
 from stealer_agent.investigation import ledger
 from stealer_agent.staging_evidence import checked_path
+from stealer_agent.writer_destinations import compare_calls
+from lab_web.cases import writer_destination_review
 from vm_tools.evidence import EvidenceStore
 from vm_tools.operation_facts import extract_operations
 from vm_tools.staging_link import find_witness
@@ -124,3 +126,52 @@ def test_guarded_view_must_still_contain_all_certificate_rows(tmp_path):
         else:
             copy["sample_sha256"] = "b" * 64
         assert checked_path(copy, rec["sample_sha256"]) is None
+
+
+def test_compare_filename_arguments_and_keep_terminal_map_separate(tmp_path):
+    line = '        store(group, "meeting", text)'
+    rec = inspect(tmp_path, DOCUMENTS.replace(line, line + '\n' + line.replace("meeting", "MEETING")
+                                               + '\n' + line.replace("meeting", "minutes")))
+    digest = rec["sample_sha256"]
+    records = {rec["evidence_id"]: rec}
+    graph = ledger(records, digest)
+    edge = next(x for x in graph["edges"] if x["id"] == "write-archive")
+    view = writer_destination_review(records, graph, digest, terminal=True)
+    check = view["check"]
+    assert view["origin"] == "terminal" and edge["status"] == "partial"
+    first = check["first"]
+    assert check["calls"] == [{"line": first + 1, "same_basename": True}, {"line": first + 2, "same_basename": False}]
+    assert check["unresolved_lines"] == []
+    edge["writer_destinations"]["calls"].clear()
+    with pytest.raises(ValueError, match="Kết quả so"):
+        writer_destination_review(records, graph, digest, terminal=True)
+    del edge["writer_destinations"]
+    old_graph = deepcopy(graph)
+    replay = writer_destination_review(records, graph, digest, terminal=True)
+    assert replay["origin"] == "journal_replay" and replay["check"] == check
+    assert graph == old_graph
+
+
+@pytest.mark.parametrize("unknown", [None, 'other(group, "agenda", text)', "store(group, name, text)",
+                                      "    if changed:", 'store(group, "title", (store := other))',
+                                      'store(group, "[REDACTED]", text)', 'store = another'])
+def test_missing_or_ambiguous_context_stops_following_comparisons(tmp_path, unknown):
+    line = '        store(group, "meeting", text)'
+    rec = inspect(tmp_path, DOCUMENTS.replace(line, '\n'.join([line, line, line])))
+    path = checked_path(rec, rec["sample_sha256"])
+    first = path["roles"]["writer_call"]
+    if unknown is None:
+        del rec["line_map"][first + 1]
+    else:
+        rec["line_map"][first + 1] = "        " + unknown
+    review = compare_calls(rec, path)
+    assert not review["calls"] and review["unresolved_lines"] == [first + 1, first + 2]
+
+
+def test_unsupported_basename_expression_gives_no_comparison(tmp_path):
+    line = '        store(group, "meeting", text)'
+    rec = inspect(tmp_path, DOCUMENTS.replace(line, line + '\n' + line))
+    path = checked_path(rec, rec["sample_sha256"])
+    n = path["roles"]["open"]
+    rec["line_map"][n] = rec["line_map"][n].replace("{title}", "{title!r}")
+    assert compare_calls(rec, path) is None

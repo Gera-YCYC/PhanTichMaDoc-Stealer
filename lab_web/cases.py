@@ -9,12 +9,14 @@ from vm_tools.code_search import structural_features
 from stealer_agent.investigation import CODE, checked_argument, excerpt, ledger
 from stealer_agent.result_evidence import checked_flow
 from stealer_agent.staging_evidence import checked_path
+from stealer_agent.writer_destinations import compare_calls
 from stealer_agent.journal import verify_journal
 from stealer_agent.operation_context import valid_operations
 from stealer_agent.operation_assertions import render
 from stealer_agent.redaction import redact_document
 from stealer_agent.demo_samples import registry
 from .verdict import trace as verdict_trace
+from .channels import channels, remember_shapes
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = re.compile(r"\d{8}T\d{6}_[a-f0-9]{8}")
@@ -137,6 +139,12 @@ def review_anchors(raw, projected):
         yield {"fact": "anchor_" + ident, **ref}
 
 
+def query_label(query):
+    if query is None:
+        return None
+    return query if isinstance(query, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_ .(]{0,79}", query) else "⟦đã ẩn⟧"
+
+
 def trace_search(attempts, event):
     """Join observed searches by step. Never infer a past status from the final map."""
     step = event.get("step")
@@ -144,13 +152,10 @@ def trace_search(attempts, event):
     if kind == "hypothesis_open":
         if step in attempts:
             raise ValueError("Trùng bước mở giả thuyết.")
-        query = event["query"]
         attempts[step] = {
             "step": step,
             "edge": event["edge"],
-            "query": query
-            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_ .(]{0,79}", query)
-            else "⟦đã ẩn⟧",
+            "query": query_label(event.get("query")),
             "anchors": [],
             "source_refs": [],
             "windows": {},
@@ -164,6 +169,8 @@ def trace_search(attempts, event):
             if event["action"] != "search_evidence":
                 raise ValueError("Giả thuyết không khớp công cụ được gọi.")
             row["searched_eid"] = event["arguments"]["evidence_id"]
+            if row["query"] is None:
+                row["query"] = query_label(event["arguments"].get("query"))
             if "previous_anchors" in event["arguments"]:
                 row["previous_anchors"] = event["arguments"]["previous_anchors"]
         elif kind == "observation":
@@ -274,6 +281,8 @@ def source(run, fingerprint):
                     absorb(bytecode_records, o)
                 else:
                     absorb(records, o)
+                    if o.get("tool") in CODE:
+                        remember_shapes(records, e["raw"])
                 if o.get("tool") in CODE and o.get("status") == "ok":
                     for ref in review_anchors(e["raw"], o):
                         anchors[ref["fact"]] = ref
@@ -404,8 +413,10 @@ def source(run, fingerprint):
     for record in records.values():
         record["reader_fields"] = reader_fields(record, operation_reviews, kept)
         record["other_send_sites"] = []
+        record["send_claims"] = {}
         for f, refs, cid in bound_sites(record, operation_reviews, kept, {"smtp_send", "file_upload"}):
             if cid:
+                record["send_claims"][f["fact_id"]] = {"id": cid, "cited_for_send": cid in cited_sends}
                 site = {"claim": cid, "fact": f["fact_id"], "refs": refs}
                 verified_sends[f["fact_id"]] = {**site, "operation": f["operation"]}
                 if cid not in cited_sends:
@@ -565,6 +576,29 @@ def checked_writer_locations(records, graph, digest):
     return locations
 
 
+def writer_destination_review(records, graph, digest, *, terminal):
+    edge = next((item for item in graph["edges"] if item["id"] == "write-archive"), {})
+    path = edge.get("path_check")
+    if not path and "writer_destinations" not in edge:
+        return None
+    if not path or not path.get("refs"):
+        raise ValueError("Thiếu nguồn kiểm đích ghi của lượt chạy.")
+    base = path["refs"][0]
+    record = records.get(base["eid"])
+    if record is None or checked_path(record, digest) != path:
+        raise ValueError("Đích ghi trên bản đồ khác nguồn VM đã lưu.")
+    check = compare_calls(record, path)
+    stored = "writer_destinations" in edge
+    if stored and (not check or edge["writer_destinations"] != check):
+        raise ValueError("Kết quả so đối số khác các dòng trong nhật ký.")
+    if not check:
+        return None
+    numbers = [check["definition"], check["open"], check["first"],
+               *(call["line"] for call in check["calls"]), check["archive_call"]]
+    return {"origin": "terminal" if terminal and stored else "journal_replay",
+            "check": check, "refs": [{**base, "line": n, "end": n} for n in numbers]}
+
+
 def display_claim(c, records, *, rejected=False):
     refs = []
     for ref in c.get("evidence", []):
@@ -694,6 +728,11 @@ def case(run):
     other_sends = [s for rec in records.values() for s in rec["other_send_sites"]]
     catch_sites = [s for rec in records.values() for s in rec["catch_sites"]]
     role_points = checked_writer_locations(records, graph, r["sample_sha256"])
+    channel_evidence = channels(records, r["sample_sha256"])
+    role_points.extend(channel_evidence["calls"])
+    destinations = writer_destination_review(records, graph, r["sample_sha256"], terminal=frozen_graph is not None)
+    if destinations:
+        role_points.append(destinations)
     scope_view = None
     if scope := analysis.get("literal_module_scope"):
         scope_ref = {"eid": scope["evidence_id"], "line": scope["line"], "end": scope["line"],
@@ -774,6 +813,8 @@ def case(run):
         "timeline": timeline,
         "search_attempts": attempts,
         "graph": graph,
+        "channel_evidence": channel_evidence,
+        "writer_destination_review": destinations,
         "reader_fields": fields,
         "other_send_sites": other_sends,
         "uri_sites":uri_rows,

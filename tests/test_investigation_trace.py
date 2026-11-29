@@ -8,6 +8,15 @@ from lab_web.cases import cited_windows, trace_search
 from scripts.replay_card_report import reconstruct
 
 
+def test_old_journal_uses_only_the_dispatched_search_when_query_was_not_logged():
+    attempts = {}
+    trace_search(attempts, {"event": "hypothesis_open", "step": 3, "edge": "write-archive"})
+    assert attempts[3]["query"] is None
+    trace_search(attempts, {"event": "action_dispatched", "step": 3, "action": "search_evidence",
+                            "arguments": {"evidence_id": "ev_a", "query": "store"}})
+    assert attempts[3]["query"] == "store" and attempts[3]["status"] is None
+
+
 def test_trace_binds_to_step_and_counts_only_observed_anchors():
     attempts = {}
     trace_search(

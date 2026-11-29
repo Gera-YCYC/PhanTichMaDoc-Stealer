@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3306,
-    "sha256": "945f3cc6b3bd4c4d1687347649a18a1994b5ec202794af5748cd21b5126c5fa7"
+    "bytes": 3350,
+    "sha256": "40ee1647154a9194cec56ca0c5d9017c6d3b97e2fc39bcd7ebf6a79d98d363d6"
   },
   {
     "path": ".gitignore",
@@ -1110,6 +1110,11 @@
     "sha256": "0357d10d452766f2e29094310ade33d5c34e760416ab139a7be3790e784a4af9"
   },
   {
+    "path": "deliverables/real-demo-evidence/static-trace-review.json",
+    "bytes": 11701,
+    "sha256": "3abdb9b39bab3ff874199201e1c57c459fc0e3a9002031bca9c791c6d87d6513"
+  },
+  {
     "path": "deliverables/real-demo-evidence/stealer-dispatch-origins.json",
     "bytes": 38493,
     "sha256": "243f6125e6ae408f3786a11fe569677564d7aa4a2c831025b13bbc4bb2fe7e8d"
@@ -1936,8 +1941,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 40133,
-    "sha256": "64cf653793c7ff0370bf98330717be9fd8f3106588590dfd6ed5e401d941f46f"
+    "bytes": 40824,
+    "sha256": "a2db304ad1d9464f73974fd485b006206d2ebd123507724de3c995f78b2f7285"
   },
   {
     "path": "docs/DATASET.md",
@@ -2121,8 +2126,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 28483,
-    "sha256": "9f784a958b8d1bad6bf51889985f957939033c2873cc8993fe3916bed5fc72ca"
+    "bytes": 28798,
+    "sha256": "f75547663de9177d0c710b04460e467294bfebdcb9ffa7a0c51b247d6e8a4324"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2266,8 +2271,8 @@
   },
   {
     "path": "docs/TU_XU_LY_DEN_GHI_TEP.md",
-    "bytes": 6839,
-    "sha256": "9c6cf37d01a838d447fa1a1a0c8a1895e19b2154ec4233f46488c96935f745c4"
+    "bytes": 12564,
+    "sha256": "ac5d069b825a2194c8f42f373d272d0b64c1042ffcf883cf460baef04b85fa50"
   },
   {
     "path": "docs/TYPED_OPERATIONS.md",
@@ -2403,6 +2408,11 @@
     "path": "eval/adjudications/intact-method-protocol.json",
     "bytes": 891,
     "sha256": "5bda13fdadc1b2d7ba322d8024d43537b217480271031e43d6bf5684ff4672f1"
+  },
+  {
+    "path": "eval/adjudications/joesandbox-1415727.json",
+    "bytes": 934,
+    "sha256": "f32ec0b40493a362587f3240238a6a0ab61bdc9f5abe5357b647f18e593518dc"
   },
   {
     "path": "eval/adjudications/narrow-claims.json",
@@ -3190,6 +3200,11 @@
     "sha256": "92c5d7e27106abfa028ad7da074bb0f4a7088fcc8c3f6aa5acaefedd6daaa915"
   },
   {
+    "path": "eval/static_trace_audit.py",
+    "bytes": 8191,
+    "sha256": "a7a0dfcf5366cc2152fac18fdccd1a8b5722ca34dbabb32a961f1a29abd3bb6c"
+  },
+  {
     "path": "eval/supplement_review.py",
     "bytes": 9190,
     "sha256": "bb8d8cbc3d87f872e365bee3a393763176dc14af3ee1be9f8590289dbba37908"
@@ -3281,8 +3296,13 @@
   },
   {
     "path": "lab_web/cases.py",
-    "bytes": 39215,
-    "sha256": "ff9d1cd9e8fd72fb58c815a2a24f13f1874ab49de08f1533735421ed57d02de4"
+    "bytes": 41391,
+    "sha256": "3bcbc5fd27d887fc5a4e84f2d797cc3d8492d3fa55d16f0aa5a295ec7adcb0e4"
+  },
+  {
+    "path": "lab_web/channels.py",
+    "bytes": 2939,
+    "sha256": "51dad906638b5edee9c3619b6131b4c8aff191b31457eccd3a773529dcc85755"
   },
   {
     "path": "lab_web/claim_review.py",
@@ -3316,8 +3336,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 28726,
-    "sha256": "a6612eb5b28faa7f1deab7f300856b5776fec1e5829a8502c590da87b2e961a0"
+    "bytes": 29054,
+    "sha256": "01fdfa112086d6a8d988ddf80fe478c6292423f12a6db05e056f1db7924c5a0a"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3326,8 +3346,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 140801,
-    "sha256": "6bf536d29fefc0db9650ab74383ba4e2e5bbeb81fa78af9705e942c9825f8012"
+    "bytes": 147390,
+    "sha256": "7e62f8f776ad43639f93063faa4fd91474e46cc0495188bbc4639b900d676bf8"
   },
   {
     "path": "lab_web/static/grading.js",
@@ -3396,8 +3416,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 22948,
-    "sha256": "70d37a8c99e35fe02afacef8640aa7c02f6a52a156796dcbe596c16b4c1647b3"
+    "bytes": 23316,
+    "sha256": "1e09ff9c7e86ac9cb1cd8cd0f6f0191ecdcec5f47704fecf596babb42abb2705"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3995,6 +4015,11 @@
     "sha256": "f5956bea3d74e7adffe6cf43d845989b6b248b6abd3251653160425ff36f6fec"
   },
   {
+    "path": "scripts/verify_web_static_trace.mjs",
+    "bytes": 5181,
+    "sha256": "00f5dc1aa483ca40e1053bf0c8ed5afa667f122a35c9fd9fb2f4b79c5537e744"
+  },
+  {
     "path": "scripts/verify_web_training.mjs",
     "bytes": 5151,
     "sha256": "ce3d9fce937494a5baba249196b27ed66690d1ff1290537ba878534460194dec"
@@ -4101,8 +4126,8 @@
   },
   {
     "path": "stealer_agent/investigation.py",
-    "bytes": 18350,
-    "sha256": "39f7e573918f3e2b8d86bedfdfd1114101feca1e445890f72ec151950da8ee8d"
+    "bytes": 18516,
+    "sha256": "42b02e3e4f60a4fe724d7299587ff64933b63b0881ac1a7021e86dffa6438a84"
   },
   {
     "path": "stealer_agent/journal.py",
@@ -4161,8 +4186,8 @@
   },
   {
     "path": "stealer_agent/reporting.py",
-    "bytes": 7483,
-    "sha256": "b45f4025eaf2da7432f131556f1692f60052c8ba1895e58b2a29c19243f9d9a4"
+    "bytes": 8663,
+    "sha256": "731271ee1866ced171fbcf0dcbc0859f6256f3b577c9df822ffa6f936dd461a2"
   },
   {
     "path": "stealer_agent/resource_window.py",
@@ -4238,6 +4263,11 @@
     "path": "stealer_agent/verdict_support.py",
     "bytes": 1436,
     "sha256": "3132c38a3266a0d8534e3f4a0fab9f17460ee619ec5a5c72277366cf67de178e"
+  },
+  {
+    "path": "stealer_agent/writer_destinations.py",
+    "bytes": 5223,
+    "sha256": "c2a7260aee293791029fb19d3e8178a14eddd9c8d7213bbc6a26403dc6117f45"
   },
   {
     "path": "stealer_agent/yara_agent.py",
@@ -4396,8 +4426,8 @@
   },
   {
     "path": "tests/test_investigation_trace.py",
-    "bytes": 5072,
-    "sha256": "04a07cae711f6c3a197dc66116a601fc4f1e854eb3eac4fb17758aef7d2bdd44"
+    "bytes": 5567,
+    "sha256": "03e0aabe3d074b40df38e9465bba0242f26f12613fe46c0040a38b169b406637"
   },
   {
     "path": "tests/test_investigation_web.py",
@@ -4566,8 +4596,8 @@
   },
   {
     "path": "tests/test_staging_path.py",
-    "bytes": 4726,
-    "sha256": "0cdacce5dc239ea706877ec62eab496ff9ae9e22326323711916c9ed64247fd5"
+    "bytes": 7412,
+    "sha256": "4314990fa69b1b32428cb6e2dea6fe22f4cbfe5d6d4bb27360ae567db2b2e85c"
   },
   {
     "path": "tests/test_syntax_context.py",

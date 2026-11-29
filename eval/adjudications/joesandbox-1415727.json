@@ -1,0 +1,24 @@
+{
+  "source": "https://www.joesandbox.com/analysis/1415727/0/html",
+  "report": 1415727,
+  "run_date": "2024-03-26",
+  "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+  "section": "Created / dropped Files",
+  "process": "thurs5.exe",
+  "archive": "Browser.zip",
+  "archive_bytes": 1690,
+  "archive_sha256": "c69bccd60f188bf4861198c7f30365a4cef56e2b243e19fe006c4cd9c9c1e86d",
+  "preview_directory": "google-chrome/",
+  "visible_member_basenames": [
+    "Autofill_Data.txt",
+    "Browser_History.txt",
+    "Download_History.txt",
+    "Saved_Credit_Cards.txt",
+    "Saved_Passwords.txt"
+  ],
+  "network_section": "SMTP Packets",
+  "smtp_server_port": 587,
+  "smtp_client_command": "STARTTLS",
+  "smtp_response_code": 220,
+  "scope": "Manual transcription of visible archive names and the SMTP exchange in the public HTML. The preview is partial. File contents and message delivery are unresolved."
+}

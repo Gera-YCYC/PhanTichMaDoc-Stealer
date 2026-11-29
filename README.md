@@ -43,6 +43,7 @@ Trên máy Windows đã dựng lab, mở PowerShell trong thư mục chứa `age
 | Vì sao cùng một tên trường lại được gán cho hai nguồn? | Chọn Gomorrah và mở **Nguồn dữ liệu của đối tượng đọc .NET**. Ở R3 và R4, bấm câu gốc rồi so ba dòng tạo đối tượng, chọn bảng và đọc trường. [Phụ lục và điểm số](docs/NGUON_DU_LIEU_NET.md) |
 | Tìm thêm dòng có giúp báo cáo chính xác hơn? | Chọn Mercurial rồi mở **Ảnh hưởng tới báo cáo cuối trên Mercurial**. So hai lượt có cùng cấu hình và ngân sách tìm. [Hai báo cáo và cách chấm](docs/DO_PHU_CHUNG_CU.md) |
 | Dữ liệu đã xử lý đi vào lệnh ghi nào? | Trở về **Bản đồ chứng cứ** của lượt Python và so hai lệnh ở dòng 308 và 309. Mở sáu vùng nguồn và câu C37 mà Qwen đã loại. [Mã lượt và bằng chứng](docs/TU_XU_LY_DEN_GHI_TEP.md) |
+| Mẫu có cấu hình kênh gửi hay có lời gọi gửi? | Mở **Đánh giá → Kênh gửi và đích ghi trong các lượt đã lưu**. Trên máy có nhật ký, chọn **Gọi API gửi** để đối chiếu nguồn và câu trong báo cáo. [Số liệu ba mẫu và cách demo](docs/TU_XU_LY_DEN_GHI_TEP.md#kênh-gửi-trên-ba-mẫu-phát-triển) |
 
 Để trả lời “agent đã thấy gì khi tìm bằng chứng?”, chọn đường nối trong **Bản đồ chứng cứ → Các lần agent kiểm tra liên kết**, rồi mở đoạn mã của từng bước. Để thấy trường hợp Qwen chỉ đúng dòng nhưng hiểu sai chức năng, chọn **Đánh giá → Verdict trên tệp Windows có chữ ký**. [Hai kịch bản demo và biên bản đối chiếu](docs/DOI_CHIEU_THANH_PHAN_WINDOWS.md)
 

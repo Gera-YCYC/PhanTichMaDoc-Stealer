@@ -395,6 +395,34 @@ function map(panel) {
     );
   if (item) {
     detail.append(el("small", states[item.status]), el("h2", item.label));
+    if (item.id === "send" && record.channel_evidence) {
+      const section = el("section", undefined, "card");
+      section.id = "channel-evidence";
+      section.append(el("h3", "Kênh gửi và dấu hiệu cấu hình"));
+      const {calls, configurations} = record.channel_evidence;
+      for (const call of calls) {
+        const group = el("details");
+        group.dataset.site = call.fact;
+        group.append(el("summary", call.api + " · dòng " + call.refs.at(-1).line));
+        refs(group, call.refs);
+        if (call.report_claim) {
+          const claim = call.report_claim;
+          group.append(button("Mở câu " + claim.id + " trong báo cáo", () => openReportClaim(record.run, claim.id)),
+            el("small", claim.cited_for_send ? "Verdict dẫn câu này cho vai trò gửi."
+              : "Báo cáo giữ câu này. Verdict chưa dẫn câu này cho vai trò gửi."));
+        }
+        section.append(group);
+      }
+      for (const s of configurations) {
+        section.append(el("p", "VM nhận diện cấu trúc webhook Discord có phần giống khóa ở dòng " + s.line + ". " +
+          (s.line_in_returned_pages ? "Dòng này có trong các trang nguồn của lượt."
+            : "Các trang nguồn đã trả về trong lượt chưa chứa dòng này.")),
+          el("small", s.evidence_id + " · SHA-256 " + s.output_sha256));
+      }
+      if (!calls.length) section.append(el("p", "Trong phạm vi bộ kiểm SMTP và WebClient, lượt này chưa xác minh được lời gọi gửi."));
+      if (calls.length) section.append(el("p", "Các dòng trích xác định API được gọi trong mã. Việc gửi thành công, dữ liệu thực truyền và máy nhận cần chứng cứ riêng."));
+      detail.append(section);
+    }
     if (item.id === "rows" && record.reader_fields?.length) {
       const section = el("section", undefined, "reader-fields");
       section.append(el("h3", "Đối số đọc cột trong mã .NET"),
@@ -480,6 +508,32 @@ function map(panel) {
         ". Đối chiếu các dòng " + s.open + "–" + s.write + " với lệnh nén ở dòng " + s.archive + "."));
       refs(proof, path.refs);
       detail.append(proof);
+      const review = record.writer_destination_review;
+      if (review) {
+        const check = review.check;
+        const box = el("section", undefined, "card");
+        box.id = "writer-destinations";
+        box.append(el("h3", "Các lần ghi sau có dùng lại tên ban đầu?"),
+          el("small", review.origin === "terminal" ? "Phép so có trong nhật ký kết thúc lượt chạy."
+            : "Bộ kiểm đọc lại các dòng VM đã lưu sau khi lượt chạy kết thúc."),
+          el("p", "Lời gọi dòng " + check.first + " dùng đối số thứ " + check.argument_position +
+            " để đặt tên tệp. Bấm vào dòng khai báo và dòng mở tệp để xem tham số được dùng ở đâu. Bản xem nguồn đã ẩn giá trị chuỗi."));
+        const cite = (...numbers) => numbers.map(n => review.refs.find(r => r.line === n));
+        refs(box, cite(check.definition, check.open));
+        for (const call of check.calls) {
+          const pair = el("details");
+          pair.dataset.call = call.line;
+          pair.append(el("summary", "Dòng " + check.first + " và " + call.line + " · " +
+            (call.same_basename ? "trùng" : "khác") + " giá trị đối số tên tệp khi bỏ qua hoa thường"));
+          refs(pair, cite(check.first, call.line));
+          box.append(pair);
+        }
+        if (check.unresolved_lines.length)
+          box.append(el("p", "Các dòng còn bỏ ngỏ trong đoạn so sánh: " + check.unresolved_lines.join(", ") + "."));
+        box.append(el("p", "Ở dòng " + check.archive_call + ", mã gọi hàm tạo bản nén. Tệp nào thực sự có mặt và nội dung nào được nén vẫn chưa xác định."));
+        refs(box, cite(check.archive_call));
+        detail.append(box);
+      }
     }
     if (item.refs.length) {
       detail.append(
@@ -548,7 +602,7 @@ function map(panel) {
       for (const row of attempts) {
         const li = el("li");
         li.dataset.step = row.step;
-        li.append(el("b", "Bước " + row.step + " · "), el("code", row.query));
+        li.append(el("b", "Bước " + row.step + " · "), el("code", row.query ?? "Nhật ký thiếu truy vấn"));
         const facts = [row.status ? states[row.status] : "Thiếu kết quả trong nhật ký"];
         if (row.hits != null) facts.push(row.hits + " vị trí khớp");
         if (row.anchors.length) facts.push("dòng đã trả về " + row.anchors.join(", "));
@@ -754,6 +808,42 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   panel.append(label);
   const audited = data.dispatch_origins || [];
   const firstRun = audited.find(r => reports.some(report => report.run === r.run));
+  const sampleFiles = {python:"public_python2024.bin", gomorrah:"public_gomorrah.bin", mercurial:"public_mercurial.bin"};
+  const traceRows = (data.static_trace || []).filter(row => row.sample === sampleFiles[sample]);
+  if (traceRows.length) {
+    const block = el("details", undefined, "card");
+    block.id = "static-trace";
+    block.append(el("summary", "Kênh gửi và đích ghi trong các lượt đã lưu"));
+    for (const row of traceRows) {
+      const {calls, configurations} = row.channel_evidence;
+      block.append(el("h3", row.run),
+        el("small", "Nhật ký SHA-256 " + row.journal_sha256));
+      table(["Nguồn", "Kết quả công cụ", "Dòng", "Câu khớp lời gọi và trích dẫn"], [
+        ...calls.map(c => ["Lời gọi trong mã", c.api, c.refs.at(-1).line, c.report_claim?.id || "Chưa đối chiếu được"]),
+        ...configurations.map(s => ["Cấu hình", "Webhook Discord có thành phần giống khóa", s.line, "—"]),
+      ], block);
+      if (!calls.length) block.append(el("p", "Lượt này chưa xác minh được lời gọi SMTP hoặc WebClient gửi dữ liệu."));
+      if (configurations.some(s => !s.line_in_returned_pages)) block.append(el("p", "VM trả vị trí cấu hình qua chỉ mục. Các trang nguồn đã trả trong lượt chưa chứa dòng đó."));
+      const check = row.writer_check;
+      if (check) {
+        table(["Dòng đối chiếu", "So phần tên với dòng " + check.first + " (bỏ qua hoa thường)"],
+          check.calls.map(c => [c.line, c.same_basename ? "Trùng" : "Khác"]), block);
+        block.append(el("p", "Phép so được tính lại từ nhật ký. Thành phần và nội dung bản nén còn bỏ ngỏ."));
+      }
+      if (row.external_archive) {
+        const archive = row.external_archive;
+        block.append(el("h4", "Đối chiếu độc lập với Joe Sandbox · " + archive.report),
+          el("p", "Cùng SHA-256 mẫu. Trong lần chạy của Joe Sandbox, bản xem trước của ZIP " +
+            archive.archive_bytes.toLocaleString("vi-VN") + " byte cho thấy các tên bên dưới."),
+          el("small", "SHA-256 bản nén do sandbox ghi nhận · " + archive.archive_sha256));
+        table(["Dòng gọi hàm ghi", "Phần tên có trong bản xem trước ZIP"], archive.rows.map(n =>
+          [n.line, n.in_preview ? "Có" : "Chưa thấy trong phần hiển thị"]), block);
+        block.append(el("p", "Tên trùng sau khi bỏ qua hoa thường. Byte nội dung, lần ghi tạo ra từng mục và việc giao thư vẫn cần chứng cứ riêng."));
+      }
+    }
+    block.append(el("p", "Các kết quả VM của nhóm đến từ phân tích tĩnh. Việc giao dữ liệu thành công cần chứng cứ mạng riêng."));
+    panel.append(block);
+  }
   if (firstRun) {
     const block = el("details",undefined,"card");
     block.id = "stealer-dispatch-origins";

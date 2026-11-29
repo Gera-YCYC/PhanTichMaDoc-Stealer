@@ -10,7 +10,7 @@ Khi công cụ chạm giới hạn đọc, web phải giữ được lỗi, các
 
 Người trình bày phải phân biệt bước do bộ điều phối ràng buộc, lựa chọn có trong phản hồi Qwen và quan sát thực của VM. Khi bị hỏi về một dòng, cần truy được bằng mã lượt, nguồn, sự kiện và thông điệp đã gửi. Phép tra sau khi chấm và phương án chọn đoạn chưa chạy model chỉ dùng để kiểm tra quy trình. [Bằng chứng và giới hạn](TU_QWEN_DEN_CHUNG_CU.md)
 
-Khi trình bày kênh gửi hoặc IOC, web phải cho thấy công cụ đã đọc gì, Qwen nhận được gì và câu nào qua được bước kiểm nguồn. Hình lưu lượng của bên thứ ba có thể dùng đối chiếu độc lập và phải gắn đúng nguồn quan sát. [Phép thử trên nhật ký Gomorrah](DOI_CHIEU_URI.md)
+Khi trình bày kênh gửi hoặc IOC, web phải cho thấy công cụ đã đọc gì, Qwen nhận được gì và câu nào qua được bước kiểm nguồn. Chứng cứ bên thứ ba phải khớp mẫu và ghi rõ nguồn quan sát. Với PythonStealer, đối chiếu được tên tệp trong bản xem trước ZIP của sandbox và trao đổi SMTP. Việc quy nội dung cho một lần ghi và xác nhận thư được giao cần chứng cứ riêng. [Đối chiếu PythonStealer](TU_XU_LY_DEN_GHI_TEP.md#đối-chiếu-tên-tệp-với-bản-nén-từ-một-lần-chạy-độc-lập) · [Phép thử trên nhật ký Gomorrah](DOI_CHIEU_URI.md)
 
 Với phần huấn luyện, người xem cần tái lập được bộ trọng số từ dữ liệu đã chốt, mở đúng dòng nguồn và thấy tác động trên truy vấn chưa dùng khi train. Đo riêng hiệu quả trên báo cáo đầu–cuối trước khi thay ranker đang dùng trong VM. [Thực nghiệm và điều kiện thay model](HUAN_LUYEN_TRUY_VAN.md)
 

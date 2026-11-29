@@ -10,6 +10,43 @@ Trong mẫu Python phát triển, hai lệnh liên tiếp gọi cùng một hàm
 4. Bấm **Xem C37 · bị loại khi duyệt báo cáo**. Trong lượt đã lưu, VM đủ chứng cứ cho đường nối tĩnh, còn Qwen chưa duyệt câu C37. Chọn **Hỏi tiếp về đường nối này** để lấy sáu nguồn. Với cạnh đã xác minh, câu hỏi mở từ bản đồ dùng lại các nguồn đã kiểm. Với cạnh đang thiếu, agent có thể tìm thêm trong VM và ghi một nhật ký câu hỏi mới. [Ví dụ hỏi và tìm lại trong VM](WEB_DIEU_TRA.md)
 5. Chuyển sang đường nối ghi → nén. Đích ghi nằm dưới thư mục đầu vào của lệnh nén. Tệp có còn ở đó với nguyên nội dung khi lệnh nén chạy hay không vẫn là câu hỏi mở. Bấm **Tắt lab** sau demo. Nếu chỉ xem lại hồ sơ đã có trên máy, dùng `.\scripts\Start-Web.ps1 -HistoryOnly`.
 
+## Từ lần ghi ở dòng 308 tới lệnh gọi tạo bản nén
+
+Trong lượt `20261128T144150_b8974286`, mở **Ghi ra tệp → Tạo bản nén** rồi xem **Các lần ghi sau có dùng lại tên ban đầu?**. Hàm khai báo ở dòng 116 dùng một tham số làm phần tên trong lệnh mở tệp ở dòng 123. Bộ kiểm đọc biểu thức và xác định vị trí tham số trong chữ ký hàm. Ở đoạn mã này, đó là đối số thứ hai.
+
+| Dòng làm mốc | Dòng gọi tiếp theo | So đối số tên sau khi bỏ qua hoa thường |
+|---:|---:|---|
+| 308 | 309 | Khác |
+| 308 | 310 | Khác |
+| 308 | 311 | Khác |
+| 308 | 312 | Khác |
+
+Các dòng trên do VM trả khi phân tích mẫu thật. Phép so được bổ sung sau lượt chạy. Web ghi rõ nguồn hồi cứu và giữ bản đồ kết thúc lượt ở trạng thái **Cần kiểm tra thêm**. Báo cáo Markdown của lượt mới cũng có bảng khi thu đủ dữ liệu. Bộ kiểm chỉ so các đối số tên dạng chuỗi đơn giản trong đoạn liên tiếp. Khi mất dòng, đổi phạm vi, đổi hàm hoặc gặp tên động, phần còn lại được ghi là bỏ ngỏ.
+
+Khi vấn đáp, mở dòng 312 và 315. Ở dòng 312, chương trình còn tính một đối số khác bằng lời gọi lồng. Các dòng đã thấy cho biết cách đặt tên ở bốn vị trí. Để kết luận tệp đã vào ZIP với nguyên nội dung còn phải xác định nhánh thực sự chạy, tệp tồn tại lúc nén và nội dung tại thời điểm đó. Ba lượt cùng phiên bản ở đợt trước chưa có chứng cứ đường dẫn cần cho phép so.
+
+Từ bản Git, chạy `python -m eval.static_trace_audit` để đối chiếu biên nhận của cả bốn lượt. Trên máy giữ nhật ký, chạy `python -m eval.static_trace_audit --verify-private` để tính lại từng hàng từ quan sát gốc. [Biên nhận có mã băm và tọa độ nguồn](../deliverables/real-demo-evidence/static-trace-review.json)
+
+### Đối chiếu tên tệp với bản nén từ một lần chạy độc lập
+
+Ngày 26/03/2024, Joe Sandbox chạy `thurs5.exe` có SHA-256 trùng mẫu PythonStealer của nhóm. Mục **Created / dropped Files** quy tệp `Browser.zip` 1.690 byte cho tiến trình đó. Trong phần **Preview**, có năm tên tệp dưới thư mục `google-chrome/`. Cả năm khớp phần tên suy ra từ đối số và phần mở rộng của các lời gọi ở dòng 308–312 khi bỏ qua hoa thường. Có thể kiểm lại từng hàng trong **Đánh giá**. [Báo cáo gốc Joe Sandbox 1415727](https://www.joesandbox.com/analysis/1415727/0/html) · [Các trường trích để đối chiếu](../eval/adjudications/joesandbox-1415727.json)
+
+Mục **SMTP Packets** của cùng báo cáo ghi phiên tới cổng 587, lệnh STARTTLS và phản hồi 220. Quan sát này xác nhận có trao đổi SMTP trong môi trường của bên thứ ba. Để chứng minh dữ liệu cụ thể đã được gửi, vẫn còn thiếu phép so nội dung và chứng cứ thư được giao. Mã băm bản nén định danh toàn bộ ZIP. Tên khớp trong phần xem trước chưa cho biết byte nào xuất phát từ lần ghi cụ thể. [Các gói SMTP trong báo cáo gốc](https://www.joesandbox.com/analysis/1415727/0/html)
+
+Phần đối chiếu ngoài được bổ sung sau khi nhật ký Qwen đã kết thúc. Mã tính nằm trong `eval/static_trace_audit.py`, chỉ đọc biên nhận của nhóm và những trường trích từ báo cáo công khai. Agent dùng trong lượt phân tích không nhận đáp án này. Giữ nguyên điểm, verdict và trạng thái các cạnh của lượt gốc.
+
+## Kênh gửi trên ba mẫu phát triển
+
+Trong **Đánh giá → Kênh gửi và đích ghi trong các lượt đã lưu**, chọn mẫu để xem kết quả trên bản clone. Trên máy giữ lịch sử, mở mã lượt dưới đây rồi chọn **Bản đồ chứng cứ → Gọi API gửi**. Mỗi điểm gọi có các dòng xác định đối tượng và API. Nút mở câu trong báo cáo chỉ xuất hiện khi câu đã giữ khớp thao tác và trích dẫn.
+
+| Mẫu và lượt | Chứng cứ tĩnh | Phạm vi kết luận |
+|---|---|---|
+| PythonStealer · `20261128T021511_bec5b2e5` | Lời gọi SMTP `sendmail` ở dòng 109, cùng dòng import và tạo đối tượng ở 14, 106. | Báo cáo giữ C23. Verdict lượt này chưa dẫn C23 cho vai trò gửi. Lượt Python sau có câu C19 được verdict dẫn. |
+| Gomorrah · `20261128T030521_c76fc69a` | Năm điểm gọi `WebClient.UploadFile` ở dòng 3577, 3603, 3629, 3655 và 3681. Mỗi điểm mở được câu tương ứng. | Máy nhận, loại dữ liệu và kết quả truyền cần chứng cứ ngoài năm lời gọi. |
+| Mercurial · `20261128T031606_ca91de35` | Chỉ mục VM ghi nhận cấu hình webhook Discord có thành phần giống khóa ở dòng 37. | Các trang nguồn đã trả trong lượt chưa chứa dòng 37. Bộ kiểm SMTP và WebClient chưa xác minh được điểm gửi trên mẫu này. Việc sử dụng webhook còn bỏ ngỏ. |
+
+Các đường nối trên bản đồ là những câu hỏi phân tích đã thiết kế trước. Trạng thái dựa vào quan sát của từng lượt. Trong nhật ký có thể đối chiếu hành động Qwen chọn, tham số bộ điều phối bổ sung, dữ liệu công cụ trả về và nhận định đi vào verdict. [Đối chiếu phản hồi Qwen với lệnh gửi VM](TU_QWEN_DEN_CHUNG_CU.md)
+
 ## Quyết định ở bước 11
 
 Tại bước 6, agent có chứng cứ rằng một trường của hàng kết quả được truyền vào hàm xử lý. Đến bước 10, VM đã đối chiếu lời gọi hàm ghi và đích ghi với thư mục đầu vào của thao tác nén. Từ hai quan sát này, bộ điều phối đưa ra các truy vấn lấy từ vị trí nguồn đã biết. Qwen chọn truy vấn, VM phân tích cú pháp rồi trả các vị trí tham chiếu. Máy thật kiểm lại mã mẫu, mã đầu ra, hai chứng cứ cha và nội dung những dòng trích trước khi cập nhật bản đồ. Việc hai tên hàm xuất hiện gần nhau chưa đủ để tạo đường nối. [Nhật ký rút gọn, mục `processed_write`](../deliverables/real-demo-evidence/web-20261128T144150_b8974286.json)

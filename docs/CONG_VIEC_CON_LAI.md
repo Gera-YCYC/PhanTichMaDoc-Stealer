@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Năm tên ở các lời gọi ghi của PythonStealer đã khớp tên trong bản xem trước ZIP của một lần chạy Joe Sandbox. Người phụ trách nhánh này còn cần liên kết nội dung của từng mục với dữ liệu ở lần ghi, rồi với thông điệp thực sự được giao. Người phụ trách kênh gửi cần kiểm riêng việc cấu hình webhook Mercurial có đi vào đối số gửi, cùng máy nhận và nguồn dữ liệu của năm lời gọi tải tệp ở Gomorrah. Khi chấm, giữ các mục chưa đủ bằng chứng trong mẫu số. [Dòng nguồn, đối chiếu độc lập và cách kiểm](TU_XU_LY_DEN_GHI_TEP.md)
+
 Nhánh Python đã đo khai báo lớp trên 876 vị trí CALL của CPython 3.12.10. Khi đọc đúng đoạn lệnh, Qwen trả đúng 8/10 khai báo mới. Cả hai lỗi còn lại đều tự gán tên lớp đang khai báo làm lớp cha. Người phụ trách nhánh Python cần giữ hai lỗi làm ca hồi quy, sau đó đo báo cáo đầu–cuối trên một chương trình giữ riêng đã được thành viên khác chốt nhãn. Ưu tiên kết luận về hành vi đọc, xử lý, gửi và các mắt xích chưa có dẫn chứng trên hai định dạng. Điểm chất lượng stealer vẫn lấy từ phiếu chấm từng mẫu. [Biên bản và cách chạy lại](DOI_CHIEU_LOP_CPYTHON.md)
 
 Người điều phối có thể chuyển ba đường dẫn chỉ chứa hash cho người lập đáp án. Trên máy lab, ba phiếu cuối còn 29, 24 và 16 câu cần rà. Người lập chốt mục và nguồn ở trang riêng, người chấm nhập đúng tệp và mã băm trước khi gắn từng mục với câu hoặc ghi Bỏ sót. [Đường dẫn và quy trình cho hai vai trò](../eval/README.md#lập-đáp-án-trước-khi-mở-báo-cáo)
