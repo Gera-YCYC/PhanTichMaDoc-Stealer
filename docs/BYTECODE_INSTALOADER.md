@@ -1,5 +1,7 @@
 # Khi VM đọc được bytecode mà báo cáo vẫn rỗng
 
+Nhóm đã thử tiếp bộ đọc lệnh tạo lớp trên năm mô-đun khác có cả khai báo lẫn lời gọi mang tên lớp. Bảng mới cho mở từng đoạn gửi model và hai phản hồi vẫn sai sau khi thu hẹp cửa sổ. [Đối chiếu với nguồn CPython](DOI_CHIEU_LOP_CPYTHON.md)
+
 Nhóm dùng bản phát hành Windows của Instaloader 4.14.2 làm đối chứng sạch cho nhánh PyInstaller. Trong từng lượt, người dùng chọn cùng tệp trên web, Ollama chạy Qwen3 8B trên máy thật và VM đọc tĩnh entry Python 3.12. SHA-256 của tệp là `a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d`. Mẫu số của phép chấm lần đầu vẫn gồm cả Instaloader và NuGet. Các lượt sau khi mở kết quả dùng để phát triển. [Kế hoạch chốt trước](../eval/corpora/release-controls-v1.json)
 
 ## Thông tin bị mất ở đâu?

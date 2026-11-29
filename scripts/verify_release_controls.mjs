@@ -13,6 +13,8 @@ const bytecode = (await read("release-python-bytecode.json")).after;
 const review = await read("release-python-bytecode-review.json");
 const final = await read("release-python-class-check.json");
 const repeat = await read("instaloader-repeat.json");
+const classSites = await read("cpython-class-sites.json");
+const modelArms = await Promise.all(["cpython-class-model.json","cpython-class-model-focused.json"].map(read));
 const browser = await chromium.launch({executablePath:process.env.LAB_CHROMIUM});
 const checked = [], errors = [];
 try {
@@ -27,6 +29,39 @@ try {
   await page.getByText("Chế độ xem lịch sử", {exact:true}).waitFor();
   for (const width of [390,1360]) {
     await page.setViewportSize({width,height:850});
+    await page.locator("[data-view=yara]").click();
+    const controls = page.locator("#release-controls");
+    if (!await controls.evaluate(el => el.open)) await controls.locator(":scope > summary").click();
+    const classes = controls.locator("#cpython-class-sites");
+    await classes.locator(":scope > summary").click();
+    await classes.getByText("Nhầm lời gọi thông thường thành khai báo lớp: 0/807.",{exact:false}).waitFor();
+    for (const [i,model] of modelArms.entries()) {
+      const group = classes.locator(":scope > details").nth(i);
+      const attempts = model.rows.map(reply => {
+        const site = classSites.modules.find(m => m.module === reply.module).sites.find(r => r.line === reply.line);
+        const answer = reply.answer;
+        const ok = answer?.relation === "class_definition" && answer.class_name === site.expected.name &&
+          JSON.stringify(answer.base_names) === JSON.stringify(site.expected.bases);
+        return {site,reply,ok};
+      });
+      const heading = group.locator(":scope > summary");
+      assert.ok((await heading.innerText()).endsWith(attempts.filter(a => a.ok).length + "/" + attempts.length));
+      await heading.click();
+      for (const {site,reply,ok} of attempts) {
+        const row = group.locator(".box").filter({hasText:"Dòng pycdas " + site.line + " ·"});
+        assert.equal(await row.locator("a").getAttribute("href"),
+          "https://github.com/python/cpython/blob/v3.12.10/Lib/" + reply.module + ".py#L" + site.position[0]);
+        assert.equal(await row.locator("p").innerText(), "Dòng pycdas " + site.line + " · " + site.expected.name +
+          (ok ? " · khớp nguồn" : " · chưa khớp nguồn"));
+        assert.equal(await row.locator("code").innerText(), JSON.stringify(reply.answer ?? reply.error));
+        await row.locator("summary").click();
+        assert.ok((await row.locator("pre").innerText()).includes("→ " + site.line + " │"));
+        await row.locator("summary").click();
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
+    }
+    checked.push({width,class_sites:876,model_replies:modelArms.reduce((n,m) => n+m.rows.length,0)});
+    if (process.argv.includes("--portable")) continue;
     for (const row of [...first.rows,recovery,bytecode,review.revised.trace,final.analysis.trace]) {
       await page.locator("[data-view=yara]").click();
       const study = page.locator("#release-controls");
@@ -104,6 +139,7 @@ try {
     }
   }
   assert.deepEqual(errors,[]);
-  await writeFile("evidence/local/web-release-controls-check.json",JSON.stringify({mode:"history-only",checked,errors},null,2)+"\n");
+  if (!process.argv.includes("--portable"))
+    await writeFile("evidence/local/web-release-controls-check.json",JSON.stringify({mode:"history-only",checked,errors},null,2)+"\n");
   console.log(JSON.stringify(checked));
 } finally { await browser.close(); }

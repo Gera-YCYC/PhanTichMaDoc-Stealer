@@ -74,6 +74,15 @@ try {
         assert.equal(receipt.run, id);
         await page.waitForFunction(() => document.querySelector("#model-identity")?.dataset.loaded === "true");
         assert.ok((await page.locator("#model-identity").innerText()).includes(receipt.model_id));
+        const options = page.locator("#react-choices");
+        await options.locator(":scope > summary").click();
+        for (const step of receipt.react_choices.filter(s => s.dispatch)) {
+          const entry = options.locator(".logrow").filter({has:page.getByText("Bước " + step.step,{exact:true})});
+          const text = await entry.innerText();
+          if (step.ollama_json_matches) assert.ok(text.includes("khớp JSON Ollama gốc"));
+          if (step.arguments.added_by_controller.length)
+            assert.ok(text.includes("bộ điều phối thêm: " + step.arguments.added_by_controller.join(", ")));
+        }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         console.log(id, width, receipt.model_id, receipt.requests, receipt.exposure);
       }

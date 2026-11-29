@@ -18,6 +18,7 @@ from .operation_context import enrich_card, model_operations
 from .contracts import ATTACK
 from .indicator_candidates import candidates as indicator_candidates
 from . import bytecode_classes, column_review
+from .class_projection import project as project_class
 
 CODE_TOOLS = {'decompile_dotnet', 'decompile_python', 'decode_python_literals',
               'disassemble_python', 'python_ast'}
@@ -245,19 +246,23 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
         journal.append('card_api_reference', card_id=card['card_id'], reference=api_pack,
                        scope='Trusted offline API semantics, not sample-specific evidence or type binding')
         class_fact = bytecode_classes.witness(card, evidence)
-        prompt = bytecode_classes.PROMPT if class_fact else CARD_PROMPT + api_context
-        generation_schema = bytecode_classes.SCHEMA if class_fact else schema
+        prompt, generation_schema = bytecode_classes.question(class_fact) if class_fact else (CARD_PROMPT + api_context, schema)
+        generation_exposure = exposure
+        if class_fact and 'base_names' in class_fact:
+            source_rows = [{'line':ref['line']+i,'text':s} for i,s in enumerate(ref['quote'].split('\n'))]
+            payload, projected = project_class(source_rows,class_fact['first'],class_fact['last'],
+                                               card['card_id'],class_fact['call'],card['focus_origin'])
+            generation_exposure = [{**exposure[0],'lines':projected}]
         response = call_model([{'role': 'system', 'content': prompt},
                                {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}],
-                              generation_schema, 'card_generate', exposure)
+                              generation_schema, 'card_generate', generation_exposure)
         if class_fact:
             confirmed = bytecode_classes.agree(response, class_fact)
             journal.append('bytecode_class_checked', card_id=card['card_id'], witness=class_fact,
                            evidence_id=ref['evidence_id'], answer=response, confirmed=confirmed)
             claims_for_card = []
             if confirmed:
-                claims_for_card.append({'kind':'observation','text':
-                    f"The bytecode defines the class {response['class_name']} with base {response['base_name']}."})
+                claims_for_card.append({'kind':'observation','text':bytecode_classes.statement(class_fact)})
             response = {'claims':claims_for_card, 'supplemental_claims':[]}
         if not Draft202012Validator(schema).is_valid(response):
             raise ValueError('Invalid card generation output; see model_response')

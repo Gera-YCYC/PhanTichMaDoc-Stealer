@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Nhánh Python đã đo khai báo lớp trên 876 vị trí CALL của CPython 3.12.10. Khi đọc đúng đoạn lệnh, Qwen trả đúng 8/10 khai báo mới. Cả hai lỗi còn lại đều tự gán tên lớp đang khai báo làm lớp cha. Người phụ trách nhánh Python cần giữ hai lỗi làm ca hồi quy, sau đó đo báo cáo đầu–cuối trên một chương trình giữ riêng đã được thành viên khác chốt nhãn. Ưu tiên kết luận về hành vi đọc, xử lý, gửi và các mắt xích chưa có dẫn chứng trên hai định dạng. Điểm chất lượng stealer vẫn lấy từ phiếu chấm từng mẫu. [Biên bản và cách chạy lại](DOI_CHIEU_LOP_CPYTHON.md)
+
 Người điều phối có thể chuyển ba đường dẫn chỉ chứa hash cho người lập đáp án. Trên máy lab, ba phiếu cuối còn 29, 24 và 16 câu cần rà. Người lập chốt mục và nguồn ở trang riêng, người chấm nhập đúng tệp và mã băm trước khi gắn từng mục với câu hoặc ghi Bỏ sót. [Đường dẫn và quy trình cho hai vai trò](../eval/README.md#lập-đáp-án-trước-khi-mở-báo-cáo)
 
 Trên Instaloader, ba lượt cùng phiên bản đạt 3/5 câu trùng (60%), 4/4 khoảng trích trùng và 0/3 verdict đúng. Khi chấm tiếp, thành viên phụ trách đánh giá cần chỉ rõ hai câu khác chữ có cùng nội dung ở điểm nào, mở dòng nguồn và ghi quyết định riêng. Giữ nguyên số đo 60% để so những phiên bản sau. Thành viên phụ trách agent cần thử khả năng kết luận hoặc bỏ ngỏ trên tệp giữ riêng, có nhãn được chốt trước khi chạy. [Cách đọc ba nhật ký thật](BYTECODE_INSTALOADER.md)

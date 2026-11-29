@@ -1,0 +1,1454 @@
+[
+  {
+    "run": "20261128T021511_bec5b2e5",
+    "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "journal_sha256": "85b542cd68669e7e99bc7425cf41f853ace7612b6601e35b832c3586afb64256",
+    "neutral_id": false,
+    "verdict": "suspicious",
+    "steps": [
+      {
+        "step": 1,
+        "action": "identify",
+        "request": 5,
+        "response": 6,
+        "dispatch": 7,
+        "observation": 8,
+        "allowed_actions": 5,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 2,
+        "action": "unpack_pyinstaller",
+        "request": 10,
+        "response": 11,
+        "dispatch": 12,
+        "observation": 13,
+        "allowed_actions": 3,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 3,
+        "action": "decompile_python",
+        "request": 15,
+        "response": 16,
+        "dispatch": 17,
+        "observation": 19,
+        "allowed_actions": 3,
+        "arguments": {
+          "model_keys": [
+            "entry_index",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 4,
+        "action": "disassemble_python",
+        "request": 21,
+        "response": 22,
+        "dispatch": 23,
+        "observation": 24,
+        "allowed_actions": 3,
+        "arguments": {
+          "model_keys": [
+            "entry_index",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 5,
+        "action": "decode_python_literals",
+        "request": 26,
+        "response": 27,
+        "dispatch": 28,
+        "observation": 29,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 6,
+        "action": "search_evidence",
+        "request": 31,
+        "response": 32,
+        "dispatch": 34,
+        "observation": 35,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 7,
+        "action": "search_evidence",
+        "request": 38,
+        "response": 39,
+        "dispatch": 41,
+        "observation": 42,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 8,
+        "action": "search_evidence",
+        "request": 45,
+        "response": 46,
+        "dispatch": 48,
+        "observation": 49,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 9,
+        "action": "search_evidence",
+        "request": 52,
+        "response": 53,
+        "dispatch": 55,
+        "observation": 56,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 10,
+        "action": "search_evidence",
+        "request": 59,
+        "response": 60,
+        "dispatch": 62,
+        "observation": 63,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 11,
+        "action": "search_evidence",
+        "request": 66,
+        "response": 67,
+        "dispatch": 69,
+        "observation": 70,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 12,
+        "action": "search_evidence",
+        "request": 73,
+        "response": 74,
+        "dispatch": 76,
+        "observation": 77,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 13,
+        "action": "search_evidence",
+        "request": 80,
+        "response": 81,
+        "dispatch": 83,
+        "observation": 84,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 14,
+        "action": "search_evidence",
+        "request": 87,
+        "response": 88,
+        "dispatch": 90,
+        "observation": 91,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 15,
+        "action": "search_evidence",
+        "request": 94,
+        "response": 95,
+        "dispatch": 97,
+        "observation": 98,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 16,
+        "action": "search_evidence",
+        "request": 101,
+        "response": 102,
+        "dispatch": 104,
+        "observation": 105,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 17,
+        "action": "search_evidence",
+        "request": 108,
+        "response": 109,
+        "dispatch": 111,
+        "observation": 112,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      }
+    ]
+  },
+  {
+    "run": "20261128T030521_c76fc69a",
+    "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "journal_sha256": "b44cef1d0ff65dd4d4d72ec27b4a78843f1e7765cd6431768b3c6365c207b5f0",
+    "neutral_id": false,
+    "verdict": "suspicious",
+    "steps": [
+      {
+        "step": 1,
+        "action": "identify",
+        "request": 5,
+        "response": 6,
+        "dispatch": 7,
+        "observation": 8,
+        "allowed_actions": 5,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 2,
+        "action": "decompile_dotnet",
+        "request": 10,
+        "response": 11,
+        "dispatch": 12,
+        "observation": 13,
+        "allowed_actions": 4,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 3,
+        "action": "search_evidence",
+        "request": 15,
+        "response": 16,
+        "dispatch": 18,
+        "observation": 19,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 4,
+        "action": "search_evidence",
+        "request": 22,
+        "response": 23,
+        "dispatch": 25,
+        "observation": 26,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 5,
+        "action": "search_evidence",
+        "request": 29,
+        "response": 30,
+        "dispatch": 32,
+        "observation": 33,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 6,
+        "action": "search_evidence",
+        "request": 36,
+        "response": 37,
+        "dispatch": 39,
+        "observation": 40,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 7,
+        "action": "search_evidence",
+        "request": 43,
+        "response": 44,
+        "dispatch": 46,
+        "observation": 47,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 8,
+        "action": "search_evidence",
+        "request": 50,
+        "response": 51,
+        "dispatch": 53,
+        "observation": 54,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 9,
+        "action": "search_evidence",
+        "request": 57,
+        "response": 58,
+        "dispatch": 60,
+        "observation": 61,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 10,
+        "action": "search_evidence",
+        "request": 64,
+        "response": 65,
+        "dispatch": 67,
+        "observation": 68,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 11,
+        "action": "search_evidence",
+        "request": 71,
+        "response": 72,
+        "dispatch": 74,
+        "observation": 75,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 12,
+        "action": "search_evidence",
+        "request": 78,
+        "response": 79,
+        "dispatch": 81,
+        "observation": 82,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 13,
+        "action": "search_evidence",
+        "request": 85,
+        "response": 86,
+        "dispatch": 88,
+        "observation": 89,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 14,
+        "action": "search_evidence",
+        "request": 92,
+        "response": 93,
+        "dispatch": 95,
+        "observation": 96,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 15,
+        "action": "search_evidence",
+        "request": 99,
+        "response": 100,
+        "dispatch": 102,
+        "observation": 103,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 16,
+        "action": "search_evidence",
+        "request": 106,
+        "response": 107,
+        "dispatch": 109,
+        "observation": 110,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 17,
+        "action": "search_evidence",
+        "request": 113,
+        "response": 114,
+        "dispatch": 116,
+        "observation": 117,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      }
+    ]
+  },
+  {
+    "run": "20261128T031606_ca91de35",
+    "sample_sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "journal_sha256": "0b8079cfaab6dec85f7288d7d6ef5062b2cebdae1a7361e7771f803cd397e69e",
+    "neutral_id": false,
+    "verdict": "suspicious",
+    "steps": [
+      {
+        "step": 1,
+        "action": "identify",
+        "request": 5,
+        "response": 6,
+        "dispatch": 7,
+        "observation": 8,
+        "allowed_actions": 5,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 2,
+        "action": "decompile_dotnet",
+        "request": 10,
+        "response": 11,
+        "dispatch": 12,
+        "observation": 13,
+        "allowed_actions": 4,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 3,
+        "action": "search_evidence",
+        "request": 15,
+        "response": 16,
+        "dispatch": 18,
+        "observation": 19,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 4,
+        "action": "search_evidence",
+        "request": 22,
+        "response": 23,
+        "dispatch": 25,
+        "observation": 26,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 5,
+        "action": "search_evidence",
+        "request": 29,
+        "response": 30,
+        "dispatch": 32,
+        "observation": 33,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 6,
+        "action": "search_evidence",
+        "request": 36,
+        "response": 37,
+        "dispatch": 39,
+        "observation": 40,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 7,
+        "action": "read_evidence",
+        "request": 43,
+        "response": 44,
+        "dispatch": 45,
+        "observation": 46,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "page",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 8,
+        "action": "search_evidence",
+        "request": 49,
+        "response": 50,
+        "dispatch": 52,
+        "observation": 53,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 9,
+        "action": "search_evidence",
+        "request": 56,
+        "response": 57,
+        "dispatch": 59,
+        "observation": 60,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 10,
+        "action": "search_evidence",
+        "request": 63,
+        "response": 64,
+        "dispatch": 66,
+        "observation": 67,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 11,
+        "action": "search_evidence",
+        "request": 70,
+        "response": 71,
+        "dispatch": 73,
+        "observation": 74,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 12,
+        "action": "search_evidence",
+        "request": 77,
+        "response": 78,
+        "dispatch": 80,
+        "observation": 81,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 13,
+        "action": "search_evidence",
+        "request": 84,
+        "response": 85,
+        "dispatch": 87,
+        "observation": 88,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 14,
+        "action": "search_evidence",
+        "request": 91,
+        "response": 92,
+        "dispatch": 94,
+        "observation": 95,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 15,
+        "action": "search_evidence",
+        "request": 98,
+        "response": 99,
+        "dispatch": 101,
+        "observation": 102,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 16,
+        "action": "search_evidence",
+        "request": 105,
+        "response": 106,
+        "dispatch": 107,
+        "observation": 108,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 17,
+        "action": "search_evidence",
+        "request": 110,
+        "response": 111,
+        "dispatch": 112,
+        "observation": 113,
+        "allowed_actions": 7,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": false,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      }
+    ]
+  },
+  {
+    "run": "20261128T132617_7af6d50a",
+    "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "journal_sha256": "82957777e78d5a95b3dd37361dca30f5533717b1498dd1d56432e9d5528ef02d",
+    "neutral_id": true,
+    "verdict": "suspicious",
+    "steps": [
+      {
+        "step": 1,
+        "action": "identify",
+        "request": 6,
+        "response": 7,
+        "dispatch": 8,
+        "observation": 9,
+        "allowed_actions": 5,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 2,
+        "action": "unpack_pyinstaller",
+        "request": 11,
+        "response": 12,
+        "dispatch": 13,
+        "observation": 14,
+        "allowed_actions": 3,
+        "arguments": {
+          "model_keys": [
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 3,
+        "action": "decompile_python",
+        "request": 16,
+        "response": 17,
+        "dispatch": 18,
+        "observation": 20,
+        "allowed_actions": 3,
+        "arguments": {
+          "model_keys": [
+            "entry_index",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 4,
+        "action": "disassemble_python",
+        "request": 22,
+        "response": 23,
+        "dispatch": 24,
+        "observation": 25,
+        "allowed_actions": 3,
+        "arguments": {
+          "model_keys": [
+            "entry_index",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 5,
+        "action": "decode_python_literals",
+        "request": 27,
+        "response": 28,
+        "dispatch": 29,
+        "observation": 30,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 6,
+        "action": "search_evidence",
+        "request": 32,
+        "response": 33,
+        "dispatch": 35,
+        "observation": 36,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": [
+            "verify_row_use"
+          ]
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 7,
+        "action": "search_evidence",
+        "request": 39,
+        "response": 40,
+        "dispatch": 42,
+        "observation": 43,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": [
+            "verify_staging"
+          ]
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 8,
+        "action": "search_evidence",
+        "request": 46,
+        "response": 47,
+        "dispatch": 49,
+        "observation": 50,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": [
+            "verify_staging"
+          ]
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 9,
+        "action": "search_evidence",
+        "request": 53,
+        "response": 54,
+        "dispatch": 56,
+        "observation": 57,
+        "allowed_actions": 1,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 10,
+        "action": "search_evidence",
+        "request": 60,
+        "response": 61,
+        "dispatch": 63,
+        "observation": 64,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 11,
+        "action": "search_evidence",
+        "request": 67,
+        "response": 68,
+        "dispatch": 70,
+        "observation": 71,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 12,
+        "action": "search_evidence",
+        "request": 74,
+        "response": 75,
+        "dispatch": 77,
+        "observation": 78,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 13,
+        "action": "search_evidence",
+        "request": 81,
+        "response": 82,
+        "dispatch": 84,
+        "observation": 85,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 14,
+        "action": "search_evidence",
+        "request": 88,
+        "response": 89,
+        "dispatch": 91,
+        "observation": 92,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 15,
+        "action": "search_evidence",
+        "request": 95,
+        "response": 96,
+        "dispatch": 98,
+        "observation": 99,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 16,
+        "action": "search_evidence",
+        "request": 102,
+        "response": 103,
+        "dispatch": 105,
+        "observation": 106,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      },
+      {
+        "step": 17,
+        "action": "search_evidence",
+        "request": 109,
+        "response": 110,
+        "dispatch": 112,
+        "observation": 113,
+        "allowed_actions": 6,
+        "arguments": {
+          "model_keys": [
+            "evidence_id",
+            "query",
+            "sample"
+          ],
+          "sample_alias_resolved": true,
+          "query_trimmed": false,
+          "changed_or_missing": [],
+          "added_by_controller": []
+        },
+        "ollama_json_matches": true
+      }
+    ]
+  }
+]

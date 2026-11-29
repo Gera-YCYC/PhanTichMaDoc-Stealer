@@ -10,6 +10,21 @@ from stealer_agent.journal import canonical
 from stealer_agent.sample_binding import SampleBinding
 
 
+def argument_origin(chosen, sent, model_id, sample, action):
+    expected = dict(chosen)
+    alias = expected.get("sample") == model_id and model_id != sample
+    if alias:
+        expected["sample"] = sample
+    trimmed = (action == "search_evidence" and isinstance(expected.get("query"),str)
+               and expected["query"] != expected["query"].strip())
+    if trimmed:
+        expected["query"] = expected["query"].strip()
+    # Compare JSON encodings so a true flag cannot equal numeric 1.
+    changed = sorted(k for k in expected if k not in sent or canonical(sent[k]) != canonical(expected[k]))
+    return {"model_keys":sorted(expected),"sample_alias_resolved":alias,"query_trimmed":trimmed,
+            "changed_or_missing":changed,"added_by_controller":sorted(sent.keys()-expected.keys())}
+
+
 def audit(run, *, include_choices=False):
     path = directory(run) / "events.jsonl"
     previous = "0" * 64
@@ -99,6 +114,11 @@ def audit(run, *, include_choices=False):
                     if include_choices:
                         selected_args[step] = action.get("arguments") or {}
                         choices[step].update(response=index, action=action["action"])
+                        raw = event.get("metrics",{}).get("raw_response")
+                        try:
+                            choices[step]["ollama_json_matches"] = json.loads(raw) == action if raw is not None else None
+                        except (ValueError,TypeError):
+                            choices[step]["ollama_json_matches"] = False
             elif kind == "action_dispatched":
                 if (step in dispatches or requests.get(("react", step)) != (event["action"], model_id)
                         or event["arguments"].get("sample") != sample):
@@ -109,6 +129,7 @@ def audit(run, *, include_choices=False):
                     if row["allowed_actions"] is not None and event["action"] not in action_options[step]:
                         raise ValueError("Công cụ đã gọi nằm ngoài schema của bước này.")
                     row["dispatch"] = index
+                    row["arguments"] = argument_origin(selected_args[step],event["arguments"],model_id,sample,event["action"])
                     if event["action"] == "search_evidence":
                         args = event["arguments"]
                         choices_for_source = query_options.get((step,args["evidence_id"]))

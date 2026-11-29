@@ -1823,7 +1823,9 @@ async function render() {
         for (const c of review.checks || []) {
           const w = c.witness;
           proof.append(el("p", c.card + " · bytecode dòng " + w.first + "–" + w.last +
-            " · VM có chuỗi lệnh tạo lớp " + w.class_name + " với lớp cha " + w.base_name +
+            " · VM có chuỗi lệnh tạo lớp " + w.class_name +
+            (w.base_name ? " với lớp cha " + w.base_name : w.base_names?.length ?
+              " với các lớp cha " + w.base_names.join(", ") : " không ghi lớp cha tường minh") +
             " · phản hồi Qwen #" + c.reply + (c.confirmed ? " khớp." : " chưa khớp.")));
         }
         const facts = review.source_facts;
@@ -1864,6 +1866,41 @@ async function render() {
           repeat.append(item);
         }
         study.append(repeat);
+      }
+      if (comparison.class_sites) {
+        const s = comparison.class_sites, item = el("details", undefined, "ref");
+        item.id = "cpython-class-sites";
+        const ratio = r => r.count + "/" + r.total;
+        item.append(el("summary", "Kiểm khai báo lớp bằng nguồn CPython 3.12.10"),
+          el("p", "VM đã phân rã " + s.candidate.sites + " vị trí CALL trong " + s.scored_modules +
+            " mô-đun thư viện chuẩn. Số khai báo lớp nhận đúng tên và thứ tự lớp cha: " +
+            ratio(s.baseline.ordered_names) + " trước sửa, " + ratio(s.candidate.ordered_names) + " sau sửa."),
+          el("p", "Nhầm lời gọi thông thường thành khai báo lớp: " + ratio(s.candidate.false_class_rate) +
+            ". Còn " + s.candidate.unresolved + " vị trí chưa gắn được nhãn từ nguồn."));
+        for (const model of s.model_checks) {
+          const group = el("details", undefined, "ref");
+          group.append(el("summary", (model.arm === "builder" ? "Đoạn lệnh tạo lớp" : "Cửa sổ 31 dòng") +
+            " · Qwen trả đúng " + model.source_matches + "/" + model.total),
+            el("p", "Mỗi vị trí chạy một lần trên Qwen cục bộ. Chấm theo khai báo trong nguồn Python cùng phiên bản."));
+          for (const row of model.rows) {
+            const link = el("a", row.module + ".py · dòng " + row.source_line);
+            link.href = "https://github.com/python/cpython/blob/v3.12.10/Lib/" + row.module + ".py#L" + row.source_line;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const line = el("div", undefined, "box");
+            line.append(link, el("p", "Dòng pycdas " + row.line + " · " + row.class + " · " +
+              (row.source_match ? "khớp nguồn" : "chưa khớp nguồn")), el("code", JSON.stringify(row.answer ?? row.error)));
+            const read = s.windows[row.module][row.line], source = el("details");
+            const received = read.window.lines.map((text,i) => ({n:i+read.window.first,text}))
+              .filter(r => model.arm === "window" || (r.n >= read.builder.first && r.n <= read.builder.last));
+            source.append(el("summary", "Xem các dòng gửi Qwen"), el("small","SHA-256 đầu ra pycdas " + read.output_sha256),
+              el("pre",received.map(r => (r.n === row.line ? "→ " : "  ") + r.n + " │ " + r.text).join("\n")));
+            line.append(source);
+            group.append(line);
+          }
+          item.append(group);
+        }
+        study.append(item);
       }
       panel.append(study);
     }
@@ -2291,10 +2328,18 @@ async function render() {
           const line = el("div", undefined, "logrow");
           const query = row.query_options == null ? "" : " · " + row.query_options +
             " truy vấn cho nguồn này · " + (row.query_matched ? "truy vấn khớp phản hồi Qwen" : "chưa khớp truy vấn");
+          const args = row.arguments;
+          const origin = args ? " · Đối số trong phản hồi Qwen: " + args.model_keys.join(", ") +
+            (args.sample_alias_resolved ? " · VM nhận tên thật thay mã trung tính" : "") +
+            (args.query_trimmed ? " · bộ điều phối bỏ khoảng trắng ngoài truy vấn" : "") +
+            (args.added_by_controller.length ? " · bộ điều phối thêm: " + args.added_by_controller.join(", ") : "") +
+            (args.changed_or_missing.length ? " · thay đổi hoặc thiếu: " + args.changed_or_missing.join(", ") :
+              " · giá trị đã đối chiếu khớp") + (row.ollama_json_matches === true ? " · khớp JSON Ollama gốc" :
+              row.ollama_json_matches === false ? " · JSON Ollama gốc khác bản ghi" : " · thiếu JSON Ollama gốc") : "";
           line.append(el("code", "Bước " + row.step), el("span", row.action + " · " + (row.allowed_actions ?? "chưa rõ số") +
             " loại hành động được phép" + query + " · yêu cầu #" + row.request + ", phản hồi #" + row.response +
             ", gọi VM #" + row.dispatch + (row.observation == null ? ", thiếu quan sát" : ", quan sát #" + row.observation) +
-            (row.gap_event ? " · kiểm liên kết #" + row.gap_event + " · " + (states[row.gap_result] || row.gap_result) : "")));
+            (row.gap_event ? " · kiểm liên kết #" + row.gap_event + " · " + (states[row.gap_result] || row.gap_result) : "") + origin));
           if (row.allowed_names?.length) {
             const options = el("details");
             options.append(el("summary", "Các hành động được phép"), el("p", row.allowed_names.join(", ")));

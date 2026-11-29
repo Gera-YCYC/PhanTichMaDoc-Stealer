@@ -18,6 +18,17 @@ Mỗi hàng đếm những bước đã gửi lệnh tới VM. Số loại hành
 
 ## Bấm kiểm trong demo
 
+### Đối số nào đến từ Qwen?
+
+Trên máy có nhật ký, chọn lượt PythonStealer `20261128T132617_7af6d50a` rồi mở **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?**. Mỗi hàng cho biết số lựa chọn hợp lệ khi đó, thứ tự bốn sự kiện và tên tham số của từng bên. Ví dụ trong lượt này, VM nhận thêm tùy chọn kiểm tra dòng dữ liệu một lần và tùy chọn kiểm tra ghi/nén hai lần. Bộ điều phối thêm các cờ này sau khi đọc kết quả bước trước. Qwen chọn hành động và đối số trong phạm vi schema. Chữ “khớp” cho biết những giá trị Qwen đề xuất đã tới lệnh VM sau khi phân giải mã mẫu và chuẩn hóa khoảng trắng ngoài truy vấn.
+
+| Nhật ký được kiểm lại | JSON Ollama khớp quyết định đã ghi | Lệnh VM giữ đủ giá trị model đã chọn | Lệnh có thêm trường từ bộ điều phối |
+|---|---:|---:|---:|
+| PythonStealer, Gomorrah, Mercurial ở bảng ba mẫu | 51/51 | 51/51 | 0/51 |
+| PythonStealer chạy sau, dùng mã `case.bin` | 17/17 | 17/17 | 3/17 |
+
+Đây là bốn lượt trên ba tệp. Ba lượt đầu vẫn lộ tên đăng ký mẫu cho model. Lượt sau đổi mã mẫu ở ranh giới gọi VM trong cả 17 lệnh. Kết quả kiểm đối số cho biết phần mềm đã thực hiện quyết định nào. Ý nghĩa của một hành vi và verdict cần đối chiếu riêng với dòng nguồn. Từ Git chạy `python -m eval.dispatch_origins`. Trên máy giữ nhật ký, thêm `--verify-private` để tính lại từ phản hồi gốc. [Các sự kiện được đối chiếu](../deliverables/real-demo-evidence/stealer-dispatch-origins.json)
+
 Để xuất phép đối chiếu các lựa chọn của một lượt trên máy lab, chạy `python -m eval.model_identity 20261128T030521_c76fc69a --choices`. Mỗi bước trong `react_choices` có chỉ mục yêu cầu, phản hồi, lệnh gửi và quan sát để lần lại nhật ký.
 
 1. Trên máy giữ nhật ký, mở PowerShell tại thư mục dự án và chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. Mở `http://127.0.0.1:4180`. Chế độ này đọc được các lượt có sẵn ngay cả khi Ollama và VM đang tắt. Khi cần trình diễn lượt suy luận mới, chạy `.\scripts\Start-Web.ps1` rồi chọn mẫu và bấm **Chạy điều tra**. [Hướng dẫn khởi động](TEAM_SETUP.md)

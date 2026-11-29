@@ -4,6 +4,8 @@ StealerLab là đồ án phân tích tĩnh stealer .NET/Python bằng agent ReAc
 
 ## Demo trực tiếp
 
+Để kiểm xem kết luận xuất phát từ đâu, mở **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?**. Web ghi tên đối số Qwen chọn và những trường bộ điều phối thêm khi gọi VM. Để xem một lỗi mô hình cụ thể, mở **YARA → Quét hai bản phát hành giữ riêng → Kiểm khai báo lớp bằng nguồn CPython 3.12.10**. Bấm vào từng trường hợp để so câu trả lời với các dòng Qwen nhận và khai báo gốc. [Đối chiếu trên stealer](docs/TU_QWEN_DEN_CHUNG_CU.md#đối-số-nào-đến-từ-qwen) · [Thực nghiệm bytecode](docs/DOI_CHIEU_LOP_CPYTHON.md)
+
 Người lập đáp án có thể mở riêng [trang lập đáp án ở máy local](http://127.0.0.1:4180/reference.html) khi web đang chạy. Người chấm nhận tệp JSON và mã băm, mở báo cáo thật để đối chiếu từng mục. [Hướng dẫn và ba phiếu đang chờ](eval/README.md#lập-đáp-án-trước-khi-mở-báo-cáo)
 
 Để xem agent thực sự đã quyết định gì, mở **YARA → Quét hai bản phát hành giữ riêng → Ba lượt Instaloader cùng phiên bản**. Trên máy lab, từ mỗi lượt có thể mở nhận định, xem phản hồi Qwen nào tạo ra nó và bấm xem bytecode VM đã đọc. Ba lượt có 4/4 khoảng dẫn giống nhau, 3/5 câu trùng và 0/3 verdict đúng trên một tệp sạch. [Cách demo và đối chiếu từng dòng](docs/BYTECODE_INSTALOADER.md)

@@ -1,0 +1,46 @@
+{
+  "plan_sha256": "a080eab71e33808226b0ba5688642618eca8fac2a0c9037deaaf26f3014907dc",
+  "worker_sha256": "3e274d5fa9c2eb75ed1119984a3b9fe70e27662ff3d2a58f9f52d31eba06914b",
+  "witness_sha256": "54d4feb76e844e3d6f305aa891c55a844ee58a102dbc96955ac7986ef6d8221b",
+  "pycdas_sha256": "2592d58c997825bc51cedee102781c30b3d17fe177f392baba0a5ed26af85d4a",
+  "guest_python": "3.12.3",
+  "vm": "vmware",
+  "default_routes": "",
+  "modules": [
+    {
+      "module": "collections/__init__",
+      "pyc_sha256": "764c8c33854e204b962e9c968620a2fb3133df4d7acc960222b22a430a4ad563",
+      "source_sha256": "7fdb04dd248ab37909f46d2085bfee56b32d7e91e49ad3a2fad99c453295659b",
+      "status": "unscored",
+      "error": "The guest compiler did not reproduce the shipped code and position tables"
+    },
+    {
+      "module": "contextlib",
+      "pyc_sha256": "830d015e58993830669531d7c13d9a2b95a4263f2cdb991db353d102cb5f42ce",
+      "source_sha256": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "status": "unscored",
+      "error": "The guest compiler did not reproduce the shipped code and position tables"
+    },
+    {
+      "module": "fractions",
+      "pyc_sha256": "16ac63a94fd9673d242024e2a4e77bbfddfd036f623870c4a0ca3b795b693796",
+      "source_sha256": "d52d1ab9d5be26924e4914a5e40069c992bbfa68f773694c2e5ee8452d0766a0",
+      "status": "unscored",
+      "error": "The guest compiler did not reproduce the shipped code and position tables"
+    },
+    {
+      "module": "queue",
+      "pyc_sha256": "35fd4c890de75caca244d9770793632168615e16578a5dd0632c10aa6e71109b",
+      "source_sha256": "f6c37fc37cd7440979f7d22d40ee818fa3b714c573610c08fa52911d541193f0",
+      "status": "unscored",
+      "error": "The guest compiler did not reproduce the shipped code and position tables"
+    },
+    {
+      "module": "textwrap",
+      "pyc_sha256": "4cf8390feaf9b7a4099dcbe5f7f01edaa963f9bf677f9efc7c690c036285b968",
+      "source_sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+      "status": "unscored",
+      "error": "The guest compiler did not reproduce the shipped code and position tables"
+    }
+  ]
+}

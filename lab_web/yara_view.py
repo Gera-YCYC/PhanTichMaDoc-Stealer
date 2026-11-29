@@ -81,6 +81,22 @@ def regression(root):
     if repeat.is_file():
         data = json.loads(repeat.read_bytes())
         result["release_repeat"] = {**repeat_score(data, base), "attempts":data["attempts"]}
+    sites = base / "cpython-class-sites.json"
+    if sites.is_file():
+        from eval.cpython_class_study import score as class_score
+        from eval.cpython_model_cards import verify
+        data = json.loads(sites.read_bytes())
+        section = class_score(data)
+        section["model_checks"] = []
+        section["windows"] = {
+            m["module"]:{str(r["line"]):{"window":r["window"],"builder":r["candidate"],
+                                          "output_sha256":m["output_sha256"]}
+                         for r in m.get("sites",[]) if "window" in r} for m in data["modules"]
+        }
+        for filename in ("cpython-class-model.json","cpython-class-model-focused.json"):
+            if (base/filename).is_file():
+                section["model_checks"].append(verify(json.loads((base/filename).read_bytes()),data))
+        result["class_sites"] = section
     return result
 
 

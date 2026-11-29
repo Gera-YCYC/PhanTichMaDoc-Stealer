@@ -1,7 +1,7 @@
 """Identify which parts of a reported bytecode claim came from a recorded model reply."""
 import json
 
-from stealer_agent.bytecode_classes import agree, witness
+from stealer_agent.bytecode_classes import agree, statement, witness
 
 
 def bind_origins(events, records):
@@ -33,7 +33,7 @@ def bind_origins(events, records):
                 if (not fact or not check["confirmed"] or check["witness"] != fact
                         or check["evidence_id"] != ref["evidence_id"] or check["answer"] != response
                         or not agree(response, fact) or claim["kind"] != "observation"
-                        or claim["text"] != f"The bytecode defines the class {fact['class_name']} with base {fact['base_name']}."):
+                        or claim["text"] != statement(fact)):
                     continue
                 origin = "checked_relation"
             else:

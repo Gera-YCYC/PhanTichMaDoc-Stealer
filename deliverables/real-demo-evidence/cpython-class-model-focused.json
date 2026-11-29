@@ -1,0 +1,232 @@
+{
+  "started": "2026-11-29T07:29:51.827065+00:00",
+  "arm": "builder",
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "ollama_version": "0.40.17",
+  "config_sha256": "46fb32bcdce252796d35d2eaba20c07f445e71bf081143ec06021446bc02460e",
+  "sites_sha256": "b26e69b1ce55fbc9ffc48d2858e6020a01a07d4acf4867fcb63a100b8cda883e",
+  "rows": [
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4043,
+      "messages_sha256": "1545eeb490f8c40ae6911237be42704d6d01889181bd1faf76536e02713aee00",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "_GeneratorContextManagerBase",
+        "base_names": [
+          "_GeneratorContextManagerBase"
+        ]
+      },
+      "metrics": {
+        "latency_s": 14.8175,
+        "prompt_tokens": 316,
+        "completion_tokens": 29,
+        "total_duration_ns": 14815200800,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"_GeneratorContextManagerBase\", \"base_names\": [\"_GeneratorContextManagerBase\"]}"
+      }
+    },
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4053,
+      "messages_sha256": "fcbafa2f6cd86cfc6c84a9c382086c53911fc88f4d6b0c8e43a8971474cd536a",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "_GeneratorContextManager",
+        "base_names": [
+          "_GeneratorContextManagerBase",
+          "AbstractContextManager",
+          "ContextDecorator"
+        ]
+      },
+      "metrics": {
+        "latency_s": 3.1264,
+        "prompt_tokens": 380,
+        "completion_tokens": 37,
+        "total_duration_ns": 3124426100,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"_GeneratorContextManager\", \"base_names\": [\"_GeneratorContextManagerBase\", \"AbstractContextManager\", \"ContextDecorator\"]}"
+      }
+    },
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4063,
+      "messages_sha256": "6c54e972416790b38d6a93a0c35d5009999a95b3a14b6c2e33db40c73755749a",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "_AsyncGeneratorContextManager",
+        "base_names": [
+          "_GeneratorContextManagerBase",
+          "AbstractAsyncContextManager",
+          "AsyncContextDecorator"
+        ]
+      },
+      "metrics": {
+        "latency_s": 3.3456,
+        "prompt_tokens": 385,
+        "completion_tokens": 40,
+        "total_duration_ns": 3343157800,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"_AsyncGeneratorContextManager\", \"base_names\": [\"_GeneratorContextManagerBase\", \"AbstractAsyncContextManager\", \"AsyncContextDecorator\"]}"
+      }
+    },
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4124,
+      "messages_sha256": "b1d7f40523133abe5cae7eb5011f876c7597b0cce9bd30938d47821e7583c2f8",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "_BaseExitStack",
+        "base_names": [
+          "_BaseExitStack"
+        ]
+      },
+      "metrics": {
+        "latency_s": 2.3521,
+        "prompt_tokens": 313,
+        "completion_tokens": 27,
+        "total_duration_ns": 2347875900,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"_BaseExitStack\", \"base_names\": [\"_BaseExitStack\"]}"
+      }
+    },
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4133,
+      "messages_sha256": "0c1a5a5b6136b8a0018f30425c3077b4052e294b8799c7672350e12c28f123a5",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "ExitStack",
+        "base_names": [
+          "_BaseExitStack",
+          "AbstractContextManager"
+        ]
+      },
+      "metrics": {
+        "latency_s": 2.7372,
+        "prompt_tokens": 353,
+        "completion_tokens": 31,
+        "total_duration_ns": 2732010700,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"ExitStack\", \"base_names\": [\"_BaseExitStack\", \"AbstractContextManager\"]}"
+      }
+    },
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4142,
+      "messages_sha256": "1502ab95cb6f77b9cc962c548c5f40650ab732079305e68393c25cbdf1ba9aa7",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "AsyncExitStack",
+        "base_names": [
+          "_BaseExitStack",
+          "AbstractAsyncContextManager"
+        ]
+      },
+      "metrics": {
+        "latency_s": 2.7864,
+        "prompt_tokens": 357,
+        "completion_tokens": 33,
+        "total_duration_ns": 2784493200,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"AsyncExitStack\", \"base_names\": [\"_BaseExitStack\", \"AbstractAsyncContextManager\"]}"
+      }
+    },
+    {
+      "module": "contextlib",
+      "output_sha256": "4b093abde345febc5070712c78d95fbedd2128e6812e53cd26c04286fb185d14",
+      "line": 4151,
+      "messages_sha256": "71419b0731ae55cc3ccb98b6aed33044af0986a955b4d274f3e3664ed6a2177d",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "nullcontext",
+        "base_names": [
+          "AbstractContextManager",
+          "AbstractAsyncContextManager"
+        ]
+      },
+      "metrics": {
+        "latency_s": 2.6839,
+        "prompt_tokens": 353,
+        "completion_tokens": 31,
+        "total_duration_ns": 2676831400,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"nullcontext\", \"base_names\": [\"AbstractContextManager\", \"AbstractAsyncContextManager\"]}"
+      }
+    },
+    {
+      "module": "queue",
+      "output_sha256": "6242e5f7e5e28eb56f9be050d44f3cea3d0c258b994449989a365ccd020b279e",
+      "line": 1688,
+      "messages_sha256": "24451288f98ed9ccb4b0926b9b00d553823a576fd50e07a112d2f6a306c66e2f",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "Queue",
+        "base_names": []
+      },
+      "metrics": {
+        "latency_s": 1.8571,
+        "prompt_tokens": 305,
+        "completion_tokens": 21,
+        "total_duration_ns": 1852658200,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"Queue\", \"base_names\": []}"
+      }
+    },
+    {
+      "module": "queue",
+      "output_sha256": "6242e5f7e5e28eb56f9be050d44f3cea3d0c258b994449989a365ccd020b279e",
+      "line": 1711,
+      "messages_sha256": "187b169f25f656b03fa4acf9e3d87b46a00792c772608e81e6932d5e66925907",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "_PySimpleQueue",
+        "base_names": []
+      },
+      "metrics": {
+        "latency_s": 2.0498,
+        "prompt_tokens": 313,
+        "completion_tokens": 23,
+        "total_duration_ns": 2046793400,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"_PySimpleQueue\", \"base_names\": []}"
+      }
+    },
+    {
+      "module": "textwrap",
+      "output_sha256": "579032e0fdaa54c5ac057cda2551030da2d28d31162a131b27e1725a3cc57fa8",
+      "line": 1525,
+      "messages_sha256": "08cd277647b805d05107b28ab30ecc73cda4c857d54ad9fee3184163f164a793",
+      "schema_sha256": "65257a5d24786ce7116a3fc482f3456debcb4b9b8adbba9fcd81cb08f297a303",
+      "answer": {
+        "relation": "class_definition",
+        "class_name": "TextWrapper",
+        "base_names": []
+      },
+      "metrics": {
+        "latency_s": 1.8984,
+        "prompt_tokens": 299,
+        "completion_tokens": 22,
+        "total_duration_ns": 1896353300,
+        "done_reason": "stop",
+        "raw_response": "{\"relation\": \"class_definition\", \"class_name\": \"TextWrapper\", \"base_names\": []}"
+      }
+    }
+  ]
+}

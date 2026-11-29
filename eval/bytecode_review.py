@@ -136,7 +136,7 @@ def class_checks(run):
             fact=bytecode_classes.witness(card,source)
             request,reply=generations[e['card_id']]
             if (fact is None or fact!=e['witness'] or ref['evidence_id']!=e['evidence_id']
-                    or request['schema']!=bytecode_classes.SCHEMA or reply['action']!=e['answer']
+                    or request['schema']!=bytecode_classes.question(fact)[1] or reply['action']!=e['answer']
                     or bytecode_classes.agree(reply['action'],fact)!=e['confirmed']):
                 raise ValueError('VM witness and Qwen relation check differ')
             claims=analysis['cards'][e['card_id']]['claims']
