@@ -1,0 +1,17 @@
+{
+  "release": "3.12.10",
+  "release_page": "https://www.python.org/downloads/release/python-31210/",
+  "artifacts": {
+    "binary": {"name":"python-3.12.10-embed-amd64.zip","sha256":"4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"},
+    "source": {"name":"Python-3.12.10.tar.xz","sha256":"07ab697474595e06f06647417d3c7fa97ded07afc1a7e4454c5639919b46eaea"}
+  },
+  "modules": ["collections/__init__", "contextlib", "fractions", "queue", "textwrap"],
+  "stdlib_zip": "python312.zip",
+  "baseline_witness_sha256": "54d4feb76e844e3d6f305aa891c55a844ee58a102dbc96955ac7986ef6d8221b",
+  "pycdas_sha256": "2592d58c997825bc51cedee102781c30b3d17fe177f392baba0a5ed26af85d4a",
+  "selection": "All five named standard-library modules. Static analysis only. Retain missing modules, tool errors, ambiguous locations and abstentions in the receipt. No substitution.",
+  "oracle": "Match the exact CPython CALL byte offset inside its code object to dis.Instruction.positions from the shipped pyc and the equal four-coordinate range of exactly one ast.ClassDef or ast.Call in the matching release source. Exclude ambiguous/unmapped sites from labeled denominators and show their counts. Report all source class declarations separately.",
+  "witness": "Apply the production bytecode_classes.witness at each pycdas CALL with up to 15 preceding and 15 following lines, plus the actual header. This isolates the checker from navigation and SLM decisions.",
+  "metrics": "Class recognition: witnessed declarations / labeled class CALL sites. Exact name and base recall on source classes with one explicit Name or Attribute base. False class recognition on labeled ordinary ast.Call sites; additionally report direct calls spelled like a class declared in that module. Count any witness at unresolved sites separately. Undefined ratios are null. This is component evidence, not end-to-end malware quality.",
+  "change_control": "Freeze the baseline and roster first. A revision developed on these results must retain and compare the original outcome and is development evidence on the same corpus."
+}

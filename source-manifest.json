@@ -2710,6 +2710,11 @@
     "sha256": "ff4ac2a192acab669031655a5cd9cf5d27d305d486f0ee9d3872e9a2de4c42c3"
   },
   {
+    "path": "eval/corpora/cpython-class-sites-v1.json",
+    "bytes": 2096,
+    "sha256": "a080eab71e33808226b0ba5688642618eca8fac2a0c9037deaaf26f3014907dc"
+  },
+  {
     "path": "eval/corpora/instaloader-repeat-v1.json",
     "bytes": 1253,
     "sha256": "50876d19dae26d64466344cb9ef94952eef8e244952f85d8dd7e36d813b2fe05"
