@@ -74,4 +74,7 @@ def test_stability_requires_three_runs_same_input():
 def test_empty_stability_is_undefined():
     value = {"sample_sha256": "a"*64, "model": {"digest": "b"*64},
              "status": "completed_needs_review", "analysis": {"claims": [], "verdict": "inconclusive"}}
-    assert module("stability").calculate([value]*3)["stability"] is None
+    calculate = module("stability").calculate
+    assert calculate([{**value, "run_id":str(i)} for i in range(3)])["stability"] is None
+    with pytest.raises(ValueError, match="different run"):
+        calculate([{**value, "run_id":"reused"}]*3)

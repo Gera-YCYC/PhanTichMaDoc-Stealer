@@ -12,6 +12,7 @@ const recovery = await read("release-dotnet-recovery.json");
 const bytecode = (await read("release-python-bytecode.json")).after;
 const review = await read("release-python-bytecode-review.json");
 const final = await read("release-python-class-check.json");
+const repeat = await read("instaloader-repeat.json");
 const browser = await chromium.launch({executablePath:process.env.LAB_CHROMIUM});
 const checked = [], errors = [];
 try {
@@ -78,6 +79,28 @@ try {
         for (const c of final.checks) await page.locator(".logrow").getByText("Kiểm lệnh tạo lớp ở dòng " +
           c.witness.call + " ·",{exact:false}).waitFor();
       checked.push({width,run:record.run,verdict:record.verdict});
+    }
+    for (const [index, attempt] of repeat.attempts.entries()) {
+      await page.locator("[data-view=yara]").click();
+      const section = page.locator("#release-controls");
+      if (!await section.evaluate(el => el.open)) await section.locator(":scope > summary").click();
+      const series = section.locator("#release-repeat");
+      if (!await series.evaluate(el => el.open)) await series.locator(":scope > summary").click();
+      await series.getByRole("button",{name:"Mở nhận định lượt " + (index+1),exact:true}).click();
+      await page.locator("#run").getByText(attempt.run,{exact:true}).waitFor();
+      for (const claim of attempt.claims) {
+        const card = page.locator("#report-" + claim.id);
+        await card.locator(":scope > summary").click();
+        await card.getByText("Đề xuất được ghi ở sự kiện #",{exact:false}).waitFor();
+        const citation = card.locator(".ref").first();
+        await citation.getByText("Xem đoạn mã đã dẫn",{exact:true}).click();
+        await citation.getByText("disassemble_python · SHA-256 " + attempt.bytecode,{exact:true}).waitFor();
+        const source = citation.locator("details pre");
+        for (const [start,end] of claim.bytecode_ranges)
+          for (const line of [start,end]) assert.ok((await source.innerText()).includes("→ " + line + " │"));
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
+      checked.push({width,run:attempt.run,opened_claims:attempt.claims.length});
     }
   }
   assert.deepEqual(errors,[]);

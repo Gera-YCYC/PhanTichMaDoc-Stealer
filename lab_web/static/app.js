@@ -1841,6 +1841,30 @@ async function render() {
           proof.append(button("Mở nhật ký kiểm lệnh tạo lớp", async () => {view = "log"; await load(review.final_run);}));
         study.append(proof);
       }
+      if (comparison.release_repeat) {
+        const s = comparison.release_repeat;
+        const repeat = el("details", undefined, "ref");
+        repeat.id = "release-repeat";
+        repeat.append(el("summary", "Ba lượt Instaloader cùng phiên bản"),
+          el("p", s.claims.common + "/" + s.claims.union + " nhận định trùng ở cả ba lượt. Mục tiêu của môn là 80%."),
+          el("p", s.citations.common + "/" + s.citations.union + " khoảng bytecode được dẫn ở cả ba lượt. " +
+            s.pages.common + "/" + s.pages.union + " trang gợi ý được chọn ở cả ba lượt. " +
+            (s.same_page_order ? "Thứ tự đọc trang giống nhau." : "Thứ tự đọc trang thay đổi.")),
+          el("p", "Verdict đúng " + s.correct_verdicts + "/3 trên một bản phát hành sạch đã biết. Lượt đầu đã có khi chốt cách đo."));
+        for (const [index, row] of s.attempts.entries()) {
+          const item = el("div", undefined, "box");
+          item.append(el("strong", "Lượt " + (index + 1) + " · " + row.verdict),
+            el("p", row.claims.length + " nhận định · " + row.metrics.model_calls + " lần gọi Qwen · " +
+              row.metrics.tool_calls + " lần gọi VM · " + row.metrics.tool_errors + " lỗi công cụ."),
+            el("p", row.dispatches_with_choice + " bước Qwen có nhiều công cụ để chọn. " + row.dispatches_one_tool +
+              " bước chỉ có một công cụ hợp lệ. Thứ tự trang đã chọn: " + row.reads.map(r => r.page).join(" → ")));
+          if (init.history.some(h => h.run === row.run))
+            item.append(button("Mở nhận định lượt " + (index + 1), async () => {view = "claims"; await load(row.run);}));
+          else item.append(el("small", "Mã nhật ký trên máy lab " + row.run));
+          repeat.append(item);
+        }
+        study.append(repeat);
+      }
       panel.append(study);
     }
     for (const r of rows) {
@@ -2174,11 +2198,21 @@ async function render() {
       block.append(generate, result);
       panel.append(block);
     }
+    function showAuthorship(container, claim) {
+      const a = claim.authorship;
+      if (!a) return;
+      const explanation = a.origin === "checked_relation"
+        ? "Qwen chọn quan hệ và tên lớp ở phản hồi #" + a.reply +
+          ". Bộ điều phối đối chiếu với lệnh dựng lớp ở sự kiện #" + a.check + " và viết câu theo mẫu."
+        : "Nội dung câu xuất hiện trong phản hồi Qwen #" + a.reply + ".";
+      container.append(el("p", explanation + " Đề xuất được ghi ở sự kiện #" + a.proposal + "."));
+    }
     for (const c of record.claims) {
       const d = el("details", undefined, "card");
       d.id = "report-" + c.id;
       const origin = record.transfer_evidence_claim_ids?.includes(c.id) ? "Đối chiếu đường truyền · " : "";
       d.append(el("summary", c.id + " · " + origin + c.text));
+      showAuthorship(d, c);
       refs(d, c.refs);
       panel.append(d);
     }
@@ -2190,6 +2224,7 @@ async function render() {
         const d = el("details", undefined, "card");
         d.id = "report-" + c.id;
         d.append(el("summary", c.id + " · " + c.text));
+        showAuthorship(d, c);
         if (c.reasons.length) d.append(el("small", "Mã lý do · " + c.reasons.join(", ")));
         if (c.review_note) d.append(el("p", "Nhận xét của bộ duyệt · " + c.review_note));
         if (c.unverified_refs) d.append(el("p", c.unverified_refs +

@@ -1,0 +1,359 @@
+{
+  "plan_sha256": "50876d19dae26d64466344cb9ef94952eef8e244952f85d8dd7e36d813b2fe05",
+  "attempts": [
+    {
+      "run": "20261129T061320_259e32c5",
+      "journal": "c9eecc0201cfb20ea51729d9347a34751a23a449d7b1c99cb9303981b26644b9",
+      "source": "9a181d89ddf52c56000632404609adf569790e1aad7fda68a4c7ff0f55bb0ad9",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "sample_sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "neutral_id": true,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+      "reads": [
+        {
+          "page": 13,
+          "anchor": 412,
+          "choices": 8,
+          "request": 42,
+          "response": 43,
+          "dispatch": 44,
+          "observation": 45
+        },
+        {
+          "page": 147,
+          "anchor": 3745,
+          "choices": 7,
+          "request": 58,
+          "response": 59,
+          "dispatch": 60,
+          "observation": 61
+        },
+        {
+          "page": 28,
+          "anchor": 790,
+          "choices": 6,
+          "request": 74,
+          "response": 75,
+          "dispatch": 76,
+          "observation": 77
+        },
+        {
+          "page": 18,
+          "anchor": 532,
+          "choices": 5,
+          "request": 90,
+          "response": 91,
+          "dispatch": 92,
+          "observation": 93
+        }
+      ],
+      "total_lines": 3896,
+      "claims": [
+        {
+          "id": "C1",
+          "key": [
+            "behavior",
+            "The code calls the 'hasattr' function with the arguments 'item_type' and 'id' attribute of the 'node' object."
+          ],
+          "bytecode_ranges": [
+            [
+              397,
+              417
+            ]
+          ]
+        },
+        {
+          "id": "C2",
+          "key": [
+            "observation",
+            "The bytecode defines the class ExitCode with base IntEnum."
+          ],
+          "bytecode_ranges": [
+            [
+              3723,
+              3747
+            ]
+          ]
+        },
+        {
+          "id": "C3",
+          "key": [
+            "behavior",
+            "The code calls the print function with a formatted string that includes the username variable, indicating a logged-in state message."
+          ],
+          "bytecode_ranges": [
+            [
+              778,
+              801
+            ]
+          ]
+        },
+        {
+          "id": "C4",
+          "key": [
+            "observation",
+            "The bytecode defines the class TransformFilterAst with base ast.NodeTransformer."
+          ],
+          "bytecode_ranges": [
+            [
+              516,
+              539
+            ]
+          ]
+        }
+      ],
+      "dispatches_with_choice": 8,
+      "dispatches_one_tool": 9,
+      "metrics": {
+        "tool_calls": 17,
+        "tool_errors": 2,
+        "model_calls": 28,
+        "elapsed_s": 227.7896,
+        "prompt_tokens": 52641,
+        "completion_tokens": 1859,
+        "model_vram_bytes_after_run": 4206582824,
+        "host_peak_rss_bytes": 31592448,
+        "api_cost_usd": 0
+      }
+    },
+    {
+      "run": "20261129T063059_20a84967",
+      "journal": "ee76791c892667899d0dda30ecf2f4e41f5785a8fb5a7146257ebe54a583cba8",
+      "source": "9a181d89ddf52c56000632404609adf569790e1aad7fda68a4c7ff0f55bb0ad9",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "sample_sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "neutral_id": true,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+      "reads": [
+        {
+          "page": 28,
+          "anchor": 790,
+          "choices": 8,
+          "request": 42,
+          "response": 43,
+          "dispatch": 44,
+          "observation": 45
+        },
+        {
+          "page": 13,
+          "anchor": 412,
+          "choices": 7,
+          "request": 58,
+          "response": 59,
+          "dispatch": 60,
+          "observation": 61
+        },
+        {
+          "page": 147,
+          "anchor": 3745,
+          "choices": 6,
+          "request": 74,
+          "response": 75,
+          "dispatch": 76,
+          "observation": 77
+        },
+        {
+          "page": 18,
+          "anchor": 532,
+          "choices": 5,
+          "request": 90,
+          "response": 91,
+          "dispatch": 92,
+          "observation": 93
+        }
+      ],
+      "total_lines": 3896,
+      "claims": [
+        {
+          "id": "C1",
+          "key": [
+            "behavior",
+            "The code calls the print function with a formatted string that includes the username variable."
+          ],
+          "bytecode_ranges": [
+            [
+              778,
+              801
+            ]
+          ]
+        },
+        {
+          "id": "C2",
+          "key": [
+            "behavior",
+            "The code calls the 'hasattr' function with the arguments 'item_type' and 'id' attribute of the 'node' object."
+          ],
+          "bytecode_ranges": [
+            [
+              397,
+              417
+            ]
+          ]
+        },
+        {
+          "id": "C3",
+          "key": [
+            "observation",
+            "The bytecode defines the class ExitCode with base IntEnum."
+          ],
+          "bytecode_ranges": [
+            [
+              3723,
+              3747
+            ]
+          ]
+        },
+        {
+          "id": "C4",
+          "key": [
+            "observation",
+            "The bytecode defines the class TransformFilterAst with base ast.NodeTransformer."
+          ],
+          "bytecode_ranges": [
+            [
+              516,
+              539
+            ]
+          ]
+        }
+      ],
+      "dispatches_with_choice": 8,
+      "dispatches_one_tool": 9,
+      "metrics": {
+        "tool_calls": 17,
+        "tool_errors": 2,
+        "model_calls": 28,
+        "elapsed_s": 246.9124,
+        "prompt_tokens": 52584,
+        "completion_tokens": 1850,
+        "model_vram_bytes_after_run": 4206582824,
+        "host_peak_rss_bytes": 29818880,
+        "api_cost_usd": 0
+      }
+    },
+    {
+      "run": "20261129T063507_2bc9c94a",
+      "journal": "5c0ea580a5bac518349259e92dc9b42bfaf9160f24481fa423c9228f8740c91d",
+      "source": "9a181d89ddf52c56000632404609adf569790e1aad7fda68a4c7ff0f55bb0ad9",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "sample_sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "config": "ef6d8b6fdca8bed1e6bfbeb3531ba961f7699e3aef5d100236294ce3ffdaeebc",
+      "neutral_id": true,
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "bytecode": "613de48feaa05bb9b8bfa98916c794705e52541ba00335ea479c17f744f88429",
+      "reads": [
+        {
+          "page": 28,
+          "anchor": 790,
+          "choices": 8,
+          "request": 42,
+          "response": 43,
+          "dispatch": 44,
+          "observation": 45
+        },
+        {
+          "page": 13,
+          "anchor": 412,
+          "choices": 7,
+          "request": 58,
+          "response": 59,
+          "dispatch": 60,
+          "observation": 61
+        },
+        {
+          "page": 147,
+          "anchor": 3745,
+          "choices": 6,
+          "request": 74,
+          "response": 75,
+          "dispatch": 76,
+          "observation": 77
+        },
+        {
+          "page": 18,
+          "anchor": 532,
+          "choices": 5,
+          "request": 90,
+          "response": 91,
+          "dispatch": 92,
+          "observation": 93
+        }
+      ],
+      "total_lines": 3896,
+      "claims": [
+        {
+          "id": "C1",
+          "key": [
+            "behavior",
+            "The code calls the print function with a formatted string that includes the username variable."
+          ],
+          "bytecode_ranges": [
+            [
+              778,
+              801
+            ]
+          ]
+        },
+        {
+          "id": "C2",
+          "key": [
+            "behavior",
+            "The code calls the 'hasattr' function with the arguments 'item_type' and 'id' attribute of the 'node' object."
+          ],
+          "bytecode_ranges": [
+            [
+              397,
+              417
+            ]
+          ]
+        },
+        {
+          "id": "C3",
+          "key": [
+            "observation",
+            "The bytecode defines the class ExitCode with base IntEnum."
+          ],
+          "bytecode_ranges": [
+            [
+              3723,
+              3747
+            ]
+          ]
+        },
+        {
+          "id": "C4",
+          "key": [
+            "observation",
+            "The bytecode defines the class TransformFilterAst with base ast.NodeTransformer."
+          ],
+          "bytecode_ranges": [
+            [
+              516,
+              539
+            ]
+          ]
+        }
+      ],
+      "dispatches_with_choice": 8,
+      "dispatches_one_tool": 9,
+      "metrics": {
+        "tool_calls": 17,
+        "tool_errors": 2,
+        "model_calls": 28,
+        "elapsed_s": 236.1927,
+        "prompt_tokens": 52748,
+        "completion_tokens": 1874,
+        "model_vram_bytes_after_run": 4206582824,
+        "host_peak_rss_bytes": 30502912,
+        "api_cost_usd": 0
+      }
+    }
+  ]
+}

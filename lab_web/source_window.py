@@ -1,24 +1,13 @@
 """Trace source coordinates from VM observations into recorded authoring messages."""
 from collections import Counter
 from hashlib import sha256
-import re
 
 from eval.web_report_exposure import request_windows
-from stealer_agent.investigation import CODE, excerpt
 from stealer_agent.journal import verified_entries
-from stealer_agent.redaction import redact_document
-from .cases import directory, trusted_report
+from .cases import DISPLAY_CODE, directory, displayed, trusted_report
 
 
 PHASES = {"card_generate", "operation_review", "technique_review", "flow_review"}
-
-
-def displayed(line):
-    # Keep the local view short and hide destinations even in unquoted disassembly.
-    if re.search(r"(?:https?|ftp)://|[\w.+-]+@[\w.-]+|\b(?:\d{1,3}\.){3}\d{1,3}\b", line, re.I):
-        return "⟦dòng có địa chỉ đã ẩn⟧"
-    safe, _ = redact_document(excerpt(line))
-    return safe
 
 
 def inspect_requests(events, eid, lines, wanted):
@@ -77,7 +66,7 @@ def lookup(data):
         obs = event["model_visible"]
         if obs["sample_sha256"] != report["sample_sha256"]:
             raise ValueError("Mẫu trong nhật ký không khớp báo cáo.")
-        if obs["evidence_id"] == eid and obs["tool"] in CODE and obs["status"] == "ok":
+        if obs["evidence_id"] == eid and obs["tool"] in DISPLAY_CODE and obs["status"] == "ok":
             original = event["raw"]
             if not all(original.get(k) == obs[k] for k in ("evidence_id","output_sha256","tool","sample_sha256","status")):
                 raise ValueError("Định danh kết quả VM và chứng cứ chiếu vào agent khác nhau.")

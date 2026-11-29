@@ -18,6 +18,14 @@ from .verdict import trace as verdict_trace
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = re.compile(r"\d{8}T\d{6}_[a-f0-9]{8}")
+DISPLAY_CODE = CODE | {"disassemble_python"}
+
+
+def displayed(line):
+    if re.search(r"(?:https?|ftp)://|[\w.+-]+@[\w.-]+|\b(?:\d{1,3}\.){3}\d{1,3}\b", line, re.I):
+        return "⟦dòng có địa chỉ đã ẩn⟧"
+    safe, _ = redact_document(excerpt(line))
+    return safe
 
 
 def read(path):
@@ -70,7 +78,7 @@ def history():
 
 
 def absorb(records, obs):
-    if obs.get("tool") not in CODE or obs.get("status") != "ok":
+    if obs.get("tool") not in DISPLAY_CODE or obs.get("status") != "ok":
         return
     eid = obs["evidence_id"]
     rec = records.setdefault(
@@ -206,6 +214,8 @@ def source(run, fingerprint):
     verify_journal(log)
     r = trusted_report(run)
     records, timeline, anchors = {}, [], {}
+    bytecode_records = {}
+    bytecode_events = []
     attempts = {}
     operation_reviews = {}
     role_decisions = []
@@ -224,6 +234,9 @@ def source(run, fingerprint):
             trace_search(attempts, e)
             last = e
             kind = e["event"]
+            if bytecode_records and (kind in {"evidence_cards_selected", "bytecode_class_checked", "card_claim_proposed"}
+                                     or e.get("phase") == "card_generate"):
+                bytecode_events.append(e)
             if kind in {"model_request", "model_response"} and e.get("phase") == "relative_uri_review":
                 uri_exchanges.append(e)
             if kind == "relative_uri_review":
@@ -257,7 +270,10 @@ def source(run, fingerprint):
                 o = e["model_visible"]
                 if o["sample_sha256"] != r["sample_sha256"]:
                     raise ValueError("Mẫu trong nhật ký không khớp báo cáo.")
-                absorb(records, o)
+                if o.get("tool") == "disassemble_python":
+                    absorb(bytecode_records, o)
+                else:
+                    absorb(records, o)
                 if o.get("tool") in CODE and o.get("status") == "ok":
                     for ref in review_anchors(e["raw"], o):
                         anchors[ref["fact"]] = ref
@@ -414,6 +430,13 @@ def source(run, fingerprint):
     for site in (recovery or {}).get("sites", []):
         if verified_sends.get(site["fact"]) != {k:v for k,v in site.items() if k != "status"}:
             raise ValueError("Điểm gửi phục hồi khác kết quả VM và câu đã duyệt.")
+    # Attach display-only sources after validating the original investigation.
+    from .bytecode_origin import bind_origins
+    bind_origins(bytecode_events, bytecode_records)
+    for eid, record in bytecode_records.items():
+        if eid in records:
+            raise ValueError("Đầu ra bytecode trùng định danh với một nguồn khác.")
+        records[eid] = {**record, "reader_fields":[], "other_send_sites":[], "catch_sites":[]}
     return (
         records,
         timeline,
@@ -508,8 +531,9 @@ def cited_windows(records, graph, claims):
                 if end - start < 48
                 else [(before, start + 21), (end - 21, after)]
             )
+            format_line = displayed if record["tool"] == "disassemble_python" else excerpt
             rows = [
-                [n, parser_rows.get((eid, n)) or excerpt(lines[n]), start <= n <= end]
+                [n, parser_rows.get((eid, n)) or format_line(lines[n]), start <= n <= end]
                 for lo, hi in spans
                 for n in range(lo, hi + 1)
                 if n in lines
@@ -565,10 +589,18 @@ def display_claim(c, records, *, rejected=False):
                 "eid": eid,
                 "line": line,
                 "end": end,
-                "text": excerpt(quote.split("\n")[0]),
+                "text": (displayed if records.get(eid, {}).get("tool") == "disassemble_python"
+                         else excerpt)(quote.split("\n")[0]),
             }
         )
-    return {"id": c["id"], "text": c.get("statement", c.get("text", "")), "refs": refs}
+    text = c.get("statement", c.get("text", ""))
+    view = {"id": c["id"], "text": text, "refs": refs}
+    for ref in refs:
+        origin = records.get(ref["eid"], {}).get("claim_origins", {}).get(c["id"])
+        if origin and origin["text"] == text:
+            view["authorship"] = {k:v for k,v in origin.items() if k != "text"}
+            break
+    return view
 
 
 def recent_reviews(folder, run, sample_digest, model_digest, *, parts=False):
@@ -617,7 +649,7 @@ def case(run):
     graph = (
         frozen_graph
         if frozen_graph is not None
-        else ledger(records, r["sample_sha256"])
+        else ledger({k:v for k,v in records.items() if v["tool"] in CODE}, r["sample_sha256"])
     )
     analysis = r["analysis"]
     claims = [display_claim(c, records) for c in analysis["claims"]]

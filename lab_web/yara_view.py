@@ -76,6 +76,11 @@ def regression(root):
             panel["final"] = final["analysis"]["cards"]
             panel["final_run"] = final["analysis"]["trace"]["run"]
             panel["checks"] = final["checks"]
+    from eval.release_repeat import PUBLIC, score as repeat_score
+    repeat = base / PUBLIC.name
+    if repeat.is_file():
+        data = json.loads(repeat.read_bytes())
+        result["release_repeat"] = {**repeat_score(data, base), "attempts":data["attempts"]}
     return result
 
 

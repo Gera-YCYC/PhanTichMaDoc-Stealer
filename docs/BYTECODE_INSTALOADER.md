@@ -43,3 +43,21 @@ Trong lượt cuối `20261129T061320_259e32c5`, Qwen nhận ra hai cặp **Exit
 3. Để tính lại kết quả công khai từ repo, chạy `python -m eval.bytecode_recovery` và `python -m eval.bytecode_review --fetch-source`. Lệnh thứ hai tải riêng mã nguồn chính thức đã ghim commit và SHA-256, dùng AST để tìm khai báo, lệnh import và các lời gọi được đối chiếu. Trên máy giữ nhật ký, thêm `--verify-private` để đối chiếu với các dòng VM, thông điệp thực gửi Qwen và quyết định giữ hay loại từng câu.
 
 Phép kiểm này chỉ đọc tĩnh entry của một bản phát hành đã biết. Nguồn chính thức dùng để kiểm sau khi chạy. Bảng điểm cuối môn còn cần người chấm độc lập, mẫu độc và sạch giữ riêng và các lượt lặp cùng cấu hình.
+
+## Cùng phiên bản, chạy ba lần có lặp lại kết quả không?
+
+Nhóm giữ lượt đầu đã biết kết quả và chốt trước cách lấy hai lượt kế tiếp ở commit `0a015d7`. Nhóm gửi hai yêu cầu đến cùng API mà nút **Chạy điều tra** sử dụng, với tùy chọn mặc định. Web gọi Ollama trên Windows và công cụ trong VM Ubuntu cô lập. Bộ kiểm đọc ba nhật ký theo thời điểm bắt đầu và đối chiếu SHA-256 của tệp, trọng số, mã nguồn và cấu hình. Model nhận tên `case.bin`. Cả ba lượt dùng cùng bản phân rã pycdas 3.896 dòng. [Kế hoạch đã chốt](../eval/corpora/instaloader-repeat-v1.json)
+
+| Lượt | Thứ tự trang Qwen chọn | Câu giữ | Lần gọi Qwen / VM | Lỗi công cụ | Giây |
+|---|---|---:|---:|---:|---:|
+| [1](../deliverables/real-demo-evidence/web-20261129T061320_259e32c5.json) | 13 → 147 → 28 → 18 | 4 | 28 / 17 | 2 | 227,79 |
+| [2](../deliverables/real-demo-evidence/web-20261129T063059_20a84967.json) | 28 → 13 → 147 → 18 | 4 | 28 / 17 | 2 | 246,91 |
+| [3](../deliverables/real-demo-evidence/web-20261129T063507_2bc9c94a.json) | 28 → 13 → 147 → 18 | 4 | 28 / 17 | 2 | 236,19 |
+
+Mỗi lượt có tám lần gọi VM mà Qwen có thể chọn giữa nhiều công cụ và chín lần chỉ có một công cụ hợp lệ. Khi công cụ đã cố định, model vẫn có thể chọn trang hoặc truy vấn nếu bước đó cho phép. Bốn khoảng dòng được trích giống nhau qua ba lượt, kể cả SHA-256 của đầu ra. Hai khai báo lớp và lời gọi `hasattr` có cùng câu mô tả ở cả ba báo cáo. Câu về lệnh in tên người dùng ở lượt 1 có thêm phần diễn giải thông điệp đăng nhập. Lượt 2 và 3 dùng câu ngắn hơn. Trong nguồn chính thức có cả lệnh in và nội dung của thông điệp ở dòng 131–132. [Mã nguồn ở đúng phiên bản](https://github.com/instaloader/instaloader/blob/0bc9ab55dde7020b9c6a9457bdce86b43fddc5d1/instaloader/__main__.py#L125-L132)
+
+Theo cách đếm đã chốt, ba câu trùng trên hợp năm câu cho **độ ổn định 60%**, dưới mục tiêu 80%. Tỷ lệ trùng khoảng dẫn là **4/4**. Cả ba verdict đều là `inconclusive` nên điểm verdict trên bản phát hành sạch này là **0/3 lượt**. Mẫu số để đánh giá khả năng khái quát vẫn chỉ có **một** tệp. Giờ chạy, token và số đo bộ nhớ của từng tiến trình có trong biên nhận. [Kết quả gồm từng câu và tọa độ](../deliverables/real-demo-evidence/instaloader-repeat.json)
+
+**Cách trình bày trên máy lab.** Mở **YARA → Quét hai bản phát hành giữ riêng → Ba lượt Instaloader cùng phiên bản → Mở nhận định lượt 1**. Mở C1 rồi bấm **Xem đoạn mã đã dẫn**. Dòng 412 có lệnh `CALL` với hai đối số, các dòng ngay trước cho thấy dữ liệu đưa vào. Phản hồi Qwen số 104 chứa nguyên văn nhận định. Mở C2 để xem trường hợp khác. Qwen chọn quan hệ và tên ở phản hồi 115, chương trình đối chiếu chuỗi lệnh ở sự kiện 116 rồi viết thành câu theo mẫu. Phần **Hỏi đáp → Tra dòng VM và yêu cầu gửi Qwen** cho phép kiểm một dòng đã vào lần viết câu nào. Bản chỉ có Git hiển thị bảng so sánh. Các trích đoạn mở trên máy giữ nhật ký gốc.
+
+Để tính lại từ biên nhận đã phát hành, chạy `python -m eval.release_repeat` tại thư mục dự án. Trên máy lab, `python -m eval.release_repeat --verify-private` còn kiểm các dòng trích với kết quả VM và tái lập thứ tự chọn ba lượt. Giữ riêng kết quả đối chứng sạch này khi chấm stealer hoặc so với đáp án độc lập.

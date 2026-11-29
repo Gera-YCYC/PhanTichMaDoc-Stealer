@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Trên Instaloader, ba lượt cùng phiên bản đạt 3/5 câu trùng (60%), 4/4 khoảng trích trùng và 0/3 verdict đúng. Khi chấm tiếp, thành viên phụ trách đánh giá cần chỉ rõ hai câu khác chữ có cùng nội dung ở điểm nào, mở dòng nguồn và ghi quyết định riêng. Giữ nguyên số đo 60% để so những phiên bản sau. Thành viên phụ trách agent cần thử khả năng kết luận hoặc bỏ ngỏ trên tệp giữ riêng, có nhãn được chốt trước khi chạy. [Cách đọc ba nhật ký thật](BYTECODE_INSTALOADER.md)
+
 Người phụ trách PyInstaller đã kiểm khả năng phục hồi khi có bytecode nhưng pycdc thất bại trên Instaloader. Bước tiếp theo là chốt mẫu giữ riêng có cả khai báo lớp và lời gọi constructor thực, có thành viên khác xác nhận nguồn, rồi đo số câu đúng, sai, bỏ sót và verdict trên cùng bản agent. Kiểm thêm nhánh hành vi thật ngoài việc khai báo lớp và trường hợp bytecode khác 3.12. [Phạm vi kiểm hiện tại](BYTECODE_INSTALOADER.md)
 
 Hai tệp phát hành sạch mới đã được chấm theo kế hoạch khóa trước. Tiếp theo, người phụ trách đánh giá cần giữ riêng mẫu dương và đáp án hành vi trước khi nhóm chạy lại. Với PyInstaller, cần kiểm khả năng tìm chứng cứ từ bytecode khi decompiler trả lỗi. Giữ hai lượt bỏ ngỏ hiện tại trong bảng lần đầu. [Điểm và mã lượt](DOI_CHUNG_BAN_PHAT_HANH.md)

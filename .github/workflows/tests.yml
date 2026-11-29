@@ -68,5 +68,6 @@ jobs:
           python -m eval.release_verdict
           python -m eval.type_recovery
           python -m eval.bytecode_recovery
+          python -m eval.release_repeat
           python -m eval.bytecode_review
       - run: python -m compileall -q stealer_agent vm_tools training
