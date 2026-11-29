@@ -1,0 +1,42 @@
+{
+  "purpose": "First test of two previously frozen YARA rule sets on two new upstream Windows releases. Both expected negatives. No positive holdout in this cohort.",
+  "prior_commit": "1521f329d9a0d5dae4ea2f95c042c5b4cb9b8e23",
+  "rules": {
+    "qwen3:8b": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+    "qwen2.5-coder:7b": "c5d230bf813420133880d0d3429bffdc2a9ab7221c58e073f2b7985b1a067262"
+  },
+  "samples": {
+    "ref_0790bb7a0c898e44.bin": {
+      "product": "NuGet CLI 6.12.1",
+      "branch": ".NET",
+      "size_bytes": 8607808,
+      "sha256": "0790bb7a0c898e44b70f2b65e3070b4db8af23897e38b8653d72d268b6e8bb11",
+      "source": "https://dist.nuget.org/win-x86-commandline/v6.12.1/nuget.exe",
+      "signature_subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "signature_thumbprint": "245D262748012A4FE6CE8BA6C951A4C4AFBC3E5D",
+      "local_cache": "nuget-6.12.1.exe",
+      "expected_verdict": "benign"
+    },
+    "ref_a4c6501fdd725546.bin": {
+      "product": "Instaloader 4.14.2",
+      "branch": "PyInstaller",
+      "size_bytes": 12498052,
+      "sha256": "a4c6501fdd725546c2ad41dbbd67784c32e6bf586efa68adf1526fff6e67212d",
+      "source": "https://github.com/instaloader/instaloader/releases/download/v4.14.2/instaloader-v4.14.2-windows-standalone.zip",
+      "archive_sha256": "2de8c2f431289b3d793de589f2bd8409e1e88b2acd665fb70499ee948b19755b",
+      "member": "instaloader.exe",
+      "local_cache": "instaloader-v4.14.2-windows-standalone.zip",
+      "expected_verdict": "benign"
+    }
+  },
+  "verdict_test": {
+    "model": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "config": "config/host.web.example.json",
+    "config_sha256": "46fb32bcdce252796d35d2eaba20c07f445e71bf081143ec06021446bc02460e",
+    "entrypoint": "web analyze, default settings, neutral case.bin, one first attempt per release",
+    "correct_if": "terminal completed report with verdict exactly benign",
+    "count_failures": true,
+    "yara_after_verdict": true
+  }
+}

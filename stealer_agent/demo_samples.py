@@ -25,4 +25,9 @@ def registry(root: Path):
                         "size_bytes": row["bytes"], "evidence_kind": CLEAN}
     result[RICH_SAMPLE] = {"branch": "Python · mẫu định dạng HTML/SVG của Rich 13.4.2 (đối chứng sạch)",
                            "sha256": RICH_SHA256, "size_bytes": 2100, "evidence_kind": SOURCE_CONTROL}
+    controls = json.loads((root/"eval/corpora/release-controls-v1.json").read_bytes())
+    for name, entry in controls["samples"].items():
+        result[name] = {"branch":entry["branch"] + " · " + entry["product"],
+                        "sha256":entry["sha256"], "size_bytes":entry["size_bytes"],
+                        "evidence_kind":SOURCE_CONTROL}
     return result

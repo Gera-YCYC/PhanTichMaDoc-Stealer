@@ -35,12 +35,10 @@ def main() -> int:
     if args.occurrence_order:
         config['occurrence_order'] = True
     if args.public_demo:
-        from .demo_samples import MALWARE, registry
+        from .demo_samples import registry
         entry = registry(Path(__file__).resolve().parents[1]).get(args.sample)
         if entry is None:
             parser.error('Public demo requires a registered sample or signed control')
-        if args.with_yara and entry['evidence_kind'] != MALWARE:
-            parser.error('For clean files use the corpus YARA evaluation')
         config['expected_sample_sha256']=entry['sha256']
         config['neutral_sample_id'] = not args.show_registry_id
         config['require_course_model']=True

@@ -116,12 +116,10 @@ def start(kind, sample, fresh_context=False):
                     sample,
                     "--public-demo",
                     "--live",
+                    "--with-yara",
                 ]
                 if fresh_context:
                     args.append("--fresh-context")
-                from stealer_agent.demo_samples import MALWARE
-                if samples()[sample]["evidence_kind"] == MALWARE:
-                    args.append("--with-yara")
             else:
                 args = [
                     "-m",

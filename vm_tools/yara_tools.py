@@ -32,18 +32,23 @@ def profile_info(config):
     return profiles
 
 
-def test_rule(config, source, corpus, profile='fixture'):
+def test_rule(config, source, corpus, profile='fixture', *, sample=None):
     if re.search(r'(?m)^\s*(?:import|include)\s', source):
         raise ValueError('YARA imports/includes are disabled for generated rules')
     if len(source) > 6000:
         raise ValueError('Rule too large')
-    manifest = profile_manifest(config, profile)
     # Corpus entries and labels belong to trusted lab configuration, not LLM args.
     task = Path(config['evidence_dir']) / 'yara' / uuid.uuid4().hex
     task.mkdir(parents=True)
     rule = task / 'generated.yar'
     rule.write_text(source, encoding='utf-8')
-    result = bounded_process([sys.executable, '-m', 'vm_tools.yara_worker', str(rule.resolve()),
-                              str(manifest), corpus, str(Path(config['sample_dir']).resolve())],
+    root = str(Path(config['sample_dir']).resolve())
+    if corpus == 'sample':
+        if not sample:
+            raise ValueError('Missing analysis file')
+        args = ['--sample', str(rule.resolve()), root, sample]
+    else:
+        args = [str(rule.resolve()), str(profile_manifest(config, profile)), corpus, root]
+    result = bounded_process([sys.executable, '-m', 'vm_tools.yara_worker', *args],
                              Path(config['evidence_dir']) / 'work', timeout=60, memory_limit=True)
-    return result, 'yara-python/4.5.4', ['Metrics apply only to the named corpus, not all malware']
+    return result, 'yara-python/4.5.4', ['A rule match is a static observation on the scanned bytes.']

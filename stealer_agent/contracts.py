@@ -69,7 +69,7 @@ ACTION_SCHEMA = {
                 "type_name": {"type": "string", "maxLength": 150},
                 "entry_index": {"type": "integer", "minimum": 0, "maximum": 31},
                 "rule": {"type": "string", "minLength": 10, "maxLength": 6000},
-                "corpus": {"enum": ["training", "holdout"]},
+                "corpus": {"enum": ["training", "holdout", "sample"]},
                 "profile": {"enum": ["fixture", "real-v1", "real-v3"]},
                 "query": {"type": "string", "minLength": 3, "maxLength": 80},
                 "occurrence_order": {"type":"boolean"},
@@ -126,6 +126,8 @@ def validate_action(value: dict) -> dict:
         required.add("entry_index")
     if action == "test_yara":
         required.update({"rule", "corpus"})
+        if args.get("corpus") == "sample" and "profile" in args:
+            raise ValueError("A single file scan has no corpus profile")
     if not required <= args.keys() or not args.keys() <= allowed:
         raise ValueError(f"Invalid arguments for {action}; required={sorted(required)} allowed={sorted(allowed)}")
     if action == "finish" and value["report"] is None:

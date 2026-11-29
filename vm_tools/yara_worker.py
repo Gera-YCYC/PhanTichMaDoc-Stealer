@@ -39,5 +39,19 @@ def evaluate(rule_file, manifest_file, corpus, sample_root):
             'positive_count': positives, 'negative_count': negatives}
 
 
+def scan_one(rule_file, root, sample):
+    source = rule_file.read_text(encoding='utf-8')
+    compiled = yara.compile(source=source, includes=False, error_on_warning=True)
+    data = contained_file(root, sample, 32_000_000).read_bytes()
+    names = [str(hit) for hit in compiled.match(data=data, timeout=3)]
+    return {'rule_sha256':hashlib.sha256(source.encode()).hexdigest(), 'yara_version':yara.__version__,
+            'corpus':'sample', 'target_representation':'original_file_bytes', 'results':[
+                {'sample':sample, 'sha256':hashlib.sha256(data).hexdigest(), 'matched':bool(names), 'rules':names}]}
+
+
 if __name__ == '__main__':
-    print(json.dumps(evaluate(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4]))))
+    if sys.argv[1] == '--sample':
+        result = scan_one(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4])
+    else:
+        result = evaluate(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4]))
+    print(json.dumps(result))

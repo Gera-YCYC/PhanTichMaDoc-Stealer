@@ -20,7 +20,7 @@ def config_digest(config):
 
 
 def additional_measurements(directory, analysis, journal_hash):
-    from stealer_agent.yara_case import RULES, select_row
+    from stealer_agent.yara_case import RULES, select_row, validate_single
     from stealer_agent.yara_corpus import validate_scan
 
     result = {}
@@ -65,8 +65,12 @@ def additional_measurements(directory, analysis, journal_hash):
         generation, rule_name = RULES[saved['model']]
         corpus = json.loads((ROOT/'eval/corpora/real-yara-development-v3.json').read_bytes())
         rule = (ROOT/'rules'/rule_name).read_text(encoding='utf-8')
-        scan = validate_scan(json.loads(''.join(r['text'] for r in lines)), corpus, 'training', rule)
-        match = select_row(scan, analysis['sample'], sample)
+        scan = json.loads(''.join(r['text'] for r in lines))
+        if saved['dataset_partition'] == 'sample':
+            match = validate_single(scan, analysis['sample'], sample, hashlib.sha256(rule.encode()).hexdigest())
+        else:
+            validate_scan(scan, corpus, 'training', rule)
+            match = select_row(scan, analysis['sample'], sample)
         if (saved['rule_names'] != match['rules'] or saved['matched'] is not match['matched']
                 or saved['generation_run'] != generation or saved['rule_sha256'] != scan['rule_sha256']):
             raise ValueError('YARA result differs from original VM output or frozen rule')

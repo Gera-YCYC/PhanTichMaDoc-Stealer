@@ -37,7 +37,8 @@ class ToolService:
                 "decompile_python": {"available": Path(self.config.get("pycdc", "")).is_file(), "backend": "pycdc"},
                 "disassemble_python": {"available": Path(self.config.get("pycdas", "")).is_file(), "backend": "pycdas"},
                 "decode_python_literals": {"available": importlib.util.find_spec('cryptography') is not None, "backend": "bounded-literal-decoder/1"},
-                "test_yara": {"available": importlib.util.find_spec("yara") is not None, "backend": "yara-python", "profiles": profile_info(self.config)},
+                "test_yara": {"available": importlib.util.find_spec("yara") is not None, "backend": "yara-python",
+                              "single_file": True, "profiles": profile_info(self.config)},
                 "yara_candidates": {"available": True, "backend": "raw-yara-candidates/2"},
                 "identify": {"available": importlib.util.find_spec("pefile") is not None, "backend": "pefile"},
                 "decompile_dotnet": {"available": Path(self.config["ilspycmd"]).is_file(), "backend": "ilspycmd"},
@@ -142,7 +143,8 @@ class ToolService:
                         'No sample import/eval/exec; recovered candidate source does not prove runtime reachability.']
             elif action == "test_yara":
                 from .yara_tools import test_rule
-                text, backend, limits = test_rule(self.config, arguments['rule'], arguments['corpus'], arguments.get('profile', 'fixture'))
+                text, backend, limits = test_rule(self.config, arguments['rule'], arguments['corpus'],
+                                                 arguments.get('profile', 'fixture'), sample=sample)
             elif action == 'yara_candidates':
                 from .yara_candidates import extract
                 text = json.dumps(extract(data))
