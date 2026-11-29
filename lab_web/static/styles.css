@@ -408,3 +408,10 @@ textarea {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+#grading { max-width: 60rem; }
+#grading fieldset { min-width: 0; border: 1px solid #364445; padding: 1rem; }
+#grading label { display: block; margin: .7rem 0; }
+#grading label select { display: block; }
+#grading textarea { box-sizing: border-box; }
+#grading button { margin: .4rem .4rem .2rem 0; }
+#grading pre, #grading small, #grading p { overflow-wrap: anywhere; }

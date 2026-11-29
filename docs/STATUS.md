@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 29/11/2026
 
+Đã kiểm tab **Chấm báo cáo** trên sáu phiếu lập từ nhật ký VM của ba mẫu thật. Edge mở được dòng nguồn ở cả hai giai đoạn, lưu và tải lại phiếu trắng 29 câu của PythonStealer. Bảng gộp hiện 0/3 mẫu đã được người chấm hoàn tất. Các điểm phát triển có từ trước vẫn mang nhãn đánh giá phát triển. [Hướng dẫn và biên bản](../eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)
+
 Trên nhật ký Gomorrah, bộ kiểm xác định hai chuỗi đường dẫn ở bốn vị trí. Ba phụ lục dùng Qwen3 8B có sáu phản hồi thật và giữ 0 nhận định mới. Trong báo cáo cũ, tên mẫu xuất hiện ở 18/49 yêu cầu gửi model. [Chứng cứ, giới hạn và đối chiếu mạng](DOI_CHIEU_URI.md)
 
 Web đã train lại bộ xếp hạng trên CPU với 341 vị trí. Khi chấm 29 truy vấn giữ riêng, thứ tự dòng đạt 9/29 ở vị trí đầu, ranker trong VM và ứng viên mới cùng đạt 24/29. Cả hai đưa lời gọi vào phần đọc được ở 28/29 truy vấn. Nhóm giữ bản hiện hành. Việc đo trên nhãn người đọc và nghiệm thu báo cáo toàn mẫu còn mở. [Biên bản, dữ liệu và thao tác trên web](HUAN_LUYEN_TRUY_VAN.md)

@@ -6,6 +6,7 @@ from hashlib import sha256
 import os
 import re
 import secrets
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -267,13 +268,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(403, {"error": "Phiên trình duyệt không hợp lệ."})
             n = int(self.headers.get("Content-Length", "0"))
             if (
-                not 0 < n <= 4096
+                not 0 < n <= (1048576 if p == "/api/grade-sheet" else 4096)
                 or self.headers.get_content_type() != "application/json"
             ):
                 return self.reply(400, {"error": "Dữ liệu yêu cầu không hợp lệ."})
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
                 raise ValueError("Yêu cầu phải là đối tượng JSON.")
+            if p == "/api/grade-sheet":
+                from .grading import save_sheet
+                return self.reply(200, save_sheet(data))
+            if p == "/api/grade-batch":
+                from eval.review_batch import report
+                runs = data.get("runs")
+                if set(data) != {"runs"} or not isinstance(runs,list) or not all(isinstance(r,str) for r in runs):
+                    raise ValueError("Chọn mã các lượt cần gộp.")
+                return self.reply(200, report(runs))
             if p == "/api/close":
                 if not getattr(self.server, "managed_lab", False):
                     return self.reply(
@@ -362,13 +372,18 @@ class Handler(BaseHTTPRequestHandler):
                     with LOCK:
                         JOB.update(active=False)
         else:
-            if p in ("/", "/app.js", "/guard-audit.js", "/ranker-study.js", "/styles.css"):
+            match = re.fullmatch(r"/api/grade-sheet/(\d{8}T\d{6}_[a-f0-9]{8})/(raw|final)", p)
+            if match:
+                from .grading import load_sheet
+                return self.reply(200, load_sheet(*match.groups()))
+            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/styles.css"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
                     "app.js": "application/javascript",
                     "guard-audit.js": "application/javascript",
                     "ranker-study.js": "application/javascript",
+                    "grading.js": "application/javascript",
                     "styles.css": "text/css",
                 }[name]
                 return self.reply(200, (STATIC / name).read_bytes(), mime)
@@ -521,6 +536,8 @@ class Handler(BaseHTTPRequestHandler):
             self.route(post)
         except (ConnectionAbortedError, BrokenPipeError, ConnectionResetError):
             pass
+        except sqlite3.Error:
+            self.reply(503, {"error":"Chưa truy cập được kho phiếu chấm trên máy. Giữ cửa sổ này và thử lại."})
         except (ValueError, OSError, RuntimeError, KeyError, TypeError) as e:
             self.reply(
                 400,

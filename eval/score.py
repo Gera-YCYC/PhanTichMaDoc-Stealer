@@ -40,14 +40,15 @@ def calculate(data: dict) -> dict:
         if precision is not None and recall is not None else None
     cases = data.get("verdicts", [])
     for case in cases:
-        if case.get("expected") not in ("benign", "malicious") or not case.get("truth_reference"):
+        if (case.get("expected") not in ("benign", "malicious") or not isinstance(case.get("truth_reference"), str)
+                or not case["truth_reference"].strip()):
             raise ValueError("Verdict truth must be independently supplied")
     metrics = {"precision": precision, "recall": recall, "f1": f1,
                "hallucination_rate": ratio(counts["unsupported"], predicted),
                "grounding_rate": ratio(sum(r.get("grounded") is True for r in rows if r["label"] != "missed"), predicted),
                "verdict_accuracy": ratio(sum(c["predicted"] == c["expected"] for c in cases), len(cases))}
     return {"counts": counts, "metrics": metrics, "dataset_origin": data.get("dataset_origin", "unspecified"),
-            "sample_count": len({r["sample_sha256"] for r in rows}),
+            "sample_count": len({r["sample_sha256"] for r in rows} | {v["sample_sha256"] for v in cases if v.get("sample_sha256")}),
             "teacher_dataset_complete": data.get("teacher_dataset_complete") is True,
             "acceptance": "requires full dataset coverage and separate runtime/safety evidence"}
 

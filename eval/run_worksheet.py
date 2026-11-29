@@ -65,6 +65,11 @@ def grade(form, source):
             raise ValueError("Nội dung nhận định hoặc trích dẫn đã thay đổi.")
         if row.get("label") not in ("correct","incorrect","unsupported") or type(row.get("grounded")) is not bool:
             raise ValueError("Cần chấm từng nhận định và kiểm dẫn chứng.")
+        if row["label"] == "unsupported" and row["grounded"]:
+            raise ValueError("Nhãn bịa mâu thuẫn với lựa chọn dẫn chứng hỗ trợ câu.")
+    for row in [*rows, *form["missed_ground_truth_items"]]:
+        if "actual" in row and (not isinstance(row["actual"], str) or not row["actual"].strip()):
+            raise ValueError("Cần ghi điều thực tế đối chiếu.")
     reference = form["reference_review"]
     if reference.get("complete") is not True or not all(isinstance(reference.get(k),str) and reference[k].strip()
                                                         for k in ("reviewer","truth_reference")):
@@ -77,6 +82,13 @@ def grade(form, source):
         raise ValueError("Verdict dự đoán đã bị sửa.")
     result = calculate({"run_id":source["run_id"], "claims":rows, "dataset_origin":source["dataset_origin"],
                         "missed_ground_truth_items":form["missed_ground_truth_items"], "verdicts":[verdict]})
+    marked = [*rows, *({**r, "label":"missed"} for r in form["missed_ground_truth_items"])]
+    kinds = ("behavior", "ioc", "attack")
+    if all(r.get("kind") in kinds for r in marked):
+        result["by_kind"] = {}
+        for kind in kinds:
+            scored = calculate({"claims":[r for r in marked if r["kind"] == kind]})
+            result["by_kind"][kind] = {"counts":scored["counts"], "metrics":scored["metrics"]}
     return {**result, "run_id":source["run_id"], "stage":source["stage"], "journal_tip":source["journal_tip"]}
 
 

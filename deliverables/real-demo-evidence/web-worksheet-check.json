@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "run": "20261128T021511_bec5b2e5",
+      "stage": "final",
+      "claims": 29,
+      "journal_tip": "53d1511a429b122b24bb85cb31b4afd6747ab98f92e733a83d0b1a87eb6f9a60",
+      "report_sha256": "184c9a71ae1bbb6ba438b84edcbbf2d29911637cb29a71c8195a00a4bb3d23bf",
+      "opened_claim": "C1",
+      "output_sha256": "d2bb751dcc60b61215a93f9bd5044b055b03e719cef2d8a2d589b570cd1ea339",
+      "widths": [
+        390,
+        1360
+      ],
+      "has_grade": false
+    },
+    {
+      "run": "20261128T021511_bec5b2e5",
+      "stage": "raw",
+      "claims": 30,
+      "journal_tip": "53d1511a429b122b24bb85cb31b4afd6747ab98f92e733a83d0b1a87eb6f9a60",
+      "report_sha256": "4fe1144b3c36ee2e038dd57a5d09087adf851bdb3cf813edd029673a45cb66a8",
+      "opened_claim": "C1",
+      "output_sha256": "d2bb751dcc60b61215a93f9bd5044b055b03e719cef2d8a2d589b570cd1ea339",
+      "widths": [
+        390,
+        1360
+      ],
+      "has_grade": false
+    },
+    {
+      "run": "20261128T030521_c76fc69a",
+      "stage": "final",
+      "claims": 24,
+      "journal_tip": "62a0d0d92334a121c4335c66e450f3a098e8b19541f536865c9b77eb0c9cd4b6",
+      "report_sha256": "5c77d9616595c50151686f9c33bfe1d3f6301358e478c3fe6f52985071f69371",
+      "opened_claim": "C1",
+      "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+      "widths": [
+        390,
+        1360
+      ],
+      "has_grade": false
+    },
+    {
+      "run": "20261128T030521_c76fc69a",
+      "stage": "raw",
+      "claims": 27,
+      "journal_tip": "62a0d0d92334a121c4335c66e450f3a098e8b19541f536865c9b77eb0c9cd4b6",
+      "report_sha256": "890c32613c1d952177d375f7f1a5e1fc44b05a9a2c66dbb15d70767d28b9ae80",
+      "opened_claim": "C1",
+      "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+      "widths": [
+        390,
+        1360
+      ],
+      "has_grade": false
+    },
+    {
+      "run": "20261128T031606_ca91de35",
+      "stage": "final",
+      "claims": 16,
+      "journal_tip": "f6497b4404bb1527d246493121692279244eb4323eaefc61b4bc91e366172dac",
+      "report_sha256": "b9c53805f3f9e03ddf1aeecc191433ed9cd47b4c751461390c6a3e1edbbf3b76",
+      "opened_claim": "C1",
+      "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+      "widths": [
+        390,
+        1360
+      ],
+      "has_grade": false
+    },
+    {
+      "run": "20261128T031606_ca91de35",
+      "stage": "raw",
+      "claims": 19,
+      "journal_tip": "f6497b4404bb1527d246493121692279244eb4323eaefc61b4bc91e366172dac",
+      "report_sha256": "3aace7696a77b261b57ed8fed74a707e5accb8c65bb194ba8e9e8e126d267fb5",
+      "opened_claim": "C1",
+      "output_sha256": "d8f40a4ebf12b48344a5c93328b0f718086ddf9aacb77e808036ca2893c1a7c2",
+      "widths": [
+        390,
+        1360
+      ],
+      "has_grade": false
+    }
+  ],
+  "persisted": {
+    "run": "20261128T021511_bec5b2e5",
+    "stage": "final",
+    "revision": 1,
+    "exported_claims": 29,
+    "has_grade": false
+  },
+  "batch": {
+    "cases": [
+      {
+        "run": "20261128T031606_ca91de35",
+        "sample_sha256": "926755cc31c239edc78b3ef4aa3b3cc64fbe7209d907f9d1cdaa4b560662adfc",
+        "journal_tip": "f6497b4404bb1527d246493121692279244eb4323eaefc61b4bc91e366172dac",
+        "revision": 0,
+        "claims": 16,
+        "ready": false
+      },
+      {
+        "run": "20261128T021511_bec5b2e5",
+        "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+        "journal_tip": "53d1511a429b122b24bb85cb31b4afd6747ab98f92e733a83d0b1a87eb6f9a60",
+        "revision": 1,
+        "claims": 29,
+        "ready": false
+      },
+      {
+        "run": "20261128T030521_c76fc69a",
+        "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+        "journal_tip": "62a0d0d92334a121c4335c66e450f3a098e8b19541f536865c9b77eb0c9cd4b6",
+        "revision": 0,
+        "claims": 24,
+        "ready": false
+      }
+    ],
+    "same_model_source_config": true,
+    "reviewed": 0,
+    "targets": {
+      "precision": 0.8,
+      "recall": 0.7,
+      "f1": 0.75,
+      "hallucination_rate": 0.05,
+      "grounding_rate": 0.9,
+      "verdict_accuracy": 1
+    },
+    "score": null,
+    "meets_target_on_selected_samples": null
+  },
+  "errors": []
+}

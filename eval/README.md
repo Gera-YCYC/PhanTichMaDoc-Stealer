@@ -1,5 +1,23 @@
 # Đánh giá theo giảng viên
 
+## Chấm trên web cùng dòng chứng cứ
+
+Trên máy giữ nhật ký, mở PowerShell trong thư mục dự án và chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. Vào `http://127.0.0.1:4180`, chọn một lượt ở **Lịch sử** rồi mở **Chấm báo cáo**. Việc chấm dùng dữ liệu đã lưu trên máy. VM và Ollama có thể tắt trong suốt quá trình.
+
+1. Người lập đáp án chốt danh sách hành vi, IOC, kỹ thuật ATT&CK, nhãn mẫu và nguồn đối chiếu trước khi đọc báo cáo của agent. Giữ phiên bản đáp án để người thứ hai kiểm lại. Với ba mẫu phát triển trong Git, ghi rõ dữ liệu đã từng được dùng để sửa chương trình.
+2. Người chấm chọn **Báo cáo cuối** hoặc **Câu thô trước duyệt**. Chọn mã câu, đọc **Agent nói** và mở **Xem đoạn mã đã dẫn**. Ghi điều thực tế quan sát được, nguồn, mã người chấm, nhãn Đúng/Sai/Bịa và mức hỗ trợ của dẫn chứng. Nếu agent dẫn sai vị trí hoặc thiếu đoạn nguồn, ghi đó là giới hạn khi chấm. Hai giai đoạn có phiếu riêng.
+3. So lại toàn bộ đáp án. Với mỗi mục có trong đáp án mà báo cáo thiếu, bấm **Thêm mục bỏ sót** và ghi nội dung, loại mục, người đối chiếu, nguồn. Kiểm các nhận định lặp nghĩa trước khi chấm để một phát hiện không được tính hai lần. Ghi nhãn mẫu kỳ vọng và nguồn xác nhận. Chỉ đánh dấu **Đã đối chiếu hết các mục trong đáp án** sau khi rà xong.
+4. **Lưu phiếu và kiểm điểm** lưu được cả bản dở. Điểm xuất hiện khi đủ phần chấm. Nếu hai cửa sổ sửa cùng phiếu, cửa sổ dùng phiên bản cũ phải đọc lại trước khi lưu. Các nhận xét thủ công nằm trong `private/manual-review/web.sqlite3`. Nút **Tải phiếu JSON đã lưu** xuất đúng bản đã lưu. Nhóm có thể dùng lệnh `score` bên dưới để kiểm trên máy giữ nhật ký.
+5. Mở **Gộp phiếu cuối theo mẫu**, chọn một lượt cho mỗi mẫu rồi bấm **Đối chiếu các phiếu đã lưu**. Bảng chung tính từ tổng số Đúng, Sai, Bịa, Bỏ sót của các mẫu. Khi còn một phiếu chưa xong hoặc khác digest model, phiên bản mã, hash cấu hình, bảng hiện trạng thái và để trống điểm chung. Tỉ lệ không có mẫu số hiện dấu gạch. Các ngưỡng ở đây áp dụng cho đúng những mẫu được chọn.
+
+Để xuất bảng từ các phiếu web trên máy lab, dùng lệnh sau tại gốc repo. Có thể thêm `--output evidence/local/diem-nhom.json`. Để gộp các phiếu nhóm đã chuyển dưới dạng JSON, dùng `python -m eval.review_batch --files phieu1.json phieu2.json` trên máy có đủ nhật ký gốc.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.review_batch 20261128T021511_bec5b2e5 20261128T030521_c76fc69a 20261128T031606_ca91de35
+```
+
+Lần kiểm giao diện trên máy nhóm mở sáu phiếu của PythonStealer, Gomorrah và Mercurial ở 390 và 1360 px. Phần trước lọc có tổng cộng 76 câu, phần cuối có 69 câu. Edge đã lưu một phiếu Python trắng, đọc lại, tải xuống và đối chiếu toàn bộ JSON. Tại thời điểm đó, số phiếu cuối đã chấm đủ là **0/3**. Git chỉ chứa biên bản đã lược nội dung riêng tư. Muốn mở trích dẫn trên máy khác, máy đó cần có nhật ký của lượt tương ứng. [Biên bản kiểm trên giao diện](../deliverables/real-demo-evidence/web-worksheet-check.json)
+
 ## Chấm một lượt điều tra trên máy nhóm
 
 Từ gốc repo, dùng mã lượt ở tab **Nhật ký**. Lệnh sau tạo phiếu trong `private/manual-review/` từ báo cáo khớp với sự kiện kết thúc trong nhật ký. Nếu đã có phiếu cùng lượt và cùng loại, lệnh dừng để giữ phần chấm đang làm. Dùng `--stage raw` để chấm mọi câu trước lọc, hoặc `--stage final` để chấm các câu gửi tới người dùng.

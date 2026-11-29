@@ -1,4 +1,5 @@
 import { renderGuardAudit } from "./guard-audit.js";
+import { renderGrading } from "./grading.js";
 import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
 
 const $ = (s) => document.querySelector(s);
@@ -1808,6 +1809,10 @@ async function render() {
     panel.append(
       el("p", "Chọn một lượt đã chạy hoặc bắt đầu điều tra mẫu trong VM."),
     );
+    return;
+  }
+  if (view === "grading") {
+    await renderGrading(panel, record, {api, el, refs, history:init.history});
     return;
   }
   if (record.termination && ["log", "claims", "map"].includes(view)) {

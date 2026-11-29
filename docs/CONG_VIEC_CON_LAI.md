@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+**Nhóm chấm độc lập** có thể làm trực tiếp trên web. Người lập đáp án giữ phiên bản nguồn, người chấm điền kết quả cho từng câu và từng mục bỏ sót, người tổng hợp chọn các lượt cùng điều kiện để tính bảng chung. Hiện còn 69 câu ở ba báo cáo cuối cần đối chiếu, cùng phần rà mục bỏ sót và verdict. Khi đánh giá trên tập giữ riêng, xuất bảng khác với bảng của ba mẫu phát triển này. [Quy trình trên máy lab](../eval/README.md#chấm-trên-web-cùng-dòng-chứng-cứ)
+
 **Người phụ trách bộ mẫu và người chấm độc lập** cần chốt mẫu giữ riêng và các mục cần kiểm trước lượt chạy mới. Với đường dẫn, ghi riêng số lượt nhận ra chuỗi, số lượt xác nhận đúng đối số và số lượt có nguồn mạng độc lập. Người chạy agent giữ nhật ký để kiểm định danh nào Qwen đã thấy. Người tổng hợp cập nhật recall, F1, verdict và kết quả ba lần lặp cùng cấu hình sau khi có phiếu chấm. [Khoảng trống đã thấy ở mẫu .NET](DOI_CHIEU_URI.md)
 
 **Chấm báo cáo độc lập.** Trên máy lab có sáu phiếu trống của ba lượt phát triển trong `private/manual-review/`. Thành viên phụ trách đối chiếu từng câu và từng mục bỏ sót với nguồn đã chốt. Điểm cuối môn còn cần lặp lại trên mẫu giữ riêng. [Cách xuất phiếu từ lượt của nhóm và kiểm điểm](../eval/README.md#chấm-một-lượt-điều-tra-trên-máy-nhóm)
