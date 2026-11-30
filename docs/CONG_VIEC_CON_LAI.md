@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+**Điều tra .NET** cần kiểm nguyên nhân bước chốt verdict bỏ sót căn cứ đọc dữ liệu ở lượt Gomorrah `20261129T200236_c9bfc5c6`. Người phụ trách đánh giá đối chiếu các câu được chọn và bị bỏ qua với dòng ILSpy về thao tác đọc. Sau khi sửa, chạy trên một tệp khác có đáp án chốt trước. Người phụ trách agent kiểm thêm trường hợp một lượt thật có hai nguồn mã và hai mục tiêu khác nhau. [Hai lượt đã đối chiếu đến sự kiện Qwen và VM](TU_QWEN_DEN_CHUNG_CU.md#theo-một-yêu-cầu-thật-từ-qwen-tới-vm)
+
 **Người phụ trách đánh giá** có thể chọn lượt đầu của đợt nghiệm thu ở mục **Chấm báo cáo** rồi kiểm ba lần thử liên tiếp. Cần chốt phiên bản và bộ tệp dùng để nghiệm thu trước khi chạy. Hai bộ ba đủ điều kiện đã kiểm ở đây lần lượt đạt 70% trên PythonStealer và 60% trên Instaloader. Bộ ba .NET AgentTesla có lần đổi cấu hình ở giữa. Điểm ổn định cho phiên bản cuối của hai nhánh vẫn còn mở. [Mốc bắt đầu, bằng chứng và lệnh kiểm](SO_BA_LUOT_LIEN_TIEP.md)
 
 **Người phụ trách vận hành** cần kiểm RAM trống khi chạy một ca PyInstaller trọn lượt. Hai lượt yt-dlp đã dừng ở 166 và 213 MiB, dưới ngưỡng 256 MiB. Giữ cả hai lượt trong hồ sơ khi thử cấu hình khác. **Người phụ trách đánh giá** đã có bản đối chiếu kỹ thuật tám nhận định trên tiện ích .NET. Việc tiếp theo là chấm tệp độc/lành giữ riêng theo đáp án được lập trước khi xem kết quả. Hai tệp đối chứng nhập qua web đạt 0/2 verdict đúng ở lần đầu. [Nhật ký](NHAP_TEP_VM.md) · [Đối chiếu từng câu](CHAM_NHAN_DINH_ASPNET.md)

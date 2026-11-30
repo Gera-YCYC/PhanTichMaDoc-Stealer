@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Với mỗi lần tìm trên mã đã dịch ngược, người trình bày cần chỉ được mục tiêu mà bộ điều phối gửi cho Qwen, lựa chọn trong phản hồi của Qwen và đầu ra VM theo cùng mã chứng cứ. Hai lượt Gomorrah đã có biên nhận cho 30 lần tìm. Việc chấm chính xác hành vi và verdict trên mẫu giữ riêng vẫn cần đáp án độc lập. [Theo bước 4 của một lượt thật](TU_QWEN_DEN_CHUNG_CU.md#theo-một-yêu-cầu-thật-từ-qwen-tới-vm)
+
 Người trình bày có thể chọn một tệp trong VM, xác minh SHA-256 rồi quan sát Qwen chọn công cụ trong phạm vi bộ điều phối cho phép. Người chấm mở được nhật ký để đối chiếu cả bước bắt buộc, lần dừng sớm và các kết luận còn bỏ ngỏ. [Hai đối chứng, ba lượt thực tế](NHAP_TEP_VM.md)
 
 Khi giới thiệu phần học từ dữ liệu, nhóm cần mở được SHA của tệp giữ riêng, vị trí đặc trưng gốc, phản hồi Qwen và nhãn công khai dùng để chấm. Với EMBER2024, hai tập 20 tệp đã được khóa trên Git trước lượt suy luận tương ứng. Việc đạt các ngưỡng chất lượng cuối môn còn cần lượt điều tra hai định dạng và đối chiếu từng nhận định với đáp án độc lập. [Điểm và hướng dẫn tái lập](DOC_CAPA_EMBER.md)

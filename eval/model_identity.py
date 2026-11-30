@@ -6,8 +6,24 @@ import json
 
 from lab_web.cases import ROOT, directory
 from stealer_agent.demo_samples import CLEAN, SOURCE_CONTROL, registry
+from stealer_agent.investigation import EDGES
 from stealer_agent.journal import canonical
 from stealer_agent.sample_binding import SampleBinding
+
+EDGE_NAMES = {f"{src}-{dst}" for src, dst in EDGES}
+
+
+def search_target(state, evidence_id):
+    """Recover the controller's question from the actual request for this step."""
+    investigation = state.get("investigation", {})
+    if "missing_link_by_evidence" in investigation:
+        edge = investigation["missing_link_by_evidence"].get(evidence_id)
+        scope = "per_source"
+    else:
+        edge = investigation.get("missing_link")
+        sources = [eid for eid, queries in state.get("search_query_hints", {}).items() if queries]
+        scope = "single_source" if sources == [evidence_id] else "global"
+    return {"prompt_edge": edge if isinstance(edge, str) and edge in EDGE_NAMES else None, "scope": scope}
 
 
 def argument_origin(chosen, sent, model_id, sample, action):
@@ -32,6 +48,7 @@ def audit(run, *, include_choices=False):
     requests, responses, dispatches, observations = {}, set(), {}, set()
     phases = Counter()
     choices, query_options, selected_args, action_options = {}, {}, {}, {}
+    controller_states, opened_edges, source_outputs = {}, {}, {}
     fields = ("messages", "schema", "evidence")
     exposure = dict.fromkeys(fields, 0)
     receipt = None
@@ -90,6 +107,7 @@ def audit(run, *, include_choices=False):
                         if rule is not None and rule not in ({"const":model_id}, {"enum":[model_id]}):
                             raise ValueError("Schema cho phép chọn mã mẫu ngoài lượt.")
                     if include_choices:
+                        controller_states[step] = states[0] if states else {}
                         branches = [b["properties"] for b in event["schema"].get("anyOf", [])]
                         action_options[step] = {b["action"].get("const") for b in branches}
                         options = action_options[step]
@@ -119,6 +137,11 @@ def audit(run, *, include_choices=False):
                             choices[step]["ollama_json_matches"] = json.loads(raw) == action if raw is not None else None
                         except (ValueError,TypeError):
                             choices[step]["ollama_json_matches"] = False
+            elif include_choices and kind == "hypothesis_open":
+                if (("react", step) not in responses or step in dispatches or step in opened_edges
+                        or event["edge"] not in EDGE_NAMES):
+                    raise ValueError("Mục tiêu điều tra không khớp thứ tự của bước ReAct.")
+                opened_edges[step] = event["edge"], index
             elif kind == "action_dispatched":
                 if (step in dispatches or requests.get(("react", step)) != (event["action"], model_id)
                         or event["arguments"].get("sample") != sample):
@@ -132,6 +155,12 @@ def audit(run, *, include_choices=False):
                     row["arguments"] = argument_origin(selected_args[step],event["arguments"],model_id,sample,event["action"])
                     if event["action"] == "search_evidence":
                         args = event["arguments"]
+                        selected_id = selected_args[step].get("evidence_id")
+                        trace = search_target(controller_states[step], selected_id)
+                        trace["opened_edge"], trace["opened_event"] = opened_edges.get(step, (None, None))
+                        trace["same_source"] = None
+                        trace["same_output"] = None
+                        row["target"] = trace
                         choices_for_source = query_options.get((step,args["evidence_id"]))
                         row["query_options"] = len(set(choices_for_source)) if choices_for_source is not None else None
                         row["query_matched"] = (selected_args[step].get("query") == args["query"]
@@ -145,9 +174,30 @@ def audit(run, *, include_choices=False):
                         raise ValueError("Mẫu trong kết quả VM khác danh mục.")
                 observations.add(step)
                 if include_choices:
-                    choices[step]["observation"] = index
+                    row = choices[step]
+                    row["observation"] = index
+                    raw, visible = event["raw"], event["model_visible"]
+                    eid = raw.get("evidence_id")
+                    raw_output = (raw.get("tool"), raw.get("output_sha256"))
+                    visible_output = (visible.get("tool"), visible.get("output_sha256"))
+                    if "target" in row:
+                        selected_id = selected_args[step].get("evidence_id")
+                        row["target"]["same_source"] = (
+                            isinstance(selected_id, str) and "evidence_id" not in row["arguments"]["changed_or_missing"]
+                            and all(event[key].get("evidence_id") == selected_id for key in ("raw", "model_visible")))
+                        original = source_outputs.get(selected_id)
+                        if original is not None:
+                            row["target"]["same_output"] = (row["target"]["same_source"]
+                                and raw.get("status") == visible.get("status") == "ok"
+                                and original == raw_output == visible_output)
+                    elif (dispatches[step] not in {"search_evidence", "read_evidence"}
+                          and isinstance(eid, str) and eid == visible.get("evidence_id")
+                          and raw.get("status") == visible.get("status") == "ok"
+                          and all(raw_output) and raw_output == visible_output):
+                        if source_outputs.setdefault(eid, raw_output) != raw_output:
+                            raise ValueError("Một mã chứng cứ trỏ đến hai đầu ra gốc khác nhau.")
             elif include_choices and kind == "hypothesis_result":
-                if step not in observations:
+                if step not in observations or opened_edges.get(step, (None,))[0] != event["edge"]:
                     raise ValueError("Kết quả kiểm giả thuyết thiếu quan sát của bước này.")
                 choices[step].update(gap_result=event["status"], gap_event=index)
             elif kind == "run_finished":

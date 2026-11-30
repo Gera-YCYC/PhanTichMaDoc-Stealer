@@ -2642,6 +2642,27 @@ async function render() {
             options.append(el("summary", "Các hành động được phép"), el("p", row.allowed_names.join(", ")));
             line.lastChild.append(options);
           }
+          if (row.target) {
+            const target = row.target;
+            const scopes = {per_source: "mục tiêu ghi theo mã nguồn chứng cứ",
+              single_source: "một nguồn có truy vấn trong lời nhắc cũ", global: "mục tiêu chung của lời nhắc cũ"};
+            const check = el("details", undefined, "search-target");
+            check.append(el("summary", "Mục tiêu tìm kiếm và nguồn VM đã trả"),
+              el("p", "Bộ điều phối gửi Qwen: " + (target.prompt_edge || "chưa ghi mục tiêu cho nguồn này") +
+                (target.prompt_edge ? " · " + scopes[target.scope] : "") + "."),
+              el("p", target.opened_event ? "Nhật ký mở liên kết " + target.opened_edge + " ở sự kiện #" + target.opened_event + "."
+                : "Bước này chưa ghi sự kiện mở liên kết."),
+              el("p", target.same_source == null ? "Thiếu quan sát để đối chiếu nguồn."
+                : target.same_source ? "Mã nguồn Qwen chọn khớp lệnh gửi VM, kết quả VM và phần chuyển lại cho model."
+                : "Mã nguồn chưa khớp giữa phản hồi Qwen, lệnh gửi VM và quan sát."));
+            check.append(el("p", target.same_output == null ? "Thiếu đầu ra công cụ ban đầu để đối chiếu."
+              : target.same_output ? "Tên công cụ và SHA-256 của đầu ra khớp lần đọc ban đầu."
+              : "Kết quả tìm chưa xác nhận được đầu ra ban đầu của công cụ."));
+            if (target.prompt_edge && target.opened_edge && target.prompt_edge !== target.opened_edge) {
+              check.append(el("p", "Mục tiêu trong lời nhắc khác liên kết được kiểm ở bước này."));
+            }
+            line.lastChild.append(check);
+          }
           traces.append(line);
         }
         identity.append(traces);

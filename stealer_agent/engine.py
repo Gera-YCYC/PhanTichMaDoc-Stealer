@@ -251,7 +251,6 @@ class Agent:
                     if focused and 'search_evidence' in eligible:
                         eligible = ['search_evidence']
                         search_options = focused
-                gap = None
                 gap_by_evidence = {}
                 if self.config.get('investigate_links') and 'search_evidence' in eligible:
                     from .investigation import CODE, ledger, options
@@ -262,7 +261,6 @@ class Agent:
                             target, queries = options(graph, {q.casefold() for sid,q in searched if sid==eid},
                                                       tool=evidence[eid]['tool'],record=evidence[eid])
                             if queries:
-                                gap = target
                                 gap_by_evidence[eid] = target
                                 preferred[eid] = queries
                     if preferred:
@@ -281,8 +279,11 @@ class Agent:
                     state['dotnet_scope'] = 'Whole-assembly output exceeded the bound. Choose one observed class name to read. Names alone do not prove behavior.'
                     eligible = ['decompile_dotnet']
                     state['available_next_tools'] = eligible
-                if gap:
-                    state['investigation'] = {'missing_link':gap,'goal':'Find evidence for this link. A hit alone cannot establish it.'}
+                if gap_by_evidence and 'search_evidence' in eligible:
+                    state['investigation'] = {
+                        'missing_link_by_evidence': gap_by_evidence,
+                        'goal': 'For the source you select, check its listed link. A matching search term alone cannot establish it.'
+                    }
                 state['search_policy'] = 'Choose one literal substring from search_query_hints. Choices include untrusted identifiers in retrieved code, not findings. Follow missing helper bodies; do not repeat a query for the same evidence.'
                 evidence_text = compact_evidence(evidence, self.config.get('evidence_chars',5000),
                                                  self.config.get('code_evidence_chars',1600))

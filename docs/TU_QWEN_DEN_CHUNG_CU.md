@@ -2,6 +2,29 @@
 
 ## Ai chọn bước điều tra?
 
+### Theo một yêu cầu thật từ Qwen tới VM
+
+Trên máy lab, mở lượt Gomorrah `20261129T200236_c9bfc5c6` trong **Lịch sử → Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?**. Mở **Mục tiêu tìm kiếm và nguồn VM đã trả** tại bước 4. Trong lời nhắc số 23, bộ điều phối đặt câu hỏi liệu phản hồi của một lời gọi gửi tệp có được xử lý tiếp. Qwen chọn truy vấn ở sự kiện 24. Agent ghi mục tiêu ở 25, gọi VM ở 26 và nhận kết quả ILSpy ở 27. Ở sự kiện 28, bộ kiểm ghi đủ bằng chứng cho liên kết tĩnh `send-response`. Muốn xem dòng nguồn, chuyển sang **Bản đồ chứng cứ**, chọn đường nối tương ứng rồi mở các lần kiểm liên kết.
+
+| Gomorrah, cùng SHA-256 và Qwen3 8B | Lượt trước · `20261129T121456_172265da` | Lượt mới · `20261129T200236_c9bfc5c6` |
+|---|---:|---:|
+| Phản hồi Qwen / yêu cầu | 65/65 | 65/65 |
+| Lệnh công cụ có quan sát VM | 17/17 | 17/17 |
+| Lần tìm khớp mục tiêu, truy vấn Qwen, mã nguồn và SHA-256 đầu ra ban đầu | 15/15 | 15/15 |
+| Lần tìm chỉ có một loại hành động được phép | 4 | 4 |
+| Lần tìm chỉ có một truy vấn để chọn cho nguồn đó | 3 | 2 |
+| Kết quả kiểm liên kết | 1 có chứng cứ, 14 cần kiểm thêm | 1 có chứng cứ, 14 cần kiểm thêm |
+| Nhận định giữ / loại | 37 / 2 | 37 / 2 |
+| Thời gian báo cáo | 579,32 giây | 575,11 giây |
+
+Ở lượt trước, mỗi lần tìm có một nguồn khả dụng và một mục tiêu chung trong lời nhắc. Ở lượt mới, lời nhắc gắn mục tiêu với từng mã chứng cứ được đề nghị. Phép kiểm tra lại đọc đúng thông điệp đã gửi, JSON Ollama trả, đối số đưa sang VM, tên công cụ và mã băm đầu ra ban đầu. Trường hợp có hai nguồn với hai mục tiêu khác nhau được kiểm bằng test phần mềm. Hai lượt Gomorrah này dùng một nguồn ILSpy cho mỗi lần tìm. [Hồ sơ đã lược dữ liệu riêng của từng bước](../deliverables/real-demo-evidence/gomorrah-search-targets.json)
+
+Cả hai lượt kết luận **đáng ngờ** trên mẫu có nhãn độc. Bộ kiểm không xác nhận được dữ liệu thu thập đã đi vào lần gửi. Riêng lượt mới, bước chốt verdict còn thiếu cả căn cứ đọc dữ liệu nhạy cảm trong danh sách câu được dẫn. Có đủ 15/15 biên nhận giúp truy lại các quyết định, còn việc chấm đúng từng hành vi cần đáp án độc lập. Nhãn danh mục và tên tệp đăng ký xuất hiện trong 0/65 yêu cầu theo phép dò của hệ thống ở mỗi lượt. Cả hai báo cáo đều là phân tích tĩnh trên mẫu phát triển.
+
+Từ thư mục dự án, chạy `.\.venv\Scripts\python.exe -m eval.search_target_study` để tính lại bảng. Trên máy lab, thêm `--verify-private` để đối chiếu với hai nhật ký và báo cáo riêng. Mở rộng bảng kết quả trên từng lượt khác bằng mục **Nhật ký**.
+
+### Cách bộ điều phối và model chia việc
+
 Người dùng chọn mẫu. Web trên Windows gọi bộ điều phối, Ollama suy luận ở máy thật, các công cụ phân tích tĩnh đọc mẫu bên trong VM. Sau mỗi quan sát, bộ điều phối lập danh sách hành động hợp lệ theo định dạng tệp, chứng cứ hiện có, phần còn thiếu và ngân sách. Khi điều tra một liên kết, mã chương trình chọn loại liên kết cần kiểm và đề xuất các từ tìm. Qwen chọn hành động và đối số trong schema của bước đó. VM trả kết quả thực. Bộ kiểm chỉ nâng trạng thái liên kết khi quan sát có chứng cứ phù hợp. Qwen viết nhận định từ những đoạn được gửi và báo cáo giữ cả dấu vết duyệt.
 
 Như vậy, khi thầy hỏi “cái gì do model chọn?”, nhóm có thể mở chính schema và biên nhận của bước đó. Ở một số bước bộ điều phối chỉ cho một hành động, nhưng Qwen vẫn có thể có nhiều truy vấn để chọn. Số kết quả khớp một từ và quyết định của Qwen duyệt lại câu do chính nó viết đều cần được đối chiếu với nguồn. [Bộ điều phối](../stealer_agent/engine.py) · [Bộ kiểm nhật ký](../eval/model_identity.py)

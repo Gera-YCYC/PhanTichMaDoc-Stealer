@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3752,
-    "sha256": "f19edc87f0592dc52d490747a9fcc47143bc5b5d7ec9852dcd7dfefdc21df067"
+    "bytes": 3797,
+    "sha256": "a81152d7e52724d997de81884125b7cf94029a506baf0cf9f2757bc593b7af41"
   },
   {
     "path": ".gitignore",
@@ -628,6 +628,11 @@
     "path": "deliverables/real-demo-evidence/gomorrah-reference-verification.json",
     "bytes": 635,
     "sha256": "ccf393a7530149ad141c6f921b222ae331615292a7e33a3c4eb54e2848f0f226"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/gomorrah-search-targets.json",
+    "bytes": 21899,
+    "sha256": "74f48c88df73f4b41076321925893ac966bffc260167a8682aea6a487cf11135"
   },
   {
     "path": "deliverables/real-demo-evidence/group-publication-verification.json",
@@ -1996,8 +2001,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 45101,
-    "sha256": "7b349ef3a4fb45d8168a69cede282cdf454a9c90b60c61c7b5b053aefd2558e2"
+    "bytes": 45742,
+    "sha256": "46a7b904e88de64f1a719d0dac002484bc2d3a79955a39b0d0e2f13ce79d5ebc"
   },
   {
     "path": "docs/DATASET.md",
@@ -2191,8 +2196,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 30202,
-    "sha256": "657e2017c630b2a68a3b85c6a602e9b11b8f89abd65efaa48fe19b5f934db596"
+    "bytes": 30730,
+    "sha256": "842b21456e9f1aa5ca51acf48a8bc0842e63444f805a2ad71e098eebf5d401c9"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2336,8 +2341,8 @@
   },
   {
     "path": "docs/TU_QWEN_DEN_CHUNG_CU.md",
-    "bytes": 10062,
-    "sha256": "5a29a171c8142724225eae1942e5e5d82cbe56d1080beedfc4407a76099a7191"
+    "bytes": 13371,
+    "sha256": "2524346d8dc260f65c203f53913d482c242301c6af407000c6168e7868a085af"
   },
   {
     "path": "docs/TU_XU_LY_DEN_GHI_TEP.md",
@@ -2966,8 +2971,8 @@
   },
   {
     "path": "eval/model_identity.py",
-    "bytes": 14042,
-    "sha256": "d6b9148f855add44e101c5610e7ba2a9311a830d9aa39bb31e349af49f220dc5"
+    "bytes": 17458,
+    "sha256": "6a8e52b8aa7ed2397afe8d9c7bdeb5d94ffb22da7b3740224601c7c29815a3f7"
   },
   {
     "path": "eval/narrow_audit.py",
@@ -3290,6 +3295,11 @@
     "sha256": "01fe68468953e819efd02c0058bd52656c15ef9d2a439a2cfce69d217a88a719"
   },
   {
+    "path": "eval/search_target_study.py",
+    "bytes": 4259,
+    "sha256": "4fc83497edbac3fbd34f4cd57bfaa58238e7a0a5ff268e1f34c9838b6bad16c8"
+  },
+  {
     "path": "eval/search_trace.py",
     "bytes": 3402,
     "sha256": "bafd83a5bec20db637a058200b14a747abfbb79eafa267c9618774081695cbf3"
@@ -3481,8 +3491,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 161373,
-    "sha256": "226e1694954241fc4e8057fe1d940d22e1e97a3fb2f52c90885336eb99af1954"
+    "bytes": 163267,
+    "sha256": "45a57e5639993c2802bcde1a65617fc1ab1a74a12ee4dbc46e7666a4e34e5933"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -4276,8 +4286,8 @@
   },
   {
     "path": "stealer_agent/engine.py",
-    "bytes": 46960,
-    "sha256": "10a8243bf961b154d8ffadbe3bb84cc8caf8dcc11297ee6f2947bb8c1375f04b"
+    "bytes": 47069,
+    "sha256": "a85d817eff1bf704671c91e6d7a3fbd84e61dce81ba0a9f24b71c5c70bd3fb50"
   },
   {
     "path": "stealer_agent/evidence_cards.py",
@@ -4776,8 +4786,8 @@
   },
   {
     "path": "tests/test_sample_binding.py",
-    "bytes": 3865,
-    "sha256": "c98bc687cf5ad0bf6ce666d4f2c983da8096db19e8e60783687814dbe13e89db"
+    "bytes": 4853,
+    "sha256": "c5685e30a957c6e9e224576c7d071456ff27afbe28c9676cc6df7deb888a8433"
   },
   {
     "path": "tests/test_search_queries.py",

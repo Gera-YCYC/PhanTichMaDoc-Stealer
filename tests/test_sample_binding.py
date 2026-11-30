@@ -9,6 +9,21 @@ from stealer_agent.demo_samples import CONTROL, registry
 from eval import model_identity
 
 
+def test_search_target_follows_selected_source_and_handles_older_prompts():
+    first, second = "ev_first", "ev_second"
+    per_source = {"investigation": {"missing_link_by_evidence": {
+        first: "query-rows", second: "write-archive"}}}
+    assert model_identity.search_target(per_source, first) == {"prompt_edge": "query-rows", "scope": "per_source"}
+    assert model_identity.search_target(per_source, second)["prompt_edge"] == "write-archive"
+    assert model_identity.search_target(per_source, "ev_other")["prompt_edge"] is None
+    historical = {"investigation": {"missing_link": "send-response"},
+                  "search_query_hints": {first: ["GetString"], second: []}}
+    assert model_identity.search_target(historical, first)["scope"] == "single_source"
+    historical["search_query_hints"][second] = ["ReadTable"]
+    assert model_identity.search_target(historical, first)["scope"] == "global"
+    assert model_identity.search_target({}, first)["prompt_edge"] is None
+
+
 def test_alias_is_scoped_to_actual_vm_file():
     binding = SampleBinding("clean_signed.bin")
     choice = {"sample": "case.bin", "query": "Send"}
