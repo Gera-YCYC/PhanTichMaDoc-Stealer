@@ -1,5 +1,7 @@
 # Báo cáo tiến độ đồ án Phân tích mã độc
 
+Bản dưới đây lưu tiến độ buổi 4. Để báo cáo tình hình toàn đồ án, xem [bảng tiến độ ngày 30/11/2026](TIEN_DO_2026-11-30.md).
+
 **Đề tài:** Xây dựng AI Agent phân tích mã độc đánh cắp thông tin (Stealer) .NET/Python theo mô hình ReAct sử dụng SLM cục bộ.
 
 **Phạm vi tài liệu lịch sử:** bản tích hợp buổi 4. Mục tiêu hiện tại đã chuyển sang hoàn thiện toàn sản phẩm; xem STATUS.md và PROJECT_GOAL.md. Không cần tên/MSSV hay bìa báo cáo để xây dựng sản phẩm.

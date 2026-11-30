@@ -1986,8 +1986,8 @@
   },
   {
     "path": "docs/BAO_CAO_TIEN_DO.md",
-    "bytes": 9513,
-    "sha256": "1c8d7cb161f63819bf9ade8c98630e2ab5977746876749cc2b377e567613b6c2"
+    "bytes": 9676,
+    "sha256": "ed96f3e0d258c808e827fee7eca6eab42aced45a2f07c49fbb2e4533c37c639e"
   },
   {
     "path": "docs/BUOI_4.md",
@@ -2373,6 +2373,11 @@
     "path": "docs/THUYET_MINH_DU_AN.md",
     "bytes": 18466,
     "sha256": "bcdfe11c274dcbe9967c17d6a15c247725e3377f3e2fc82b006a4cc5473474b7"
+  },
+  {
+    "path": "docs/TIEN_DO_2026-11-30.md",
+    "bytes": 9671,
+    "sha256": "a5f873d070a15f77660b2fbdfbe524f59ef6d3329ce2ccddaab3791b50a62bc8"
   },
   {
     "path": "docs/TU_QWEN_DEN_CHUNG_CU.md",
@@ -3656,8 +3661,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 27291,
-    "sha256": "a78d9eff819683056a1d35ce10266a70fe79ef535f36d781c60cdb8bb1c9acbc"
+    "bytes": 27550,
+    "sha256": "76c78488369cb6cf84aea0258511de3fd1641343c2fc61731d8a228e4c0103e2"
   },
   {
     "path": "requirements-dev.lock.txt",

@@ -1,5 +1,7 @@
 # StealerLab — Đồ án Phân tích mã độc
 
+**Tiến độ ngày 30/11/2026.** Nhóm đã đạt mốc buổi 4 và buổi 6. Ba mẫu đều có nhật ký, kết luận độc/lành đúng 0/3. [Bảng đối chiếu với goal và phần trình bày cho giảng viên](docs/TIEN_DO_2026-11-30.md)
+
 Muốn xem cùng một bản agent xử lý hai định dạng và một tệp lành, mở **Đánh giá → Ba mẫu chạy cùng bản agent**. Cả ba lượt có nhật ký thực. Bảng ghi số lần gọi Qwen, lỗi công cụ, tài nguyên và verdict so với nhãn của từng tệp. [Mã lượt và cách chạy lại](docs/BA_MAU_CUNG_PHIEN_BAN.md)
 
 Để kiểm tiêu chí ổn định ≥ 80% của giảng viên, chọn một lượt trong **Lịch sử → Chấm báo cáo → Độ ổn định từ lượt đang xem**. Trên bản Git, xem bốn ví dụ ở **Đánh giá → Độ ổn định qua ba lần thử liên tiếp**. [Cách đọc nhận định, dẫn chứng và verdict qua ba lượt](docs/SO_BA_LUOT_LIEN_TIEP.md)
