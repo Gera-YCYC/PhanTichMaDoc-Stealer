@@ -2001,8 +2001,8 @@
   },
   {
     "path": "docs/CHAM_GOMORRAH.md",
-    "bytes": 6581,
-    "sha256": "93bf7fc1251ed523663d955cd952913f26831e97bcafc55327a41931d4fac43b"
+    "bytes": 7999,
+    "sha256": "4adcca65c2fc7ba12721485bfa34b962fa27d533ce4484d3814e0954cee6c0b8"
   },
   {
     "path": "docs/CHAM_NHAN_DINH_ASPNET.md",
@@ -3491,13 +3491,18 @@
   },
   {
     "path": "lab_web/cases.py",
-    "bytes": 46295,
-    "sha256": "e991024236f15461f60b71760af8efd95bcd4834be0cbad29c4ddeebeb10ce5b"
+    "bytes": 46642,
+    "sha256": "745b650644191b6442b1c111abd04c9e028c20d184d76bbbfe6368c93ebbd480"
   },
   {
     "path": "lab_web/channels.py",
     "bytes": 2939,
     "sha256": "51dad906638b5edee9c3619b6131b4c8aff191b31457eccd3a773529dcc85755"
+  },
+  {
+    "path": "lab_web/claim_origin.py",
+    "bytes": 4538,
+    "sha256": "5cbe966187e32285a5f332576e4b074451bc0deacf645b41d80f0b8632f185f9"
   },
   {
     "path": "lab_web/claim_review.py",
@@ -3546,8 +3551,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 164595,
-    "sha256": "c12d178d026957f12e94a9d0a0765fef60414d2dd0dfff1209ff9ee1e2195bcf"
+    "bytes": 165186,
+    "sha256": "e986c67a2d56f68f76349c62f38ff3247f41eaab8174964a62d8aeddd0c13682"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -4111,8 +4116,8 @@
   },
   {
     "path": "scripts/verify_named_reader_web.py",
-    "bytes": 5489,
-    "sha256": "cf874a6e8c740426929a570d02bf05fc7fdd2232baf3ea90f4c88950a34cfa38"
+    "bytes": 6026,
+    "sha256": "c8254ecae4529a44735c8721315aac5f16a12017838ba7978f4151a6047d7908"
   },
   {
     "path": "scripts/verify_native_tools.py",

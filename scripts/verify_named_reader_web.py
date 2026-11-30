@@ -75,11 +75,17 @@ def verify(port):
                     expect(page.locator("#run")).to_have_text(run)
                     card = page.locator("#report-" + claim["id"])
                     expect(card).to_be_visible()
+                    expect(card).to_contain_text("Nội dung câu xuất hiện trong phản hồi Qwen")
                     excerpt = card.locator(".ref").filter(has_text="(DataProtectionScope)0").first
                     excerpt.get_by_text("Xem đoạn mã đã dẫn", exact=True).click()
                     expect(excerpt.locator("details small")).to_contain_text(case["output_sha256"])
                     expect(excerpt.locator("details pre")).to_contain_text("(DataProtectionScope)0")
                     inspected.append({"run": run, "claim": claim["id"], "line": site["line"]})
+            for cid, label in (("C20", "Qwen đối chiếu kỹ thuật ATT&CK"), ("C21", "Bộ phân tích trích thao tác"),
+                               ("C39", "Câu về đường truyền đã có trong yêu cầu")):
+                claim_card = page.locator("#report-" + cid)
+                claim_card.locator("summary").first.click()
+                expect(claim_card.get_by_text(label, exact=False)).to_be_visible()
             result["screens"].append({"width": width, "opened": opened, "enum_sites": inspected})
         browser.close()
         assert not errors and not external, (errors, external)

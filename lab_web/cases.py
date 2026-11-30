@@ -223,6 +223,8 @@ def source(run, fingerprint):
     records, timeline, anchors = {}, [], {}
     bytecode_records = {}
     bytecode_events = []
+    from . import claim_origin
+    origin_events = []
     attempts = {}
     operation_reviews = {}
     role_decisions = []
@@ -246,6 +248,9 @@ def source(run, fingerprint):
             trace_search(attempts, e)
             last = e
             kind = e["event"]
+            if (kind in claim_origin.DECISIONS or (kind in {"model_request", "model_response"}
+                                                   and e.get("phase") in claim_origin.PHASES)):
+                origin_events.append(e)
             if (kind in {"model_request", "model_response"} and e.get("phase") == "credential_read_choice") or kind == "collection_review":
                 collection_events.append(e)
             if kind == "model_response" and e.get("phase") == "card_verdict":
@@ -493,6 +498,7 @@ def source(run, fingerprint):
             raise ValueError("Đầu ra bytecode trùng định danh với một nguồn khác.")
         records[eid] = {**record, "reader_fields":[], "other_send_sites":[], "catch_sites":[]}
     card_decision = None
+    claim_origin.bind(origin_events, terminal, records)
     if synthesis_answer:
         raw_json = synthesis_answer.get("metrics", {}).get("raw_response")
         if raw_json and json.loads(raw_json) == synthesis_answer["action"]:

@@ -2551,10 +2551,16 @@ async function render() {
     function showAuthorship(container, claim) {
       const a = claim.authorship;
       if (!a) return;
-      const explanation = a.origin === "checked_relation"
-        ? "Qwen chọn quan hệ và tên lớp ở phản hồi #" + a.reply +
-          ". Bộ điều phối đối chiếu với lệnh dựng lớp ở sự kiện #" + a.check + " và viết câu theo mẫu."
-        : "Nội dung câu xuất hiện trong phản hồi Qwen #" + a.reply + ".";
+      const descriptions = {
+        checked_relation: "Qwen chọn quan hệ và tên lớp ở phản hồi #" + a.reply +
+          ". Bộ điều phối đối chiếu với lệnh dựng lớp ở sự kiện #" + a.check + " và viết câu theo mẫu.",
+        model_text: "Nội dung câu xuất hiện trong phản hồi Qwen #" + a.reply + ".",
+        operation_choice: "Bộ phân tích trích thao tác và đề xuất sẵn câu này. Qwen chọn câu ở phản hồi #" + a.reply + ".",
+        technique_choice: "Qwen đối chiếu kỹ thuật ATT&CK với mã nguồn ở phản hồi #" + a.reply + ". Bộ điều phối điền tên kỹ thuật vào câu.",
+        flow_candidate: "Câu về đường truyền đã có trong yêu cầu #" + a.request + ". Qwen kiểm câu với nguồn ở phản hồi #" + a.reply + ".",
+      };
+      const explanation = descriptions[a.origin];
+      if (!explanation) return;
       container.append(el("p", explanation + " Đề xuất được ghi ở sự kiện #" + a.proposal + "."));
     }
     for (const c of record.claims) {

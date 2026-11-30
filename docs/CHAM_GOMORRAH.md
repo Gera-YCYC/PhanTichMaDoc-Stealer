@@ -10,6 +10,19 @@ Thành viên có thể kiểm nghĩa của tham số độc lập với model. M
 
 ## Hai lượt chạy bằng cùng một tệp
 
+### Phần nào do Qwen viết?
+
+Trong **Nhận định**, mở câu để xem ai tạo nội dung và số thứ tự sự kiện. Web đối chiếu lời nhắc, JSON gốc Ollama trả, quyết định ghi vào nhật ký và khoảng nguồn ở câu cuối. Trên lượt `20261130T130924_4faf105f`, có thể kiểm đủ 40 đề xuất, kể cả câu bị loại.
+
+| Nguồn của câu | Số đề xuất | Ví dụ để mở |
+|---|---:|---|
+| Qwen viết nội dung từ đoạn mã được cung cấp | 19 | C15 giải thích giá trị 0. C4 cũng do Qwen viết và bị loại khi duyệt. |
+| Bộ phân tích trích thao tác, Qwen chọn câu có sẵn từ danh sách | 18 | C21 có câu và trích dẫn trong yêu cầu gửi Qwen trước lúc model chọn. |
+| Qwen đối chiếu một kỹ thuật ATT&CK, bộ điều phối điền tên kỹ thuật vào mẫu câu | 1 | C20 |
+| Bộ điều phối đề xuất câu về đường truyền, Qwen đối chiếu với nguồn | 2 | C39 và C40 |
+
+Ở lượt đầu có 18 câu do Qwen viết, 18 câu từ thao tác, một câu ATT&CK và hai câu về đường truyền. Số câu có biên nhận nguồn gốc và số câu đúng được tính riêng. Ví dụ C15 ở lượt đầu truy được tới đúng phản hồi Qwen, nhưng câu trả lời sai. Cả hai lượt đều dùng cùng quy trình kiểm nguồn gốc.
+
 | Điều kiện | Lượt đầu | Lượt sau |
 |---|---|---|
 | Mã lượt trên web | `20261130T124251_6ba6036e` | `20261130T130924_4faf105f` |
