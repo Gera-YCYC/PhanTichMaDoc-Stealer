@@ -902,6 +902,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   if (data.ember_capa) selector.add(new Option("EMBER2024 · .NET lấy dòng đầu", "ember"));
   if (data.vm_inputs) selector.add(new Option("Tệp do người dùng chọn trong VM", "vm-inputs"));
   if (data.repeat_series && repeatability) selector.add(new Option("Độ ổn định qua ba lần thử liên tiếp", "repeat-series"));
+  if (data.web_integration) selector.add(new Option("Ba mẫu chạy cùng bản agent", "web-integration"));
   selector.value = sample;
   selector.onchange = () => {
     evaluationSample = selector.value;
@@ -910,6 +911,30 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "web-integration") {
+    const batch = data.web_integration;
+    panel.append(el("h3", "Hai định dạng và một tệp lành đối chứng"),
+      el("p", batch.completed + "/" + batch.total + " lượt hoàn tất. Verdict đúng " +
+        batch.correct_verdicts + "/" + batch.total + " theo nhãn đối chiếu bằng SHA-256."),
+      el("p", batch.same_build ? "Đã đối chiếu cùng mã nguồn agent, digest model, cấu hình điều tra và danh mục công cụ VM."
+        : "Chưa xác nhận đủ điều kiện cùng phiên bản cho các lượt này."));
+    table(["Mẫu", "Mã lượt", "Trạng thái", "Qwen / VM", "Nhận định giữ / loại", "Có trích dẫn khớp VM gốc", "Verdict / nhãn", "Lượt quét YARA sau báo cáo"],
+      batch.attempts.map(r => [r.sample, init.history.some(h => h.run === r.run)
+        ? button(r.run, async () => { view = "log"; await load(r.run); }) : r.run,
+        r.status, (r.metrics.model_calls ?? "–") + " / " + (r.metrics.tool_calls ?? "–"),
+        (r.claims ?? "–") + " / " + (r.rejected ?? "–"), r.claims == null ? "–" : r.claims_with_raw_citation + "/" + r.claims,
+        (r.verdict || "Chưa kết luận") + " / " + r.expected,
+        r.yara.map(s => s.matched ? "Khớp" : "Không khớp").join(", ") || "Chưa đo"]));
+    table(["Mẫu", "Bước ReAct", "Lỗi công cụ", "Giây", "Token vào / ra", "RAM đỉnh agent (MiB)", "VRAM model cuối lượt (MiB)", "USD API"],
+      batch.attempts.map(r => {
+        const m = r.metrics, mib = n => n == null ? "–" : Math.round(n / 1048576);
+        return [r.sample, r.react_steps ?? "–", m.tool_errors ?? "–", m.elapsed_s?.toFixed(1) ?? "–",
+          (m.prompt_tokens ?? "–") + " / " + (m.completion_tokens ?? "–"), mib(m.host_peak_rss_bytes),
+          mib(m.model_vram_bytes_after_run), m.api_cost_usd ?? "–"];
+      }));
+    panel.append(el("p", "Một câu có trích dẫn vẫn có thể diễn giải sai. Các số trên đo ba tệp phát triển, mỗi tệp một lượt."));
+    return;
+  }
   if (sample === "repeat-series") {
     repeatability.publishedSeries(panel, data.repeat_series, {el, openReportClaim, history:init.history});
     return;

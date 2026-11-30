@@ -10,6 +10,7 @@ from stealer_agent.transport import OllamaClient, ToolClient
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--config', type=Path, default=Path('config/host.example.json'))
+parser.add_argument('--manifest', nargs='+', help='Verified manifest identities from the selected local store')
 args=parser.parse_args()
 cfg=json.loads((ROOT/args.config).read_text(encoding='utf-8-sig'))
 cfg['timeout_s']=3
@@ -19,6 +20,8 @@ error=None
 while time.monotonic()<deadline:
     try:
         model=OllamaClient(cfg).inspect()
+        if args.manifest and model['digest'] not in args.manifest:
+            raise SystemExit('Ollama served a different model manifest from the selected store.')
         ToolClient(cfg,token).inspect()
         print('READY: local '+model['tag']+' and isolated VM tools')
         break

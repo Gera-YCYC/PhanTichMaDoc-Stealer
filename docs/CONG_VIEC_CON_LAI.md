@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+Mốc ba mẫu có nhật ký cùng phiên bản đã đối chiếu được. Nhóm phân tích cần mở hai báo cáo stealer và kiểm chứng dữ liệu từ lần đọc đến đối số gửi. Người chấm độc lập cần đánh giá cả 8 nhận định và verdict bỏ ngỏ trên tệp lành, cùng các câu giữ và loại trên hai tệp độc. Để nghiệm thu hiệu quả trên mẫu mới, chốt trước tệp giữ riêng và lặp đúng cấu hình. [Ba lượt và phần còn thiếu](BA_MAU_CUNG_PHIEN_BAN.md)
+
 **Đánh giá độc lập.** Người lập đáp án chốt các mục đọc, xử lý và gửi trên tệp giữ riêng trước khi xem câu của Qwen. Người chấm đối chiếu cả câu bị loại, mục bỏ sót và verdict. Trên Gomorrah đã xử lý hai lỗi tên enum, nhưng F1 sau duyệt mới đạt 62,3% và chưa có đường nối từ dữ liệu đọc tới lần gửi. Khi thử lại, ưu tiên truy vết các mục bị mất ở cả hai báo cáo và ghi riêng phần chứng minh được bằng mã tĩnh. [21 mục còn thiếu và cách tính](CHAM_GOMORRAH.md)
 
 **Điều tra .NET.** Đã xác định vì sao bộ kiểm cũ chấp nhận cả dòng vòng lặp làm nguồn, kiểm lại C1/C3 trên Gomorrah và chạy đối chứng trên trình biên dịch ASP.NET. Người phụ trách phân tích và người chấm cần chốt trước vị trí đọc, ghi và gửi trên một tệp giữ riêng có các thao tác đó, rồi đo mức khớp từng vị trí và từng cạnh. Đối chứng ASP.NET có 0 lượt gọi bước duyệt đối tượng đọc, nên còn thiếu phép kiểm dương trên mẫu độc độc lập. [Bằng chứng và kết quả](KIEM_NGUON_DOC_NET.md)

@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3881,
-    "sha256": "3d7fd87cce2d0317233a94ea3129e15910383a0a243a5be1287ef369968f6805"
+    "bytes": 3922,
+    "sha256": "5c359a3cd2a4c497765b5a9d73d2b59ce86aa75a91065bdd200f7bc355920c4d"
   },
   {
     "path": ".gitignore",
@@ -1725,6 +1725,11 @@
     "sha256": "d8b9ba5421e3ccf786f840b3579b2b84193c6aa30400c216ddf3e02327c56cc3"
   },
   {
+    "path": "deliverables/real-demo-evidence/web-integration-v1.json",
+    "bytes": 6146,
+    "sha256": "228d59ee7e379af27280bc1c97a9b1ddc1153e3545bee086be197eb2e5c9da7f"
+  },
+  {
     "path": "deliverables/real-demo-evidence/web-live-repeat-quality.json",
     "bytes": 4274,
     "sha256": "2325a5b878d0380f9c63b3c76014e74a811951aa3d6051fee7636c84c63ef27c"
@@ -1975,6 +1980,11 @@
     "sha256": "39a9f6a428ac11fe1da33efce53435bedda0f54e07ad31bbc634165a2c4e55bd"
   },
   {
+    "path": "docs/BA_MAU_CUNG_PHIEN_BAN.md",
+    "bytes": 3902,
+    "sha256": "e3dba82166deb47d8e7e61e9a256ee93fda873a352d9b59928ff9175105eda11"
+  },
+  {
     "path": "docs/BAO_CAO_TIEN_DO.md",
     "bytes": 9513,
     "sha256": "1c8d7cb161f63819bf9ade8c98630e2ab5977746876749cc2b377e567613b6c2"
@@ -2021,8 +2031,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 46881,
-    "sha256": "9f6693ce858715e2fe93ab3eea5e4fe65cef8b92388773f09abbc459bca5d862"
+    "bytes": 47436,
+    "sha256": "1efcbd277a484c4f336245bf8debe1f05e8bfd189190e21c3c71c02558e1e02e"
   },
   {
     "path": "docs/DATASET.md",
@@ -2336,8 +2346,8 @@
   },
   {
     "path": "docs/STATUS.md",
-    "bytes": 60910,
-    "sha256": "fdae437689190b386f5039cc58f14ab8cc1e90e89473fbb4597dc2ad01a7dcd9"
+    "bytes": 61261,
+    "sha256": "2bb3bf7c37e415ca79da66ea11f16bb44200fbaec696147d598b4345ea06e76b"
   },
   {
     "path": "docs/SYNTAX_CONTEXT.md",
@@ -2346,8 +2356,8 @@
   },
   {
     "path": "docs/TEAM_SETUP.md",
-    "bytes": 19228,
-    "sha256": "dbc35b385aa5652ab28352cbe3e4fa3b61b1760c3812eeabd6657d43b7c76c34"
+    "bytes": 20306,
+    "sha256": "12872f920a5e366cf10684c573df2e108483745583959c9ad7258777ae006f07"
   },
   {
     "path": "docs/THIRD_PARTY.md",
@@ -2930,6 +2940,11 @@
     "sha256": "958711a279f8c7b89083cb0fbe72f412a03e3818719f0b8d9ab5e0862973ac51"
   },
   {
+    "path": "eval/corpora/web-integration-v1.json",
+    "bytes": 1031,
+    "sha256": "01357f0cebbe656e5b996f28137541fd614c7ca55eca4cd66a3736b54e684ecf"
+  },
+  {
     "path": "eval/cpython_class_study.py",
     "bytes": 9432,
     "sha256": "f6109c11d7d6ae7d2d4160584097283eedd568fca79b8ce1a6b2d9f48994cf6e"
@@ -3445,6 +3460,11 @@
     "sha256": "ffe2405a0cbf0abafa7bb3cd991f5761e121a0c74b12357a2e7cbf54af77a350"
   },
   {
+    "path": "eval/web_integration.py",
+    "bytes": 6575,
+    "sha256": "9de9c340ff965222246f0e85133b68cfd7440be79f3c158c2d3d0cefa43d1e0e"
+  },
+  {
     "path": "eval/web_report_exposure.py",
     "bytes": 8363,
     "sha256": "ef3a53e633d72a84cabe6d09b6e40b0042d7ba87e53a166dd5fc071fdc80938c"
@@ -3541,8 +3561,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 32523,
-    "sha256": "07b0f5a6603cfeaf1f27530c0a6312f348adb0c529ebba501474e609f5d3e247"
+    "bytes": 32735,
+    "sha256": "340c14bd2700e3c2ce440d84ff460faeb17f212dbc43157a4d7d7af2954fe85f"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3551,8 +3571,8 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 165186,
-    "sha256": "e986c67a2d56f68f76349c62f38ff3247f41eaab8174964a62d8aeddd0c13682"
+    "bytes": 167417,
+    "sha256": "e11403bd780025bafff5c3a58cb0adbe4d89f6501c8ac01a9015eae1474cf934"
   },
   {
     "path": "lab_web/static/credential-read.js",
@@ -3636,8 +3656,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 26923,
-    "sha256": "224f9d6a1f4243123d2721255021ad6d3494cb20576693956a8a5aaec0ce66ca"
+    "bytes": 27291,
+    "sha256": "a78d9eff819683056a1d35ce10266a70fe79ef535f36d781c60cdb8bb1c9acbc"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -3693,6 +3713,11 @@
     "path": "scripts/build_slides.mjs",
     "bytes": 9553,
     "sha256": "86ce7f4aeb72e8c16058078228e79f13f0c002253e4412b50d00af5f4b84b137"
+  },
+  {
+    "path": "scripts/check_model_store.py",
+    "bytes": 3635,
+    "sha256": "231d981ec13b4e1ec9301b1374a38c9764c6a84e1d731bd2b6e02f0c214f806b"
   },
   {
     "path": "scripts/check_operation_cards.py",
@@ -4061,8 +4086,8 @@
   },
   {
     "path": "scripts/Start-Lab.ps1",
-    "bytes": 3118,
-    "sha256": "8bc682e20a3cb2d708ee364fabf32d8f5d778ed69a021f7dc3e5f59642a7b287"
+    "bytes": 4280,
+    "sha256": "eda360d5e495180d522bb5274fe8e79c5821479705ca2d83f09179dd26a20d9d"
   },
   {
     "path": "scripts/Start-LocalModel.ps1",
@@ -4071,8 +4096,8 @@
   },
   {
     "path": "scripts/Start-Web.ps1",
-    "bytes": 1164,
-    "sha256": "3b7d267873cb6faf415dba0e227182ed487515cf2b85122610729482f077a564"
+    "bytes": 1341,
+    "sha256": "2ec92ec26dc7b86795873897bb059e231f180397f602962b3e3bb882b1c93fd4"
   },
   {
     "path": "scripts/Stop-Lab.ps1",
@@ -4210,6 +4235,11 @@
     "sha256": "a26f05b02513e53f25e57b58a4191fd243ad370759a7d49fce31064a6a775e8d"
   },
   {
+    "path": "scripts/verify_web_integration.py",
+    "bytes": 2209,
+    "sha256": "667bb4869754f723a4b5a547193417064c12c0de7a4165a79ed7121c679575ee"
+  },
+  {
     "path": "scripts/verify_web_parts.mjs",
     "bytes": 3820,
     "sha256": "9936778e50cbeffba08eb07b1e6b61dc50aa7be7da9af770743258ea03d9deb3"
@@ -4266,8 +4296,8 @@
   },
   {
     "path": "scripts/wait_lab_ready.py",
-    "bytes": 1087,
-    "sha256": "bb3b15080ffb6923ad6048ea6aa7b4bd289b92d04059616e602456fad5a3cac0"
+    "bytes": 1364,
+    "sha256": "ed5e9a218b791362ef902ea7e4a5e3c339d5d955486b3aca12516a5507bf45d8"
   },
   {
     "path": "SECURITY.md",
@@ -4743,6 +4773,11 @@
     "path": "tests/test_model_projection.py",
     "bytes": 4738,
     "sha256": "f83c8b3aa5fa9fa02403bdd1aaa621dcfbfb416db2e84e28db71ffe28e5e0609"
+  },
+  {
+    "path": "tests/test_model_store.py",
+    "bytes": 1924,
+    "sha256": "1668c56ca7f7f5e8f5891d59945db37f844e6391c4d54ef694c316d4d4ba0561"
   },
   {
     "path": "tests/test_named_reader_review.py",

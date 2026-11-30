@@ -1,0 +1,13 @@
+{
+  "historical_anchor": "20261130T130924_4faf105f",
+  "purpose": "Measure the ordinary web pipeline across both input formats and a clean .NET application with one controller build. Development samples, including a retrospective anchor. This is not a held-out accuracy experiment.",
+  "selection": "After the anchor, take the first attempt on each of the next two specified inputs. Keep interrupted attempts. Do not replace failures with later runs.",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_digest": "ce6225f6d51cd230a9cfe2205789911ac632beb6512bbbc457f1d8b1a203c07b",
+  "vm_digest": "6ab39f5c71d1120d4fd0a48172e8c21e42e186c722a19b389949bf9b322332e0",
+  "samples": [
+    ["public_gomorrah.bin", "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d"],
+    ["public_python2024.bin", "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db"],
+    ["clean_ms_aspnet_compiler.bin", "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270"]
+  ]
+}

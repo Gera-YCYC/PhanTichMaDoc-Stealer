@@ -1,6 +1,7 @@
-param([ValidateRange(1024,65535)][int]$Port=4180,[switch]$HistoryOnly)
+param([ValidateRange(1024,65535)][int]$Port=4180,[switch]$HistoryOnly,[string]$ModelDirectory)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
+if ($ModelDirectory -and -not $HistoryOnly) { $ModelDirectory=(Resolve-Path -LiteralPath $ModelDirectory).ProviderPath }
 Push-Location -LiteralPath $root
 $started=$false
 try {
@@ -9,7 +10,7 @@ try {
     }
     if (-not $HistoryOnly) {
         $config='config/host.web.example.json'
-        & .\scripts\Start-Lab.ps1 -PromptCacheMiB 0 -Config $config
+        & .\scripts\Start-Lab.ps1 -PromptCacheMiB 0 -Config $config -ModelDirectory $ModelDirectory
         $started=$true
         & .\.venv\Scripts\python.exe scripts/sync_vm.py
         if ($LASTEXITCODE) { throw 'Source sync failed.' }

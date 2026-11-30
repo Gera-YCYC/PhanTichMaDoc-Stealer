@@ -4,6 +4,16 @@
 
 ## Chuẩn bị model cho web trên máy mới
 
+Nếu máy đã có `qwen3:8b` trong một kho Ollama khác, dùng trực tiếp thư mục chứa `blobs` và `manifests` hoặc `manifests-v2`. Ví dụ sau dùng đường dẫn mà thành viên thay bằng kho của mình. Lệnh đầu đọc và kiểm SHA-256 các tệp trên đĩa. Lệnh thứ hai mở web và VM, rồi đối chiếu digest do Ollama phục vụ với manifest đã chọn.
+
+```powershell
+$khoModel = 'D:\Ollama\models'
+.\.venv\Scripts\python.exe scripts/check_model_store.py --config config/host.web.example.json --store $khoModel --verify-blobs
+.\scripts\Start-Web.ps1 -ModelDirectory $khoModel
+```
+
+Khi bỏ tham số, web dùng `private\ollama-models` trong dự án. Trên máy thực nghiệm, kho trên D chứa `qwen2.5:1.5b`; cấu hình web yêu cầu `qwen3:8b`. Chọn kho D đó làm web báo thiếu tag trước khi khởi động VM. Kho C đã xác minh đủ các blob Qwen3 với tổng 5.225.388.164 byte, digest do Ollama trả trùng manifest v2. Khi demo xong, bấm **Tắt lab** để giải phóng model và VM.
+
 Nhóm có thể thử ba tệp đối chứng trong bộ sạch v3. Hai tệp AddInProcess cần cùng bản với thành phần .NET được Windows xác minh trên máy thành viên. Nếu khác SHA-256 hoặc máy thiếu tham chiếu, phần đối chiếu danh tính sẽ ghi trạng thái tương ứng. Phân tích hành vi vẫn chạy trong VM. [Chọn mẫu, mở mã nguồn theo bước và kiểm verdict](DOI_CHIEU_THANH_PHAN_WINDOWS.md)
 
 Sau khi hoàn thành các bước cài Python, Ollama và VM ở dưới, mở PowerShell tại thư mục gốc. Trên máy lab đã có Qwen3 8B, chạy thẳng `.\scripts\Start-Web.ps1`. Trên máy mới đã có thư mục `private\ollama-models`, chạy đoạn lệnh sau một lần khi lab đang tắt. Model cần khoảng 5,23 GB dung lượng tải.

@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 30/11/2026
 
+Đã đối chiếu mốc ba mẫu trên cùng bản agent, Qwen3 8B và VM cô lập. Cả 3/3 lượt có báo cáo và nhật ký, với 0/3 verdict đúng theo nhãn độc/lành. Một lần dịch ngược Python báo lỗi và agent tiếp tục từ bytecode. [Bảng đối chiếu và cách mở từng lượt](BA_MAU_CUNG_PHIEN_BAN.md)
+
 Đã chấm tất cả nhận định ở hai lượt web Gomorrah trên cùng 40 mục. Ghi chú enum của .NET giúp Qwen sửa hai nhận định sai trên mẫu này. Báo cáo sau duyệt giữ 19/40 mục, F1 đạt 62,3% và verdict vẫn là đáng ngờ. Web cho mở từng nhận định và trích dẫn của cả hai lượt. [Bảng điểm, những gì Qwen tự chọn và những gì còn bỏ sót](CHAM_GOMORRAH.md)
 
 Trên Gomorrah, agent đã dẫn được ba vị trí trên cùng đối tượng đọc cho cả Opera và Chrome. Đường nối từ dữ liệu thu được tới đối số gửi vẫn bỏ ngỏ. Trên đối chứng ASP.NET Compiler có chữ ký Microsoft, Qwen giữ 8 nhận định và để verdict chưa xác định. Hai lượt web đúng 0/2 verdict theo nhãn toàn tệp. [Hai lượt mới, lỗi còn gặp và cách mở bằng chứng](KIEM_NGUON_DOC_NET.md)
