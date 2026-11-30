@@ -101,8 +101,8 @@
   },
   {
     "path": "config/setup-assets.lock.json",
-    "bytes": 19143,
-    "sha256": "63fcd46ae92f47f5291303d4d8a24833075b93ee8fb2a94bd4d1c4dfb4b1aeb2"
+    "bytes": 19287,
+    "sha256": "a86e0faa79f9d2f16ab437584f313efe1c5c11349e4f57f3353b508741b35120"
   },
   {
     "path": "config/vm.example.json",
@@ -2356,8 +2356,8 @@
   },
   {
     "path": "docs/TEAM_SETUP.md",
-    "bytes": 20306,
-    "sha256": "12872f920a5e366cf10684c573df2e108483745583959c9ad7258777ae006f07"
+    "bytes": 21269,
+    "sha256": "7231b3d9583f437f0ba0dfb72b7f6e7b06ae0e096a058ddef81a0a7b1fef7dfd"
   },
   {
     "path": "docs/THIRD_PARTY.md",
@@ -2396,8 +2396,8 @@
   },
   {
     "path": "docs/WEB_DIEU_TRA.md",
-    "bytes": 30335,
-    "sha256": "a57bf88c07886d28e6a90db56b848b98253b6c44c3d7f8c56ce045e34824efa1"
+    "bytes": 30276,
+    "sha256": "ac6bbec37953f7bb936fd1fb889a8b9eaeb3cd99ac09d9cfd8f801690062a396"
   },
   {
     "path": "docs/YARA_REAL_CORPUS.md",
@@ -3661,8 +3661,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 27550,
-    "sha256": "76c78488369cb6cf84aea0258511de3fd1641343c2fc61731d8a228e4c0103e2"
+    "bytes": 21357,
+    "sha256": "a2a914a8e2b26b2e3bf7c358b253158ab20053f295cb079800376f5816bbdfac"
   },
   {
     "path": "requirements-dev.lock.txt",

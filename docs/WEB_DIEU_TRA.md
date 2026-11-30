@@ -42,7 +42,7 @@ Trên máy Windows đã dựng lab của nhóm, mở PowerShell ở thư mục c
 .\scripts\Start-Web.ps1
 ```
 
-Mở **http://127.0.0.1:4180**. Script bật VM và Ollama, đồng bộ mã công cụ và đối chiếu hash hai phía trước khi mở web. Giao diện điều tra dùng **qwen3:8b**. Máy đã cài bản mặc định 7B cần bổ sung 8B theo hướng dẫn demo. Khi chỉ muốn xem hồ sơ cũ, chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. Trên máy mới cần hoàn thành bước dựng lab trước. [Cài máy thành viên](TEAM_SETUP.md) · [Cài cấu hình 8B](DEMO_COVERAGE.md)
+Mở **http://127.0.0.1:4180**. Khi chạy điều tra mới, script bật VM và Ollama, đồng bộ mã công cụ rồi đối chiếu hash hai phía. Giao diện điều tra dùng **qwen3:8b**. Với máy chỉ cần mở bảng kết quả công khai, cài môi trường Python của dự án rồi chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. [Cài đặt từ đầu](../README.md#cai-moi) · [Chuẩn bị model 8B](TEAM_SETUP.md)
 
 ## Một lượt trình bày
 

@@ -83,9 +83,11 @@ Các thư mục scripts/, stealer_agent/, vm_tools/, docs/, training/ nằm ngay
 .\scripts\Setup-Team.ps1 -Stage Download
 ```
 
-Script tạo .venv, tải **55 asset cài tool/VM và 3 asset DIE/FLOSS đã khóa hash từ upstream**, tải **10 asset Release** gồm 3 phần model, 5 archive mã độc mã hóa và 2 manifest; ghép model vào private/ollama-models. Mỗi file được kiểm SHA256. Lệnh có thể chạy lại, file đã đúng được tái sử dụng. File hash sai làm dừng, không tự bỏ qua.
+Script chuẩn bị môi trường Python và tải 58 tài nguyên cài VM/công cụ, 3 tài nguyên DIE/FLOSS và 10 tệp trong Release của nhóm. Release gồm 3 phần model 7B, 5 archive nghiên cứu mã hóa và 2 manifest. Script kiểm SHA-256 trước khi ghép model vào `private/ollama-models`. Khi tải bị ngắt, chạy lại cùng bước để dùng lại các tệp đã khớp hash.
 
-Nếu Release chưa xuất bản, tải sẽ báo 404. Đây là trạng thái phát hành, không phải lỗi model. Kiểm đúng repo/tag và trạng thái phát hành của Release `buoi4-real-demo-20261127`.
+Nếu GitHub trả 404, đối chiếu repo, tag và tên tệp với bản khóa trước khi tải lại. [Release tai-nguyen-lab-20261127](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer/releases/tag/tai-nguyen-lab-20261127) · [Tên tệp, dung lượng và SHA-256](../config/release-assets.lock.json)
+
+Ngày 30/11/2026, khi thử cài trên Windows, máy chủ gói Ubuntu chính trả lỗi cho tám gói thuộc binutils 2.42-4ubuntu2.10. Danh mục cài hiện trỏ tám gói này tới kho snapshot chính thức của Ubuntu. Nhóm đã tải riêng từng gói và đối chiếu đủ số byte cùng SHA-256 với bản khóa ban đầu. Nếu mạng của thành viên ngắt giữa chừng, có thể lấy đúng các tệp công cụ từ cache `private/lab-assets` của một máy đã chuẩn bị, giữ nguyên đường dẫn tương đối rồi chạy lại bước Download. Chỉ chuyển các tài nguyên ghi trong manifest. Mỗi thành viên vẫn tự dựng VM và khóa của mình. [Danh mục cài đặt](../config/setup-assets.lock.json)
 
 Nếu nhận tài nguyên qua USB, copy nguyên 10 file vào private/release-assets, rồi chạy:
 
@@ -149,7 +151,7 @@ Finish là bước dựng lần đầu. Khi snapshot đã có, không chạy l�
 
 Điều kiện trước demo: source_matches_vm=true, default_routes rỗng, model qwen2.5-coder:7b, có snapshot. Trong demo phải thấy [READY], [STEP] CALL, backend thật và [DONE]. Mỗi run tạo thư mục mới trong runs/. Mở report.md và events.jsonl của chính run đó. Không restart service hoặc sync source giữa run.
 
-Trên máy đã dựng, những lần sau chỉ dùng Start-Lab → verify_lab → Run-Demo. Demo không cần Internet. Start-Lab chờ model/VM health tối đa 45 giây và báo READY trước khi cho chạy demo.
+Trên máy đã dựng, những lần sau dùng Start-Lab → verify_lab → Run-Demo. Nếu vừa cập nhật mã nguồn, đồng bộ VM trước khi kiểm. Khi đã có các tài nguyên trên máy, demo có thể chạy offline. Chờ Start-Lab báo `Lab ready` rồi mới chạy điều tra.
 
 Lần tổng duyệt 27/11/2026: Gomorrah 4 tool/100,4 giây; Python 5 tool/90,9 giây. Hai verdict đều inconclusive. Python 3.11: pycdc lỗi thật, pycdas đọc bytecode thật. Điều này chứng minh tích hợp mốc buổi 4; chưa chứng minh hoàn tất giải mã/luồng đánh cắp/đạt F1. Xem BUOI_4.md.
 
