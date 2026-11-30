@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 30/11/2026
 
+Đã chấm tất cả nhận định ở hai lượt web Gomorrah trên cùng 40 mục. Ghi chú enum của .NET giúp Qwen sửa hai nhận định sai trên mẫu này. Báo cáo sau duyệt giữ 19/40 mục, F1 đạt 62,3% và verdict vẫn là đáng ngờ. Web cho mở từng nhận định và trích dẫn của cả hai lượt. [Bảng điểm, những gì Qwen tự chọn và những gì còn bỏ sót](CHAM_GOMORRAH.md)
+
 Trên Gomorrah, agent đã dẫn được ba vị trí trên cùng đối tượng đọc cho cả Opera và Chrome. Đường nối từ dữ liệu thu được tới đối số gửi vẫn bỏ ngỏ. Trên đối chứng ASP.NET Compiler có chữ ký Microsoft, Qwen giữ 8 nhận định và để verdict chưa xác định. Hai lượt web đúng 0/2 verdict theo nhãn toàn tệp. [Hai lượt mới, lỗi còn gặp và cách mở bằng chứng](KIEM_NGUON_DOC_NET.md)
 
 Trên Instaloader 4.14.2, agent đã phục hồi việc đọc trang bytecode sau 11 truy vấn trượt ở lượt đầu. Bản thử chỉ sửa prompt vẫn giữ một câu sai về lớp cha. Bản kiểm chuỗi lệnh tại `CALL` đối chiếu được hai khai báo lớp và giữ bốn nhận định tĩnh, với verdict toàn tệp bỏ ngỏ. [Bảng bốn lượt, mã nguồn đối chiếu và cách demo](BYTECODE_INSTALOADER.md)

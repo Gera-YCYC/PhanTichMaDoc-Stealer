@@ -13,6 +13,7 @@ def verify(port):
     origin = f"http://127.0.0.1:{port}"
     study = json.loads((ROOT / "deliverables/real-demo-evidence/named-reader-study.json").read_bytes())
     clean, malware = study["web"]
+    scope = json.loads((ROOT / "deliverables/real-demo-evidence/gomorrah-scope-study.json").read_bytes())
     result = {"run": malware["run"], "journal": malware["journal_sha256"], "screens": []}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
@@ -57,7 +58,29 @@ def verify(port):
                     expect(source.locator("details pre")).to_contain_text(f'→ {witness["line"]} │')
                     opened.append({"claim": check["claim"], "part": witness["part"], "line": witness["line"]})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            result["screens"].append({"width": width, "opened": opened})
+            inspected = []
+            for case in scope["cases"]:
+                for site in case["sites"]:
+                    page.locator('[data-view="evaluation"]').click()
+                    page.locator(".evaluation-sample").select_option("gomorrah")
+                    block = page.locator("#scope-study")
+                    block.evaluate("(node) => node.open = true")
+                    run = case["live"]["run"]
+                    claim = next(c for c in site["claims"] if c["kept"] and "scope" in c["text"].lower())
+                    row = block.get_by_role("row").filter(has_text=run).filter(has_text=claim["text"])
+                    expect(row).to_contain_text(claim["text"])
+                    expect(block).to_contain_text("Chấm toàn báo cáo trên 40 mục")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    row.get_by_role("button", name=claim["id"], exact=True).click()
+                    expect(page.locator("#run")).to_have_text(run)
+                    card = page.locator("#report-" + claim["id"])
+                    expect(card).to_be_visible()
+                    excerpt = card.locator(".ref").filter(has_text="(DataProtectionScope)0").first
+                    excerpt.get_by_text("Xem đoạn mã đã dẫn", exact=True).click()
+                    expect(excerpt.locator("details small")).to_contain_text(case["output_sha256"])
+                    expect(excerpt.locator("details pre")).to_contain_text("(DataProtectionScope)0")
+                    inspected.append({"run": run, "claim": claim["id"], "line": site["line"]})
+            result["screens"].append({"width": width, "opened": opened, "enum_sites": inspected})
         browser.close()
         assert not errors and not external, (errors, external)
     output = ROOT / "evidence/local/named-reader-browser.json"

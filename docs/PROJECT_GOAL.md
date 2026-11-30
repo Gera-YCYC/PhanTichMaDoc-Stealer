@@ -2,6 +2,8 @@
 
 ## Sản phẩm nhóm trình diễn
 
+Khi demo, nhóm phải phân biệt mục tiêu do bộ điều phối đặt, lựa chọn Qwen thực sự được phép đưa ra, kết quả VM trả và kết luận đã đủ chứng cứ. Cần giữ cả lần Qwen suy luận sai và trường hợp chưa chứng minh được liên kết. [Hai lượt chạy cùng mẫu và điểm của toàn báo cáo](CHAM_GOMORRAH.md)
+
 Người chấm phải truy được một lần suy luận thực, ba dòng xác lập một thao tác đọc và vai trò nào còn thiếu để nối dữ liệu với lần gửi. Điểm verdict dùng nhãn tham chiếu tra theo SHA-256 sau khi agent kết thúc. Tệp chưa có nhãn để trạng thái chưa chấm. [Chức năng đã chạy và đối chứng Microsoft](KIEM_NGUON_DOC_NET.md)
 
 Với mỗi lần tìm trên mã đã dịch ngược, người trình bày cần chỉ được mục tiêu mà bộ điều phối gửi cho Qwen, lựa chọn trong phản hồi của Qwen và đầu ra VM theo cùng mã chứng cứ. Hai lượt Gomorrah đã có biên nhận cho 30 lần tìm. Việc chấm chính xác hành vi và verdict trên mẫu giữ riêng vẫn cần đáp án độc lập. [Theo bước 4 của một lượt thật](TU_QWEN_DEN_CHUNG_CU.md#theo-một-yêu-cầu-thật-từ-qwen-tới-vm)

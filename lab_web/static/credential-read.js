@@ -11,6 +11,48 @@ const roleNames = {
   data_link_claim_ids: "Dữ liệu đã đọc đi vào lần gửi",
 };
 
+export function renderScopeStudy(panel, cases, history, {el, table, button, openReportClaim}) {
+  const section = el("details", undefined, "card");
+  section.id = "scope-study";
+  section.append(el("summary", "Qwen có đọc đúng phạm vi bảo vệ ở hai lời gọi .NET?"),
+    el("p", "Cả hai dòng ILSpy đều truyền giá trị 0. Trong .NET, 0 là CurrentUser và 1 là LocalMachine. Mỗi hàng bên dưới là kết quả của một lượt phân tích thật trên cùng tệp Gomorrah."));
+  const available = new Set(history.map(row => row.run));
+  const labels = {correct: "Đúng", incorrect: "Sai", unspecified: "Chưa nêu"};
+  const rows = [];
+  for (const run of cases) {
+    for (const site of run.sites) {
+      if (!site.claims.length) {
+        rows.push([run.run, site.line, site.enum_note ? "Có" : "Không", "Không có nhận định", "–"]);
+      }
+      for (const c of site.claims) {
+        const cell = el("div");
+        if (c.kept && available.has(run.run)) cell.append(button(c.id, () => openReportClaim(run.run, c.id)));
+        cell.append(el("p", c.text));
+        rows.push([run.run, site.line, site.enum_note ? "Có" : "Không", cell,
+          labels[c.scope] + (c.kept ? " · đã giữ" : " · đã loại")]);
+      }
+    }
+  }
+  table(["Mã lượt", "Dòng ILSpy", "Gửi bảng enum", "Qwen viết", "Đối chiếu phạm vi"], rows, section);
+  section.append(el("h3", "Chấm toàn báo cáo trên 40 mục phát triển"));
+  const scores = [];
+  for (const run of cases) {
+    for (const [stage, key] of [["Trước duyệt", "raw"], ["Sau duyệt", "retained"]]) {
+      const s = run[key];
+      scores.push([run.run, stage, s.correct + "/40", s.incorrect, s.unsupported, s.missed,
+        (100 * s.f1).toLocaleString("vi-VN", {maximumFractionDigits: 1}) + "%", run.verdict]);
+    }
+  }
+  table(["Mã lượt", "Giai đoạn", "Tìm đúng", "Sai", "Thiếu căn cứ", "Bỏ sót", "F1", "Verdict cuối"], scores, section);
+  section.append(el("h3", "Ai chọn lần tìm tiếp theo?"),
+    el("p", "Bộ điều phối đề xuất mục tiêu và giới hạn lựa chọn. Cột truy vết đếm các lần khớp mục tiêu, JSON Qwen trả, truy vấn gửi sang VM và đầu ra công cụ."));
+  table(["Mã lượt", "Lượt tìm truy vết được", "Chỉ có một loại hành động", "Chỉ có một truy vấn", "Liên kết đủ chứng cứ", "Liên kết cần kiểm thêm"],
+    cases.map(r => [r.run, r.actions.matched + "/" + r.actions.searches, r.actions.single_action_searches,
+      r.actions.single_query_searches, r.actions.outcomes.supported || 0, r.actions.outcomes.partial || 0]), section);
+  section.append(el("p", "Một mục trùng ở nhiều câu chỉ tính một lần. Nhóm chấm bằng chứng tĩnh trên mẫu phát triển. Việc chương trình đã gửi dữ liệu khi chạy cần có quan sát riêng."));
+  panel.append(section);
+}
+
 export function renderNamedReaders(panel, study, history, {el, table, button, openReportClaim}) {
   const block = el("details", undefined, "card");
   block.id = "named-reader-study";

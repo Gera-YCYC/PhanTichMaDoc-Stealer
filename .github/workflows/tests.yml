@@ -86,4 +86,5 @@ jobs:
           python -m eval.consecutive_runs
           python -m eval.search_target_study
           python -m eval.named_reader_study
+          python -m eval.gomorrah_scope
       - run: python -m compileall -q stealer_agent vm_tools training

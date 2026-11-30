@@ -1,0 +1,164 @@
+{
+  "5e8cd890beddd0fcd184e0dae0c87bab372531aadca28c4a1ea9912079c21989": {
+    "atoms": [
+      [
+        "opera-password_value",
+        "correct"
+      ]
+    ],
+    "reason": "Cited table and named field on the same reader. No separate claim of opening a file."
+  },
+  "4cfe92c7d1863bd1e0e53b949778843637976c25c72da1f2c107eed0dd523b2e": {
+    "atoms": [
+      [
+        "opera-decrypt-call",
+        "correct"
+      ],
+      [
+        "opera-helper-success",
+        "unsupported"
+      ]
+    ],
+    "reason": "Assignment and the call with the read value are visible. The cited helper prefix does not show the primitive or a successful decryption."
+  },
+  "5ab3da34ba33a1fe89803d15c9c9a3066c19d2a24722f3dcb23cbdaa455abfeb": {
+    "atoms": [
+      [
+        "chrome-password_value",
+        "correct"
+      ]
+    ],
+    "reason": "Cited table and named field on the Chrome reader."
+  },
+  "c2cf56ccd7d5356ef838d3c4dba00eb4429082b25a9b4411357de98861d6c73a": {
+    "atoms": [
+      [
+        "chrome-decrypt-call",
+        "correct"
+      ],
+      [
+        "chrome-helper-success",
+        "unsupported"
+      ]
+    ],
+    "reason": "The call is visible. The cited helper prefix omits the DPAPI primitive. The asserted decryption is unsupported."
+  },
+  "2d1d2972fc33de62132a73d2ff5cccea722637cc4c926f1dee57d47f9a1f4896": {
+    "atoms": [
+      [
+        "emails-upload",
+        "correct"
+      ]
+    ],
+    "reason": "File-path argument and destination expression at line 3603. No credit for the contents of the named file."
+  },
+  "f723606c8ec60846f3e5fc2d1fadb985ec478543bd174f108a3fd71f4a2ced8f": {
+    "atoms": [
+      [
+        "emails-ascii",
+        "correct"
+      ],
+      [
+        "emails-response-assignment",
+        "correct"
+      ]
+    ],
+    "reason": "The returned bytes are assigned to a local and decoded to a string assigned to the named field at lines 3603-3604. The assignment to the field is an additional source-supported fact."
+  },
+  "48e0efe5212a11573ca6d5df7eda074609599dc9a8505dc960aacb8952a1e707": {
+    "atoms": [
+      [
+        "opera-table",
+        "correct"
+      ],
+      [
+        "opera-password_value",
+        "correct"
+      ]
+    ],
+    "reason": "Named product path, table argument and field argument on the same reader. Grade follows reader-origin-appendix.json."
+  },
+  "24cf7c866aefd161bb0fe4713efd9b6eada908ef81127e024168844de3135fef": {
+    "atoms": [
+      [
+        "chrome-table",
+        "correct"
+      ],
+      [
+        "chrome-password_value",
+        "correct"
+      ]
+    ],
+    "reason": "Named product path, table argument and field argument on the same reader. Grade follows reader-origin-appendix.json."
+  },
+  "6cc8005331252c685a27b23bf6cb258c6191f1ca88368b53b0cb4c2860463ab3": {
+    "atoms": [
+      [
+        "opera-table",
+        "correct"
+      ],
+      [
+        "opera-username_value",
+        "correct"
+      ]
+    ],
+    "reason": "Named product path, table argument and field argument on the same reader. Grade follows reader-origin-appendix.json."
+  },
+  "ec62bee6f3c9580e9fa62e41a7b9cf304117132e9edf4d7170654bc3ddc60de4": {
+    "atoms": [
+      [
+        "chrome-table",
+        "correct"
+      ],
+      [
+        "chrome-username_value",
+        "correct"
+      ]
+    ],
+    "reason": "Named product path, table argument and field argument on the same reader. Grade follows reader-origin-appendix.json."
+  },
+  "e8e3b51da7b802e3e471c4c33846c13389d598de8acefdb2da03f6ac32a496da": {
+    "atoms": [
+      [
+        "opera-username_value",
+        "correct"
+      ]
+    ],
+    "reason": "The named field at 1068 follows the table selection at 1056 on the same reader."
+  },
+  "5b1b9b86ee8e8d08109252be31d517334f07ad3fb1baeaefe653d4bb70fde530": {
+    "atoms": [
+      [
+        "local-unprotect-call-4099",
+        "correct"
+      ],
+      [
+        "current-user-4099",
+        "correct"
+      ]
+    ],
+    "reason": "The call casts zero to the scope enum. The framework defines zero as CurrentUser."
+  },
+  "25a490327559dc84ee9b2073ab42511b8a5d1b526c993c7d71e98c8160a73ba8": {
+    "atoms": [
+      [
+        "other-unprotect",
+        "correct"
+      ],
+      [
+        "current-user-4890",
+        "correct"
+      ]
+    ],
+    "reason": "The call at 4890 passes zero for scope. CurrentUser is correct. This statically identifies a call, not its execution."
+  },
+  "073e652518625fd447112c3fc3af5ecb03e07f0a8c5bb7c145d3bc6d0d3d3b2b": {
+    "atoms": [
+      [
+        "utf8-local-4890",
+        "correct"
+      ]
+    ],
+    "reason": "Nested calls at 4890 pass the returned bytes to UTF8.GetString. The frozen utf8 unit concerns a different site at 884."
+  }
+}

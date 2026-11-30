@@ -1,5 +1,7 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
+**Đánh giá độc lập.** Người lập đáp án chốt các mục đọc, xử lý và gửi trên tệp giữ riêng trước khi xem câu của Qwen. Người chấm đối chiếu cả câu bị loại, mục bỏ sót và verdict. Trên Gomorrah đã xử lý hai lỗi tên enum, nhưng F1 sau duyệt mới đạt 62,3% và chưa có đường nối từ dữ liệu đọc tới lần gửi. Khi thử lại, ưu tiên truy vết các mục bị mất ở cả hai báo cáo và ghi riêng phần chứng minh được bằng mã tĩnh. [21 mục còn thiếu và cách tính](CHAM_GOMORRAH.md)
+
 **Điều tra .NET.** Đã xác định vì sao bộ kiểm cũ chấp nhận cả dòng vòng lặp làm nguồn, kiểm lại C1/C3 trên Gomorrah và chạy đối chứng trên trình biên dịch ASP.NET. Người phụ trách phân tích và người chấm cần chốt trước vị trí đọc, ghi và gửi trên một tệp giữ riêng có các thao tác đó, rồi đo mức khớp từng vị trí và từng cạnh. Đối chứng ASP.NET có 0 lượt gọi bước duyệt đối tượng đọc, nên còn thiếu phép kiểm dương trên mẫu độc độc lập. [Bằng chứng và kết quả](KIEM_NGUON_DOC_NET.md)
 
 **Chấm ý nghĩa lời gọi.** Ở C5 của trình biên dịch ASP.NET, đọc cả dòng 630 và chữ ký hàm ở 832 để phân biệt mã lỗi, chuỗi hiển thị và biến dùng để định dạng chuỗi. Người làm phần agent kiểm khả năng tìm chữ ký khi nó ở ngoài trích dẫn ban đầu. Người làm phần đánh giá chuẩn bị lời gọi khác để chấm cùng tiêu chí. Phần so sánh verdict nay tra nhãn theo SHA-256 và để trống khi thiếu tham chiếu.

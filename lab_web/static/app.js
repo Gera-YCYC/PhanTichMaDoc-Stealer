@@ -1,6 +1,6 @@
 import { renderGuardAudit } from "./guard-audit.js";
 import { renderEmberStudy } from "./ember-capa.js";
-import { renderReadComparison, renderReadReview, renderNamedReaders } from "./credential-read.js";
+import { renderReadComparison, renderReadReview, renderNamedReaders, renderScopeStudy } from "./credential-read.js";
 import { renderGrading } from "./grading.js";
 import { sourceWindow, sectionStudy } from "./source-window.js";
 import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
@@ -925,6 +925,9 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   const audited = data.dispatch_origins || [];
   const firstRun = audited.find(r => reports.some(report => report.run === r.run));
   const sampleFiles = {python:"public_python2024.bin", gomorrah:"public_gomorrah.bin", mercurial:"public_mercurial.bin"};
+  if (sample === "gomorrah" && data.scope_study) {
+    renderScopeStudy(panel, data.scope_study, init.history, {el, table, button, openReportClaim});
+  }
   if (sample === "gomorrah" && data.named_reader) {
     renderNamedReaders(panel, data.named_reader, init.history, {el, table, button, openReportClaim});
   }

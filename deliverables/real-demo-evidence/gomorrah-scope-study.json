@@ -1,0 +1,3211 @@
+{
+  "protocol_sha256": "d0660a967d253343467560880f3f7a06bc23056b80e0a83fc67e31a36c6751a1",
+  "manual_sha256": "b3769abab4216494b6959b8eab7224bb726948a0a6359c386afc978d40585d5b",
+  "source_changes": {
+    "stealer_agent/api_reference.py": [
+      "b2221306cde59f8ff28e3768f07d01d2d034748f5e9b06833956c90787c327c6",
+      "067a9349080120b80c8747f52225028a944f8814f3c227898b171b5395a0e4c7"
+    ]
+  },
+  "cases": [
+    {
+      "live": {
+        "run": "20261130T124251_6ba6036e",
+        "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "source_sha256": "edf5a74b17717df161ec81cebb2eb073b36fc241cfbfdc6e3043b30c5c4e2570",
+        "other_config_sha256": "a2e7d19476c560d82b11dcc788c375c8018199a2177cd8f376f3c50eee138ebc",
+        "journal_sha256": "abc5429616cc6299c68fe0e3d0961373b85276b85e071eb0de1915ac9e0951dd",
+        "neutral_id": true,
+        "requests": 65,
+        "responses": 65,
+        "dispatches": 17,
+        "observations": 17,
+        "seconds": 624.4197,
+        "tool_errors": 0,
+        "exposure": {
+          "messages": 0,
+          "schema": 0,
+          "evidence": 0
+        },
+        "status": "completed_with_rejected_claims",
+        "verdict": "suspicious",
+        "terminal": "20c4cbaf3de24898d03b4d934ea234550c2fd48c76ea31e78aac328a0b671892",
+        "vm": "6ab39f5c71d1120d4fd0a48172e8c21e42e186c722a19b389949bf9b322332e0",
+        "isolated": true,
+        "accepted_claims": 37,
+        "rejected_claims": 2,
+        "missing_verdict_roles": [
+          "data_link_claim_ids"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action": "identify",
+            "request": 6,
+            "response": 7,
+            "dispatch": 8,
+            "observation": 9,
+            "allowed_actions": 5,
+            "ollama_json_matches": true
+          },
+          {
+            "step": 2,
+            "action": "decompile_dotnet",
+            "request": 11,
+            "response": 12,
+            "dispatch": 13,
+            "observation": 14,
+            "allowed_actions": 4,
+            "ollama_json_matches": true
+          },
+          {
+            "step": 3,
+            "action": "search_evidence",
+            "request": 16,
+            "response": 17,
+            "dispatch": 19,
+            "observation": 20,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 2,
+            "target": {
+              "prompt_edge": "send-response",
+              "scope": "per_source",
+              "opened_edge": "send-response",
+              "opened_event": 18,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 21,
+            "gap_result": "partial"
+          },
+          {
+            "step": 4,
+            "action": "search_evidence",
+            "request": 23,
+            "response": 24,
+            "dispatch": 26,
+            "observation": 27,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "send-response",
+              "scope": "per_source",
+              "opened_edge": "send-response",
+              "opened_event": 25,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 28,
+            "gap_result": "supported"
+          },
+          {
+            "step": 5,
+            "action": "search_evidence",
+            "request": 30,
+            "response": 31,
+            "dispatch": 33,
+            "observation": 34,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "process-write",
+              "scope": "per_source",
+              "opened_edge": "process-write",
+              "opened_event": 32,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 35,
+            "gap_result": "partial"
+          },
+          {
+            "step": 6,
+            "action": "search_evidence",
+            "request": 37,
+            "response": 38,
+            "dispatch": 40,
+            "observation": 41,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "write-archive",
+              "scope": "per_source",
+              "opened_edge": "write-archive",
+              "opened_event": 39,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 42,
+            "gap_result": "partial"
+          },
+          {
+            "step": 7,
+            "action": "search_evidence",
+            "request": 44,
+            "response": 45,
+            "dispatch": 47,
+            "observation": 48,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "archive-message",
+              "scope": "per_source",
+              "opened_edge": "archive-message",
+              "opened_event": 46,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 49,
+            "gap_result": "partial"
+          },
+          {
+            "step": 8,
+            "action": "search_evidence",
+            "request": 51,
+            "response": 52,
+            "dispatch": 54,
+            "observation": 55,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 4,
+            "target": {
+              "prompt_edge": "rows-process",
+              "scope": "per_source",
+              "opened_edge": "rows-process",
+              "opened_event": 53,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 56,
+            "gap_result": "partial"
+          },
+          {
+            "step": 9,
+            "action": "search_evidence",
+            "request": 58,
+            "response": 59,
+            "dispatch": 61,
+            "observation": 62,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "rows-process",
+              "scope": "per_source",
+              "opened_edge": "rows-process",
+              "opened_event": 60,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 63,
+            "gap_result": "partial"
+          },
+          {
+            "step": 10,
+            "action": "search_evidence",
+            "request": 65,
+            "response": 66,
+            "dispatch": 68,
+            "observation": 69,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 1,
+            "target": {
+              "prompt_edge": "query-rows",
+              "scope": "per_source",
+              "opened_edge": "query-rows",
+              "opened_event": 67,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 70,
+            "gap_result": "partial"
+          },
+          {
+            "step": 11,
+            "action": "search_evidence",
+            "request": 72,
+            "response": 73,
+            "dispatch": 75,
+            "observation": 76,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 2,
+            "target": {
+              "prompt_edge": "archive-message",
+              "scope": "per_source",
+              "opened_edge": "archive-message",
+              "opened_event": 74,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 77,
+            "gap_result": "partial"
+          },
+          {
+            "step": 12,
+            "action": "search_evidence",
+            "request": 79,
+            "response": 80,
+            "dispatch": 82,
+            "observation": 83,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 1,
+            "target": {
+              "prompt_edge": "archive-message",
+              "scope": "per_source",
+              "opened_edge": "archive-message",
+              "opened_event": 81,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 84,
+            "gap_result": "partial"
+          },
+          {
+            "step": 13,
+            "action": "search_evidence",
+            "request": 86,
+            "response": 87,
+            "dispatch": 89,
+            "observation": 90,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "process-write",
+              "scope": "per_source",
+              "opened_edge": "process-write",
+              "opened_event": 88,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 91,
+            "gap_result": "partial"
+          },
+          {
+            "step": 14,
+            "action": "search_evidence",
+            "request": 93,
+            "response": 94,
+            "dispatch": 96,
+            "observation": 97,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 1,
+            "target": {
+              "prompt_edge": "write-archive",
+              "scope": "per_source",
+              "opened_edge": "write-archive",
+              "opened_event": 95,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 98,
+            "gap_result": "partial"
+          },
+          {
+            "step": 15,
+            "action": "search_evidence",
+            "request": 100,
+            "response": 101,
+            "dispatch": 103,
+            "observation": 104,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 4,
+            "target": {
+              "prompt_edge": "message-send",
+              "scope": "per_source",
+              "opened_edge": "message-send",
+              "opened_event": 102,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 105,
+            "gap_result": "partial"
+          },
+          {
+            "step": 16,
+            "action": "search_evidence",
+            "request": 107,
+            "response": 108,
+            "dispatch": 110,
+            "observation": 111,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "message-send",
+              "scope": "per_source",
+              "opened_edge": "message-send",
+              "opened_event": 109,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 112,
+            "gap_result": "partial"
+          },
+          {
+            "step": 17,
+            "action": "search_evidence",
+            "request": 114,
+            "response": 115,
+            "dispatch": 117,
+            "observation": 118,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 2,
+            "target": {
+              "prompt_edge": "message-send",
+              "scope": "per_source",
+              "opened_edge": "message-send",
+              "opened_event": 116,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 119,
+            "gap_result": "partial"
+          }
+        ]
+      },
+      "raw_sha256": "25e765814cb91f911103fceebd030b3dc758f9efb7d863259a9f41161b66e2ba",
+      "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "signature": "5e8cd890beddd0fcd184e0dae0c87bab372531aadca28c4a1ea9912079c21989",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "signature": "4cfe92c7d1863bd1e0e53b949778843637976c25c72da1f2c107eed0dd523b2e",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "kept": false,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-decrypt-call",
+              "correct"
+            ],
+            [
+              "opera-helper-success",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "behavior",
+          "signature": "5ab3da34ba33a1fe89803d15c9c9a3066c19d2a24722f3dcb23cbdaa455abfeb",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "signature": "c2cf56ccd7d5356ef838d3c4dba00eb4429082b25a9b4411357de98861d6c73a",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "kept": false,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-decrypt-call",
+              "correct"
+            ],
+            [
+              "chrome-helper-success",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "signature": "e5c962310468da132411416aaf8492a955630ef77a07a30399230c22b3e7b38c",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-upload",
+              "correct"
+            ],
+            [
+              "cc-response-assignment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "signature": "62f43587da420b0eeca558bbb122371b10ced9e5f4408bc5956da5fadb3138fb",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "signature": "2d1d2972fc33de62132a73d2ff5cccea722637cc4c926f1dee57d47f9a1f4896",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "emails-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "signature": "f723606c8ec60846f3e5fc2d1fadb985ec478543bd174f108a3fd71f4a2ced8f",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "emails-ascii",
+              "correct"
+            ],
+            [
+              "emails-response-assignment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "late-one-call",
+              "correct"
+            ],
+            [
+              "unproven-working-directory",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "signature": "a9970a586660bb3c6abb020d3181cb449fbbca7418bbffe98f986391eb1bbfbd",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "late-one-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "signature": "379d5de7efe0a8ef0c2f212e8e84f5be0540f5018550b0c0b25500f483c28174",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "late-two-call",
+              "correct"
+            ],
+            [
+              "unresolved-second-remote",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "signature": "0ba901ce23f69e89169fe8aa4eff0ea094c7a2c8719d0751ba114b5c501c9bba",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "document-extension-enumeration",
+              "correct"
+            ],
+            [
+              "unresolved-second-remote",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "signature": "ca6d3cd5e55b925b5928d921df2f1da5b4b242a36d7a7b22deca1e1064eedbae",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-upload",
+              "correct"
+            ],
+            [
+              "screen-response-assignment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C14",
+          "kind": "behavior",
+          "signature": "b595bf3d5f15d8db77325accb6807f2cbe5ab083387f50751b73d17cdadd2d6a",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "signature": "8e28f6ac827140970762829e40dacfca65203fa1e4e939a666fc6d057e138fe3",
+          "spans": [
+            [
+              4084,
+              4114
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "local-unprotect-call-4099",
+              "correct"
+            ],
+            [
+              "invalid-dpapi-scope-name-4099",
+              "incorrect"
+            ]
+          ]
+        },
+        {
+          "id": "C16",
+          "kind": "behavior",
+          "signature": "3fb0d20d7d006881bb1b8924f60639592a46afd8c07ebaa3db89675250eacb4e",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "other-unprotect",
+              "correct"
+            ],
+            [
+              "invalid-machine-scope-4890",
+              "incorrect"
+            ]
+          ]
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "signature": "aaae3fb3bd7eb62071caed4f72289c6a179666680cd4bf128117d556fa175c6d",
+          "spans": [
+            [
+              3503,
+              3534
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "write-control-one-3515",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "signature": "b893abcdc9d90a3c122b203d9eb399475b823abd0ba574c0267483abd63d88ee",
+          "spans": [
+            [
+              3503,
+              3534
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "write-control-two-3519",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C19",
+          "kind": "attack",
+          "signature": "05b6f64a23d1695e3f61300daf8b3504371e0c52b227a38ffcdd1688f0b6abab",
+          "spans": [
+            [
+              1054,
+              1073
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "opera-browser-technique",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C20",
+          "kind": "behavior",
+          "signature": "506d0f95f61ab181f7d886c95b9caaafb03ec7583d01a95bf1f230868f0d72ba",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C21",
+          "kind": "behavior",
+          "signature": "1f30d988588373cc511fb612b40918ed298fbdb1b4035579d4535f182cb3e2a6",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3682,
+              3682
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "signature": "8d5f52b71c666ab89b526a8dc9497d23574d1638fb7c11fb5058b9ea24bce2eb",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3656,
+              3656
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "signature": "5faa2c8235fcc78a8b88aa667869f10a3bee29f30591561d33cdca61812ff492",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "signature": "bc85691aa88be7ed2e758f018a39936b5f8dc89d45f1347d6b197964a9c364b4",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3723,
+              3723
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3723",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "signature": "afed3d56189258550ebcdf2c3bad1c6806569a4e55a105c562ca79646b387b45",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3772,
+              3772
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3772",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "signature": "db4379964629611c7b34ff67fb9882082206c17ded51f9605578368a0f55ad0e",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3724,
+              3724
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3724",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "signature": "066e54ebbc7983655af14b275dab4f8a86eabd331382979bcb51d018d29edb70",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3773,
+              3773
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3773",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "signature": "9e874efaa86f45078df752d886218e7a99ece1b1ed569af4dd58fe5642e52f90",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "emails-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "signature": "c5ee17105b46b309019a9a0260df2dbeb5bc9324a3de098b73e73a7bbbc3de8b",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3604,
+              3604
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "emails-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "signature": "e606b432e8307a9347b2cccb6e6da6d2c4371bee707e7759ea1545496fba8b2e",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3578,
+              3578
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "passwords-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "signature": "f57a136b478ecd12321a993e535a5e4b13355688dbd6d9e313d4e8feb8cab7b4",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "passwords-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "signature": "48e0efe5212a11573ca6d5df7eda074609599dc9a8505dc960aacb8952a1e707",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1069,
+              1069
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-table",
+              "correct"
+            ],
+            [
+              "opera-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "signature": "24cf7c866aefd161bb0fe4713efd9b6eada908ef81127e024168844de3135fef",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1117,
+              1117
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-table",
+              "correct"
+            ],
+            [
+              "chrome-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "signature": "6cc8005331252c685a27b23bf6cb258c6191f1ca88368b53b0cb4c2860463ab3",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1068,
+              1068
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-table",
+              "correct"
+            ],
+            [
+              "opera-username_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "signature": "ec62bee6f3c9580e9fa62e41a7b9cf304117132e9edf4d7170654bc3ddc60de4",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1116,
+              1116
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-table",
+              "correct"
+            ],
+            [
+              "chrome-username_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "signature": "32b82a6965a3db9c913a544116f79eecf891e32b841a1df48f911db9e1f086a9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3630,
+              3630
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "info-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "signature": "750a8e6173450b9a74aef0fbbb635067fd502f513dd076cbf934f647a90f0b78",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "info-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C38",
+          "kind": "ioc",
+          "signature": "c16fc8a36186b5f3973acf6b631af1121ccc94688bf4947354a76407a47a89f9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3573,
+              3577
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "logs-fragment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C39",
+          "kind": "ioc",
+          "signature": "b2ab08370ba8e490e3d26d4efd98ebc9b72db795140e4b32dc8a39aef5bc3002",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3677,
+              3681
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-fragment",
+              "correct"
+            ]
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "line": 4099,
+          "requests": [
+            {
+              "phase": "card_generate",
+              "event": 240,
+              "version": "static-api-reference/2",
+              "enum_note": false,
+              "system_without_enum_sha256": "99f1372c6b69ecd0de055b8e3bb968e01897c031c19ebb57091dc27d03490933",
+              "user_sha256": "afe942ae17ed6b4140434dbb0aa614b45db06e2a182b7b57f09c067e80d11676",
+              "schema_sha256": "93d8d50f576ec77aa27bfaf2ccf9356f84d71167b07cf1c7a812e833f14b73db",
+              "reply_sha256": "d6866940fbf4d715a9a3d8de9da2a8fad8aab0d3921b6e4fe31070c624d6c872",
+              "statements": [
+                "The code calls ProtectedData.Unprotect to decrypt data using the DataProtectionScope.None scope."
+              ],
+              "supported": null
+            },
+            {
+              "phase": "card_review",
+              "event": 244,
+              "version": "static-api-reference/2",
+              "enum_note": false,
+              "system_without_enum_sha256": "c75e91d61785eb814fa817e58b98cbce3930b51a8f41bcb97e93f0dc48a479e8",
+              "user_sha256": "48b5e792bf2c4f7b9429ca5ed01636eb73680a0efba17aed12f56fff6af1723c",
+              "schema_sha256": "5ae459732855f19c09f8fd93f0568a36dad5fc18ca8dcf741052cc06369764c8",
+              "reply_sha256": "ba2d4e15e54a6831b7952c44e98e49d3309f65459bd270b07988aa5036e5d314",
+              "statements": [],
+              "supported": true
+            }
+          ],
+          "claims": [
+            {
+              "id": "C15",
+              "text": "The code calls ProtectedData.Unprotect to decrypt data using the DataProtectionScope.None scope.",
+              "kept": true
+            }
+          ]
+        },
+        {
+          "line": 4890,
+          "requests": [
+            {
+              "phase": "card_generate",
+              "event": 251,
+              "version": "static-api-reference/2",
+              "enum_note": false,
+              "system_without_enum_sha256": "99f1372c6b69ecd0de055b8e3bb968e01897c031c19ebb57091dc27d03490933",
+              "user_sha256": "d23d880e71d46a147ab3a60c9a17bbf4f0d5c291f4939808a0354678c66e0eb7",
+              "schema_sha256": "93d8d50f576ec77aa27bfaf2ccf9356f84d71167b07cf1c7a812e833f14b73db",
+              "reply_sha256": "72774a7f85a5169f8ec33f12fa3eae9f21893ebfe3e84b4a10654e7f608a1936",
+              "statements": [
+                "The code calls ProtectedData.Unprotect to decrypt data using DataProtectionScope.LocalMachine."
+              ],
+              "supported": null
+            },
+            {
+              "phase": "card_review",
+              "event": 255,
+              "version": "static-api-reference/2",
+              "enum_note": false,
+              "system_without_enum_sha256": "c75e91d61785eb814fa817e58b98cbce3930b51a8f41bcb97e93f0dc48a479e8",
+              "user_sha256": "13754df28976df2ab87fc0beb3a2ed31530312a983c2de2941590e3610fe5d00",
+              "schema_sha256": "5ae459732855f19c09f8fd93f0568a36dad5fc18ca8dcf741052cc06369764c8",
+              "reply_sha256": "08aa4a352de8dbd775d04df5ea843d02ae4e1a7422f5bb2e5467c70846f76ef2",
+              "statements": [],
+              "supported": true
+            }
+          ],
+          "claims": [
+            {
+              "id": "C16",
+              "text": "The code calls ProtectedData.Unprotect to decrypt data using DataProtectionScope.LocalMachine.",
+              "kept": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "live": {
+        "run": "20261130T130924_4faf105f",
+        "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "source_sha256": "ce6225f6d51cd230a9cfe2205789911ac632beb6512bbbc457f1d8b1a203c07b",
+        "other_config_sha256": "a2e7d19476c560d82b11dcc788c375c8018199a2177cd8f376f3c50eee138ebc",
+        "journal_sha256": "43533e32ca89debbdad0136e6e8813343f0f4f48cb2b016b3c6c022a4dddb8d1",
+        "neutral_id": true,
+        "requests": 63,
+        "responses": 63,
+        "dispatches": 17,
+        "observations": 17,
+        "seconds": 814.7848,
+        "tool_errors": 0,
+        "exposure": {
+          "messages": 0,
+          "schema": 0,
+          "evidence": 0
+        },
+        "status": "completed_with_rejected_claims",
+        "verdict": "suspicious",
+        "terminal": "0cbb0de48636ccfbf928116050f8c72793dce0df3ea2918f78bedb8dd191d02e",
+        "vm": "6ab39f5c71d1120d4fd0a48172e8c21e42e186c722a19b389949bf9b322332e0",
+        "isolated": true,
+        "accepted_claims": 39,
+        "rejected_claims": 1,
+        "missing_verdict_roles": [
+          "data_link_claim_ids"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action": "identify",
+            "request": 6,
+            "response": 7,
+            "dispatch": 8,
+            "observation": 9,
+            "allowed_actions": 5,
+            "ollama_json_matches": true
+          },
+          {
+            "step": 2,
+            "action": "decompile_dotnet",
+            "request": 11,
+            "response": 12,
+            "dispatch": 13,
+            "observation": 14,
+            "allowed_actions": 4,
+            "ollama_json_matches": true
+          },
+          {
+            "step": 3,
+            "action": "search_evidence",
+            "request": 16,
+            "response": 17,
+            "dispatch": 19,
+            "observation": 20,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 2,
+            "target": {
+              "prompt_edge": "send-response",
+              "scope": "per_source",
+              "opened_edge": "send-response",
+              "opened_event": 18,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 21,
+            "gap_result": "partial"
+          },
+          {
+            "step": 4,
+            "action": "search_evidence",
+            "request": 23,
+            "response": 24,
+            "dispatch": 26,
+            "observation": 27,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "send-response",
+              "scope": "per_source",
+              "opened_edge": "send-response",
+              "opened_event": 25,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 28,
+            "gap_result": "supported"
+          },
+          {
+            "step": 5,
+            "action": "search_evidence",
+            "request": 30,
+            "response": 31,
+            "dispatch": 33,
+            "observation": 34,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "process-write",
+              "scope": "per_source",
+              "opened_edge": "process-write",
+              "opened_event": 32,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 35,
+            "gap_result": "partial"
+          },
+          {
+            "step": 6,
+            "action": "search_evidence",
+            "request": 37,
+            "response": 38,
+            "dispatch": 40,
+            "observation": 41,
+            "allowed_actions": 1,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "write-archive",
+              "scope": "per_source",
+              "opened_edge": "write-archive",
+              "opened_event": 39,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 42,
+            "gap_result": "partial"
+          },
+          {
+            "step": 7,
+            "action": "search_evidence",
+            "request": 44,
+            "response": 45,
+            "dispatch": 47,
+            "observation": 48,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "archive-message",
+              "scope": "per_source",
+              "opened_edge": "archive-message",
+              "opened_event": 46,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 49,
+            "gap_result": "partial"
+          },
+          {
+            "step": 8,
+            "action": "search_evidence",
+            "request": 51,
+            "response": 52,
+            "dispatch": 54,
+            "observation": 55,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 4,
+            "target": {
+              "prompt_edge": "rows-process",
+              "scope": "per_source",
+              "opened_edge": "rows-process",
+              "opened_event": 53,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 56,
+            "gap_result": "partial"
+          },
+          {
+            "step": 9,
+            "action": "search_evidence",
+            "request": 58,
+            "response": 59,
+            "dispatch": 61,
+            "observation": 62,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "rows-process",
+              "scope": "per_source",
+              "opened_edge": "rows-process",
+              "opened_event": 60,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 63,
+            "gap_result": "partial"
+          },
+          {
+            "step": 10,
+            "action": "search_evidence",
+            "request": 65,
+            "response": 66,
+            "dispatch": 68,
+            "observation": 69,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 1,
+            "target": {
+              "prompt_edge": "query-rows",
+              "scope": "per_source",
+              "opened_edge": "query-rows",
+              "opened_event": 67,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 70,
+            "gap_result": "partial"
+          },
+          {
+            "step": 11,
+            "action": "search_evidence",
+            "request": 72,
+            "response": 73,
+            "dispatch": 75,
+            "observation": 76,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 2,
+            "target": {
+              "prompt_edge": "archive-message",
+              "scope": "per_source",
+              "opened_edge": "archive-message",
+              "opened_event": 74,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 77,
+            "gap_result": "partial"
+          },
+          {
+            "step": 12,
+            "action": "search_evidence",
+            "request": 79,
+            "response": 80,
+            "dispatch": 82,
+            "observation": 83,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 1,
+            "target": {
+              "prompt_edge": "archive-message",
+              "scope": "per_source",
+              "opened_edge": "archive-message",
+              "opened_event": 81,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 84,
+            "gap_result": "partial"
+          },
+          {
+            "step": 13,
+            "action": "search_evidence",
+            "request": 86,
+            "response": 87,
+            "dispatch": 89,
+            "observation": 90,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "process-write",
+              "scope": "per_source",
+              "opened_edge": "process-write",
+              "opened_event": 88,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 91,
+            "gap_result": "partial"
+          },
+          {
+            "step": 14,
+            "action": "search_evidence",
+            "request": 93,
+            "response": 94,
+            "dispatch": 96,
+            "observation": 97,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 1,
+            "target": {
+              "prompt_edge": "write-archive",
+              "scope": "per_source",
+              "opened_edge": "write-archive",
+              "opened_event": 95,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 98,
+            "gap_result": "partial"
+          },
+          {
+            "step": 15,
+            "action": "search_evidence",
+            "request": 100,
+            "response": 101,
+            "dispatch": 103,
+            "observation": 104,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 4,
+            "target": {
+              "prompt_edge": "message-send",
+              "scope": "per_source",
+              "opened_edge": "message-send",
+              "opened_event": 102,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 105,
+            "gap_result": "partial"
+          },
+          {
+            "step": 16,
+            "action": "search_evidence",
+            "request": 107,
+            "response": 108,
+            "dispatch": 110,
+            "observation": 111,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 3,
+            "target": {
+              "prompt_edge": "message-send",
+              "scope": "per_source",
+              "opened_edge": "message-send",
+              "opened_event": 109,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 112,
+            "gap_result": "partial"
+          },
+          {
+            "step": 17,
+            "action": "search_evidence",
+            "request": 114,
+            "response": 115,
+            "dispatch": 117,
+            "observation": 118,
+            "allowed_actions": 7,
+            "ollama_json_matches": true,
+            "query_matched": true,
+            "query_options": 2,
+            "target": {
+              "prompt_edge": "message-send",
+              "scope": "per_source",
+              "opened_edge": "message-send",
+              "opened_event": 116,
+              "same_source": true,
+              "same_output": true
+            },
+            "gap_event": 119,
+            "gap_result": "partial"
+          }
+        ]
+      },
+      "raw_sha256": "1e62daccd689709ee10530975daa14e2c6013d986ff445510f089e960188f832",
+      "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "signature": "5e8cd890beddd0fcd184e0dae0c87bab372531aadca28c4a1ea9912079c21989",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "signature": "e8e3b51da7b802e3e471c4c33846c13389d598de8acefdb2da03f6ac32a496da",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-username_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "behavior",
+          "signature": "5ab3da34ba33a1fe89803d15c9c9a3066c19d2a24722f3dcb23cbdaa455abfeb",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "signature": "c2cf56ccd7d5356ef838d3c4dba00eb4429082b25a9b4411357de98861d6c73a",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "kept": false,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-decrypt-call",
+              "correct"
+            ],
+            [
+              "chrome-helper-success",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "signature": "e5c962310468da132411416aaf8492a955630ef77a07a30399230c22b3e7b38c",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-upload",
+              "correct"
+            ],
+            [
+              "cc-response-assignment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "signature": "62f43587da420b0eeca558bbb122371b10ced9e5f4408bc5956da5fadb3138fb",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "signature": "2d1d2972fc33de62132a73d2ff5cccea722637cc4c926f1dee57d47f9a1f4896",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "emails-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "signature": "f723606c8ec60846f3e5fc2d1fadb985ec478543bd174f108a3fd71f4a2ced8f",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "emails-ascii",
+              "correct"
+            ],
+            [
+              "emails-response-assignment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "late-one-call",
+              "correct"
+            ],
+            [
+              "unproven-working-directory",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "signature": "a9970a586660bb3c6abb020d3181cb449fbbca7418bbffe98f986391eb1bbfbd",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "late-one-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "signature": "379d5de7efe0a8ef0c2f212e8e84f5be0540f5018550b0c0b25500f483c28174",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "late-two-call",
+              "correct"
+            ],
+            [
+              "unresolved-second-remote",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "signature": "0ba901ce23f69e89169fe8aa4eff0ea094c7a2c8719d0751ba114b5c501c9bba",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "document-extension-enumeration",
+              "correct"
+            ],
+            [
+              "unresolved-second-remote",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "signature": "ca6d3cd5e55b925b5928d921df2f1da5b4b242a36d7a7b22deca1e1064eedbae",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-upload",
+              "correct"
+            ],
+            [
+              "screen-response-assignment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C14",
+          "kind": "behavior",
+          "signature": "b595bf3d5f15d8db77325accb6807f2cbe5ab083387f50751b73d17cdadd2d6a",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "signature": "5b1b9b86ee8e8d08109252be31d517334f07ad3fb1baeaefe653d4bb70fde530",
+          "spans": [
+            [
+              4084,
+              4114
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "local-unprotect-call-4099",
+              "correct"
+            ],
+            [
+              "current-user-4099",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C16",
+          "kind": "behavior",
+          "signature": "25a490327559dc84ee9b2073ab42511b8a5d1b526c993c7d71e98c8160a73ba8",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "other-unprotect",
+              "correct"
+            ],
+            [
+              "current-user-4890",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "signature": "073e652518625fd447112c3fc3af5ecb03e07f0a8c5bb7c145d3bc6d0d3d3b2b",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "utf8-local-4890",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "signature": "aaae3fb3bd7eb62071caed4f72289c6a179666680cd4bf128117d556fa175c6d",
+          "spans": [
+            [
+              3503,
+              3534
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "write-control-one-3515",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C19",
+          "kind": "behavior",
+          "signature": "b893abcdc9d90a3c122b203d9eb399475b823abd0ba574c0267483abd63d88ee",
+          "spans": [
+            [
+              3503,
+              3534
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "write-control-two-3519",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C20",
+          "kind": "attack",
+          "signature": "05b6f64a23d1695e3f61300daf8b3504371e0c52b227a38ffcdd1688f0b6abab",
+          "spans": [
+            [
+              1054,
+              1073
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "opera-browser-technique",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C21",
+          "kind": "behavior",
+          "signature": "506d0f95f61ab181f7d886c95b9caaafb03ec7583d01a95bf1f230868f0d72ba",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "signature": "1f30d988588373cc511fb612b40918ed298fbdb1b4035579d4535f182cb3e2a6",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3682,
+              3682
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "signature": "8d5f52b71c666ab89b526a8dc9497d23574d1638fb7c11fb5058b9ea24bce2eb",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3656,
+              3656
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "signature": "5faa2c8235fcc78a8b88aa667869f10a3bee29f30591561d33cdca61812ff492",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "cc-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "signature": "bc85691aa88be7ed2e758f018a39936b5f8dc89d45f1347d6b197964a9c364b4",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3723,
+              3723
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3723",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "signature": "afed3d56189258550ebcdf2c3bad1c6806569a4e55a105c562ca79646b387b45",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3772,
+              3772
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3772",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "signature": "db4379964629611c7b34ff67fb9882082206c17ded51f9605578368a0f55ad0e",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3724,
+              3724
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3724",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "signature": "066e54ebbc7983655af14b275dab4f8a86eabd331382979bcb51d018d29edb70",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3773,
+              3773
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "reader-literal-3773",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "signature": "9e874efaa86f45078df752d886218e7a99ece1b1ed569af4dd58fe5642e52f90",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "emails-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "signature": "c5ee17105b46b309019a9a0260df2dbeb5bc9324a3de098b73e73a7bbbc3de8b",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3604,
+              3604
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "emails-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "signature": "e606b432e8307a9347b2cccb6e6da6d2c4371bee707e7759ea1545496fba8b2e",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3578,
+              3578
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "passwords-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "signature": "f57a136b478ecd12321a993e535a5e4b13355688dbd6d9e313d4e8feb8cab7b4",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "passwords-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "signature": "48e0efe5212a11573ca6d5df7eda074609599dc9a8505dc960aacb8952a1e707",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1069,
+              1069
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-table",
+              "correct"
+            ],
+            [
+              "opera-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "signature": "24cf7c866aefd161bb0fe4713efd9b6eada908ef81127e024168844de3135fef",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1117,
+              1117
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-table",
+              "correct"
+            ],
+            [
+              "chrome-password_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "signature": "6cc8005331252c685a27b23bf6cb258c6191f1ca88368b53b0cb4c2860463ab3",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1068,
+              1068
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "opera-table",
+              "correct"
+            ],
+            [
+              "opera-username_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "signature": "ec62bee6f3c9580e9fa62e41a7b9cf304117132e9edf4d7170654bc3ddc60de4",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1116,
+              1116
+            ]
+          ],
+          "kept": true,
+          "origin": "gomorrah-scope-grades.json",
+          "atoms": [
+            [
+              "chrome-table",
+              "correct"
+            ],
+            [
+              "chrome-username_value",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "signature": "32b82a6965a3db9c913a544116f79eecf891e32b841a1df48f911db9e1f086a9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3630,
+              3630
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "info-ascii",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C38",
+          "kind": "behavior",
+          "signature": "750a8e6173450b9a74aef0fbbb635067fd502f513dd076cbf934f647a90f0b78",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "info-upload",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C39",
+          "kind": "ioc",
+          "signature": "c16fc8a36186b5f3973acf6b631af1121ccc94688bf4947354a76407a47a89f9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3573,
+              3577
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "logs-fragment",
+              "correct"
+            ]
+          ]
+        },
+        {
+          "id": "C40",
+          "kind": "ioc",
+          "signature": "b2ab08370ba8e490e3d26d4efd98ebc9b72db795140e4b32dc8a39aef5bc3002",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3677,
+              3681
+            ]
+          ],
+          "kept": true,
+          "origin": "20261128T102315_837894d1",
+          "atoms": [
+            [
+              "screen-fragment",
+              "correct"
+            ]
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "line": 4099,
+          "requests": [
+            {
+              "phase": "card_generate",
+              "event": 240,
+              "version": "static-api-reference/3",
+              "enum_note": true,
+              "system_without_enum_sha256": "99f1372c6b69ecd0de055b8e3bb968e01897c031c19ebb57091dc27d03490933",
+              "user_sha256": "afe942ae17ed6b4140434dbb0aa614b45db06e2a182b7b57f09c067e80d11676",
+              "schema_sha256": "93d8d50f576ec77aa27bfaf2ccf9356f84d71167b07cf1c7a812e833f14b73db",
+              "reply_sha256": "27b194f719560c8c65ca515cd005c5f5217435af27a4e59aacfc690c8e3253af",
+              "statements": [
+                "The code calls ProtectedData.Unprotect with a DataProtectionScope of 0, which corresponds to the CurrentUser scope."
+              ],
+              "supported": null
+            },
+            {
+              "phase": "card_review",
+              "event": 244,
+              "version": "static-api-reference/3",
+              "enum_note": true,
+              "system_without_enum_sha256": "c75e91d61785eb814fa817e58b98cbce3930b51a8f41bcb97e93f0dc48a479e8",
+              "user_sha256": "e63ce090c6dd8e7ad8d691d4cf0158b2046a5e53406fa941e4abf0127da7edad",
+              "schema_sha256": "5ae459732855f19c09f8fd93f0568a36dad5fc18ca8dcf741052cc06369764c8",
+              "reply_sha256": "56170cb9ce60fdf35693b9a0d61f919cb6de4cb2ae9b71cceabecfe1a5b4a265",
+              "statements": [],
+              "supported": true
+            }
+          ],
+          "claims": [
+            {
+              "id": "C15",
+              "text": "The code calls ProtectedData.Unprotect with a DataProtectionScope of 0, which corresponds to the CurrentUser scope.",
+              "kept": true
+            }
+          ]
+        },
+        {
+          "line": 4890,
+          "requests": [
+            {
+              "phase": "card_generate",
+              "event": 251,
+              "version": "static-api-reference/3",
+              "enum_note": true,
+              "system_without_enum_sha256": "99f1372c6b69ecd0de055b8e3bb968e01897c031c19ebb57091dc27d03490933",
+              "user_sha256": "d23d880e71d46a147ab3a60c9a17bbf4f0d5c291f4939808a0354678c66e0eb7",
+              "schema_sha256": "93d8d50f576ec77aa27bfaf2ccf9356f84d71167b07cf1c7a812e833f14b73db",
+              "reply_sha256": "01b04f13e210e7f2721e0a4d7d5d7a1e360b4ba970d733dac8854c3230267f0d",
+              "statements": [
+                "The code calls ProtectedData.Unprotect with a DataProtectionScope of 0, which corresponds to the CurrentUser scope, to decrypt data.",
+                "The code decodes the decrypted byte array into a string using Encoding.UTF8.GetString."
+              ],
+              "supported": null
+            },
+            {
+              "phase": "card_review",
+              "event": 255,
+              "version": "static-api-reference/3",
+              "enum_note": true,
+              "system_without_enum_sha256": "c75e91d61785eb814fa817e58b98cbce3930b51a8f41bcb97e93f0dc48a479e8",
+              "user_sha256": "c237f26c6bdfbbe7c1a39fea61aaa09078c0d9499a75c11308ac514044787792",
+              "schema_sha256": "5ae459732855f19c09f8fd93f0568a36dad5fc18ca8dcf741052cc06369764c8",
+              "reply_sha256": "6283ae3d29fa6b6863989b4d6e9579d678e267d872948ac8087e50a760ee1d32",
+              "statements": [],
+              "supported": true
+            },
+            {
+              "phase": "card_review",
+              "event": 260,
+              "version": "static-api-reference/3",
+              "enum_note": true,
+              "system_without_enum_sha256": "c75e91d61785eb814fa817e58b98cbce3930b51a8f41bcb97e93f0dc48a479e8",
+              "user_sha256": "85a55ad123983038a3c7c55faf527db1043e6b9b04cf4e0379d318a03fd3efc3",
+              "schema_sha256": "5ae459732855f19c09f8fd93f0568a36dad5fc18ca8dcf741052cc06369764c8",
+              "reply_sha256": "f336451c258b44d8a905dc0e4ce19983287c1f038928d3df01d049d24d279246",
+              "statements": [],
+              "supported": true
+            }
+          ],
+          "claims": [
+            {
+              "id": "C16",
+              "text": "The code calls ProtectedData.Unprotect with a DataProtectionScope of 0, which corresponds to the CurrentUser scope, to decrypt data.",
+              "kept": true
+            },
+            {
+              "id": "C17",
+              "text": "The code decodes the decrypted byte array into a string using Encoding.UTF8.GetString.",
+              "kept": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

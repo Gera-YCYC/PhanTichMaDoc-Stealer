@@ -8,8 +8,14 @@ from __future__ import annotations
 import hashlib
 import json
 
-REFERENCE_VERSION = 'static-api-reference/2'
+REFERENCE_VERSION = 'static-api-reference/3'
 REFERENCES = (
+    {'id': 'dotnet.dataprotectionscope', 'needles': ('DataProtectionScope',),
+     'semantics': 'For System.Security.Cryptography.DataProtectionScope, CurrentUser has value 0 and '
+                  'LocalMachine has value 1. These are the two defined members. Check the actual scope argument '
+                  'at the cited call. If the type or value is unresolved, retain that uncertainty. A scope '
+                  'argument identifies neither the data contents nor a successful operation.',
+     'source': 'https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dataprotectionscope?view=netframework-4.8.1'},
     {'id': 'dotnet.webclient.uploadfile', 'needles': ('UploadFile',),
      'semantics': 'System.Net.WebClient.UploadFile(address, fileName) sends the local file named by fileName; '
                   'the second argument is a FILE PATH, not bytes or a password value. The returned byte[] is the '

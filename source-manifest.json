@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/workflows/tests.yml",
-    "bytes": 3841,
-    "sha256": "00bbcae1327dad3865683cba692c92632c043b8387115c3ef5f92f473a8ac998"
+    "bytes": 3881,
+    "sha256": "3d7fd87cce2d0317233a94ea3129e15910383a0a243a5be1287ef369968f6805"
   },
   {
     "path": ".gitignore",
@@ -628,6 +628,11 @@
     "path": "deliverables/real-demo-evidence/gomorrah-reference-verification.json",
     "bytes": 635,
     "sha256": "ccf393a7530149ad141c6f921b222ae331615292a7e33a3c4eb54e2848f0f226"
+  },
+  {
+    "path": "deliverables/real-demo-evidence/gomorrah-scope-study.json",
+    "bytes": 85534,
+    "sha256": "c664d00b92b359185b5f3e73fe6e7fdacc04cfd8fa2730c7b36a9f942807bcfb"
   },
   {
     "path": "deliverables/real-demo-evidence/gomorrah-search-targets.json",
@@ -1995,6 +2000,11 @@
     "sha256": "f75b1c27d92ae8b9569024f28e75bac814fdc8f9cc241b3127e7a71b3a33584b"
   },
   {
+    "path": "docs/CHAM_GOMORRAH.md",
+    "bytes": 6581,
+    "sha256": "93bf7fc1251ed523663d955cd952913f26831e97bcafc55327a41931d4fac43b"
+  },
+  {
     "path": "docs/CHAM_NHAN_DINH_ASPNET.md",
     "bytes": 5640,
     "sha256": "7585ef0f7e85f7ef480a178e5839cff51cb40558e6178be83c0f9a92e3791142"
@@ -2011,8 +2021,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 46269,
-    "sha256": "28bd0fe610845b7960f9b96d5e4b28a1200e8f48717492de5fc5230a45aadb0c"
+    "bytes": 46881,
+    "sha256": "9f6693ce858715e2fe93ab3eea5e4fe65cef8b92388773f09abbc459bca5d862"
   },
   {
     "path": "docs/DATASET.md",
@@ -2211,8 +2221,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 31138,
-    "sha256": "1a947abd09bc4652b967f37eee9457ee803349820bbb62554bb4d996e80bf33a"
+    "bytes": 31527,
+    "sha256": "d1689f122e7e860e1e0545d489f080a99e5e9344348af96ea0ea388ce5974c35"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2326,8 +2336,8 @@
   },
   {
     "path": "docs/STATUS.md",
-    "bytes": 60470,
-    "sha256": "066559ba28ef2f54a06db6bbe254f0991adc5d92b1f62d3b5ee46c81ecf93213"
+    "bytes": 60910,
+    "sha256": "fdae437689190b386f5039cc58f14ab8cc1e90e89473fbb4597dc2ad01a7dcd9"
   },
   {
     "path": "docs/SYNTAX_CONTEXT.md",
@@ -2498,6 +2508,16 @@
     "path": "eval/adjudications/gomorrah-qwen3-cards-v4-full-audit.json",
     "bytes": 17938,
     "sha256": "9deb6e3589d45285e8cec15badaa50918ca338def56e31c4a2f0ca86f8de02f7"
+  },
+  {
+    "path": "eval/adjudications/gomorrah-scope-grades.json",
+    "bytes": 4799,
+    "sha256": "b3769abab4216494b6959b8eab7224bb726948a0a6359c386afc978d40585d5b"
+  },
+  {
+    "path": "eval/adjudications/gomorrah-scope-trial.json",
+    "bytes": 1534,
+    "sha256": "d0660a967d253343467560880f3f7a06bc23056b80e0a83fc67e31a36c6751a1"
   },
   {
     "path": "eval/adjudications/intact-method-protocol.json",
@@ -2973,6 +2993,11 @@
     "path": "eval/followup_report_trial.py",
     "bytes": 5039,
     "sha256": "1ad94d6256e6d44a5eb7828a5cad23578daafc13b20335d81a867ed781f2b7fc"
+  },
+  {
+    "path": "eval/gomorrah_scope.py",
+    "bytes": 12662,
+    "sha256": "5c9543ba3b66df4e9eaf6b5d471adac91bcf480a92a3e1175651da0c843320d8"
   },
   {
     "path": "eval/guard_claims.py",
@@ -3511,8 +3536,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 32338,
-    "sha256": "c5fed0e3d71b7dc80b936b66ebab5660ec52d3d4c5c423533c46cb60194a51ca"
+    "bytes": 32523,
+    "sha256": "07b0f5a6603cfeaf1f27530c0a6312f348adb0c529ebba501474e609f5d3e247"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3521,13 +3546,13 @@
   },
   {
     "path": "lab_web/static/app.js",
-    "bytes": 164420,
-    "sha256": "84912dbcb96a29738ebd3a8d3d9c28d86f46d7a0b3fd5d2c8bcdf0599d2f4306"
+    "bytes": 164595,
+    "sha256": "c12d178d026957f12e94a9d0a0765fef60414d2dd0dfff1209ff9ee1e2195bcf"
   },
   {
     "path": "lab_web/static/credential-read.js",
-    "bytes": 5711,
-    "sha256": "89d3a026cb6e765e00ee2149717e7c241f314150bc36239cd5c1a4bca355bce4"
+    "bytes": 8675,
+    "sha256": "786c12e919aa168dbbcf2096bcc4b83dcfa2f27a4d4e43849d769935490082d9"
   },
   {
     "path": "lab_web/static/ember-capa.js",
@@ -4086,8 +4111,8 @@
   },
   {
     "path": "scripts/verify_named_reader_web.py",
-    "bytes": 3721,
-    "sha256": "727208da5af1108950a3d582079c50e209832c5d9fee348ac4a8bff8d34f11bf"
+    "bytes": 5489,
+    "sha256": "cf874a6e8c740426929a570d02bf05fc7fdd2232baf3ea90f4c88950a34cfa38"
   },
   {
     "path": "scripts/verify_native_tools.py",
@@ -4251,8 +4276,8 @@
   },
   {
     "path": "stealer_agent/api_reference.py",
-    "bytes": 4924,
-    "sha256": "b2221306cde59f8ff28e3768f07d01d2d034748f5e9b06833956c90787c327c6"
+    "bytes": 5560,
+    "sha256": "067a9349080120b80c8747f52225028a944f8814f3c227898b171b5395a0e4c7"
   },
   {
     "path": "stealer_agent/archive_order.py",
