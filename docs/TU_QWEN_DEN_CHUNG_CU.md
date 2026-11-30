@@ -2,6 +2,8 @@
 
 ## Ai chọn bước điều tra?
 
+Mỗi kết quả có thể kiểm ở hai mức. Nhật ký cho biết Qwen thực sự đã chọn dòng nào. Người chấm đọc dòng đó để xác định nó có chứng minh nội dung câu hay không. Ở C3 trên Gomorrah, trích dẫn đã khớp mã nguồn nhưng Qwen từng chọn một vòng lặp làm nguồn dữ liệu trình duyệt. [Đối chiếu quyết định cũ và cách kiểm ba dòng trong bản mới](KIEM_NGUON_DOC_NET.md)
+
 ### Theo một yêu cầu thật từ Qwen tới VM
 
 Trên máy lab, mở lượt Gomorrah `20261129T200236_c9bfc5c6` trong **Lịch sử → Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?**. Mở **Mục tiêu tìm kiếm và nguồn VM đã trả** tại bước 4. Trong lời nhắc số 23, bộ điều phối đặt câu hỏi liệu phản hồi của một lời gọi gửi tệp có được xử lý tiếp. Qwen chọn truy vấn ở sự kiện 24. Agent ghi mục tiêu ở 25, gọi VM ở 26 và nhận kết quả ILSpy ở 27. Ở sự kiện 28, bộ kiểm ghi đủ bằng chứng cho liên kết tĩnh `send-response`. Muốn xem dòng nguồn, chuyển sang **Bản đồ chứng cứ**, chọn đường nối tương ứng rồi mở các lần kiểm liên kết.

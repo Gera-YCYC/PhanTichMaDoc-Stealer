@@ -85,4 +85,5 @@ jobs:
           python -m eval.aspnet_claims
           python -m eval.consecutive_runs
           python -m eval.search_target_study
+          python -m eval.named_reader_study
       - run: python -m compileall -q stealer_agent vm_tools training

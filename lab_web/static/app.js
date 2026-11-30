@@ -1,6 +1,6 @@
 import { renderGuardAudit } from "./guard-audit.js";
 import { renderEmberStudy } from "./ember-capa.js";
-import { renderReadComparison, renderReadReview } from "./credential-read.js";
+import { renderReadComparison, renderReadReview, renderNamedReaders } from "./credential-read.js";
 import { renderGrading } from "./grading.js";
 import { sourceWindow, sectionStudy } from "./source-window.js";
 import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
@@ -925,6 +925,9 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   const audited = data.dispatch_origins || [];
   const firstRun = audited.find(r => reports.some(report => report.run === r.run));
   const sampleFiles = {python:"public_python2024.bin", gomorrah:"public_gomorrah.bin", mercurial:"public_mercurial.bin"};
+  if (sample === "gomorrah" && data.named_reader) {
+    renderNamedReaders(panel, data.named_reader, init.history, {el, table, button, openReportClaim});
+  }
   if (data.credential_read && sample === "python") {
     renderReadComparison(panel, data.credential_read, init.history, {el, table, button, openReportClaim});
   }
@@ -1885,7 +1888,8 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
     block.append(el("summary", "Chấm verdict khi model chỉ thấy mã mẫu trung tính"));
     const rows = data.model_identity_pairs.flatMap(pair => [pair.before, pair.after].map((r, index) => [
       r.sample, r.model_id, r.exposure.messages + " / " + r.requests,
-      r.verdict, pair.expected, pair.strict_correct[index] ? "Đúng" : "Chưa đúng",
+      r.verdict, pair.expected ?? "Chưa có nhãn",
+      pair.strict_correct[index] == null ? "Chưa chấm" : (pair.strict_correct[index] ? "Đúng" : "Chưa đúng"),
     ]));
     table(["Mẫu", "Mã gửi Qwen", "Tin nhắn lộ tên / yêu cầu", "Verdict", "Nhãn nhóm", "Chấm nghiêm"], rows, block);
     block.append(el("p", "Hai mẫu phát triển. Nút Model thấy tên mẫu nào? trong Nhật ký cho kiểm lại từng lượt trên máy giữ hồ sơ."));
@@ -2408,10 +2412,11 @@ async function render() {
       const kept = new Set(record.claims.map(c => c.id));
       const statusNames = {supported_by_review:"Có dẫn chứng sau kiểm tra", insufficient:"Qwen chưa tìm đủ chứng cứ",
         source_read_unverified:"Qwen đề xuất liên kết, VM chưa xác minh thao tác đọc tại nguồn được dẫn",
+        no_bound_reader:"Trích dẫn chưa nối đủ kho trình duyệt, bảng và trường dữ liệu trên cùng đối tượng đọc",
         no_bound_send:"Chưa có điểm gửi được bộ phân tích xác minh trong trích dẫn",
         unverified_citation:"Trích dẫn chưa xác minh được", not_cited:"Câu nằm ngoài danh sách dẫn cho verdict",
         source_over_budget:"Đoạn nguồn vượt giới hạn đọc"};
-      const partNames = {read:"Thao tác đọc", sensitive_source:"Nguồn dữ liệu nhạy cảm",
+      const partNames = {read:"Thao tác đọc", sensitive_source:"Nguồn dữ liệu nhạy cảm", table:"Lời gọi chọn bảng",
         binding_to_payload:"Cách dữ liệu đi vào đối số gửi", send:"Lời gọi gửi"};
       for (const role of v.roles) {
         const line = el("div", undefined, "line");
@@ -2464,6 +2469,14 @@ async function render() {
           const entry = el("details", undefined, "card");
           entry.dataset.roleCheck = role.role + "/" + decision.claim;
           entry.append(el("summary", decision.claim + " · " + statusNames[decision.status]));
+          if (decision.basis === "named_reader_review") {
+            const sent = ["supported_by_review", "insufficient"].includes(decision.status);
+            entry.append(el("p", sent
+              ? "Qwen đã xem các ứng viên có đủ ba vị trí trong trích dẫn của câu này. Mỗi bộ ba thuộc cùng một đối tượng đọc."
+              : "Bộ kiểm dừng trước khi hỏi Qwen ở bước này. " +
+                (decision.status === "source_over_budget" ? "Các đoạn trích vượt giới hạn đầu vào."
+                  : "Trích dẫn chưa xác lập đủ nguồn, bảng và trường trên cùng một đối tượng đọc.")));
+          }
           if (kept.has(decision.claim))
             entry.append(button("Đọc nhận định " + decision.claim, () => openReportClaim(record.run, decision.claim)));
           for (const w of decision.witnesses) {

@@ -260,7 +260,7 @@ def replay_screen(run, events, analysis, sha, *, require_link_read=False):
     require(proposed == analysis["proposed_roles"], "Different original roles")
     if "send_recovery" in analysis:
         require(cited == analysis["send_recovery"]["prior_citations"], "Different citations before send recovery")
-    trace = iter(e for e in events if e.get("phase") == "verdict_role_evidence"
+    trace = iter(e for e in events if e.get("phase") in {"verdict_role_evidence", "named_reader_review"}
                  or e["event"] in ("verdict_role_checked", "link_source_checked"))
     calls = []
 
@@ -278,7 +278,8 @@ def replay_screen(run, events, analysis, sha, *, require_link_read=False):
             require(entry["event"] == kind and all(entry[k] == v for k,v in data.items()), "Different live decision")
 
     kept, checks = screen(proposed, cited, analysis["claims"], records_for(run), sha, call, Decisions(),
-                          require_link_read=require_link_read, collection_review=read_review)
+                          require_link_read=require_link_read, collection_review=read_review,
+                          named_readers=any(d.get("basis") == "named_reader_review" for d in analysis["role_checks"]))
     require(next(trace,None) is None, "Unconsumed role decisions")
     return kept, checks, calls
 

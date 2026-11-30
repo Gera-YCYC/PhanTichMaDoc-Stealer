@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 
 from eval.stability import claim_key
+from eval.verdict_reference import expected_verdict
 from lab_web.cases import ROOT, RUN, read, samples
 from stealer_agent.journal import canonical, dump_json, verified_entries
 
@@ -202,14 +203,7 @@ def series(anchor):
 
 
 def web_result(result):
-    corpus = read(ROOT / "eval/corpora/real-yara-development-v3.json")["corpora"]
-    refs = {("malicious" if item["positive"] else "benign")
-            for part in corpus.values() for item in part if item["sha256"] == result["sample_sha256"]}
-    releases = read(ROOT / "eval/corpora/release-controls-v1.json")["samples"]
-    refs.update(item["expected_verdict"] for item in releases.values() if item["sha256"] == result["sample_sha256"])
-    if len(refs) > 1:
-        raise ValueError("Các danh mục gán nhãn khác nhau cho cùng SHA-256.")
-    expected = next(iter(refs), None)
+    expected = expected_verdict(ROOT, result["sample_sha256"])
     correct = sum(r["verdict"] == expected for r in result["attempts"]) if expected and result["score"] else None
     return {**result, "expected": expected, "correct_verdicts": correct, "attempts": [
         {**{k: v for k, v in row.items() if k != "claims"}, "claim_count": len(row["claims"])}

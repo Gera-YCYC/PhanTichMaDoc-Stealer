@@ -1,0 +1,307 @@
+{
+  "replay": {
+    "previous": [
+      {
+        "run": "20261129T121456_172265da",
+        "event": 340,
+        "status": "supported_by_review",
+        "source_line": 810,
+        "read_line": 1117
+      },
+      {
+        "run": "20261129T200236_c9bfc5c6",
+        "event": 340,
+        "status": "insufficient",
+        "source_line": null,
+        "read_line": null
+      }
+    ],
+    "matrix": [
+      {
+        "wording": "20261129T121456_172265da",
+        "source_ids": "20261129T121456_172265da",
+        "rows": 54,
+        "supports": true,
+        "source_line": 806,
+        "read_line": 1117,
+        "messages_sha256": "b9cba92017e58d7e97d1bf9d0809ae592712f67602329f047af5cf066fee1883",
+        "reply_sha256": "4f94a693cc2be969cc9635821f8b9ef01c1751ecb1c976f69091df2807d00e01"
+      },
+      {
+        "wording": "20261129T200236_c9bfc5c6",
+        "source_ids": "20261129T200236_c9bfc5c6",
+        "rows": 54,
+        "supports": false,
+        "source_line": null,
+        "read_line": null,
+        "messages_sha256": "5b6573ea3a28d30c21b7c450301e8b617d4a0f5f9a123d952cc886306d967383",
+        "reply_sha256": "8d4e6bb2542cc94e6a4bea08430d180f49ded7b8b542fc23bf77b25ed5000ffc"
+      },
+      {
+        "wording": "20261129T200236_c9bfc5c6",
+        "source_ids": "20261129T121456_172265da",
+        "rows": 54,
+        "supports": false,
+        "source_line": null,
+        "read_line": null,
+        "messages_sha256": "856468a5bc3a04ee1e4ed511403307034767f1c60c672dff4ddfc494f6a9297a",
+        "reply_sha256": "cf0f970ddb5e40b61732031da63950e35b745fcefb4e16acbba6d67f256e3207"
+      },
+      {
+        "wording": "20261129T121456_172265da",
+        "source_ids": "20261129T200236_c9bfc5c6",
+        "rows": 54,
+        "supports": true,
+        "source_line": 810,
+        "read_line": 1117,
+        "messages_sha256": "02abdcc47f173c0dc697f9a24bfedf324897245b79ed7f74b654c86667c811ab",
+        "reply_sha256": "bc55f1d1159a32a121ed1c9d88e0dfa631b888ba7424d491d8d49a095f510624"
+      }
+    ],
+    "decisions": [
+      {
+        "run": "20261129T121456_172265da",
+        "claim": "C1",
+        "status": "supported_by_review",
+        "lines": [
+          1055,
+          1056,
+          1069
+        ],
+        "event_sha256": "f9133087d5e513b1b841c46db4883428920c59d8ba4f0aa15cc46b617baee757"
+      },
+      {
+        "run": "20261129T121456_172265da",
+        "claim": "C3",
+        "status": "supported_by_review",
+        "lines": [
+          1103,
+          1104,
+          1117
+        ],
+        "event_sha256": "018a50217cadc69be7d4d96e3d058a936dfc7a2d3007457f97be17072e99a2dc"
+      },
+      {
+        "run": "20261129T200236_c9bfc5c6",
+        "claim": "C1",
+        "status": "supported_by_review",
+        "lines": [
+          1055,
+          1056,
+          1069
+        ],
+        "event_sha256": "9f44588ad3ba038de07e56499dd1acbf2a243bca835b4c2ccc14a75ac882b4ef"
+      },
+      {
+        "run": "20261129T200236_c9bfc5c6",
+        "claim": "C3",
+        "status": "supported_by_review",
+        "lines": [
+          1103,
+          1104,
+          1117
+        ],
+        "event_sha256": "03665326ef990ad260664ddaeac2c56214952f444787733fcb50ac30d532eb01"
+      },
+      {
+        "run": "20261129T200236_c9bfc5c6",
+        "claim": "C26",
+        "status": "no_bound_reader",
+        "lines": [],
+        "event_sha256": "298722cc1174ebfea2fbb3523ce9e7112c070dec4ad743b747d4a07eb4e272b3"
+      }
+    ],
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "journals": {
+      "pair_3060c52d3ed9": "fc4bbdd2149ebe6e8be46ed4cde2e6d9cdebcc5008a4fdb6380a6d832cbdfbf6",
+      "roles_556ac71f540c": "95f71ae28571b00a7956a853bf51dea63d646d3287a5cdcc676422f57951d955"
+    }
+  },
+  "web": [
+    {
+      "run": "20261130T123558_7c0c36d7",
+      "sample": "clean_ms_aspnet_compiler.bin",
+      "sample_sha256": "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270",
+      "source_sha256": "94277eae4d44b3b5c6c8ccf480bfe00bcb83d19be9ffec13eec084b4917426c1",
+      "journal_sha256": "ed0ccc507aaa60ce99a97719d91b739f9d9f98bb0ed8b806a6d7c37a057e4bec",
+      "other_config_sha256": "d7d90c429e0dc2c5684def095d0311781341078e106a5c3e03bc6cb2676138dc",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "requests": 37,
+      "responses": 37,
+      "dispatches": 17,
+      "observations": 17,
+      "seconds": 406.94,
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "status": "completed_needs_review",
+      "verdict": "inconclusive",
+      "tool_errors": 0,
+      "isolated": true,
+      "terminal": "2676f74feb31cffc02a3ed773cd4c98a0ed457ef1d8b72f690debb4641644963",
+      "reader_sha256_at_start": "d7f5059fc68cdcfe9c44e8b86c48cf6fbda8774ece5ec61ec7cbfc7102d37e03",
+      "actions": {
+        "identify": 1,
+        "decompile_dotnet": 1,
+        "search_evidence": 12,
+        "read_evidence": 3
+      },
+      "kept_claims": 8,
+      "rejected_claims": 0,
+      "reader_calls": 0,
+      "reader_checks": [],
+      "kept_roles": {
+        "sensitive_collection_claim_ids": [],
+        "outbound_transfer_claim_ids": [],
+        "data_link_claim_ids": []
+      },
+      "missing": [
+        "sensitive_collection_claim_ids",
+        "outbound_transfer_claim_ids",
+        "data_link_claim_ids"
+      ],
+      "yara": [
+        {
+          "matched": false,
+          "scan_journal_sha256": "f7a7feb8874f8b890acbee0d0e283552f10e140c6477036ae2a5952fb84478dc"
+        }
+      ]
+    },
+    {
+      "run": "20261130T124251_6ba6036e",
+      "sample": "public_gomorrah.bin",
+      "sample_sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+      "source_sha256": "edf5a74b17717df161ec81cebb2eb073b36fc241cfbfdc6e3043b30c5c4e2570",
+      "journal_sha256": "abc5429616cc6299c68fe0e3d0961373b85276b85e071eb0de1915ac9e0951dd",
+      "other_config_sha256": "a2e7d19476c560d82b11dcc788c375c8018199a2177cd8f376f3c50eee138ebc",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "requests": 65,
+      "responses": 65,
+      "dispatches": 17,
+      "observations": 17,
+      "seconds": 624.4197,
+      "exposure": {
+        "messages": 0,
+        "schema": 0,
+        "evidence": 0
+      },
+      "status": "completed_with_rejected_claims",
+      "verdict": "suspicious",
+      "tool_errors": 0,
+      "isolated": true,
+      "terminal": "20c4cbaf3de24898d03b4d934ea234550c2fd48c76ea31e78aac328a0b671892",
+      "reader_sha256_at_start": "6a1dbee282d70ca9e6608343c74467d58d9cb186d41004ccc79b48298f19993e",
+      "actions": {
+        "identify": 1,
+        "decompile_dotnet": 1,
+        "search_evidence": 15
+      },
+      "kept_claims": 37,
+      "rejected_claims": 2,
+      "reader_calls": 2,
+      "reader_checks": [
+        {
+          "claim": "C1",
+          "role": "sensitive_collection_claim_ids",
+          "status": "supported_by_review",
+          "witnesses": [
+            {
+              "part": "sensitive_source",
+              "eid": "ev_d35ae9af66e140a4",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "line": 1055,
+              "fact": "op_9ee9f118383424c7"
+            },
+            {
+              "part": "table",
+              "eid": "ev_d35ae9af66e140a4",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "line": 1056,
+              "fact": "op_9ee9f118383424c7"
+            },
+            {
+              "part": "read",
+              "eid": "ev_d35ae9af66e140a4",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "line": 1069,
+              "fact": "op_9ee9f118383424c7"
+            }
+          ],
+          "basis": "named_reader_review"
+        },
+        {
+          "claim": "C3",
+          "role": "sensitive_collection_claim_ids",
+          "status": "supported_by_review",
+          "witnesses": [
+            {
+              "part": "sensitive_source",
+              "eid": "ev_d35ae9af66e140a4",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "line": 1103,
+              "fact": "op_c54d5530e2da6146"
+            },
+            {
+              "part": "table",
+              "eid": "ev_d35ae9af66e140a4",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "line": 1104,
+              "fact": "op_c54d5530e2da6146"
+            },
+            {
+              "part": "read",
+              "eid": "ev_d35ae9af66e140a4",
+              "output_sha256": "cb2c5fe9b73249187551e5970da5c0637de37e8dd490695e24072bdd995693b5",
+              "line": 1117,
+              "fact": "op_c54d5530e2da6146"
+            }
+          ],
+          "basis": "named_reader_review"
+        }
+      ],
+      "kept_roles": {
+        "sensitive_collection_claim_ids": [
+          "C1",
+          "C3"
+        ],
+        "outbound_transfer_claim_ids": [
+          "C5",
+          "C7",
+          "C20",
+          "C23",
+          "C28",
+          "C31",
+          "C37"
+        ],
+        "data_link_claim_ids": []
+      },
+      "missing": [
+        "data_link_claim_ids"
+      ],
+      "yara": [
+        {
+          "matched": true,
+          "scan_journal_sha256": "e89ea61733d7f38129ea82247f7b8a4c8a0f3dc235e3d0f8e3e82bf2e26f1ccc"
+        }
+      ]
+    }
+  ],
+  "control_arguments": {
+    "run": "20261130T123558_7c0c36d7",
+    "claim": "C5",
+    "claim_text": "The code calls DumpError with the message '1012' and the argument _keyFile.",
+    "output_sha256": "ac0aea37e9487bc3643cfb8593a242922271d414cdbdb1ee1cad43870bd5ee3e",
+    "cited_span": [
+      629,
+      660
+    ],
+    "invocation": 630,
+    "signature": 832,
+    "line_sha256": [
+      "71e2a548161c931f2d397d617196c86ace983a9610d677894b47cc51d8bf0e5b",
+      "1bca5efec018b3cad3f263c3a60fc16832289fc6577736ba3eec61b96257218a"
+    ]
+  }
+}

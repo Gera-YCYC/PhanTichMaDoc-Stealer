@@ -201,7 +201,7 @@ Do not accept a claim merely because an operation ID is present."""
 
 def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, api_guidance=True,
                        operation_review=False, technique_review=False, card_selector=select_cards, flow_review=False,
-                       recover_sends=False):
+                        recover_sends=False, named_readers=False):
     """call_model(messages, schema, phase, evidence_records) owns telemetry/exposure logs."""
     cards = card_selector(evidence, max_cards=max_cards)
     from .module_scope import literal_scope, scope_note
@@ -321,7 +321,7 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
         prior_claim_count = len(claims)
         review(evidence, digest, call_model, journal, claims, accepted, rejected)
     raw, checked = finalize_claims(evidence, digest, claims, accepted, rejected, call_model, journal,
-                                   review_roles=flow_review,
+                                   review_roles=flow_review, named_readers=named_readers,
                                    send_candidates=selected_operations if recover_sends and flow_review else None)
     checked['report_method'] = 'evidence-cards/11' if operation_review else 'evidence-cards/10'
     if technique_review:
@@ -354,7 +354,7 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
 
 
 def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, journal, *, review_roles=False,
-                    send_candidates=None):
+                    send_candidates=None, named_readers=False):
     """Apply citation checks and synthesize the verdict from all retained behaviors."""
     limitations = ['Static code excerpts only; sample execution was not observed.',
                   'Bounded retrieval is incomplete; absence of a finding does not establish benignness.',
@@ -429,7 +429,8 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
         checked['proposed_roles'] = support
         support, checked['role_checks'] = screen(support, checked['verdict_claim_ids'], checked['claims'],
                                                 evidence, digest, call_model, journal,
-                                                require_link_read=send_candidates is not None, collection_review=read_review)
+                                                require_link_read=send_candidates is not None, collection_review=read_review,
+                                                named_readers=named_readers)
     checked = enforce_stealer_support(checked, support)
     if review_roles:
         checked['verdict_support_scope'] = 'Role-specific local model review with cited rows and parser-bound send sites; not independent proof'

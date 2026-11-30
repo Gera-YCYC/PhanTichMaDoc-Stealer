@@ -464,6 +464,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.vm_input_runs import PUBLIC as intake_file, score as score_inputs
                 from eval.aspnet_claims import PUBLIC as aspnet_file, verify as verify_aspnet
                 from eval.consecutive_runs import read_examples
+                from eval.named_reader_study import PUBLIC as named_file, published as named_result
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -522,6 +523,7 @@ class Handler(BaseHTTPRequestHandler):
                             for row in paired["results"]
                         ],
                         "model_identity_pairs": identity_pairs(),
+                        "named_reader": named_result() if named_file.is_file() else None,
                         "credential_read": read_study,
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
                         "archive_order": {**order, "scores": score_order(order)} if order else None,

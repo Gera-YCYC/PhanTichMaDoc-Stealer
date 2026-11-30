@@ -5,6 +5,7 @@ import json
 
 from lab_web.cases import ROOT, case, directory, records_for, trusted_report
 from eval.model_identity import audit as audit_identity
+from eval.verdict_reference import expected_verdict
 from stealer_agent.component_identity import V2, assess, installed_references
 from stealer_agent.demo_samples import CLEAN, registry
 from stealer_agent.journal import dump_json, verify_journal
@@ -116,7 +117,9 @@ def score(rows):
               or r["browser"] is not None or manifest[r["sample"]]["evidence_kind"] == CLEAN):
             raise ValueError("Phát lại đã đổi verdict ngoài phạm vi.")
     def tally(group):
-        expected = ["benign" if manifest[r["sample"]]["evidence_kind"] == CLEAN else "malicious" for r in group]
+        expected = [expected_verdict(ROOT, r["sha256"]) for r in group]
+        if None in expected:
+            raise ValueError("Bộ đối chứng này cần nhãn tham chiếu cho mọi tệp.")
         return {"n":len(group), "behavior_correct":sum(r["behavior"] == label for r,label in zip(group,expected)),
                 "final_correct":sum(r["final"] == label for r,label in zip(group,expected))}
     return {"live_v1":tally(live[:2]), "live_v2":tally(live[2:]), "outside_profile_replay":tally(historical)}

@@ -11,6 +11,25 @@ const roleNames = {
   data_link_claim_ids: "Dữ liệu đã đọc đi vào lần gửi",
 };
 
+export function renderNamedReaders(panel, study, history, {el, table, button, openReportClaim}) {
+  const block = el("details", undefined, "card");
+  block.id = "named-reader-study";
+  block.append(el("summary", "Nguồn, bảng và trường nào được đọc trong mã .NET?"),
+    el("h3", "Kiểm lại các nhận định đã lưu trên Gomorrah"),
+    el("p", "Qwen chọn đúng ba dòng cho " + study.historical_matches + "/" + study.historical_eligible +
+      " nhận định có nguồn trực tiếp. Bốn nhận định đến từ hai lượt trên cùng một tệp."));
+  const runs = new Set(history.map(item => item.run));
+  table(["Lượt gốc", "Nhận định", "Dòng tạo đối tượng → chọn bảng → đọc trường"],
+    study.decisions.map(d => [d.run, runs.has(d.run) ? button(d.claim, () => openReportClaim(d.run, d.claim)) : d.claim,
+      d.lines.length ? d.lines.join(" → ") : "Thiếu nguồn trực tiếp"]), block);
+  block.append(el("h3", "Hai lượt phân tích mới từ web"),
+    el("p", "Cột nhãn lấy từ danh mục đối chiếu theo SHA-256 sau khi agent kết thúc."));
+  table(["Tệp", "Mã lượt", "Qwen / công cụ", "Lần hỏi về đối tượng đọc", "Verdict", "Nhãn", "Chấm nghiêm"],
+    study.web.map(r => [r.sample, r.run, r.responses + " / " + r.observations, r.reader_calls,
+      r.actual, r.expected, r.strict_correct ? "Đúng" : "Chưa đúng"]), block);
+  panel.append(block);
+}
+
 export function renderReadComparison(panel, study, history, {el, table, button, openReportClaim}) {
   const {initial, explicit, replay} = study;
   const section = el("details", undefined, "card");

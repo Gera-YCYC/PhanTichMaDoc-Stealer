@@ -1,6 +1,8 @@
 # Backlog để hoàn thành sản phẩm đồ án
 
-**Điều tra .NET** cần kiểm nguyên nhân bước chốt verdict bỏ sót căn cứ đọc dữ liệu ở lượt Gomorrah `20261129T200236_c9bfc5c6`. Người phụ trách đánh giá đối chiếu các câu được chọn và bị bỏ qua với dòng ILSpy về thao tác đọc. Sau khi sửa, chạy trên một tệp khác có đáp án chốt trước. Người phụ trách agent kiểm thêm trường hợp một lượt thật có hai nguồn mã và hai mục tiêu khác nhau. [Hai lượt đã đối chiếu đến sự kiện Qwen và VM](TU_QWEN_DEN_CHUNG_CU.md#theo-một-yêu-cầu-thật-từ-qwen-tới-vm)
+**Điều tra .NET.** Đã xác định vì sao bộ kiểm cũ chấp nhận cả dòng vòng lặp làm nguồn, kiểm lại C1/C3 trên Gomorrah và chạy đối chứng trên trình biên dịch ASP.NET. Người phụ trách phân tích và người chấm cần chốt trước vị trí đọc, ghi và gửi trên một tệp giữ riêng có các thao tác đó, rồi đo mức khớp từng vị trí và từng cạnh. Đối chứng ASP.NET có 0 lượt gọi bước duyệt đối tượng đọc, nên còn thiếu phép kiểm dương trên mẫu độc độc lập. [Bằng chứng và kết quả](KIEM_NGUON_DOC_NET.md)
+
+**Chấm ý nghĩa lời gọi.** Ở C5 của trình biên dịch ASP.NET, đọc cả dòng 630 và chữ ký hàm ở 832 để phân biệt mã lỗi, chuỗi hiển thị và biến dùng để định dạng chuỗi. Người làm phần agent kiểm khả năng tìm chữ ký khi nó ở ngoài trích dẫn ban đầu. Người làm phần đánh giá chuẩn bị lời gọi khác để chấm cùng tiêu chí. Phần so sánh verdict nay tra nhãn theo SHA-256 và để trống khi thiếu tham chiếu.
 
 **Người phụ trách đánh giá** có thể chọn lượt đầu của đợt nghiệm thu ở mục **Chấm báo cáo** rồi kiểm ba lần thử liên tiếp. Cần chốt phiên bản và bộ tệp dùng để nghiệm thu trước khi chạy. Hai bộ ba đủ điều kiện đã kiểm ở đây lần lượt đạt 70% trên PythonStealer và 60% trên Instaloader. Bộ ba .NET AgentTesla có lần đổi cấu hình ở giữa. Điểm ổn định cho phiên bản cuối của hai nhánh vẫn còn mở. [Mốc bắt đầu, bằng chứng và lệnh kiểm](SO_BA_LUOT_LIEN_TIEP.md)
 

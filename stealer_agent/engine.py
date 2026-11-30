@@ -341,7 +341,8 @@ class Agent:
                                                           operation_review=self.config.get('review_operations', False),
                                                           technique_review=self.config.get('review_techniques', False),
                                                           flow_review=self.config.get('review_transfer_evidence', False),
-                                                          recover_sends=self.config.get('recover_send_citations', True))
+                                                          recover_sends=self.config.get('recover_send_citations', True),
+                                                          named_readers=detected_dotnet)
                         if detected_pyinstaller and 'decompile_python' not in successful:
                             checked['limitations'].append('pycdc did not recover the full module; decoded candidates do not prove whole-module reachability.')
                             if 'decode_python_literals' not in successful:

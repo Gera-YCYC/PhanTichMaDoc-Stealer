@@ -1,0 +1,9 @@
+{
+  "sample": "clean_ms_aspnet_compiler.bin",
+  "sha256": "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270",
+  "bytes": 49200,
+  "source_manifest": "eval/corpora/real-yara-development-v3.json",
+  "expected_verdict": "benign",
+  "selection": "First web agent run for the signed Framework64 ASP.NET compiler in the existing VM corpus. The file was already in the YARA holdout. Selected before seeing this agent's report. The existing manifest and a fresh Authenticode check identify the Windows reference binary.",
+  "measurement": "Run the ordinary web analysis with the default Qwen3 8B profile. Register only filename and SHA-256. Compare the strict whole-file verdict to the signed reference after the run. Record whether the named field reviewer was reached, missing verdict roles and any rejected claims. Lack of a reviewer call is not evidence of correct reader classification."
+}
