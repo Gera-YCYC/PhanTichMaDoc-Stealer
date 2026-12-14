@@ -10,6 +10,48 @@ from .indicator_candidates import source_expression
 from .module_scope import literal_citations_only, literal_scope
 
 
+_CRYPTO_CLAIM_RE = re.compile(
+    r"\b(?:decrypts?|decryption|aes[-_\s]?gcm|dpapi|unprotects?)\b", re.I
+)
+_CRYPTO_API_RE = re.compile(
+    r"(?:\.(?:decrypt|unprotect)\s*\(|cryptunprotectdata|protecteddata|aesgcm|\baes\b|mode_gcm|bcryptdecrypt|rijndael|fernet)",
+    re.I,
+)
+_NET_CLAIM_RE = re.compile(
+    r"\b(?:exfiltrat(?:es?|ion)|uploads?\s+(?:to|the|a)|sends?\s+.*(?:via\s+smtp|to\s+(?:a\s+)?webhook|over\s+http|to\s+telegram))\b",
+    re.I,
+)
+_NET_API_RE = re.compile(
+    r"(?:sendmail|smtp|uploadfile|webclient|httpclient|requests\.post|urlopen|webhook|senddocument|sendmessage|sendasync|postasync|http\.client|socket)",
+    re.I,
+)
+_CRED_CLAIM_RE = re.compile(
+    r"\b(?:steals?|harvests?|collects?|extracts?)\s+.*(?:browser\s+passwords?|login\s+data|browser\s+credentials?|credit\s+cards?|cookies?)\b",
+    re.I,
+)
+_CRED_SOURCE_RE = re.compile(
+    r"(?:login\s*data|local\s*state|web\s*data|cookies|logins|credit_cards|autofill|chrome|edge|opera|brave|firefox|select\s)",
+    re.I,
+)
+_CRED_READ_RE = re.compile(
+    r"(?:open\s*\(|\.read\s*\(|copy|connect\s*\(|execute\s*\(|fetchall|readtable|getvalue|getstring)",
+    re.I,
+)
+
+
+def _unsupported_behavior_overclaim(claim_text: str, combined_quotes: str) -> str | None:
+    """Reject high-risk semantic overclaims whose required API/source is absent from cited quotes."""
+    if _CRYPTO_CLAIM_RE.search(claim_text) and not _CRYPTO_API_RE.search(combined_quotes):
+        return "behavior_claims_crypto_without_api_in_quote"
+    if _NET_CLAIM_RE.search(claim_text) and not _NET_API_RE.search(combined_quotes):
+        return "behavior_claims_network_transfer_without_api_in_quote"
+    if _CRED_CLAIM_RE.search(claim_text) and not (
+        _CRED_SOURCE_RE.search(combined_quotes) and _CRED_READ_RE.search(combined_quotes)
+    ):
+        return "behavior_claims_credential_collection_without_source_and_read"
+    return None
+
+
 def imports_only(text: str) -> bool:
     """A narrow textual evidence check, not a parser or proof of benignness.
 
@@ -78,6 +120,11 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
                 errors.append('import_declarations_do_not_establish_behavior')
             if scope and not errors and literal_citations_only(claim, evidence):
                 errors.append('literal_only_module_supports_data_observation_not_operation')
+            if claim['kind'] == 'behavior' and not errors:
+                combined_quotes = "\n".join(ref.get("quote", "") for ref in claim["evidence"])
+                overclaim = _unsupported_behavior_overclaim(claim["text"], combined_quotes)
+                if overclaim:
+                    errors.append(overclaim)
         if claim['kind']!='ioc' and claim['value']:
             errors.append('value_is_reserved_for_literal_ioc')
         if claim['kind']!='attack' and claim['technique_id']:

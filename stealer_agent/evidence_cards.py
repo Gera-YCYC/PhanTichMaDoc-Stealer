@@ -35,7 +35,8 @@ def select_cards(evidence, *, max_cards=10, max_lines=32, max_chars=4600):
     # A decoded candidate takes priority over the encoded wrapper/bytecode table.
     records.sort(key=lambda item: (item[1]['tool'] != 'decode_python_literals',
                                   item[1]['tool'] == 'disassemble_python'))
-    cards, covered = linked_cards(evidence, max_cards=min(4, max_cards), max_chars=max_chars), {}
+    linked_budget = min(6, max_cards) if max_cards >= 8 else min(4, max_cards)
+    cards, covered = linked_cards(evidence, max_cards=linked_budget, max_chars=max_chars), {}
     for i, card in enumerate(cards, 1):
         card['card_id'] = 'K' + str(i)
         for ref in card['references']:
@@ -187,7 +188,10 @@ do not upgrade it to observed traffic or confirmed C2. Redacted placeholders are
 For ATT&CK, verify the supplied technique_id and every required behavior, not merely its name in the text.
 Browser credential access is T1555.003; DPAPI alone is not Windows Credential Manager T1555.004.
 Archive via Library is T1560.002 and requires collected data. Generic AES, file access or upload alone
-does not establish cookie/token theft, webhook exfiltration, or a C2 channel."""
+does not establish cookie/token theft, webhook exfiltration, or a C2 channel.
+Reject any claim that asserts decryption, credential collection, file writing, or network exfiltration
+performed inside a custom helper function whose def/method body is NOT present in the supplied excerpt.
+Calling a helper named decrypt_password() or save_data() without its body supports at most a call observation."""
 
 OPERATION_GUIDANCE = """\nParser operations describe narrow static API bindings, with their supporting source ranges included below.
 Use them to distinguish argument roles and return meanings; check the actual source too.

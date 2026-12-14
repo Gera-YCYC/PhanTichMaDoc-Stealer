@@ -11,7 +11,19 @@ import re
 from urllib.parse import urlsplit
 
 DOMAIN = re.compile(r'(?=.{4,253}\Z)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}\Z')
-NETWORK = re.compile(r'(?:\b(?:[A-Za-z_]\w*[_])?(?:host|hostname|server|endpoint|url)\s*=\s*|\b(?:SMTP|SMTP_SSL|SmtpClient)\s*\(\s*)$', re.I)
+NETWORK = re.compile(
+    r'(?:\b(?:[A-Za-z_]\w*[_])?(?:host|hostname|server|endpoint|url|webhook|telegram|c2|gate)\s*=\s*'
+    r'|\b(?:SMTP|SMTP_SSL|SmtpClient|requests\.post|urlopen|Request)\s*\(\s*)$',
+    re.I,
+)
+DISCORD_WEBHOOK = re.compile(
+    r'^(https?://(?:(?:ptb|canary)\.)?discord(?:app)?\.com/api/webhooks/\d{16,22}/)[A-Za-z0-9_-]{20,}$',
+    re.I,
+)
+TELEGRAM_BOT_API = re.compile(
+    r'^(https?://api\.telegram\.org/bot)\d{8,12}:[A-Za-z0-9_-]{25,}(?:/[A-Za-z0-9_]+)?$',
+    re.I,
+)
 PRIVATE = re.compile(r'password|passwd|secret|token|credential|username|api_key|sender|recipient|email', re.I)
 DECORATIVE_FIELD = re.compile(
     r'''(?:["'](?:avatar_url|icon_url|thumbnail_url|image_url)["']\s*[,=:]|\b(?:avatar_?url|icon_?url|thumbnail_?url|image_?url)\s*=)\s*(?:\((?:object|string)\)\s*)?$''',
@@ -73,7 +85,17 @@ not mean benign. A returned value is still only a static candidate.
                         url = urlsplit(value)
                         port = url.port  # validates malformed ports without network access
                         if url.hostname and not (url.username or url.password or url.query or url.fragment) and not re.search(r'\s', value):
-                            kind = 'url'
+                            webhook_match = DISCORD_WEBHOOK.fullmatch(value)
+                            telegram_match = TELEGRAM_BOT_API.fullmatch(value)
+                            if webhook_match:
+                                # Emit only the non-secret webhook prefix so secret tokens never leak into reports.
+                                value = webhook_match.group(1)
+                                kind = 'webhook'
+                            elif telegram_match:
+                                value = telegram_match.group(1)
+                                kind = 'telegram_api'
+                            else:
+                                kind = 'url'
                     except ValueError:
                         continue
                 elif NETWORK.search(prefix):

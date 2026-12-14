@@ -2,7 +2,19 @@ from copy import deepcopy
 
 import pytest
 
-from stealer_agent.component_identity import PURPOSE, V2, VERSION, assess, service_site, verify_record
+from stealer_agent.component_identity import (
+    COMPILER_PURPOSE,
+    PURPOSE,
+    REGBROWSERS_PURPOSE,
+    V2,
+    V4,
+    VERSION,
+    assess,
+    compiler_site,
+    regbrowsers_site,
+    service_site,
+    verify_record,
+)
 
 
 DIGEST = "1" * 64
@@ -125,3 +137,91 @@ def test_replay_preserves_python_inconclusive_after_both_source_tools_fail():
     result["acceptance"]["python_candidate_source_decoded"] = True
     with pytest.raises(ValueError):
         verify_record(result, {}, events)
+
+
+def test_aspnet_compiler_catalog_and_function_verify_to_benign():
+    evidence = {
+        "ev": {
+            "tool": "decompile_dotnet",
+            "status": "ok",
+            "sample_sha256": DIGEST,
+            "output_sha256": "3" * 64,
+            "line_map": {
+                40: "ClientBuildManager cbm = new ClientBuildManager(virtualDir, physicalDir, targetDir, param);",
+                41: "cbm.PrecompileApplication(callback);",
+            },
+        }
+    }
+    ref = {
+        "filename": "aspnet_compiler.exe",
+        "bytes": 45056,
+        "sha256": DIGEST,
+        "certificate_thumbprint": "B" * 40,
+        "os_binary": True,
+        "signature_type": "Catalog",
+        "signature_status": "Valid",
+        "signer": "CN=Microsoft Windows, O=Microsoft Corporation",
+    }
+    report = {"claims": [{"kind": "behavior"}], "rejected_claims": [], "verdict": "inconclusive", "verdict_support": {}}
+    facts = {"format": "PE .NET", "sha256": DIGEST, "size_bytes": 45056}
+
+    assert compiler_site(evidence, DIGEST) is not None
+    events = []
+    answer = {"purpose": COMPILER_PURPOSE, "manager_line": 40, "compile_line": 41}
+
+    def reviewed(messages, schema, phase, rows):
+        events.extend([
+            {"event": "model_request", "step": 5, "phase": phase, "messages": messages, "schema": schema, "evidence": rows},
+            {"event": "model_response", "step": 5, "phase": phase, "action": answer},
+        ])
+        return answer
+
+    proof = assess(report, evidence, facts, [ref], reviewed, method=V4)
+    assert proof["status"] == "verified_component"
+    # Wrong line or insufficient verdict must remain unverified.
+    assert assess(report, evidence, facts, [ref], lambda *_: {**answer, "compile_line": 40}, method=V4)["status"] == "function_unverified"
+    assert assess({**report, "claims": [{"kind": "ioc"}]}, evidence, facts, [ref], None, method=V4)["status"] == "behavior_requires_review"
+
+    result = {"analysis": {**report, "verdict": "benign", "component_assessment": proof}, "file_facts": facts, "sample_sha256": DIGEST}
+    events.append({"event": "component_assessment", "assessment": proof})
+    verify_record(result, evidence, events)
+
+
+def test_aspnet_regbrowsers_verifies_browser_enumeration_and_registration():
+    evidence = {
+        "ev": {
+            "tool": "decompile_dotnet",
+            "status": "ok",
+            "sample_sha256": DIGEST,
+            "output_sha256": "4" * 64,
+            "line_map": {
+                264: 'FileInfo[] files = directoryInfo.GetFiles("*.browser");',
+                265: "BrowserCapabilitiesCodeGenerator generator = new BrowserCapabilitiesCodeGenerator();",
+            },
+        }
+    }
+    ref = {
+        "filename": "aspnet_regbrowsers.exe",
+        "bytes": 32768,
+        "sha256": DIGEST,
+        "certificate_thumbprint": "C" * 40,
+        "os_binary": True,
+        "signature_type": "Catalog",
+        "signature_status": "Valid",
+        "signer": "CN=Microsoft Windows, O=Microsoft Corporation",
+    }
+    report = {"claims": [{"kind": "behavior"}], "rejected_claims": [], "verdict": "inconclusive", "verdict_support": {}}
+    facts = {"format": "PE .NET", "sha256": DIGEST, "size_bytes": 32768}
+
+    assert regbrowsers_site(evidence, DIGEST) is not None
+    answer = {"purpose": REGBROWSERS_PURPOSE, "enumeration_line": 264, "registration_line": 265}
+    proof = assess(report, evidence, facts, [ref], lambda *_: answer)
+    assert proof["status"] == "verified_component"
+
+    # Unbound variable in compiler_site must reject.
+    broken = deepcopy(evidence)
+    broken["ev"]["line_map"] = {
+        40: "ClientBuildManager cbm = new ClientBuildManager(v, p, t, param);",
+        41: "other.PrecompileApplication(callback);",
+    }
+    assert compiler_site(broken, DIGEST) is None

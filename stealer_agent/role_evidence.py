@@ -59,7 +59,7 @@ def review_pair(claim, role, evidence, sample_sha256, call_model, *, named_reade
     anchors, source_rows, sinks = {}, [], []
     for eid in dict.fromkeys(e for e, _ in rows):
         for fact in valid_operations(evidence[eid]):
-            if fact["operation"] not in {"file_upload", "smtp_send"}:
+            if fact["operation"] not in {"file_upload", "smtp_send", "http_send"}:
                 continue
             span = fact["ranges"][-1]
             if all((eid, n) in rows for n in range(span["line"], span["end_line"] + 1)):

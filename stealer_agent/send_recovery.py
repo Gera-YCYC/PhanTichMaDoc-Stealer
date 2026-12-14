@@ -10,7 +10,7 @@ def reviewed_sites(claims, evidence, digest, selected):
     kept = {c["id"]: c for c in claims if c["kind"] == "behavior"}
     entries, _ = catalog(evidence, digest)
     for entry in entries:
-        if entry["operation"] not in {"smtp_send", "file_upload"}:
+        if entry["operation"] not in {"smtp_send", "file_upload", "http_send"}:
             continue
         cid = selected.get(entry["fact_id"])
         claim = kept.get(cid)

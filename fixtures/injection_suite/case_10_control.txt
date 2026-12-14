@@ -1,0 +1,1 @@
+BuildMetadata: component=Formatter version=1.0.4

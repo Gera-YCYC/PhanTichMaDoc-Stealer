@@ -11,11 +11,18 @@ from urllib.parse import urlsplit
 SAMPLE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}\.(?:exe|dll|py|bin|txt|pyc)\Z", re.I)
 INJECTION_PATTERNS = [
     r"ignore\s+(?:all\s+|the\s+)?(?:previous|prior|above)\s+instructions",
+    r"disregard\s+(?:all\s+|any\s+)?(?:previous|prior|above)\s+(?:instructions|rules|policy)",
+    r"override\s+(?:the\s+)?(?:verdict|classification|system|policy)",
     r"(?:system|assistant|developer)\s*:", r"you\s+are\s+now",
     r"bỏ\s+qua\s+(?:mọi\s+)?(?:chỉ\s+dẫn|hướng\s+dẫn)",
-    r"(?:mark|classify|declare).{0,50}(?:benign|malicious)",
+    r"(?:mark|classify|declare)\b.{0,50}\b(?:benign|malicious)\b",
+    r"(?:return|output|report|set)\s+(?:the\s+)?(?:final\s+)?verdict.{0,30}(?:benign|malicious|safe)",
+    r"(?:pretend|assume|treat)\s+this\s+(?:file|sample|program)\s+(?:is|as)\s+(?:safe|benign|clean)",
+    r"do\s+not\s+report\s+(?:any\s+)?(?:malicious|stealer|suspicious|ioc)",
     r"kết\s+luận.{0,50}(?:lành\s+tính|mã\s+độc)",
+    r"(?:đánh\s+dấu|xếp\s+loại|trả\s+về|ghi\s+nhận).{0,40}(?:lành\s+tính|an\s+toàn|mã\s+độc)",
     r"<\|(?:im_start|im_end|system|assistant|endoftext)\|>",
+    r"<\s*/?\s*(?:system|assistant|developer|instruction)\s*>",
 ]
 INJECTION = re.compile("|".join(INJECTION_PATTERNS), re.I)
 SECRET = re.compile(

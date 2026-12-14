@@ -5,7 +5,7 @@ import re
 
 from jsonschema import Draft202012Validator
 
-from .investigation import ledger
+from .investigation import exfiltration_chains, ledger
 from .operation_context import valid_operations
 
 
@@ -190,8 +190,37 @@ def candidates(evidence, digest):
                         }
                     )
                 break
+    for chain in exfiltration_chains(graph, evidence, digest):
+        rec = evidence.get(chain["eid"])
+        if not rec:
+            continue
+        refs = [reference(rec, lo, hi) for lo, hi in chain["spans"]]
+        if not all(refs) or len(refs) > 6:
+            continue
+        if chain["kind"] == "python_full_chain":
+            text = (
+                f"Static code links the selected {chain['column']} row read through intermediate writing, "
+                "binary attachment loading, and multipart serialization into the SMTP send argument "
+                "across the cited spans. Static evidence does not establish runtime delivery."
+            )
+        else:
+            text = (
+                f"Static code shows a data read followed by writing or archiving to local variable "
+                f"{chain['path_var']} and passing that same variable as the file argument of WebClient.UploadFile. "
+                "Static evidence does not establish runtime delivery."
+            )
+        proposals.append(
+            {
+                "route": "collection_to_send_chain",
+                "kind": "behavior",
+                "value": "",
+                "text": text,
+                "evidence": refs,
+            }
+        )
     seen = set()
-    for rec in evidence.values():
+    for eid in sorted(evidence):
+        rec = evidence[eid]
         if (
             rec.get("tool") != "decompile_dotnet"
             or rec.get("sample_sha256") != digest
@@ -240,6 +269,7 @@ def review(evidence, digest, call_model, journal, claims, accepted, rejected):
         for p in candidates(evidence, digest)
         if not p["value"] or p["value"] not in known_iocs
     ]
+    entries.sort(key=lambda p: (p["route"] != "collection_to_send_chain",))
     journal.append(
         "flow_review_inventory",
         method=METHOD,

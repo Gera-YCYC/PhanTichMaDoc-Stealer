@@ -32,7 +32,7 @@ STAGES = {
         {"mime_serialize"},
         ("as_string", "GetBytes"),
     ),
-    "send": ("Gọi API gửi", {"smtp_send", "file_upload"}, ("sendmail", "UploadFile")),
+    "send": ("Gọi API gửi", {"smtp_send", "file_upload", "http_send"}, ("sendmail", "UploadFile", "requests.post", "urlopen")),
     "response": ("Đọc phản hồi", {"response_text_decode"}, ("GetString",)),
 }
 EDGES = [
@@ -359,6 +359,135 @@ def ledger(evidence, digest):
         "nodes": list(nodes.values()),
         "edges": edges,
     }
+
+
+def _same_block_unreassigned_dotnet_path(first, second, record):
+    """Verify a C# local path variable flows directly from write/archive into WebClient.UploadFile."""
+    if first["operation"] not in {"file_write", "archive_create"} or second["operation"] != "file_upload":
+        return False
+    lo, hi = first["ranges"][-1], second["ranges"][-1]
+    if lo["end_line"] >= hi["line"] or hi["end_line"] - lo["line"] > 18:
+        return False
+    src_expr = (
+        first.get("inputs", {}).get("archive_path_expression")
+        or first.get("inputs", {}).get("file_path_expression")
+        or first.get("result", {}).get("assigned_expression")
+    )
+    dst_expr = second.get("inputs", {}).get("file_path_expression")
+    if (
+        not isinstance(src_expr, str)
+        or not isinstance(dst_expr, str)
+        or src_expr != dst_expr
+        or not re.fullmatch(r"[A-Za-z_]\w*", src_expr)
+    ):
+        return False
+    rows = record.get("line_map", {})
+    lines = [rows.get(n) for n in range(lo["line"], hi["end_line"] + 1)]
+    if any(s is None or "[REDACTED" in s or "__PRIVATE_LITERAL_" in s for s in lines):
+        return False
+    reassign = re.compile(rf"\b{re.escape(src_expr)}\s*=(?!=)")
+    for mid in lines[1:-1]:
+        stripped = mid.strip()
+        if not stripped or stripped.startswith("//"):
+            continue
+        if reassign.search(stripped) or "else" in stripped.split():
+            return False
+    return True
+
+
+def exfiltration_chains(graph, evidence, digest):
+    """Compose verified same-evidence spans linking read source -> staging/binding -> outbound send."""
+    chains = []
+    edges = {e["id"]: e for e in graph.get("edges", [])}
+
+    # Route A: Python multi-stage chain where every consecutive static witness shares one evidence_id.
+    rows_proc = edges.get("rows-process", {})
+    proc_write = edges.get("process-write", {})
+    write_arch = edges.get("write-archive", {})
+    arch_msg = edges.get("archive-message", {})
+    msg_send = edges.get("message-send", {})
+    arg_check = rows_proc.get("argument_check")
+    res_flow = proc_write.get("result_flow")
+    path_check = write_arch.get("path_check")
+    trail = {r["role"]: r for r in arch_msg.get("trail", [])}
+    if (
+        rows_proc.get("status") == "supported"
+        and proc_write.get("status") == "supported"
+        and arch_msg.get("status") == "supported"
+        and msg_send.get("status") == "supported"
+        and arg_check
+        and res_flow
+        and path_check
+        and trail
+    ):
+        eid = trail["serialize"]["eid"]
+        rec = evidence.get(eid, {})
+        if (
+            rec.get("status") == "ok"
+            and rec.get("sample_sha256") == digest
+            and arg_check["refs"][0]["eid"] == eid
+            and res_flow["refs"][0]["eid"] == eid
+            and path_check["refs"][0]["eid"] == eid
+        ):
+            serialize = trail["serialize"]
+            pairs = iter(msg_send.get("refs", []))
+            for before, after in zip(pairs, pairs):
+                if (before["eid"], before["line"], before["end"]) != (
+                    serialize["eid"],
+                    serialize["line"],
+                    serialize["end"],
+                ):
+                    continue
+                chains.append(
+                    {
+                        "kind": "python_full_chain",
+                        "eid": eid,
+                        "column": arg_check["column"],
+                        "spans": [
+                            (arg_check["roles"]["query"], arg_check["roles"]["rows"]),
+                            (path_check["roles"]["writer_call"], path_check["roles"]["writer_call"]),
+                            (trail["open_argument"]["line"], trail["read_to_payload"]["end"]),
+                            (serialize["line"], after["end"]),
+                        ],
+                    }
+                )
+                break
+
+    # Route B: .NET chain linking a bound credential/data read to a same-block write/archive -> UploadFile.
+    for eid in sorted(evidence):
+        rec = evidence[eid]
+        if (
+            rec.get("tool") != "decompile_dotnet"
+            or rec.get("status") != "ok"
+            or rec.get("sample_sha256") != digest
+        ):
+            continue
+        facts = sorted(valid_operations(rec), key=lambda f: f["ranges"][-1]["line"])
+        reads = [f for f in facts if f["operation"] in {"reader_named_field", "reader_ordinal_field", "sql_fetchall", "file_read"}]
+        writers = [f for f in facts if f["operation"] in {"file_write", "archive_create"}]
+        uploads = [f for f in facts if f["operation"] == "file_upload"]
+        if not (reads and writers and uploads):
+            continue
+        for w in writers:
+            for u in uploads:
+                if not _same_block_unreassigned_dotnet_path(w, u, rec):
+                    continue
+                prior_read = next((r for r in reads if r["ranges"][-1]["end_line"] <= w["ranges"][-1]["line"]), None)
+                if prior_read is None:
+                    continue
+                chains.append(
+                    {
+                        "kind": "dotnet_path_upload_chain",
+                        "eid": eid,
+                        "path_var": u["inputs"]["file_path_expression"],
+                        "spans": [
+                            (prior_read["ranges"][-1]["line"], prior_read["ranges"][-1]["end_line"]),
+                            (w["ranges"][-1]["line"], u["ranges"][-1]["end_line"]),
+                        ],
+                    }
+                )
+                break
+    return chains
 
 
 def options(graph, used, *, focus=None, tool=None, record=None):

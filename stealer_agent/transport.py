@@ -68,7 +68,8 @@ class OllamaClient:
         payload = {
             "model": self.model, "messages": messages, "stream": False, "format": schema,
             "keep_alive": "2m",
-            "options": {"temperature": 0, "seed": self.config.get("seed", 42),
+            "options": {"temperature": 0, "top_k": 1, "top_p": 1.0,
+                        "seed": self.config.get("seed", 42),
                         "num_ctx": self.config.get("num_ctx", 4096),
                         "num_predict": self.config.get("num_predict", 900)},
         }

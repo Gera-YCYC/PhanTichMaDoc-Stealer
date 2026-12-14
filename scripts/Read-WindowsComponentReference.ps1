@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = Join-Path $PSHOME 'Modules'
 $base = Join-Path ([Environment]::GetFolderPath('Windows')) 'Microsoft.NET\Framework64\v4.0.30319'
-$result = foreach ($name in @('AddInProcess.exe', 'AddInProcess32.exe')) {
+$result = foreach ($name in @('AddInProcess.exe', 'AddInProcess32.exe', 'aspnet_compiler.exe', 'aspnet_regbrowsers.exe')) {
     $file = Join-Path $base $name
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { continue }
     $handle = [IO.File]::Open($file, 'Open', 'Read', 'Read')

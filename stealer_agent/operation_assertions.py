@@ -41,6 +41,9 @@ TEMPLATES = {
     'file_upload': ('response_body_bytes', ('address_expression', 'file_path_expression'),
         'The code calls WebClient.UploadFile with destination expression {address_expression} '
         'and local-file-path expression {file_path_expression}.'),
+    'http_send': ('http_response_not_confirmed_delivery', ('url_expression', 'payload_expression'),
+        'The code issues an HTTP request to destination expression {url_expression} '
+        'with payload expression {payload_expression}.'),
     'response_text_decode': ('ASCII_text_not_cryptographic_decryption', ('response_bytes_expression',),
         'The code decodes UploadFile response bytes from expression {response_bytes_expression} '
         'using Encoding.ASCII.GetString.'),
@@ -75,9 +78,10 @@ APIS = {
     'catch_message_argument': 'CSharp.catch.member_argument',
     'reader_named_field': 'local.ReadTable/GetValue', 'reader_ordinal_field': 'local.ReadTable/GetValue',
     'database_open': 'sqlite3.connect', 'sql_select': 'sqlite3.execute',
-    'smtp_send': 'smtplib.SMTP.sendmail', 'archive_create': 'shutil.make_archive',
+    'smtp_send': 'smtplib.SMTP.sendmail', 'archive_create': {'shutil.make_archive', 'zipfile.ZipFile.write'},
     'aes_gcm_decrypt': 'PyCryptodome.AES.GCM.decrypt',
     'file_upload': 'System.Net.WebClient.UploadFile(String,String)',
+    'http_send': {'requests.post', 'urllib.request.urlopen'},
     'response_text_decode': 'System.Text.Encoding.ASCII.GetString',
     'file_copy': {'shutil.copy','shutil.copy2'},
     'file_read': {'io.TextIOBase.read','io.BufferedIOBase.read'},
@@ -116,6 +120,8 @@ def render(fact):
         else:
             raise ValueError('Invalid or hidden input expression')
     text = template.format(**values)
+    if operation == 'dpapi_unprotect' and fact.get('result', {}).get('prefix_slice_removed') is True:
+        text += ' The operand removes the five-byte DPAPI version prefix slice.'
     if operation in {"reader_named_field", "reader_ordinal_field"} and "reader_origin" in fact:
         origin = origin_label(fact)
         if origin is None:
