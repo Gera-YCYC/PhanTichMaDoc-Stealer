@@ -94,3 +94,44 @@ def test_operation_receipt_binds_the_reference_rows_and_original_requests():
     changed["cases"]["python"]["per_search"][0] = [2, 8]
     with pytest.raises(ValueError, match="Invalid expansion"):
         check_public(changed)
+
+
+def test_extra_field_use_respects_primary_slots_and_visible_rows():
+    rows = [{"line": i, "text": "sample"} for i in range(1, 10)]
+    facts = [{"fact_id": str(n), "ranges": [{"line": n, "end_line": n}]} for n in range(1, 9)]
+    extra = {"operation": "field_call_argument", "fact_id": "link",
+             "ranges": [{"line": 9, "end_line": 9}, {"line": 1, "end_line": 1}]}
+
+    def chosen(original, visible):
+        result, _ = select_operations({"lines": rows}, [extra, *original], [1], visible, {"lines": []})
+        return result
+
+    assert chosen(facts, set(range(1, 10))) == facts
+    assert chosen(facts[:2], {1, 2}) == facts[:2]
+    assert chosen(facts[:2], {1, 2, 9}) == [*facts[:2], extra]
+
+
+def test_field_experiment_keeps_the_two_dropped_claims_separate_from_the_final_score():
+    from eval.operation_window import FIELD_PUBLIC, check_field_comparison, field_results, read
+    from eval.web_v5_review import checked_review
+
+    measured = field_results()
+    assert (measured["before"], measured["after"], measured["searches"]) == (49, 51, 27)
+    assert [s["claim"] for s in measured["sites"] if s["selected"]] == ["C6", "C8"]
+    review = checked_review(writer=True)
+    assert review["scores"]["final"]["atomic"]["correct"] == 44
+    assert {s["unit"] for s in measured["sites"]} == set(review["cases"]["gomorrah"]["gaps"]["lost_at_review"])
+
+    receipt = read(FIELD_PUBLIC)
+    receipt["earlier_reviews"].pop()
+    with pytest.raises(ValueError, match="Missing earlier attempts"):
+        check_field_comparison(receipt)
+    receipt = read(FIELD_PUBLIC)
+    receipt["field_proofs"]["lines"][0][0] += 1
+    with pytest.raises(ValueError, match="argument sites|original claim citations"):
+        check_field_comparison(receipt)
+    receipt = read(FIELD_PUBLIC)
+    row = receipt["cases"]["gomorrah"]
+    next(f for f in row["added"] if f["operation"] == "field_call_argument")["selected"] = False
+    with pytest.raises(ValueError, match="Argument vote"):
+        check_field_comparison(receipt)

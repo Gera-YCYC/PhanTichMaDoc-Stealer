@@ -59,6 +59,24 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
     table(["Mẫu", "14/12", "20/12", "Mục mới và câu gốc", "Mục mất"], changes, section);
   }
 
+  const study = review.field_comparison;
+  if (study && study.run === review.cases.gomorrah.run) {
+    const block = el("details");
+    block.id = "field-comparison";
+    block.append(el("summary", "Gomorrah · Kiểm lại lời gọi trong các câu đã loại"));
+    block.append(el("p", "Trên " + study.searches + " truy vấn cố định của hai mẫu, số thao tác có thể duyệt tăng từ " +
+      study.before + " lên " + study.after + ". Qwen chỉ đánh giá đối số tại lời gọi. Kết quả bên trong hàm còn bỏ ngỏ."));
+    table(["Mục bị mất", "Câu đã loại", "Dòng nguồn", "Qwen duyệt riêng lời gọi"],
+      study.sites.map(site => [
+        site.unit,
+        local.has(study.run) ? button(site.claim, () => openReportClaim(study.run, site.claim)) : site.claim,
+        site.lines.join(", "), site.selected ? "Giữ" : "Loại",
+      ]), block);
+    block.append(el("p", "Đợt kiểm riêng có " + study.calls + " phản hồi sau " + study.prior_attempts +
+      " lần dừng trước phản hồi đầu tiên. Điểm phía trên vẫn tính theo báo cáo gốc."));
+    section.append(block);
+  }
+
   const filter = el("select");
   for (const [id, title] of Object.entries(names)) filter.add(new Option(title, id));
   const label = el("label", "Báo cáo cần kiểm tra");

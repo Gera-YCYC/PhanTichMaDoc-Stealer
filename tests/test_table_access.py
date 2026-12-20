@@ -107,3 +107,42 @@ def test_web_field_requires_observed_source_and_exact_retained_claim():
     row, = reader_fields(record, {fid: "C2"}, {"C2": {**claim, "evidence": []}})
     assert row["claim"] is None
     assert reader_fields({**record, "line_map": {}}, {}, {}) == []
+
+
+def test_only_the_field_used_by_the_next_call_receives_argument_evidence():
+    source = b"""
+    class Inventory {
+      void Print() {
+        SQLite db = new SQLite(path);
+        db.ReadTable("inventory");
+        string sku = db.GetValue(i, "sku");
+        string label = db.GetValue(i, "title");
+        string output = Format((object)Display(Encoding.UTF8.GetBytes(label)));
+      }
+    }
+    """
+    facts = candidates(source)
+    use, = [f for f in facts if f["operation"] == "field_call_argument"]
+    assert use["inputs"] == {"table": "inventory", "column": "title", "callee": "Display"}
+    assert use["source_ranges"] == [(4, 4), (5, 5), (7, 7), (8, 8)]
+    assert 'sole argument of the call named "Display"' in render(use)
+    with pytest.raises(ValueError, match="Unverified"):
+        render({**use, "binding": "unresolved"})
+
+
+@pytest.mark.parametrize("usage", [
+    "Display(Encoding.UTF8.GetBytes(other))",
+    "Display(Encoding.UTF8.GetBytes(title), other)",
+    "Display(Encoding.UTF8.GetBytes(other.title))",
+    "Format(ref title, Display(Encoding.UTF8.GetBytes(title)))",
+    "Format(title = other, Display(Encoding.UTF8.GetBytes(title)))",
+    "Func(() => Display(Encoding.UTF8.GetBytes(title)))",
+    "nameof(Display(Encoding.UTF8.GetBytes(title)))",
+    '"Display(Encoding.UTF8.GetBytes(title))"',
+    "other; title = other; var next = Display(Encoding.UTF8.GetBytes(title))",
+])
+def test_ambiguous_field_calls_do_not_become_argument_evidence(usage):
+    body = 'db.ReadTable("items"); string title = db.GetValue(i, "title"); var result = ' + usage + ';'
+    facts = candidates(("class Demo { void Run() { SQLite db = new SQLite(path); " + body + " } }").encode())
+    assert any(f["operation"] == "reader_named_field" for f in facts)
+    assert not any(f["operation"] == "field_call_argument" for f in facts)

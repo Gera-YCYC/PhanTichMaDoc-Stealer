@@ -1,5 +1,27 @@
 # Đối chiếu bằng chứng từ 27 truy vấn cố định ngày 20/12/2026
 
+## Kiểm tra bổ sung hai lời gọi .NET ngày 20/12
+
+Trong báo cáo Gomorrah `20261220T130226_4ac86491`, Qwen loại C6 và C8. Mỗi câu chứa một ý có chứng cứ về đối số của lời gọi và một ý vượt quá chứng cứ về kết quả xử lý. Nhóm đã cho agent đề xuất riêng ý thứ nhất dựa trên cây cú pháp. Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Kiểm chứng đối số ghi tệp → Gomorrah · Kiểm lại lời gọi trong các câu đã loại**. Máy có nhật ký gốc mở được cả C6 và C8. [Biên nhận phép kiểm riêng](../deliverables/real-demo-evidence/field-argument-20261220.json)
+
+| Câu gốc bị loại | Mục tham chiếu | Dòng xác định nguồn và bảng | Dòng đọc và sử dụng biến | Quyết định khi duyệt riêng |
+|---|---|---|---|---|
+| C6 | `opera-decrypt-call` | 1055, 1056 | 1069, 1070 | Giữ mô tả lời gọi |
+| C8 | `chrome-decrypt-call` | 1103, 1104 | 1117, 1118 | Giữ mô tả lời gọi |
+
+VM kiểm tra cùng đối tượng đọc, kết quả gán trực tiếp cho một biến cục bộ và đối số trong câu lệnh khai báo kế tiếp ở cùng khối. Bộ phân tích từ chối các trường hợp gán lại biến, dùng đối tượng khác, truyền tham chiếu hoặc đổi phạm vi. Qwen nhận đề xuất giới hạn ở quan hệ đối số và bốn trích dẫn cho mỗi vị trí. Cơ chế bên trong hàm và kết quả lúc chạy còn bỏ ngỏ. [Kiểm tra cú pháp](../vm_tools/table_access.py) · [Đưa thao tác vào vòng duyệt](../stealer_agent/operation_assertions.py)
+
+**Kết quả trên cùng 27 truy vấn.** Hai đợt thu đều gọi VM 34 lần. Lần đầu chỉ có 25 thao tác Python và 24 thao tác .NET vì danh sách thao tác của tệp đã chạm giới hạn. Lần sau VM dành riêng tối đa 8 vị trí cho quan hệ bổ sung bên cạnh 60 thao tác chính trên mỗi nguồn .NET. Từng truy vấn vẫn bị giới hạn 8 thao tác. Các quan hệ bổ sung chỉ dùng dòng đã được chọn. Phép đối chiếu xác nhận nội dung và trích dẫn của 49 thao tác cũ trùng nhau giữa hai đợt. Có thêm 2 quan hệ .NET, nâng tổng lên **51**. [Giới hạn trích xuất](../vm_tools/operation_facts.py) · [Chọn theo truy vấn](../vm_tools/operation_selection.py)
+
+**Điều kiện chạy.** Hai lần nạp mô hình đầu gặp lỗi cấp phát bộ nhớ CUDA_Host trước phản hồi đầu tiên. Sau khi VM lưu đủ kết quả, nhóm đóng lab và khởi động riêng Ollama của dự án. Qwen3 8B duyệt 25/25 thao tác Python và 26/26 thao tác .NET, cùng 8 nhận định liên kết. Đợt hoàn tất có 22 phản hồi, 16.722 token vào, 814 token ra và 107,726 giây suy luận. Biên nhận chứa mã băm cả hai lần thu và ba lần duyệt. Lần thử này dùng truy vấn ngày 14/12 để đối chiếu khả năng trích xuất. Điểm toàn trình trên ba báo cáo 20/12 vẫn là 44/76 mục đúng, F1 71,54%. Cần chạy lại cả vòng tự chọn truy vấn mới đánh giá được ảnh hưởng đến điểm cuối. [Báo cáo toàn trình](DOI_CHIEU_GHI_TEP.md)
+
+Chạy từ thư mục gốc sau khi kích hoạt môi trường Python. Lệnh đầu kiểm tra biên nhận công khai. Lệnh thứ hai dành cho máy có đủ nhật ký gốc, đối chiếu từng thông điệp, phản hồi và trích dẫn với đúng mẫu và hai câu đã loại.
+
+```powershell
+python -m eval.operation_window public --field-use
+python -m eval.operation_window verify --field-use
+```
+
 ## Kết quả nhóm có thể trình bày
 
 Trên hai mẫu công khai, giới hạn cũ cho 39 thao tác đủ điều kiện duyệt. Bản mới giữ đủ 39 thao tác cũ và thêm 10 thao tác từ các dòng mà VM đã trả về. Có 11 trong 27 truy vấn nhận thêm thao tác. Qwen3 8B duyệt cả 49 thao tác và 8 nhận định liên kết. Các số này đo **khả năng lấy và trình bày chứng cứ**. Độ đúng của câu cần đối chiếu với đáp án độc lập.

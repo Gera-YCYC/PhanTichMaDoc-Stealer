@@ -1,0 +1,560 @@
+{
+  "scope": "fixed-search-and-review-only",
+  "full_agent_run": false,
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "config_sha256": "46fb32bcdce252796d35d2eaba20c07f445e71bf081143ec06021446bc02460e",
+  "retrieval_sha256": "18d729ee00099fcbaea66c74c06bcb233858e108e9939583466edc95b8b61281",
+  "review_sha256": "946271e00354525e5113d49c9fe212037d75e8b7a9a604bdceb20d40fe51f5db",
+  "study": "field-budget-20261220",
+  "attempt": 3,
+  "cases": {
+    "python": {
+      "source_run": "20261214T060220_7bc19f8f",
+      "source_journal_sha256": "ad6b3091dd7b659900704b0510d75d62c4dd1bc864819a5e12d1acb6e001740b",
+      "vm_calls": 17,
+      "tool_errors": 1,
+      "searches": 12,
+      "per_search": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "eligible_before": 21,
+      "eligible_after": 25,
+      "selected": 25,
+      "added": [
+        {
+          "operation": "file_read",
+          "line": 60,
+          "selected": true
+        },
+        {
+          "operation": "file_read",
+          "line": 56,
+          "selected": true
+        },
+        {
+          "operation": "mime_attach",
+          "line": 102,
+          "selected": true
+        },
+        {
+          "operation": "mime_serialize",
+          "line": 103,
+          "selected": true
+        }
+      ],
+      "flow": [
+        {
+          "ranges": [
+            [
+              140,
+              144
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "selected": true,
+          "route": "selected_column_to_helper"
+        },
+        {
+          "ranges": [
+            [
+              69,
+              75
+            ],
+            [
+              134,
+              154
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              124
+            ]
+          ],
+          "selected": true,
+          "route": "transformed_value_to_write"
+        },
+        {
+          "ranges": [
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              116
+            ],
+            [
+              123,
+              123
+            ],
+            [
+              124,
+              124
+            ]
+          ],
+          "selected": true,
+          "route": "result_to_writer"
+        },
+        {
+          "ranges": [
+            [
+              276,
+              286
+            ],
+            [
+              315,
+              315
+            ],
+            [
+              323,
+              323
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              103
+            ]
+          ],
+          "selected": true,
+          "route": "archive_result_argument"
+        },
+        {
+          "ranges": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ]
+          ],
+          "selected": true,
+          "route": "attachment_payload"
+        },
+        {
+          "ranges": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ],
+            [
+              103,
+              109
+            ]
+          ],
+          "selected": true,
+          "route": "attachment_to_send"
+        }
+      ],
+      "covered_gaps": [
+        {
+          "unit": "PY24-A16",
+          "lines": [
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            299,
+            308
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "PY24-A20",
+          "lines": [
+            90,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "PY24-A21",
+          "lines": [
+            90,
+            102,
+            103
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "PY24-A26",
+          "lines": [
+            82,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            315,
+            323
+          ],
+          "before": false,
+          "after": true
+        }
+      ],
+      "model_calls": 13
+    },
+    "gomorrah": {
+      "source_run": "20261214T061037_e2de6870",
+      "source_journal_sha256": "89ffc06d55b16c9a4cd9e9d6df981ad69e94ab215828db1310feecb089b46d2d",
+      "vm_calls": 17,
+      "tool_errors": 0,
+      "searches": 15,
+      "per_search": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "eligible_before": 18,
+      "eligible_after": 26,
+      "selected": 26,
+      "added": [
+        {
+          "operation": "reader_named_field",
+          "line": 3725,
+          "selected": true
+        },
+        {
+          "operation": "reader_named_field",
+          "line": 3774,
+          "selected": true
+        },
+        {
+          "operation": "reader_named_field",
+          "line": 3726,
+          "selected": true
+        },
+        {
+          "operation": "reader_named_field",
+          "line": 3775,
+          "selected": true
+        },
+        {
+          "operation": "reader_named_field",
+          "line": 1067,
+          "selected": true
+        },
+        {
+          "operation": "reader_named_field",
+          "line": 1115,
+          "selected": true
+        },
+        {
+          "operation": "field_call_argument",
+          "line": 1070,
+          "selected": true
+        },
+        {
+          "operation": "field_call_argument",
+          "line": 1118,
+          "selected": true
+        }
+      ],
+      "flow": [
+        {
+          "ranges": [
+            [
+              15,
+              15
+            ],
+            [
+              3573,
+              3577
+            ]
+          ],
+          "selected": true,
+          "route": "upload_uri_prefix"
+        },
+        {
+          "ranges": [
+            [
+              15,
+              15
+            ],
+            [
+              3677,
+              3681
+            ]
+          ],
+          "selected": true,
+          "route": "upload_uri_prefix"
+        }
+      ],
+      "covered_gaps": [
+        {
+          "unit": "opera-open",
+          "lines": [
+            1055
+          ],
+          "before": true,
+          "after": true
+        },
+        {
+          "unit": "opera-origin_url",
+          "lines": [
+            1056,
+            1067
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "opera-decrypt-call",
+          "lines": [
+            1069,
+            1070
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "chrome-open",
+          "lines": [
+            1103
+          ],
+          "before": true,
+          "after": true
+        },
+        {
+          "unit": "chrome-origin_url",
+          "lines": [
+            1104,
+            1115
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "chrome-decrypt-call",
+          "lines": [
+            1117,
+            1118
+          ],
+          "before": false,
+          "after": true
+        }
+      ],
+      "model_calls": 9
+    }
+  },
+  "metrics": {
+    "model_calls": 22,
+    "inference_s": 107.726,
+    "min_free_before_bytes": 297336832,
+    "max_observed_vram_bytes": 4206582824,
+    "prompt_tokens": 16722,
+    "completion_tokens": 814,
+    "memory_pauses": 0
+  },
+  "field_proofs": {
+    "run": "20261220T130226_4ac86491",
+    "journal_sha256": "245cef4e5b13279b66a4eacc95983d72ec4ff8e942422392824a584005cb2501",
+    "lines": [
+      [
+        1055,
+        1056,
+        1069,
+        1070
+      ],
+      [
+        1103,
+        1104,
+        1117,
+        1118
+      ]
+    ]
+  },
+  "initial_retrieval": {
+    "study": "field-argument-20261220",
+    "sha256": "8f0035eee3997c6d6b8ca928b037e3639b982d9e85e2917b605cbd7c26b3db80",
+    "counts": {
+      "python": 25,
+      "gomorrah": 24
+    }
+  },
+  "earlier_reviews": [
+    {
+      "attempt": 1,
+      "sha256": "f63dd50e61a4d68757fe2baa813ae7a99f9cea7266cf846d0e8c5dbd676c74bf",
+      "responses": 0,
+      "last_event": "model_request"
+    },
+    {
+      "attempt": 2,
+      "sha256": "d66ca225821fb3edf6a571fc5d9114e9cd4d2141d92027c8af102fa079bd3a36",
+      "responses": 0,
+      "last_event": "model_request"
+    }
+  ]
+}

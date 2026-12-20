@@ -2,6 +2,8 @@
 
 **Chạy trên web ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất 3 báo cáo sau một lần lỗi khởi động. Agent gọi thành công 5 công cụ trên hai định dạng. Từ 14/12 đến 20/12, số mục đúng tăng từ **39 lên 44 trong 76 mục** và F1 sau tự duyệt tăng từ **65,55% lên 71,54%**. Có 87/87 câu khớp trích dẫn, trong đó 82 câu đúng theo rà soát kỹ thuật. [Đối chiếu từng câu](docs/DOI_CHIEU_GHI_TEP.md)
 
+**Kiểm thêm hai ý bị loại trên .NET.** Qwen đã giữ cả hai khi duyệt riêng bằng chứng lời gọi trên cùng bộ truy vấn. Trong web mở đợt 20/12 rồi chọn **Gomorrah · Kiểm lại lời gọi trong các câu đã loại**. [Dòng nguồn, kết quả và cách tái kiểm](docs/DO_PHU_THAO_TAC.md)
+
 **Buổi 4 và 6 đã có nhật ký. Buổi 8 còn mở.** Tính lần đầu từng mẫu có 0/3 kết luận đúng. Sau khi chạy lại mẫu lành, kết quả là 1/3. Hai stealer vẫn thiếu bằng chứng nối đầu ra thu thập với dữ liệu gửi. Trên web vào **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Kiểm chứng đối số ghi tệp** để xem năm mục mới. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Việc nhóm cần hoàn thành](docs/CONG_VIEC_CON_LAI.md) · [Thí nghiệm riêng với 27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)
 
 [Cài trên máy mới](#cai-moi) · [Chạy web](#chay-web) · [Chạy bằng PowerShell hoặc CMD](#dong-lenh) · [Công việc còn lại](#ban-giao)

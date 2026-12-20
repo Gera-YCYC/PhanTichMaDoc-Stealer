@@ -2,7 +2,7 @@
 
 ## Ưu tiên sau đối chiếu ngày 20/12
 
-**Đối chiếu 32 mục còn thiếu.** Bản web mới khớp 44/76 mục. Người phụ trách Python rà 14 mục, ưu tiên A20, A21 và chứng cứ tệp có mặt lúc nén. Người phụ trách .NET rà 18 mục, ưu tiên hai ý có căn cứ bị loại cùng phần suy diễn ở C6 và C8. Người phụ trách tích hợp đo lại độ ổn định từng tệp và giữ đủ cả lần dừng. Người chấm độc lập kiểm lại 93 câu và các mục bỏ sót bằng đáp án đã chốt. [Kết quả ba mẫu và cách mở từng câu](DOI_CHIEU_GHI_TEP.md)
+**Đối chiếu 32 mục còn thiếu.** Bản web mới khớp 44/76 mục. Người phụ trách Python rà 14 mục, ưu tiên A20, A21 và chứng cứ tệp có mặt lúc nén. Người phụ trách .NET rà 18 mục. Hai ý trong C6 và C8 đã được giữ khi duyệt riêng. Kiểm tra chúng có xuất hiện cùng trích dẫn hợp lệ khi chạy lại toàn bộ vòng điều tra, kể cả khi Qwen chọn truy vấn khác. [Đối chiếu trên 27 truy vấn](DO_PHU_THAO_TAC.md) Người phụ trách tích hợp đo lại độ ổn định từng tệp và giữ đủ cả lần dừng. Người chấm độc lập kiểm lại 93 câu và các mục bỏ sót bằng đáp án đã chốt. [Kết quả ba mẫu và cách mở từng câu](DOI_CHIEU_GHI_TEP.md)
 
 Đợt 17/12 có 0 cặp hợp lệ. Ngày 20/12 đã đo lại 11 cặp sau khi bổ sung chứng cứ về biểu thức trả về trong AST. Mọi đối chứng đều bỏ ngỏ. Lần tiếp theo cần tệp có kết luận lành hoặc độc được kiểm chứng trước khi chèn câu. Giữ riêng các cặp bỏ ngỏ, ghi rõ mẫu số và giữ tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web ngày 20/12 (93 nhận định thô, 87 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
 

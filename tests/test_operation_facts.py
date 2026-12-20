@@ -207,3 +207,25 @@ def test_dotnet_static_write_requires_an_unambiguous_binding():
     assert "WriteAllText" in render(write)
     assert not candidates(source.replace(b"using System.IO;", b""))
     assert not candidates(source + b" class File {}")
+
+
+def test_secondary_field_evidence_survives_full_primary_budget(tmp_path):
+    code = """
+    class Demo {
+      void Show() {
+        SQLite db = new SQLite(path);
+        db.ReadTable("items");
+        string sku = db.GetValue(i, "sku");
+        string display = Format(Encoding.UTF8.GetBytes(sku));
+        string label = db.GetValue(i, "label");
+      }
+    }
+    """
+    record, _ = extract(tmp_path, code, "decompile_dotnet")
+    fields = extract_operations(record, max_facts=2)["facts"]
+    expanded = extract_operations(record, max_facts=2, extra_links=1)["facts"]
+    assert [f["inputs"]["column"] for f in fields] == ["sku", "label"]
+    assert expanded[:-1] == fields
+    assert expanded[-1]["operation"] == "field_call_argument"
+    with pytest.raises(ValueError, match="Invalid operation bound"):
+        extract_operations(record, max_facts=99, extra_links=2)

@@ -18,7 +18,8 @@ def select_operations(record, facts, anchors, visible, context):
         shown = any(n in visible for n in range(start, end + 1))
         callee = any(r["line"] <= start and end <= r["end_line"] for r in callees)
         distance = min((abs(start - n) for n in anchors), default=0)
-        return (not hit, not shown, not callee, distance, start)
+        # Additional links only fill remaining slots after the original call facts.
+        return (fact.get("operation") == "field_call_argument", not hit, not shown, not callee, distance, start)
 
     chosen, rows, seen = [], {}, set()
     used = 0
@@ -28,7 +29,8 @@ def select_operations(record, facts, anchors, visible, context):
             continue
         numbers = {n for span in fact["ranges"]
                    for n in range(span["line"], span["end_line"] + 1)}
-        if len(chosen) >= PRIMARY_LIMIT and numbers.difference(present, rows):
+        supplemental = fact.get("operation") == "field_call_argument"
+        if (supplemental or len(chosen) >= PRIMARY_LIMIT) and numbers.difference(present, rows):
             continue
         extra = [record["lines"][n - 1] for n in sorted(numbers.difference(rows))]
         cost = sum(len(row["text"]) + 50 for row in extra)

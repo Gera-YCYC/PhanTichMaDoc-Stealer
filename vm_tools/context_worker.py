@@ -14,7 +14,7 @@ if not path.is_absolute() or path.stat().st_size > 5_000_000:
 request = json.loads(path.read_text(encoding='utf-8'))
 result = related_contexts(request['record'], request['anchors'])
 try:
-    operations = extract_operations(request['record'])
+    operations = extract_operations(request['record'], extra_links=8 if request['record']['tool'] == 'decompile_dotnet' else 0)
     visible = set(request.get('visible_lines', request['anchors']))
     chosen, rows = select_operations(
         request['record'], operations['facts'], request['anchors'], visible, result

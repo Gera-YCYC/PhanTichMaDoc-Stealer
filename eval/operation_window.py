@@ -351,16 +351,152 @@ def check_public(data):
     return data
 
 
+FIELD_PUBLIC = PUBLIC.with_name("field-argument-20261220.json")
+
+
+def projected_claims(entries):
+    return [(e["operation"], e["text"], [(r["line"], r["end_line"], r["quote"]) for r in e["evidence"]])
+            for e in entries if e["operation"] != "field_call_argument"]
+
+
+def field_proofs(entries, sample_sha256):
+    """Link only the same source lines across the two real .NET investigations."""
+    from eval.web_v5_review import WRITER_BATCH
+
+    target = next(r for r in read(WRITER_BATCH)["attempts"] if r["sha256"] == sample_sha256)
+    run = target["run"]
+    require(digest(ROOT / "runs" / run / "events.jsonl") == target["journal_sha256"], "Changed writer journal")
+    log = events(run)
+    source = reconstruct(log)[source_id(read(PROFILES["gomorrah"]), log)]
+    require(source["sample_sha256"] == sample_sha256, "Different .NET sample")
+    links = []
+    for entry in entries:
+        if entry["operation"] != "field_call_argument":
+            continue
+        refs = entry["evidence"]
+        require(all(r["line"] == r["end_line"] and r["quote"] == source["line_map"].get(r["line"])
+                    for r in refs), "Argument citation differs from the full investigation")
+        links.append([r["line"] for r in refs])
+    return {"run": run, "journal_sha256": target["journal_sha256"], "lines": links}
+
+
+def field_comparison(directory, attempt):
+    """Verify both retrievals and all recorded model attempts for this fixed-query experiment."""
+    data = verify_review(directory, attempt)
+    initial = STUDY / "field-argument-20261220"
+    before = {}
+    for case in CASES:
+        _, old, _, stats = paired(initial, case)
+        row, new, _, _ = paired(directory, case)
+        old_entries, _ = catalog(old, row["sha256"])
+        new_entries, _ = catalog(new, row["sha256"])
+
+        require(projected_claims(old_entries) == projected_claims(new_entries), "Changed original assertions")
+        if case == "gomorrah":
+            data["field_proofs"] = field_proofs(new_entries, row["sha256"])
+        require(all(e["operation"] != "field_call_argument" for e in old_entries), "Unexpected initial link")
+        before[case] = stats["eligible_after"]
+    data["initial_retrieval"] = {"study": initial.name, "sha256": digest(initial / "retrieval/events.jsonl"),
+                                 "counts": before}
+    data["earlier_reviews"] = []
+    for number in range(1, attempt):
+        path = directory / f"review-{number}/events.jsonl"
+        entries = load_events(path)
+        require(entries[0]["retrieval_sha256"] == data["retrieval_sha256"]
+                and entries[0]["model"] == data["model_digest"]
+                and entries[0]["config_sha256"] == data["config_sha256"]
+                and entries[-1]["event"] != "review_complete", "Unexpected prior attempt")
+        data["earlier_reviews"].append({"attempt": number, "sha256": digest(path),
+                                        "responses": sum(e["event"] == "model_response" for e in entries),
+                                        "last_event": entries[-1]["event"]})
+    return check_field_comparison(data)
+
+
+def check_field_comparison(data):
+    check_public(data)
+    original = check_public(read(PUBLIC))
+    require(all(original[k] == data[k] for k in ("model_digest", "config_sha256")), "Different baseline")
+    before = data["initial_retrieval"]
+    prior = data["earlier_reviews"]
+    require(re.fullmatch("[0-9a-f]{64}", before["sha256"]) and before["sha256"] != data["retrieval_sha256"]
+            and len(prior) == data["attempt"] - 1 and len({r["sha256"] for r in prior}) == len(prior)
+            and all(r["attempt"] == i and re.fullmatch("[0-9a-f]{64}", r["sha256"])
+                    and r["responses"] == 0 and r["last_event"] == "model_request"
+                    for i, r in enumerate(prior, 1)), "Missing earlier attempts")
+
+    def sites(items):
+        return {(f["operation"], f["line"]) for f in items}
+
+    for case in CASES:
+        row, base = data["cases"][case], original["cases"][case]
+        links = [f for f in row["added"] if f["operation"] == "field_call_argument"]
+        require(before["counts"][case] == base["eligible_after"]
+                and row["eligible_after"] == base["eligible_after"] + len(links)
+                and sites(row["added"]) - sites(links) == sites(base["added"])
+                and all(type(f["selected"]) is bool for f in links), "Changed field comparison")
+    validate_field_sites(data)
+    return data
+
+
+def validate_field_sites(data):
+    """Match the source coordinates to dropped ideas, independently of model votes."""
+    from eval.web_v5_review import WRITER_BATCH, WRITER_REVIEW
+
+    proof = data["field_proofs"]
+    target = read(WRITER_BATCH)["attempts"][-1]
+    case = read(WRITER_REVIEW)["cases"]["gomorrah"]
+    require(proof["run"] == target["run"] == case["run"]
+            and target["sha256"] == read(PROFILES["gomorrah"])["sample_sha256"]
+            and proof["journal_sha256"] == target["journal_sha256"], "Different .NET control")
+    row = data["cases"]["gomorrah"]
+    votes = {e["line"]: e["selected"] for e in row["added"] if e["operation"] == "field_call_argument"}
+    require(len(proof["lines"]) == len(votes) and all(
+        len(lines) == 4 and all(type(n) is int and n > 0 for n in lines) and sorted(set(lines)) == lines
+        for lines in proof["lines"]) and {lines[-1] for lines in proof["lines"]} == set(votes),
+        "Different argument sites")
+    matched = []
+    units = {u["id"]: u for u in read(PROFILES["gomorrah"])["units"]}
+    for key in case["gaps"]["lost_at_review"]:
+        old, = [c for c in case["claims"] if not c["kept"] and key in c["units"]]
+        expected = [r["line"] for r in units[key]["source_references"]]
+        matches = [numbers for numbers in proof["lines"] if numbers[-2:] == expected]
+        require(len(matches) == 1, "Different argument sites")
+        lines = matches[0]
+        covered = any(gap["unit"] == key and gap["after"] for gap in row["covered_gaps"])
+        require(covered == votes[lines[-1]], "Argument vote differs from covered lines")
+        require(all(any(lo <= n <= hi for lo, hi in old["spans"]) for n in lines)
+                and lines[:2] == [lo for lo, hi in old["spans"] if lo == hi],
+                "Different original claim citations")
+        matched.append({"unit": key, "claim": old["id"], "lines": lines, "selected": votes[lines[-1]]})
+    require(len(matched) == len(votes), "Unaccounted argument site")
+    return matched
+
+
+def field_results():
+    study = check_field_comparison(read(FIELD_PUBLIC))
+    return {
+        "run": study["field_proofs"]["run"],
+        "before": sum(study["initial_retrieval"]["counts"].values()),
+        "after": sum(row["eligible_after"] for row in study["cases"].values()),
+        "searches": sum(row["searches"] for row in study["cases"].values()),
+        "prior_attempts": len(study["earlier_reviews"]),
+        "calls": study["metrics"]["model_calls"],
+        "sites": validate_field_sites(study),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("collect", "review", "report", "verify", "public"))
     parser.add_argument("--study")
     parser.add_argument("--attempt", type=int)
+    parser.add_argument("--field-use", action="store_true", help="Check the additional .NET call arguments")
     args = parser.parse_args()
+    receipt = FIELD_PUBLIC if args.field_use else PUBLIC
     if args.stage == "public":
-        result = check_public(read(PUBLIC))
+        result = check_field_comparison(read(receipt)) if args.field_use else check_public(read(receipt))
     else:
-        published = read(PUBLIC) if args.stage == "verify" else {}
+        published = read(receipt) if args.stage == "verify" else {}
         study = args.study or published.get("study")
         attempt = args.attempt or published.get("attempt", 1)
         if not study or not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", study) or attempt < 1:
@@ -370,7 +506,10 @@ def main():
             return collect(directory)
         if args.stage == "review":
             return run_review(directory, attempt)
-        result = check_public(verify_review(directory, attempt))
+        if args.field_use:
+            result = field_comparison(directory, attempt)
+        else:
+            result = check_public(verify_review(directory, attempt))
         if args.stage == "verify":
             require(result == published, "Different receipt")
         else:

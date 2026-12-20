@@ -19,6 +19,9 @@ VERSION = 'operation-assertions/2'
 TEMPLATES = {
     'catch_message_argument': ('handler_argument_only', ('call', 'variable'),
         'Inside the catch handler, the code passes the Message of the caught variable {variable} to {call} as its sole argument.'),
+    'field_call_argument': ('argument_expression_only', ('table', 'column', 'callee'),
+        'The local reader selects {table} and assigns the GetValue result for {column} to a local variable. '
+        'The next declaration passes GetBytes of that variable as the sole argument of the call named {callee}.'),
     'reader_named_field': ('static_named_argument', ('table', 'column'),
         'In this C# scope the local reader calls ReadTable with {table} and GetValue with the field-name argument {column}.'),
     'reader_ordinal_field': ('static_ordinal_only', ('table', 'column'),
@@ -76,6 +79,7 @@ TEMPLATES = {
 }
 APIS = {
     'catch_message_argument': 'CSharp.catch.member_argument',
+    'field_call_argument': 'local.GetValue/GetBytes/argument',
     'reader_named_field': 'local.ReadTable/GetValue', 'reader_ordinal_field': 'local.ReadTable/GetValue',
     'database_open': 'sqlite3.connect', 'sql_select': 'sqlite3.execute',
     'smtp_send': 'smtplib.SMTP.sendmail', 'archive_create': {'shutil.make_archive', 'zipfile.ZipFile.write'},
@@ -126,7 +130,9 @@ def render(fact):
     text = template.format(**values)
     if operation == 'dpapi_unprotect' and fact.get('result', {}).get('prefix_slice_removed') is True:
         text += ' The operand removes the five-byte DPAPI version prefix slice.'
-    if operation in {"reader_named_field", "reader_ordinal_field"} and "reader_origin" in fact:
+    if operation == "field_call_argument" and fact.get("binding") != "adjacent_declarations_same_local":
+        raise ValueError("Unverified field argument")
+    if operation in {"reader_named_field", "reader_ordinal_field", "field_call_argument"} and "reader_origin" in fact:
         origin = origin_label(fact)
         if origin is None:
             raise ValueError("Invalid reader source labels")

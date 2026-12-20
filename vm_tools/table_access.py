@@ -59,6 +59,63 @@ def literal_origin(constructor):
     return None
 
 
+def single_argument(call):
+    """Only a positional argument supplied by value."""
+    arguments = call.child_by_field_name("arguments")
+    if not arguments or len(arguments.named_children) != 1:
+        return None
+    arg = arguments.named_children[0]
+    if arg.type != "argument" or len(arg.named_children) != 1 or arg.text != arg.named_children[0].text:
+        return None
+    return arg.named_children[0]
+
+
+def adjacent_consumer(call):
+    """Prove only a syntactic use in the immediately following declaration."""
+    local = call.parent
+    if local.type != "variable_declarator" or local.named_children[-1] != call:
+        return None
+    group = local.parent
+    statement = group.parent
+    if (group.type != "variable_declaration" or len(group.named_children) != 2
+            or statement.type != "local_declaration_statement" or statement.parent.type != "block"):
+        return None
+    name = local.child_by_field_name("name")
+    following = statement.next_named_sibling
+    if (not name or not following or following.type != "local_declaration_statement"
+            or following.has_error or following.end_byte - statement.start_byte > 2000):
+        return None
+    nodes = list(walk(following))
+    # Reject writes, reference escapes and nested scopes even if names coincide.
+    forbidden = METHODS | {"assignment_expression", "postfix_unary_expression", "prefix_unary_expression",
+                           "ref_expression", "query_expression", "declaration_expression"}
+    for node in nodes:
+        if node.type in forbidden or (node.type == "identifier" and node.text == b"nameof"):
+            return None
+        if node.type == "argument" and any(c.type in {"ref", "out", "in"} for c in node.children):
+            return None
+    if sum(n.type == "variable_declarator" for n in nodes) != 1:
+        return None
+    for outer in nodes:
+        if outer.type != "invocation_expression":
+            continue
+        helper = outer.child_by_field_name("function")
+        if (not helper or helper.type != "identifier"
+                or not re.fullmatch(rb"[A-Za-z_][A-Za-z_0-9]{0,47}", helper.text)):
+            continue
+        inner = single_argument(outer)
+        if not inner or inner.type != "invocation_expression":
+            continue
+        encoder = inner.child_by_field_name("function")
+        arg = single_argument(inner)
+        if (not encoder or not re.fullmatch(rb"(?:System[.]Text[.])?Encoding[.]"
+                                             rb"(?:UTF8|Unicode|ASCII|Default)[.]GetBytes", encoder.text)
+                or not arg or arg.type != "identifier" or arg.text != name.text):
+            continue
+        return helper.text.decode("ascii"), statement, following
+    return None
+
+
 def table_fields(calls):
     """Yield paired sites only. The body of a custom GetValue helper is not modeled."""
     selections = {}
@@ -139,3 +196,16 @@ def table_fields(calls):
                "result": {"meaning": "static_named_argument" if literal else "static_ordinal_only"},
                "binding": "direct_local_constructor_and_preceding_table_call_in_enclosing_block",
                "source_ranges": [(n.start_point.row + 1, n.end_point.row + 1) for n in (decl, select, call)]}
+        consumer = adjacent_consumer(call) if literal else None
+        if consumer:
+            helper, assignment, use = consumer
+            yield {
+                "operation": "field_call_argument",
+                "api": "local.GetValue/GetBytes/argument",
+                "inputs": {"table": table, "column": literal[1].decode("ascii"), "callee": helper},
+                "result": {"meaning": "argument_expression_only"},
+                "binding": "adjacent_declarations_same_local",
+                "source_ranges": [(n.start_point.row + 1, n.end_point.row + 1)
+                                  for n in (decl, select, assignment, use)],
+                **({"reader_origin": origin} if origin else {}),
+            }

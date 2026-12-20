@@ -102,6 +102,8 @@ xychart-beta
 
 **32 mục bỏ sót nằm ở đâu?** 14 mục thiếu dòng ngay từ công cụ, 13 mục đã có đủ dòng trong một lần hỏi, 2 mục nằm rải rác ở nhiều lần hỏi, 1 mục đủ dòng tại VM nhưng gửi thiếu cho Qwen và 2 mục mất khi tự duyệt. Những nhóm này loại trừ nhau. Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Kiểm chứng đối số ghi tệp**, chọn báo cáo rồi mở **Bỏ sót** để xem từng mã. [Phân biệt lượt tự chọn và 27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)
 
+**Kiểm thêm sau khi chấm.** Qwen giữ riêng hai lời gọi .NET từng mất ở C6 và C8 trên bộ truy vấn cố định. Tổng thao tác đủ điều kiện duyệt tăng từ 49 lên 51. Hai ý này còn chờ kiểm chứng trong báo cáo cuối của lần tự điều tra kế tiếp. [Mở kết quả và câu gốc](docs/DO_PHU_THAO_TAC.md)
+
 **Nguồn chấm.** Trong 93 câu, 56 câu khớp nguyên nội dung và chứng cứ với bản 14/12, 5 câu khớp các đợt cũ hơn và 32 câu có đánh giá kỹ thuật mới. Cả bộ đang chờ người chấm độc lập. [Mã đối chiếu](eval/web_v5_review.py)
 
 | Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |

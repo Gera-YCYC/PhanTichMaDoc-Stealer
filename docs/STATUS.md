@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 20/12/2026
 
+**Kiểm riêng các câu .NET bị loại ngày 20/12.** Sau khi tách bằng chứng lời gọi khỏi suy diễn về kết quả, Qwen giữ cả hai quan hệ từng mất trong C6 và C8. Đã đối chiếu bốn vị trí mỗi câu với nhật ký Gomorrah gốc và thử mở từ web ở 1280 và 390 px. Lượt duyệt riêng dùng 22 phản hồi sau hai lần nạp mô hình thất bại. [Số liệu và cách tái kiểm](DO_PHU_THAO_TAC.md) · [Biên nhận](../deliverables/real-demo-evidence/field-argument-20261220.json)
+
 **Đợt web sau kiểm tra đối số ghi tệp.** Ngày 20/12, Qwen3 8B gọi 51 lượt công cụ trong VM trên 3 mẫu, có 1 lỗi công cụ. Lần đầu của từng mẫu cho 0/3 kết luận đúng do ASP.NET dừng trước lần gọi đầu. Sau khi chạy lại ASP.NET, có 1/3 verdict đúng. Hai báo cáo stealer đạt 44/76 mục đúng, tăng 5 mục so với 14/12. Precision 93,62%, recall 57,89%, F1 71,54%. Đã kiểm 87/87 trích dẫn với VM. Có 82 câu đúng theo phiếu kỹ thuật. Đã kiểm web trên 12 nhật ký ở 1280 và 390 px, gồm đường dẫn từ PY24-A16 đến C38. Sau khi tắt lab có 0 VM chạy, hai cổng của dự án đã đóng. [Cách trình bày và tái kiểm](DOI_CHIEU_GHI_TEP.md) · [Biên nhận](../deliverables/real-demo-evidence/web-writer-20261220.json)
 
 **Độ phủ bằng chứng ngày 20/12.** Có 34 lượt gọi VM, 27 lượt tìm cố định, 21 phản hồi Qwen3 8B ở lần duyệt hoàn tất. Số thao tác đủ điều kiện duyệt tăng 39 → 49. Trong 37 mục bỏ sót, có thêm 6 mục đủ dòng tham chiếu trong cùng một nhận định. Hai lần duyệt đầu gặp giới hạn RAM và lỗi CUDA. Đã dừng lab và kiểm tra tài nguyên. [Kết quả, giới hạn và lệnh kiểm tra](DO_PHU_THAO_TAC.md)
