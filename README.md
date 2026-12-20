@@ -1,6 +1,6 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
-**Cập nhật 17/12/2026.** Agent đã gọi 5 công cụ thành công trên hai định dạng và tạo đủ nhật ký cho 3 mẫu. Nhóm đã đạt mốc buổi 4 và 6. Ở đợt đo ngày 14/12 sau khi sửa nhận diện ASP.NET, agent kết luận đúng **1/3** tệp. Cả **78/78** nhận định giữ lại có trích dẫn khớp dòng gốc trong VM. Phần nghiệm thu buổi 8 còn mở. [Bảng 4.1 và các tiêu chí còn thiếu](BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Việc cần làm tiếp](docs/CONG_VIEC_CON_LAI.md)
+**Cập nhật 20/12/2026.** Agent đã gọi 5 công cụ thành công trên hai định dạng và tạo đủ nhật ký cho 3 mẫu. Nhóm đã đạt mốc buổi 4 và 6. Ở đợt đo ngày 14/12 sau khi sửa nhận diện ASP.NET, agent kết luận đúng **1/3** tệp. Cả **78/78** nhận định giữ lại có trích dẫn khớp dòng gốc trong VM. Phiếu kỹ thuật ghi 72 câu đúng, 3 sai và 3 thiếu căn cứ. Trên 76 mục của hai stealer, báo cáo giữ 39 mục đúng, F1 đạt **65,55%**. Phần nghiệm thu buổi 8 còn mở. [Bảng 4.1 và các tiêu chí còn thiếu](BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Việc cần làm tiếp](docs/CONG_VIEC_CON_LAI.md)
 
 [Cài trên máy mới](#cai-moi) · [Chạy web](#chay-web) · [Chạy bằng PowerShell hoặc CMD](#dong-lenh) · [Công việc còn lại](#ban-giao)
 
@@ -34,7 +34,7 @@ Slide mô tả mẫu I là tệp .NET **5.632 byte**, mẫu J là tệp PyInstal
 | PythonStealer · PyInstaller | `20261214T060220_7bc19f8f` | 56 / 17 | 36 / 3 | Đáng ngờ / Độc |
 | Gomorrah · .NET | `20261214T061037_e2de6870` | 67 / 17 | 39 / 2 | Đáng ngờ / Độc |
 
-Cùng Qwen3 8B, cùng cấu hình và VM cô lập trong mỗi đợt. Trước khi sửa, ASP.NET được xếp `inconclusive`. Bản sau xác minh thêm phép gán và lần gọi trên cùng đối tượng trong mã ILSpy, kết hợp với tham chiếu Windows đã ký. Hai stealer còn thiếu liên kết giữa dữ liệu đã thu thập và đầu vào của thao tác gửi. Đánh giá từng câu cần đối chiếu độc lập với đáp án. [Trước sửa](deliverables/real-demo-evidence/web-recheck-20261214.json) · [Sau sửa](deliverables/real-demo-evidence/web-component-v5-20261214.json) · [Ba lượt cũ ngày 30/11](docs/BA_MAU_CUNG_PHIEN_BAN.md)
+Cùng Qwen3 8B, cùng cấu hình và VM cô lập trong mỗi đợt. Trước khi sửa, ASP.NET được xếp `inconclusive`. Bản sau xác minh thêm phép gán và lần gọi trên cùng đối tượng trong mã ILSpy, kết hợp với tham chiếu Windows đã ký. Hai stealer còn thiếu liên kết giữa dữ liệu đã thu thập và đầu vào của thao tác gửi. Chạy `python -m eval.web_v5_review` để tính lại bảng chấm kỹ thuật. Người duyệt độc lập cần xác nhận từng câu. [Trước sửa](deliverables/real-demo-evidence/web-recheck-20261214.json) · [Sau sửa](deliverables/real-demo-evidence/web-component-v5-20261214.json) · [Ba lượt cũ ngày 30/11](docs/BA_MAU_CUNG_PHIEN_BAN.md)
 
 | Phần đã có thể kiểm lại | Giới hạn cần ghi khi báo cáo |
 |---|---|

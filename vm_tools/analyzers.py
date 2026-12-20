@@ -78,6 +78,24 @@ def extract_ioc(record: dict) -> tuple[str, str, list[str]]:
     return "\n".join(entries) or "No IOC candidate found in this evidence record.", "ioc-regex/1", []
 
 
+PYTHON_AST_BACKEND = "python-ast/4"
+
+
+def return_shapes(tree: ast.Module):
+    """Describe direct returns without copying names, literals, or comments."""
+    for fn in tree.body:
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for statement in fn.body:
+            if not isinstance(statement, ast.Return) or statement.value is None:
+                continue
+            expression = statement.value
+            yield {"node": "Return", "source_line": statement.lineno,
+                   "declaration": type(fn).__name__, "declaration_line": fn.lineno,
+                   "expression": type(expression).__name__,
+                   "meaning": "return_expression_syntax_only"}
+
+
 def python_ast(data: bytes) -> tuple[str, str, list[str]]:
     source = data.decode("utf-8-sig")
     tree = ast.parse(source)
@@ -93,6 +111,12 @@ def python_ast(data: bytes) -> tuple[str, str, list[str]]:
                 rows.append({"source_line": node.lineno, "node": "String", "text": node.value[:500]})
         if len(rows) >= 500:
             break
+    # Reserve the existing budget for call sites, imports and indicators first.
+    if len(rows) < 500:
+        for shape in return_shapes(tree):
+            rows.append(shape)
+            if len(rows) >= 500:
+                break
     # Describe the whole module only for a small, closed grammar. A missing hit
     # in the feature list above is never sufficient to establish this property.
     if (0 < len(tree.body) <= 128 and len(data) <= 131072
@@ -108,7 +132,7 @@ def python_ast(data: bytes) -> tuple[str, str, list[str]]:
         if proof:
             rows.append(proof)
     return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) or "No selected AST features.", \
-        "python-ast/3", ["Static syntax features; does not prove reachability, execution, or malicious intent"]
+        PYTHON_AST_BACKEND, ["Static syntax features; does not prove reachability, execution, or malicious intent"]
 
 
 def literal_instructions(data, tree):

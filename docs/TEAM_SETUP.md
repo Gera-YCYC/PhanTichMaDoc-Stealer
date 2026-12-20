@@ -15,6 +15,10 @@ Có thể ghi một dòng đường dẫn tuyệt đối tới `ollama.exe` tron
 
 **Demo một mẫu.** Mở [StealerLab](http://127.0.0.1:4180), chọn mẫu có trong VM, nhấn **Chạy điều tra**. Chọn **Nhật ký** để xem hành động do Qwen đề xuất, lệnh agent cho phép và kết quả VM. Từ **Nhận định** mở trích dẫn, rồi vào **Bản đồ chứng cứ** để xem đường nối nào còn thiếu. Mỗi lần quét YARA có biên nhận riêng. Khi **Đánh giá → Ba mẫu chạy cùng bản agent** hiển thị các đợt cũ, xem ngày và mã lượt để phân biệt với lần đang demo.
 
+**Xem lại từng câu.** Trong **Đánh giá → Ba mẫu chạy cùng bản agent**, chọn đợt **14/12 · Sau sửa nhận diện ASP.NET**. Kéo xuống **Đối chiếu từng nhận định**, chọn PythonStealer và mở C6 để xem vì sao một câu có trích dẫn vẫn sai tên bảng. Mở **Bỏ sót** để xem danh sách mã trong [đáp án Python](../eval/reference_units/python2024.atomic-v3.json) hoặc [đáp án .NET](../eval/reference_units/gomorrah.atomic-v1.json).
+
+Tại thư mục dự án, chạy `python -m eval.web_v5_review` để tính lại điểm từ phiếu trên Git. Trên máy có nhật ký gốc, chạy `python -m eval.web_v5_review --verify-private` để kiểm thêm hash, các đoạn được trích, kết quả giữ/loại và những đánh giá dùng lại. 30 quyết định kỹ thuật mới cần người thứ hai đọc lại. Có thể kiểm tra giao diện bằng `python scripts/verify_web_integration.py` khi web ở cổng 4180, Python có Playwright và máy có Chrome cùng chín nhật ký.
+
 **Đo độ ổn định.** Đợi web rảnh và mở PowerShell thứ hai tại cùng thư mục. Đảm bảo đã chuẩn bị đủ ba mẫu có SHA-256 khớp danh mục. Chạy lệnh sau một lần.
 
 ```powershell

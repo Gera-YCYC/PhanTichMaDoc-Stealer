@@ -37,7 +37,7 @@ def assess(report, evidence, digest, identity, call_model):
     ):
         return None
     eid = scope["evidence_id"]
-    if evidence[eid].get("backend") != "python-ast/3":
+    if evidence[eid].get("backend") not in {"python-ast/3", "python-ast/4"}:
         return None
     lines = evidence[eid]["line_map"]
     count = scope["assignments"]

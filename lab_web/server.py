@@ -394,12 +394,13 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
-            if p in ("/", "/app.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/credential-read.js", "/styles.css",
+            if p in ("/", "/app.js", "/cohort-review.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/credential-read.js", "/styles.css",
                      "/reference.html", "/reference-entry.js", "/reference.js", "/ember-capa.js", "/repeatability.js"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
                     "index.html": "text/html",
                     "app.js": "application/javascript",
+                    "cohort-review.js": "application/javascript",
                     "guard-audit.js": "application/javascript",
                     "ranker-study.js": "application/javascript",
                     "grading.js": "application/javascript",
@@ -467,6 +468,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.named_reader_study import PUBLIC as named_file, published as named_result
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
                 from eval.web_integration import dashboard_batches
+                from eval.web_v5_review import REVIEW, checked_review
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -531,6 +533,7 @@ class Handler(BaseHTTPRequestHandler):
                         "scope_study": scope_result() if scope_file.is_file() else None,
                         "web_integration": next((b for b in integration_batches if b["id"] == "integration-v1"), None),
                         "integration_batches": integration_batches,
+                        "component_review": checked_review() if REVIEW.is_file() else None,
                         "guard_study": read(guard_file) if guard_file.is_file() else None,
                         "credential_read": read_study,
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,

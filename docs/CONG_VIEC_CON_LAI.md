@@ -7,7 +7,7 @@
 | Người phụ trách | Việc tiếp theo | Minh chứng để đóng việc |
 |---|---|---|
 | Phân tích .NET và Python | Xác định cạnh chưa có chứng cứ trong hai báo cáo `suspicious`. Kiểm chứng hướng dữ liệu, đối tượng và thứ tự trên cùng đường thực thi. | Dẫn được vị trí nguồn, đích, đường nối và điều kiện còn bỏ ngỏ. Đánh giá thêm đối chứng có hai thao tác rời nhau. |
-| Đánh giá độc lập | Chốt đáp án theo mã băm trước khi đọc đầu ra. Rà soát 78 nhận định giữ và 5 bị loại của ba lượt sau sửa, ghi mục bỏ sót và so verdict. | Phiếu bốn nhãn, precision, recall, F1, grounding và tỷ lệ thiếu căn cứ trên cùng phạm vi. |
+| Đánh giá độc lập | Chốt đáp án theo mã băm trước khi đọc đầu ra. Đối chiếu độc lập phiếu 83 câu, nhất là 30 câu chấm kỹ thuật mới. Kiểm lại cách tách ý trong các câu ghép và 37/76 mục bỏ sót. | Phiếu bốn nhãn, precision, recall, F1, grounding và tỷ lệ thiếu căn cứ trên cùng phạm vi. |
 | Đo thực nghiệm | Chạy ba lần liên tiếp mỗi tệp, so hai mô hình cùng tác vụ, đo lớp chặn trên các cặp kiểm chứng được. Đánh giá YARA bằng tập giữ riêng sau khi khóa luật. | Mã lượt, hash nguồn, cấu hình, mẫu số, kết quả thô và sau duyệt, số liệu thời gian và tài nguyên. |
 | Tích hợp và bàn giao | Thành viên khác cài từ repo nhóm trên máy thứ hai, chạy web, kiểm trích dẫn, thử luồng hỏi đáp và tắt lab. | Phiên bản Git, digest model, biên nhận VM và mã lượt hai định dạng. Kiểm tra riêng với giảng viên về yêu cầu fine-tune SLM. |
 

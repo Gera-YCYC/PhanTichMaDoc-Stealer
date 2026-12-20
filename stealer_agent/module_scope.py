@@ -7,7 +7,7 @@ def literal_scope(evidence, sample_sha256):
     if not isinstance(sample_sha256, str) or not re.fullmatch("[a-f0-9]{64}", sample_sha256):
         return None
     for eid, obs in evidence.items():
-        if (obs.get("tool") != "python_ast" or obs.get("backend") not in {"python-ast/2","python-ast/3"}
+        if (obs.get("tool") != "python_ast" or obs.get("backend") not in {"python-ast/2", "python-ast/3", "python-ast/4"}
                 or obs.get("status") != "ok" or obs.get("sample_sha256") != sample_sha256):
             continue
         for number, text in obs.get("line_map", {}).items():

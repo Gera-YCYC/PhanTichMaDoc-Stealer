@@ -76,3 +76,39 @@ def test_empty_report_requires_a_correct_structural_read(answer, supported):
     assert bool(claim) is supported
     if claim:
         assert claim["kind"] == "observation" and claim["evidence"][0]["quote"] == record["line_map"][1]
+
+
+def test_structural_card_binds_return_expression_to_source_without_literal_or_name():
+    from stealer_agent.evidence_cards import return_card, select_cards
+
+    src = b"def private_name(arg):\n    return f'private_text {arg}'\n"
+    record, scope = scoped(src)
+    assert scope is None
+    rows = list(record["line_map"].values())
+    assert len(rows) == 1 and "private_" not in rows[0]
+    shape = json.loads(rows[0])
+    assert (shape["source_line"], shape["declaration_line"], shape["expression"]) == (2, 1, "JoinedStr")
+    evidence = {"ev": record}
+    ref = select_cards(evidence)[0]["reference"]
+    assert return_card([ref], evidence)
+    record["backend"] = "python-ast/3"
+    assert not return_card([ref], evidence)
+
+
+@pytest.mark.parametrize("src,eligible", [
+    (b"def f(x):\n return len(x)\n", True),
+    (b"async def f(x):\n return x if x else None\n", True),
+    (b"def f():\n return\n", False),
+    (b"def f():\n pass\n", False),
+    (b"def f(x):\n print(x)\n return x\n", False),
+    (b"# empty\n", False),
+    (b"def f():\n return 1\ndef g():\n return 2\n", False),
+])
+def test_only_use_structural_prompt_on_one_isolated_return(src, eligible):
+    from stealer_agent.evidence_cards import return_card, select_cards
+
+    record, scope = scoped(src)
+    assert scope is None
+    evidence = {"ev": record}
+    ref = select_cards(evidence)[0]["reference"]
+    assert return_card([ref], evidence) is eligible

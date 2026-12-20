@@ -1,3 +1,4 @@
+import { renderCohortReview } from "./cohort-review.js";
 import { renderGuardAudit } from "./guard-audit.js";
 import { renderEmberStudy } from "./ember-capa.js";
 import { renderReadComparison, renderReadReview, renderNamedReaders, renderScopeStudy } from "./credential-read.js";
@@ -992,6 +993,9 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
           mib(m.model_vram_bytes_after_run), m.api_cost_usd ?? "–"];
       }));
     panel.append(el("p", "Một câu có trích dẫn vẫn có thể diễn giải sai. Các số trên đo ba tệp phát triển, mỗi tệp một lượt."));
+    if (batch.id === "component-v5-20261214" && data.component_review) {
+      renderCohortReview(panel, data.component_review, {el, table, button, percent, history: init.history, openReportClaim});
+    }
     return;
   }
   if (sample === "repeat-series") {

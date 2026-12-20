@@ -88,4 +88,5 @@ jobs:
           python -m eval.named_reader_study
           python -m eval.gomorrah_scope
           python -m eval.web_integration
+          python -m eval.web_v5_review
       - run: python -m compileall -q stealer_agent vm_tools training

@@ -43,7 +43,7 @@ class ToolService:
                 "identify": {"available": importlib.util.find_spec("pefile") is not None, "backend": "pefile"},
                 "decompile_dotnet": {"available": Path(self.config["ilspycmd"]).is_file(), "backend": "ilspycmd"},
                 "strings": {"available": True, "backend": STRINGS_BACKEND},
-                "python_ast": {"available": True, "backend": "python-ast/3"},
+                "python_ast": {"available": True, "backend": analyzers.PYTHON_AST_BACKEND},
                 "extract_ioc": {"available": True, "backend": "ioc-regex/1"},
                 "read_evidence": {"available": True, "backend": "feature-store"},
                 "search_evidence": {"available": True, "backend": "feature-store-literal-search"}}

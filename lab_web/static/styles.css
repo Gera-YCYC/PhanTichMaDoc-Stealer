@@ -11,7 +11,7 @@
 .reference-page fieldset { min-width: 0; border: 1px solid #364445; margin: 1rem 0; }
 .reference-page form input, .reference-page form select, .reference-page form textarea { width: 100%; }
 .reference-page h2, .reference-page #exported { margin-top: 1.5rem; }
-.reference-page code, #grading code { overflow-wrap: anywhere; }
+.reference-page code, #grading code, #panel > code { overflow-wrap: anywhere; }
 .reference-page a, aside a { color: #c4ef85; }
 html {
   color-scheme: dark;

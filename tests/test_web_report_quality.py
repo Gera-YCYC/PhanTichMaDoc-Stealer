@@ -78,3 +78,35 @@ def test_receipt_rejects_inconsistent_counts_and_successful_tools():
         modified["attempts"][0][key] = value
         with pytest.raises(ValueError):
             summary(modified)
+
+
+def test_component_review_separates_claim_quality_and_reference_coverage():
+    from eval.web_v5_review import checked_review, evaluate
+
+    review = checked_review()
+    raw = review["scores"]["raw"]
+    final = review["scores"]["final"]
+    assert (raw["total"], final["total"]) == (83, 78)
+    assert raw["inherited"] == 53
+    assert final["claims"] == {"correct": 72, "incorrect": 3, "unsupported": 3}
+    assert final["atomic"]["correct"] == 39 and final["atomic"]["missed"] == 37
+    assert "atomic" not in review["scores"]["aspnet"]["final"]
+    assert final["atomic"]["f1"] < raw["atomic"]["f1"]
+    invalid = deepcopy(review)
+    invalid["cases"]["python"]["claims"][0]["units"] = ["PY24-A28"]
+    with pytest.raises(ValueError, match="Wrong kind"):
+        evaluate(invalid)
+    del invalid["cases"]["python"]["claims"][0]
+    with pytest.raises(ValueError, match="Missing/duplicated"):
+        evaluate(invalid)
+
+
+def test_reference_duplicates_and_repeated_mistakes_count_once():
+    from eval.web_v5_review import score
+
+    rows = [{"label": "incorrect", "units": ["one"], "errors": ["same-error"]}] * 2
+    result = score(rows, {"one": {}, "two": {}})
+    assert result["claims"]["incorrect"] == 2
+    assert result["atomic"]["correct"] == result["atomic"]["incorrect"] == 1
+    assert result["atomic"]["missed"] == 1
+    assert result["atomic"]["precision"] == result["atomic"]["recall"] == 0.5

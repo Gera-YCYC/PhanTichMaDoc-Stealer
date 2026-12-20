@@ -1,6 +1,7 @@
-"""Open the three real case journals from their comparison table on the lab machine."""
+"""Verify the three original cohorts and the guard study against local web history."""
 import argparse
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -11,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def verify(port):
     origin = f"http://127.0.0.1:{port}"
-    receipt = json.loads((ROOT / "deliverables/real-demo-evidence/web-integration-v1.json").read_bytes())
+    base = ROOT / "deliverables/real-demo-evidence"
+    cohorts = {name: json.loads((base / f"web-{name}.json").read_bytes())
+               for name in ("integration-v1", "recheck-20261214", "component-v5-20261214")}
     errors, external, inspected = [], [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
@@ -29,17 +32,37 @@ def verify(port):
         page.goto(origin)
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 844})
-            for run in receipt["attempts"]:
-                page.locator('[data-view="evaluation"]').click()
-                page.locator(".evaluation-sample").select_option("web-integration")
-                row = page.get_by_role("row").filter(has_text=run["run"])
-                expect(row).to_contain_text(run["sample"])
-                expect(row).to_contain_text(run["verdict"] + " / " + run["expected"])
-                expect(row).to_contain_text(f'{run["metrics"]["model_calls"]} / {run["metrics"]["tool_calls"]}')
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                row.get_by_role("button", name=run["run"]).click()
-                expect(page.locator("#run")).to_have_text(run["run"])
-                inspected.append({"width": width, "run": run["run"]})
+            page.locator('[data-view="evaluation"]').click()
+            page.get_by_label("Mẫu dùng để đối chiếu").select_option("guard-study")
+            expect(page.get_by_text("Tỷ lệ đổi kết luận · Chưa đo", exact=True)).to_be_visible()
+            expect(page.get_by_text("0/12 cặp đủ điều kiện", exact=False)).to_be_visible()
+            expect(page.get_by_role("row").filter(has_text="Mô hình trả báo cáo rỗng")).to_contain_text("20")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for name, receipt in cohorts.items():
+                for run in receipt["attempts"]:
+                    page.locator('[data-view="evaluation"]').click()
+                    page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
+                    page.get_by_label("Đợt kiểm chứng").select_option(name)
+                    row = page.get_by_role("row").filter(has_text=run["run"])
+                    expect(row).to_contain_text(run["sample"])
+                    expect(row).to_contain_text(run["verdict"] + " / " + run["expected"])
+                    expect(row).to_contain_text(f'{run["metrics"]["model_calls"]} / {run["metrics"]["tool_calls"]}')
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    row.get_by_role("button", name=run["run"]).click()
+                    expect(page.locator("#run")).to_have_text(run["run"])
+                    inspected.append({"width": width, "run": run["run"]})
+            page.locator('[data-view="evaluation"]').click()
+            page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
+            page.get_by_label("Đợt kiểm chứng").select_option("component-v5-20261214")
+            review = page.locator("#cohort-review")
+            expect(review.get_by_text(re.compile(r"^65,55\s*%$"))).to_be_visible()
+            review.get_by_label("Báo cáo cần kiểm tra").select_option("gomorrah")
+            expect(review.get_by_text("Bỏ sót 20 mục sau tự duyệt")).to_be_visible()
+            review.get_by_label("Báo cáo cần kiểm tra").select_option("python")
+            expect(review.get_by_text("Bỏ sót 17 mục sau tự duyệt")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            review.get_by_role("button", name="C6", exact=True).click()
+            expect(page.locator("#report-C6 > summary")).to_be_focused()
         browser.close()
     assert not errors and not external, (errors, external)
     return inspected
