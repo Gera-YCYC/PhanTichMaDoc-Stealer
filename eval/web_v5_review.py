@@ -136,6 +136,40 @@ def score(rows, units):
     return result
 
 
+def gap_groups(name, case, scores):
+    from eval.web_report_exposure import reconstruct, request_windows, required_rows
+
+    historical = None
+    if name == "python":
+        historical = {}
+        for run in ("20261127T211223_9602dfdd", "20261127T230331_8bd30a1f"):
+            historical.update(reconstruct(events(run)))
+    profile = read(PROFILES[name])
+    journal = events(case["run"])
+    eid = source_id(profile, journal)
+    source = reconstruct(journal)[eid]
+    windows = request_windows(journal, eid, source["line_map"], include_flow=True)
+    visible = set().union(*windows)
+    groups = {}
+    for unit in profile["units"]:
+        key = unit["id"]
+        if key not in scores["final"]["missed"]:
+            continue
+        required = required_rows(unit, source, profile, historical)
+        if key in scores["raw"]["matched"]:
+            group = "lost_at_review"
+        elif required - source["line_map"].keys():
+            group = "missing_from_retrieval"
+        elif any(required <= window for window in windows):
+            group = "in_one_request"
+        elif required <= visible:
+            group = "split_across_requests"
+        else:
+            group = "retrieved_but_not_in_requests"
+        groups.setdefault(group, []).append(key)
+    return groups
+
+
 def evaluate(data, *, private=False):
     """Report sentence quality and unique reference coverage with distinct denominators."""
     batch = summary(read(BATCH), plan_file=PLAN.with_name(BATCH.name))
@@ -149,6 +183,15 @@ def evaluate(data, *, private=False):
         units = check_case(name, case, receipt, private)
         rows = case["claims"]
         result[name] = {"raw": score(rows, units), "final": score([r for r in rows if r["kept"]], units)}
+        if not units:
+            continue
+        groups = case["gaps"]
+        missing = sorted(key for ids in groups.values() for key in ids)
+        require(missing == result[name]["final"]["missed"], "Gap list differs from missed units")
+        lost = set(result[name]["raw"]["matched"]) - set(result[name]["final"]["matched"])
+        require(set(groups.get("lost_at_review", [])) == lost, "Wrong loss count")
+        if private:
+            require(groups == gap_groups(name, case, result[name]), "Gap categories differ from model requests")
     for stage in ("raw", "final"):
         rows = [r for case in data["cases"].values() for r in case["claims"] if stage == "raw" or r["kept"]]
         totals = score(rows, {})

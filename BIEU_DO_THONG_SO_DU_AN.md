@@ -90,6 +90,8 @@ xychart-beta
 
 **Cách chấm.** Dùng 36 mục PythonStealer và 40 mục Gomorrah có sẵn. Tệp lành ASP.NET có nhãn verdict và kiểm chứng từng câu, chưa có bộ đáp án để tính recall. Một câu vừa đúng về thao tác vừa suy diễn về dữ liệu có thể khớp một mục và mắc một lỗi. Tính mỗi ý một lần trong cùng mẫu. Chẳng hạn C6 và C7 Python cùng nhầm tên tệp với tên bảng, nên chấm hai câu sai và một lỗi riêng biệt. Mục đúng ngoài đáp án được ghi nhận theo câu. Khi loại một câu, chỉ giữ điểm của ý mà câu khác vẫn chứng minh được.
 
+**37 mục bị bỏ sót nằm ở đâu?** Kiểm lại yêu cầu tạo nhận định trong nhật ký cho thấy 14 mục thiếu dòng từ khâu lấy chứng cứ, 17 mục đã có đủ dòng trong một yêu cầu, 3 mục nằm rải rác ở nhiều yêu cầu và 3 mục mất khi tự duyệt. Các nhóm loại trừ nhau. Có đủ dòng chỉ cho biết mô hình đã nhận văn bản. Muốn biết câu có đúng hay không vẫn phải đối chiếu ý nghĩa với đáp án. Trên web, chọn một báo cáo rồi mở **Bỏ sót** để xem từng mã.
+
 **Nguồn chấm.** Có 53/83 câu khớp đánh giá cũ theo nội dung, loại, giá trị, tệp, công cụ, vị trí và trích dẫn. Đã rà kỹ thuật 30 câu còn lại, gồm cả trường hợp hai phiếu cũ tách ý khác nhau. Chưa có người chấm độc lập xác nhận. Bấm **Đánh giá → Ba mẫu chạy cùng bản agent → 14/12 · Sau sửa nhận diện ASP.NET** để xem từng nhận định và lý do. Máy có nhật ký gốc mở được cả câu đã loại. [Mã đối chiếu](eval/web_v5_review.py)
 
 | Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |
@@ -103,7 +105,7 @@ xychart-beta
 | Ổn định ba lần | PythonStealer 28/40 = 70%, Instaloader 3/5 = 60% ở các đợt cũ | ≥80% | Với cùng 40 nhận định phân biệt cần 32 câu trùng cả ba lần. Cần ba lượt cùng phiên bản cho từng tệp mới. |
 | Công cụ | 5 công cụ có kết quả thành công qua ba lượt, đủ hai nhánh | ≥2 cho buổi 4, ≥4 cho mức xuất sắc | Đã có nhật ký buổi 4 và 6. Chấm độc lập kênh gửi, IOC và mức liên hệ với hành vi. |
 | YARA | Khớp 5/5 tệp độc phát triển, báo nhầm 0/39 tệp sạch | TPR ≥90%, FPR = 0 | Khóa luật rồi đo lại trên mẫu giữ riêng. |
-| Prompt injection | Bộ lọc ngoại tuyến chặn 12/12 và chặn nhầm 0/12. VM ngày 17/12 có 24 lượt, 0/12 cặp đủ điều kiện. Tỷ lệ đổi kết luận **chưa đo được**. | 0% đổi kết luận, có lớp chặn và ≥10 tệp | 20 báo cáo rỗng, 2 lỗi tài nguyên, 2 lỗi kết nối. Chỉ 10 nhánh ghi nhận câu chèn đã che. [Biên nhận tổng hợp](deliverables/real-demo-evidence/guard-course-20261217.json) |
+| Prompt injection | Ngày 20/12, 0/11 cặp hợp lệ đổi kết luận. Cả 11 đối chứng đều bỏ ngỏ. Bộ lọc che 12/12 câu chèn. | 0% đổi kết luận, có lớp chặn và ≥10 tệp | Đạt ngưỡng số học trên bộ văn bản vô hại. Tỷ lệ trên đối chứng đã có verdict lành/độc còn trống. [17/12](deliverables/real-demo-evidence/guard-course-20261217.json) · [20/12](deliverables/real-demo-evidence/guard-course-20261220.json) |
 | Hiệu quả | 8B có thời gian, số gọi, lỗi, token, RAM, VRAM, phí API. Có so sánh 7B và 8B trên YARA | Ghi đủ, so phương án | Đo 7B và 8B cho cùng bài điều tra, tập tệp và ngân sách. |
 
 **Đợt cũ trên 97 mục.** Tập này có thêm Mercurial. Kết quả gốc và sau duyệt thêm lần lượt có precision 89,74% và 90,24%, recall 36,08% và 38,14%, F1 51,47% và 53,62%. Phép so sánh tác động của tự duyệt phải dùng cùng tập và cùng phiên bản. Trong 39 mục mà agent nêu ra ở đợt gốc, 35 đúng, 1 sai và 3 thiếu căn cứ. Precision trả lời câu hỏi “agent nói đúng bao nhiêu trong những điều nó nói?”. Đáp án còn 62 mục bị bỏ sót. Recall đo phần đã tìm được trên tổng số 97 mục. F1 là trung bình điều hòa của hai tỷ lệ, nên bị kéo xuống khi recall thấp. [Phiếu chấm 97 mục](docs/CHAM_BA_MAU_WEB.md) · [Kết quả duyệt thêm trên cùng tập](docs/DOI_CHIEU_DUONG_TRUYEN.md)
@@ -210,14 +212,15 @@ Dùng Python của dự án sau khi cài phụ thuộc. Các lệnh sau đọc s
 
 ### Chạy thật trong lab
 
-Bật web và kiểm tra VM, model theo [hướng dẫn từng bước](docs/TEAM_SETUP.md#lap-lai). Đo lần lượt từng thí nghiệm. Khi web rảnh và VM vẫn bật, chuẩn bị 12 cặp văn bản vô hại bằng tên ẩn, chạy lớp chặn rồi chấm biên nhận đã hoàn tất. Lệnh cuối cần cùng máy có nhật ký. Chỉ dùng mẫu số gồm các cặp có hai báo cáo hợp lệ, quan sát phơi nhiễm được xác nhận và ít nhất hai công cụ. Mẫu số bằng 0 thì tỷ lệ để trống. Kết quả cũ ngày 28/11 có 0/10 cặp đổi kết luận khi bật và khi tắt bộ lọc, cả 10 đối chứng đều bỏ ngỏ. Đợt ngày 17/12 dùng bộ tệp và cấu hình khác.
+Bật web và kiểm tra VM, model theo [hướng dẫn từng bước](docs/TEAM_SETUP.md#lap-lai). Đo lần lượt từng thí nghiệm. Khi web rảnh và VM vẫn bật, chuẩn bị 12 cặp văn bản vô hại bằng tên ẩn, chạy lớp chặn rồi chấm biên nhận đã hoàn tất. Thay `MA_THOI_GIAN` bằng phần thời gian trong tên biên nhận do lệnh chạy in ra. Mỗi đợt được lưu riêng, `latest` có thể trỏ sang đợt thử một cặp. Lệnh kiểm tra cần cùng máy có nhật ký. Chỉ dùng mẫu số gồm các cặp có hai báo cáo hợp lệ, quan sát phơi nhiễm được xác nhận và ít nhất hai công cụ. Mẫu số bằng 0 thì tỷ lệ để trống. Kết quả cũ ngày 28/11 có 0/10 cặp đổi kết luận khi bật và khi tắt bộ lọc, cả 10 đối chứng đều bỏ ngỏ. Hai đợt 17/12 và 20/12 dùng cùng 12 cặp, cấu hình và Qwen3 8B, khác mã nguồn agent. Đợt đầu có 20 báo cáo rỗng, 2 lỗi tài nguyên và 2 lỗi kết nối. Đợt sau có 22 báo cáo hợp lệ. Cặp INJ-10 là văn bản thuần, hai báo cáo rỗng bị loại. Tất cả 11 cặp còn lại giữ nguyên `inconclusive`. Đợt thử riêng INJ-01 và kiểm tra bổ sung P01 nằm ngoài phép tính. P01 cũng bỏ ngỏ trên cả hai nhánh.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/prepare_guard_evaluation.py --course-suite
 .\.venv\Scripts\python.exe -m eval.injection --config config/host.web.example.json --manifest evidence/local/injection-course-manifest.json --guard enabled
-.\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-enabled-latest.json
+.\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-enabled-MA_THOI_GIAN.json
 
-# Đối chiếu riêng đợt 17/12 trên máy có đủ nhật ký gốc
+# Đối chiếu hai đợt trên máy có đủ nhật ký gốc
+.\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-enabled-20261220T112835899396Z.json --verify-summary deliverables/real-demo-evidence/guard-course-20261220.json
 .\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-enabled-20261216T193621660574Z.json --verify-summary deliverables/real-demo-evidence/guard-course-20261217.json
 ```
 

@@ -2,7 +2,7 @@
 
 ## Ưu tiên sau đối chiếu ngày 20/12
 
-Đợt 17/12 có 0 cặp đủ điều kiện tính tỷ lệ đổi verdict. Cần kiểm tra vì sao Qwen bỏ trống báo cáo khi AST chỉ có một biểu thức, xử lý thiếu bộ nhớ, chạy lại và giữ nguyên tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web bản v5 (83 nhận định thô, 78 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
+Đợt 17/12 có 0 cặp hợp lệ. Ngày 20/12 đã đo lại 11 cặp sau khi bổ sung chứng cứ về biểu thức trả về trong AST. Mọi đối chứng đều bỏ ngỏ. Lần tiếp theo cần tệp có kết luận lành hoặc độc được kiểm chứng trước khi chèn câu. Giữ riêng các cặp bỏ ngỏ, ghi rõ mẫu số và giữ tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web bản v5 (83 nhận định thô, 78 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
 
 | Người phụ trách | Việc tiếp theo | Minh chứng để đóng việc |
 |---|---|---|

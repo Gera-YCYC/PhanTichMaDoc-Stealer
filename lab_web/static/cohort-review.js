@@ -39,8 +39,17 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
     if (!local.has(run)) detail.append(el("p", "Mở trên máy có nhật ký của lượt " + run + " để xem câu gốc."));
     if (scores.missed) {
       const gaps = el("details");
-      gaps.append(el("summary", "Bỏ sót " + scores.missed.length + " mục sau tự duyệt"),
-        el("p", scores.missed.join(" · ")));
+      gaps.append(el("summary", "Bỏ sót " + scores.missed.length + " mục sau tự duyệt"));
+      const groups = {
+        missing_from_retrieval: "Công cụ chưa trả đủ dòng",
+        retrieved_but_not_in_requests: "Đã lấy đủ, thiếu dòng khi hỏi mô hình",
+        in_one_request: "Đủ dòng trong một lần hỏi",
+        split_across_requests: "Dòng nằm rải rác ở nhiều lần hỏi",
+        lost_at_review: "Mất sau tự duyệt",
+      };
+      table(["Vị trí thiếu", "Số mục", "Mã đáp án"], Object.entries(review.cases[filter.value].gaps)
+        .map(([group, ids]) => [groups[group], ids.length, ids.join(" · ")]), gaps);
+      gaps.append(el("p", "Phân nhóm theo dòng đã gửi ở bước tạo nhận định. Mỗi dòng vẫn cần được kiểm tra về ý nghĩa."));
       detail.append(gaps);
     }
     function rows(items, parent) {

@@ -92,6 +92,10 @@ def test_component_review_separates_claim_quality_and_reference_coverage():
     assert final["atomic"]["correct"] == 39 and final["atomic"]["missed"] == 37
     assert "atomic" not in review["scores"]["aspnet"]["final"]
     assert final["atomic"]["f1"] < raw["atomic"]["f1"]
+    missing = deepcopy(review)
+    missing["cases"]["python"]["gaps"]["lost_at_review"].clear()
+    with pytest.raises(ValueError, match="Gap list"):
+        evaluate(missing)
     invalid = deepcopy(review)
     invalid["cases"]["python"]["claims"][0]["units"] = ["PY24-A28"]
     with pytest.raises(ValueError, match="Wrong kind"):

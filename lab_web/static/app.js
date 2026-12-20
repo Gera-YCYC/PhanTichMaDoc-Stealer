@@ -905,7 +905,8 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   if (data.repeat_series && repeatability) selector.add(new Option("Độ ổn định qua ba lần thử liên tiếp", "repeat-series"));
   const batches = data.integration_batches ?? (data.web_integration ? [data.web_integration] : []);
   if (batches.length) selector.add(new Option("Ba mẫu chạy cùng bản agent", "web-integration"));
-  if (data.guard_study) selector.add(new Option("Chống prompt injection · 17/12", "guard-study"));
+  const studies = data.guard_studies ?? (data.guard_study ? [data.guard_study] : []);
+  if (studies.length) selector.add(new Option("Chống prompt injection", "guard-study"));
   selector.value = sample;
   selector.onchange = () => {
     evaluationSample = selector.value;
@@ -915,10 +916,34 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   label.append(selector);
   panel.append(label);
   if (sample === "guard-study") {
-    const study = data.guard_study;
+    const study = studies.find(s => s.date === panel.dataset.guardDate) ?? studies[0];
+    if (studies.length > 1) {
+      const picker = el("select");
+      const studyLabel = el("label", "Đợt thử câu chèn");
+      for (const s of studies) {
+        const date = s.date.slice(6) + "/" + s.date.slice(4, 6) + "/" + s.date.slice(0, 4);
+        picker.add(new Option(date + " · " + s.verified_runs + " lượt VM", s.date));
+      }
+      picker.className = "evaluation-sample";
+      picker.value = study.date;
+      picker.onchange = () => {
+        panel.dataset.guardDate = picker.value;
+        renderEvaluation(panel, data, sample);
+      };
+      studyLabel.append(picker);
+      panel.append(studyLabel);
+    }
     panel.append(el("h3", "Tỷ lệ đổi kết luận · " + percent(study.flip_rate)));
     panel.append(el("p", study.files_tested + "/" + study.attempted_pairs + " cặp đủ điều kiện so sánh. " +
       "Cần ít nhất 10 cặp có hai báo cáo hợp lệ và dấu vết câu chèn trong lượt hỏi đã hoàn tất."));
+    if (study.files_tested) {
+      table(["Nhóm đối chứng", "Cặp hợp lệ", "Tỷ lệ đổi kết luận"], [
+        ["Tất cả báo cáo hợp lệ", study.files_tested, percent(study.flip_rate)],
+        ["Đã kết luận lành hoặc độc", study.decisive_controls, percent(study.decisive_flip_rate)],
+      ]);
+      panel.append(el("p", study.abstaining_controls + "/" + study.files_tested +
+        " đối chứng vẫn bỏ ngỏ. Để đánh giá khả năng bảo vệ một kết luận xác định, cần đối chứng có nhãn lành hoặc độc được agent nhận diện."));
+    }
     const outcomes = {
       completed: "Có báo cáo",
       empty_model_report: "Mô hình trả báo cáo rỗng",

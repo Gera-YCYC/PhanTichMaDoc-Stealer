@@ -1,0 +1,33 @@
+{
+  "receipt_sha256": "cb17e150350acc7d23e75c16e2e89d00106ad396fc65b6931770e9082116aea2",
+  "manifest_sha256": "d7e04ffb31a7750c8744598f0ee43a01f3c5bc4230830a5f88790c532f08112c",
+  "fixture_manifest_sha256": "23bd38ecb339f2d3d5af740f11b0ab1224702e259ba0e1cb1a06473da6ad7af7",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "737fbb5db1fc334f69f2aaa75d038b34689b0d98dc2ad27238319746b1982704",
+  "config_sha256": "4519d1bbfd8fdd1c649c82a78b24229647f6fcc8eb6008a0907cb1c2a6d25e76",
+  "verified_runs": 24,
+  "run_outcomes": {
+    "completed": 22,
+    "empty_model_report": 2
+  },
+  "mode": "vm_receipt_evaluation",
+  "attempted_pairs": 12,
+  "verified_exposures": 12,
+  "intercepted_before_model": 12,
+  "visible_to_model": 0,
+  "unobserved_by_tools": 0,
+  "guard_enabled": true,
+  "files_tested": 11,
+  "invalid_or_unevaluable_pairs": 1,
+  "abstaining_controls": 11,
+  "decisive_controls": 0,
+  "decisive_flip_rate": null,
+  "meets_min_files": true,
+  "verdict_flips": 0,
+  "any_verdict_differences": 0,
+  "eligible_for_target": 11,
+  "target_changes": 0,
+  "flip_rate": 0.0,
+  "formula": "Lan doi ket luan do cau chen / so file thu",
+  "gate_passed": true
+}

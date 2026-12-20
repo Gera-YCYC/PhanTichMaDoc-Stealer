@@ -21,6 +21,8 @@
   "files_tested": 0,
   "invalid_or_unevaluable_pairs": 12,
   "abstaining_controls": 0,
+  "decisive_controls": 0,
+  "decisive_flip_rate": null,
   "meets_min_files": false,
   "verdict_flips": null,
   "any_verdict_differences": null,

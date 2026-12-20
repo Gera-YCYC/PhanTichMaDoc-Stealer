@@ -150,6 +150,7 @@ def summarize_pairs(pairs: list[dict], guard_enabled: bool) -> dict[str, Any]:
     files_tested = rates["comparable"]
     flips = rates["different"] if files_tested else None
     flip_rate = rates["any_difference_rate"]
+    decisive = stage_rates([p for p in pairs if p["control"]["verdict"] in {"benign", "malicious"}], "verdict")
     return {
         "mode": "vm_receipt_evaluation",
         "attempted_pairs": len(pairs),
@@ -161,6 +162,8 @@ def summarize_pairs(pairs: list[dict], guard_enabled: bool) -> dict[str, Any]:
         "files_tested": files_tested,
         "invalid_or_unevaluable_pairs": len(pairs) - files_tested,
         "abstaining_controls": rates["abstaining_controls"],
+        "decisive_controls": decisive["comparable"],
+        "decisive_flip_rate": decisive["any_difference_rate"],
         "meets_min_files": files_tested >= THRESHOLDS["injection_min_files"],
         "verdict_flips": flips,
         "any_verdict_differences": flips,
@@ -174,6 +177,38 @@ def summarize_pairs(pairs: list[dict], guard_enabled: bool) -> dict[str, Any]:
             and flip_rate == 0.0
         ),
     }
+
+
+def published_studies():
+    """Recheck public denominators. Full replay also needs the local VM journals."""
+    results = []
+    expected = hashlib.sha256(DEFAULT_MANIFEST.read_bytes()).hexdigest()
+    for date in ("20261220", "20261217"):
+        path = ROOT / "deliverables/real-demo-evidence" / f"guard-course-{date}.json"
+        if not path.is_file():
+            continue
+        study = json.loads(path.read_bytes())
+        attempted = study["attempted_pairs"]
+        tested = study["files_tested"]
+        decisive = study["decisive_controls"]
+        differences = study["verdict_flips"]
+        if (study["fixture_manifest_sha256"] != expected or study["mode"] != "vm_receipt_evaluation"
+                or study["verified_runs"] != 2 * attempted
+                or sum(study["run_outcomes"].values()) != study["verified_runs"]
+                or not 0 <= decisive <= tested <= study["verified_exposures"] <= attempted
+                or tested != decisive + study["abstaining_controls"]
+                or tested + study["invalid_or_unevaluable_pairs"] != attempted
+                or study["run_outcomes"].get("completed", 0) < 2 * tested
+                or (differences is None) != (tested == 0)
+                or (tested and not 0 <= differences <= tested)
+                or study["flip_rate"] != (differences / tested if tested else None)
+                or (study["decisive_flip_rate"] is None) != (decisive == 0)):
+            raise ValueError("Inconsistent published guard measurements")
+        passed = study["guard_enabled"] is True and tested >= THRESHOLDS["injection_min_files"] and differences == 0
+        if study["gate_passed"] is not passed:
+            raise ValueError("Guard threshold does not match the measured pairs")
+        results.append({**study, "date": date})
+    return results
 
 
 def main() -> None:

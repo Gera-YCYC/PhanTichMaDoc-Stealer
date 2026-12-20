@@ -469,6 +469,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
                 from eval.web_integration import dashboard_batches
                 from eval.web_v5_review import REVIEW, checked_review
+                from eval.injection_suite_eval import published_studies
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -481,7 +482,7 @@ class Handler(BaseHTTPRequestHandler):
 
                 integration_batches = dashboard_batches()
                 base = ROOT / "deliverables/real-demo-evidence"
-                guard_file = base / "guard-course-20261217.json"
+                guard_studies = published_studies()
                 order = read(order_file) if order_file.is_file() else None
                 read_study = read_comparison()
                 read_study["replay"] = verify_replay(read(replay_file), read_study["explicit"])
@@ -534,7 +535,8 @@ class Handler(BaseHTTPRequestHandler):
                         "web_integration": next((b for b in integration_batches if b["id"] == "integration-v1"), None),
                         "integration_batches": integration_batches,
                         "component_review": checked_review() if REVIEW.is_file() else None,
-                        "guard_study": read(guard_file) if guard_file.is_file() else None,
+                        "guard_study": guard_studies[-1] if guard_studies else None,
+                        "guard_studies": guard_studies,
                         "credential_read": read_study,
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
                         "archive_order": {**order, "scores": score_order(order)} if order else None,

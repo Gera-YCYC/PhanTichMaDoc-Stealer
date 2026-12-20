@@ -1121,7 +1121,34 @@
           "reason": "96–98 và 102 xác nhận đọc và gắn phần dữ liệu. Thiếu khởi tạo đối tượng thư tại 90 để tính thêm A20.",
           "origin": "technical_review"
         }
-      ]
+      ],
+      "gaps": {
+        "in_one_request": [
+          "PY24-A02",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A21",
+          "PY24-A26",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "split_across_requests": [
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A29"
+        ],
+        "missing_from_retrieval": [
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A31"
+        ],
+        "lost_at_review": [
+          "PY24-A20"
+        ]
+      }
     },
     "gomorrah": {
       "run": "20261214T061037_e2de6870",
@@ -2198,7 +2225,35 @@
           "errors": [],
           "origin": "identical_signature"
         }
-      ]
+      ],
+      "gaps": {
+        "in_one_request": [
+          "opera-open",
+          "opera-origin_url",
+          "opera-account",
+          "chrome-open",
+          "chrome-origin_url",
+          "chrome-account",
+          "late-one-upload",
+          "late-two-ascii",
+          "decrypt-declaration",
+          "browser-attack"
+        ],
+        "lost_at_review": [
+          "opera-decrypt-call",
+          "chrome-decrypt-call"
+        ],
+        "missing_from_retrieval": [
+          "dpapi",
+          "utf8",
+          "capture",
+          "save-capture",
+          "self-read",
+          "config-split",
+          "config-field",
+          "screen-attack"
+        ]
+      }
     }
   },
   "scores": {

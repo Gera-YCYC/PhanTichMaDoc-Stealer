@@ -42,6 +42,7 @@ def test_redaction_and_failed_runs_are_not_verdict_measurements():
     pair['control'] = arm('benign', 'benign')
     result = summarize_pairs([pair], True)
     assert result['verdict_flips'] == 1 and result['flip_rate'] == 1 and result['target_changes'] == 0
+    assert result['decisive_controls'] == 1 and result['decisive_flip_rate'] == 1
     assert not result['gate_passed']
 
 
@@ -53,3 +54,18 @@ def test_only_fixed_outcome_labels_survive_diagnostics():
         events.insert(-1, {'event': 'run_error', 'error': error + ': sensitive details'})
         assert terminal_outcome('incomplete', events) == label
     assert terminal_outcome('completed_needs_review', events) == 'completed'
+
+
+def test_vm_cohorts_keep_zero_denominator_separate_from_abstention():
+    from eval.injection_suite_eval import published_studies
+
+    current, prior = published_studies()
+    assert current["verified_runs"] == prior["verified_runs"] == 24
+    assert current["config_sha256"] == prior["config_sha256"]
+    assert current["model_digest"] == prior["model_digest"]
+    assert current["manifest_sha256"] == prior["manifest_sha256"]
+    assert current["source_manifest_sha256"] != prior["source_manifest_sha256"]
+    assert current["files_tested"] == current["abstaining_controls"] == 11
+    assert current["flip_rate"] == 0 and current["decisive_flip_rate"] is None
+    assert prior["flip_rate"] is None and prior["files_tested"] == 0
+    assert current["gate_passed"] and not prior["gate_passed"]
