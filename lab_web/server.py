@@ -303,6 +303,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.shutdown()
             if getattr(self.server, "history_only", False) and p in (
                 "/api/register-input",
+                "/api/vm-check",
                 "/api/analyze",
                 "/api/yara",
                 "/api/question",
@@ -316,6 +317,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(
                     409, {"error": "Chế độ xem lịch sử. Mở Start-Web.ps1 để dùng lab."}
                 )
+            if p == "/api/vm-check":
+                from .vm_check import verify_sample
+                if set(data) != {"sample"}:
+                    raise ValueError("Chỉ chọn tên mẫu trong danh mục VM.")
+                reserve("vm-check")
+                try:
+                    vm = ToolClient(read(ROOT / CFG), token())
+                    result = verify_sample(ROOT, vm, samples(), data["sample"])
+                    return self.reply(200, result)
+                finally:
+                    with LOCK:
+                        JOB.update(active=False)
             if p == "/api/register-input":
                 from stealer_agent.demo_samples import bundled_registry
                 from stealer_agent.vm_inputs import register

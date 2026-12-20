@@ -99,6 +99,9 @@ def absorb(records, obs):
     if obs.get("backend"):
         rec["backend"] = obs["backend"]
     facts = rec.setdefault("operation_facts", [])
+    for link in obs.get("context_links", []):
+        if link not in rec.setdefault("context_links", []):
+            rec["context_links"].append(link)
     if "archive_link" in obs:
         rec["archive_link"] = obs["archive_link"]
     if "staging_link" in obs:
@@ -655,6 +658,26 @@ def writer_destination_review(records, graph, digest, *, terminal):
             "check": check, "refs": [{**base, "line": n, "end": n} for n in numbers]}
 
 
+def write_condition_review(records, graph, digest, *, terminal):
+    from stealer_agent.archive_conditions import describe, write_conditions
+
+    edge = next((item for item in graph["edges"] if item["id"] == "write-archive"), {})
+    path = edge.get("path_check")
+    stored = "write_conditions" in edge
+    check = None
+    if path:
+        record = records.get(path["refs"][0]["eid"])
+        if not record or checked_path(record, digest) != path:
+            raise ValueError("Đường dẫn của nhánh ghi khác với nguồn VM.")
+        flow = checked_flow(record, checked_argument(record, digest), path)
+        check = write_conditions(record, path, flow)
+    if stored and (not check or check != edge["write_conditions"]):
+        raise ValueError("Điều kiện ghi khác với các dòng trong nhật ký.")
+    if check:
+        return {**check, "description": describe(check),
+                "origin": "terminal" if terminal and stored else "journal_replay"}
+
+
 def archive_cleanup_review(records, graph, digest, *, terminal):
     from stealer_agent.archive_order import archive_cleanup
 
@@ -807,6 +830,9 @@ def case(run):
     destinations = writer_destination_review(records, graph, r["sample_sha256"], terminal=frozen_graph is not None)
     if destinations:
         role_points.append(destinations)
+    conditions = write_condition_review(records, graph, r["sample_sha256"], terminal=frozen_graph is not None)
+    if conditions:
+        role_points.append(conditions)
     cleanup = archive_cleanup_review(records, graph, r["sample_sha256"], terminal=frozen_graph is not None)
     if cleanup:
         role_points.append(cleanup)
@@ -897,6 +923,7 @@ def case(run):
         "channel_evidence": channel_evidence,
         "writer_destination_review": destinations,
         "archive_cleanup_review": cleanup,
+        "write_condition_review": conditions,
         "reader_fields": fields,
         "other_send_sites": other_sends,
         "uri_sites":uri_rows,

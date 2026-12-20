@@ -10,6 +10,7 @@ from .search_queries import query_options
 from .staging_evidence import checked_path
 from .writer_destinations import compare_calls
 from .archive_order import archive_cleanup
+from .archive_conditions import write_conditions
 from .result_evidence import checked_flow
 
 # Each node describes a static operation. Its presence does not classify a sample.
@@ -348,8 +349,13 @@ def ledger(evidence, digest):
     for rec in evidence.values():
         if not rec.get("result_flow"):
             continue
-        result = checked_flow(rec, checked_argument(rec, digest), checked_path(rec, digest))
+        path = checked_path(rec, digest)
+        result = checked_flow(rec, checked_argument(rec, digest), path)
         if result:
+            archive_edge = next(e for e in edges if e["id"] == "write-archive")
+            if archive_edge.get("path_check") == path:
+                if conditions := write_conditions(rec, path, result):
+                    archive_edge["write_conditions"] = conditions
             edge = next(e for e in edges if e["id"] == "process-write")
             edge.update(status="supported", result_flow=result, refs=result["refs"])
             edge.pop("leads", None)

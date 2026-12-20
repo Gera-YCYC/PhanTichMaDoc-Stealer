@@ -85,16 +85,47 @@ def candidate_ranges(record, patterns):
     return refs if sum(len(r['quote']) for r in refs) <= 4200 else []
 
 
-def review_techniques(evidence, digest, call_model, journal, claims, accepted):
+ARCHIVE_CRITERIA = (
+    "Assess static capability for T1560.002 (Archive via Library). Require collection into a result, "
+    "the same result passed to the writer, and the library archiving the parent directory of that "
+    "writer's target after the loop. Inspect the non-None branch, the early return and the order of "
+    "cleanup. Reject unrelated writes, prior removal, different paths or missing bindings. "
+    "This concerns the implemented conditional behavior only. Actual file presence, successful "
+    "archiving, inclusion of specific bytes and delivery are not being asserted."
+)
+
+
+def archive_references(record, digest):
+    from .archive_conditions import archive_spans, write_conditions
+    from .flow_review import bounded_references
+    from .investigation import checked_argument
+    from .result_evidence import checked_flow
+    from .staging_evidence import checked_path
+
+    path = checked_path(record, digest)
+    if not path:
+        return []
+    flow = checked_flow(record, checked_argument(record, digest), path)
+    check = write_conditions(record, path, flow)
+    if not check:
+        return []
+    spans = archive_spans(record, path, flow, check)
+    return bounded_references(record, spans) if spans else []
+
+
+def review_techniques(evidence, digest, call_model, journal, claims, accepted, *, archive_review=True):
     reviewed = {c['technique_id'] for c in accepted if c['kind'] == 'attack'}
-    for tid, (patterns, criteria) in POLICIES.items():
+    policies = dict(POLICIES)
+    if archive_review:
+        policies["T1560.002"] = (None, ARCHIVE_CRITERIA)
+    for tid, (patterns, criteria) in policies.items():
         if tid in reviewed or len(claims) >= 50:
             continue
         for record in evidence.values():
             if (record.get('sample_sha256') != digest or record.get('status') != 'ok' or
                     record.get('tool') not in {'decompile_dotnet', 'decompile_python', 'decode_python_literals'}):
                 continue
-            refs = candidate_ranges(record, patterns)
+            refs = archive_references(record, digest) if patterns is None else candidate_ranges(record, patterns)
             if not refs:
                 continue
             packet = {'candidate': {'technique': tid, 'criteria': criteria, 'references': refs}}

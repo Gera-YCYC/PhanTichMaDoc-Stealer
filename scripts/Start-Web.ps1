@@ -1,6 +1,7 @@
 param([ValidateRange(1024,65535)][int]$Port=4180,[switch]$HistoryOnly,
-      [string]$ModelDirectory, [string]$OllamaExe)
+      [string]$ModelDirectory, [string]$OllamaExe, [switch]$ShowVM)
 $ErrorActionPreference='Stop'
+if ($ShowVM -and $HistoryOnly) { throw 'ShowVM needs a running lab. Choose one mode.' }
 $root=Split-Path -Parent $PSScriptRoot
 if ($ModelDirectory -and -not $HistoryOnly) { $ModelDirectory=(Resolve-Path -LiteralPath $ModelDirectory).ProviderPath }
 Push-Location -LiteralPath $root
@@ -11,7 +12,7 @@ try {
     }
     if (-not $HistoryOnly) {
         $config='config/host.web.example.json'
-        & .\scripts\Start-Lab.ps1 -PromptCacheMiB 0 -Config $config -ModelDirectory $ModelDirectory -OllamaExe $OllamaExe
+        & .\scripts\Start-Lab.ps1 -ShowVM:$ShowVM -PromptCacheMiB 0 -Config $config -ModelDirectory $ModelDirectory -OllamaExe $OllamaExe
         $started=$true
         & .\.venv\Scripts\python.exe scripts/sync_vm.py
         if ($LASTEXITCODE) { throw 'Source sync failed.' }
@@ -21,6 +22,10 @@ try {
     Write-Host "StealerLab: http://127.0.0.1:$Port"
     $webArgs=@('--port',$Port)
     if ($HistoryOnly) { $webArgs+='--history-only' } else { $webArgs+='--managed-lab' }
+    if ($ShowVM) {
+        $viewerArgs = @('-m','scripts.show_vm','--port',$Port,'--open-browser')
+        Start-Process -FilePath '.\.venv\Scripts\python.exe' -ArgumentList $viewerArgs -WorkingDirectory $root -WindowStyle Normal
+    }
     & .\.venv\Scripts\python.exe -m lab_web.server @webArgs
 } finally {
     try {

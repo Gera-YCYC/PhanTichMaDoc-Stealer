@@ -71,8 +71,12 @@ async function bootstrap() {
   sel.replaceChildren(...Object.keys(init.samples).map(s => new Option(s, s)));
   if (prior in init.samples) sel.value = prior;
   $("#vm-intake").hidden = init.history_only;
+  $("#vm-check").hidden = init.history_only;
   updateMeta();
-  sel.onchange = updateMeta;
+  sel.onchange = () => {
+    updateMeta();
+    $("#vm-result").hidden = true;
+  };
   $("#history-filter").oninput = historyView;
   historyView();
   for (const tab of document.querySelectorAll("nav button")) tab.disabled = false;
@@ -515,6 +519,21 @@ function map(panel) {
         ". Đối chiếu các dòng " + s.open + "–" + s.write + " với lệnh nén ở dòng " + s.archive + "."));
       refs(proof, path.refs);
       detail.append(proof);
+      const conditions = record.write_condition_review;
+      if (conditions) {
+        const box = el("section", undefined, "card");
+        box.id = "write-conditions";
+        box.append(el("h3", "Khi nào chương trình bỏ qua việc ghi tệp?"),
+          el("small", conditions.origin === "terminal"
+            ? "Điều kiện được ghi nhận trong lượt chạy."
+            : "Phân tích lại các dòng đã lưu trong nhật ký VM."),
+          el("p", conditions.description));
+        const source = el("details");
+        source.append(el("summary", "Đối chiếu hai nhánh trả về và điều kiện ghi"));
+        refs(source, conditions.refs);
+        box.append(source);
+        detail.append(box);
+      }
       const cleanup = record.archive_cleanup_review;
       if (cleanup) {
         const box = el("details", undefined, "card");
@@ -3002,6 +3021,7 @@ async function poll() {
     job = await api("job");
     $("#close-lab").disabled = job.active;
     $("#start").disabled = job.active || init.history_only;
+    $("#vm-check").disabled = job.active || init.history_only || $("#vm-check").dataset.pending === "1";
     for (const control of document.querySelectorAll("button[data-claim-review]")) {
       control.disabled = job.active || init.history_only || control.dataset.pending === "1";
     }
@@ -3011,7 +3031,7 @@ async function poll() {
         " · " +
         (job.lines.at(-1) || job.kind)
       : job.error || (job.yara_run ? "Đã ghi lượt YARA " + job.yara_run : "");
-    if (!job.active && old.active && !["question", "claim-review", "dotnet-supplement", "field-review"].includes(old.kind)) {
+    if (!job.active && old.active && !["vm-check", "question", "claim-review", "dotnet-supplement", "field-review"].includes(old.kind)) {
       await bootstrap();
       if (job.run) await load(job.run);
       else await render();
@@ -3042,6 +3062,33 @@ $("#close-lab").onclick = async () => {
     fail(error);
   }
 };
+async function liveCheck() {
+  const button = $("#vm-check");
+  const output = $("#vm-result");
+  const sample = $("#sample").value;
+  button.disabled = true;
+  button.dataset.pending = "1";
+  output.hidden = false;
+  output.replaceChildren(el("strong", "VM đang kiểm tra " + sample), el("p", "Xem START và OK trong VMware."));
+  try {
+    const receipt = await api("vm-check", {sample});
+    const time = new Date(receipt.started).toLocaleTimeString("vi");
+    output.replaceChildren(
+      el("strong", "Kiểm tra tĩnh · " + time),
+      el("p", receipt.sample + " · " + receipt.branch + " · " + receipt.size.toLocaleString("vi") + " byte"),
+    );
+    for (const row of receipt.observations) {
+      output.append(el("div", "✓ " + row.tool + " · " + row.duration_s.toFixed(2) + " s"));
+    }
+    output.append(el("small", "SHA-256 · " + receipt.sha256.slice(0, 12) + "… · " + receipt.run));
+  } catch (error) {
+    output.replaceChildren(el("p", error.message));
+  } finally {
+    button.dataset.pending = "0";
+    button.disabled = init.history_only || job.active;
+  }
+}
+$("#vm-check").onclick = liveCheck;
 $("#start").onclick = () => launch("analyze").catch(fail);
 $("#register-input").onclick = async () => {
   const control = $("#register-input");
@@ -3071,7 +3118,19 @@ document.querySelectorAll("nav button").forEach(b => {
 try {
   await bootstrap();
   if (!request && !renderVersion) {
-    if (init.history.length) await load(init.history[0].run, true);
+    const runId = new URLSearchParams(location.hash.slice(1)).get("run");
+    const match = init.history.find(entry => entry.run === runId);
+    if (match) {
+      $("#history-filter").value = match.run;
+      if (Object.hasOwn(init.samples, match.sample)) {
+        $("#sample").value = match.sample;
+        updateMeta();
+      }
+      await load(match.run, true);
+    } else if (runId) {
+      await render();
+      $("#banner").textContent = "Máy này thiếu nhật ký của lượt được liên kết. Chọn một lượt trong Lịch sử.";
+    } else if (init.history.length) await load(init.history[0].run, true);
     else await render();
   }
   await check();

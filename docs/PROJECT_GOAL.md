@@ -14,6 +14,8 @@ Hoàn thành agent ReAct phân tích tĩnh stealer .NET và PyInstaller bằng S
 
 ## Sản phẩm nhóm trình diễn
 
+**Quay demo buổi 8.** Mở `.\scripts\Start-Web.ps1 -ShowVM` để xem đồng thời web và nhật ký trong VMware. Kiểm tra nhanh đã chạy trên PythonStealer, Gomorrah và ASP.NET với 9 lần gọi công cụ thành công. Con số này đo hoạt động của công cụ. Điểm agent lấy từ nhật ký ReAct có phản hồi mô hình. Phiên bản hiện tại kiểm tra thêm điều kiện bỏ qua lệnh ghi trước khi nén. Cần đo lại toàn trình để cập nhật điểm. [Kịch bản quay](KICH_BAN_DEMO_BUOI_8.md)
+
 Khi demo, nhóm phải phân biệt mục tiêu do bộ điều phối đặt, lựa chọn Qwen thực sự được phép đưa ra, kết quả VM trả và kết luận đã đủ chứng cứ. Cần giữ cả lần Qwen suy luận sai và trường hợp chưa chứng minh được liên kết. [Hai lượt chạy cùng mẫu và điểm của toàn báo cáo](CHAM_GOMORRAH.md)
 
 Người chấm phải truy được một lần suy luận thực, ba dòng xác lập một thao tác đọc và vai trò nào còn thiếu để nối dữ liệu với lần gửi. Điểm verdict dùng nhãn tham chiếu tra theo SHA-256 sau khi agent kết thúc. Tệp chưa có nhãn để trạng thái chưa chấm. [Chức năng đã chạy và đối chứng Microsoft](KIEM_NGUON_DOC_NET.md)

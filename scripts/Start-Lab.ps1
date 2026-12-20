@@ -1,5 +1,5 @@
 param([ValidateRange(0,1024)][int]$PromptCacheMiB = 256, [string]$Config = 'config/host.example.json',
-      [string]$ModelDirectory, [string]$OllamaExe)
+      [string]$ModelDirectory, [string]$OllamaExe, [switch]$ShowVM)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 if (-not $ModelDirectory) { $ModelDirectory=Join-Path $projectRoot 'private\ollama-models' }
@@ -18,7 +18,8 @@ try {
     if (-not ($running -contains $vmx)) {
         $otherLab=$running | Where-Object { $_ -match '[\\/]StealerLab\.vmx$' -and $_ -ne $vmx }
         if ($otherLab) { throw 'Another StealerLab VM is running with the shared lab IP; stop that lab first' }
-        & $vmrun -T ws start $vmx nogui
+        $displayMode = if ($ShowVM) { 'gui' } else { 'nogui' }
+        & $vmrun -T ws start $vmx $displayMode
         if ($LASTEXITCODE -ne 0) { throw 'VM failed to start' }
         $vmStartedHere=$true
     }

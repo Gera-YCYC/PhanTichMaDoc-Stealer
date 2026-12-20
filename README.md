@@ -1,5 +1,7 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
+[Kịch bản demo buổi 8 · 6 phút 40 giây](docs/KICH_BAN_DEMO_BUOI_8.md) · [Mở đúng nhật ký Python trên máy lab](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1)
+
 **Đợt web mới nhất ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất ba lượt với 51 lần gọi công cụ. Agent nhận diện đúng ASP.NET Compiler. PythonStealer và Gomorrah còn thiếu bằng chứng nối dữ liệu thu thập với đầu vào gửi nên giữ mức nghi vấn. Kết luận đúng **1/3**. Trên 76 mục của hai mẫu stealer, agent khớp **44 mục**, precision **95,65%**, recall **57,89%** và F1 **72,13%**. Cả 93 câu có trích dẫn khớp dòng, trong đó 88 câu đúng theo rà soát kỹ thuật. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do)
 
 **Kiểm lại A20 và A21 trên PythonStealer.** Trong đợt **20/12 · Đối số tại lời gọi .NET**, mở **PythonStealer · Kiểm lại hai thao tác xử lý thư**. Với cùng 12 truy vấn, số thao tác Python đủ chứng cứ để duyệt tăng từ 21 lên 23. Qwen giữ cả hai thao tác mới. Quan hệ ghi tệp → nén vẫn cần kiểm tra. [Xem từng dòng chứng cứ](docs/DOI_CHIEU_LOI_GOI.md#kiểm-lại-hai-thao-tác-xử-lý-thư-trên-pythonstealer)
@@ -131,6 +133,8 @@ Digest Qwen3 8B của đợt bàn giao là `500a1f067a9f782620b40bee6f7b0c89e17a
 
 <a id="chay-web"></a>
 ## Chạy bằng giao diện web
+
+**Demo có cửa sổ VMware.** Trên máy lab đã cài đặt, chạy `.\scripts\Start-Web.ps1 -ShowVM`. Màn hình Ubuntu cập nhật từ nhật ký dịch vụ mỗi giây trong tối đa hai giờ. Trong Chrome chọn mẫu rồi bấm **Kiểm tra nhanh trong VM** để đối chiếu tên công cụ và 12 ký tự đầu SHA-256. Menu trong VM hỗ trợ phím 1, 2 hoặc 3 rồi Enter. Thao tác này chạy quy trình tĩnh cố định và lưu biên nhận vào `evidence/local/vm-checks/`. Để quay vòng ReAct mới, bấm **Chạy điều tra** trên web và theo dõi **Nhật ký** cùng VMware. [Kịch bản và thao tác trực tiếp](docs/KICH_BAN_DEMO_BUOI_8.md)
 
 Khi máy dùng bản Ollama đặt riêng, có thể truyền `-OllamaExe` và `-ModelDirectory` cho lệnh khởi động. Để đo tự động ba mẫu qua API của chính web, dùng cửa sổ PowerShell thứ hai sau khi lab sẵn sàng. [Đường dẫn runtime và cách lặp phép đo](docs/TEAM_SETUP.md#lap-lai)
 

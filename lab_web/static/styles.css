@@ -132,6 +132,11 @@ aside > select,
 aside > .primary {
   width: 100%;
 }
+#vm-check { width: 100%; margin-bottom: 12px; text-align: center; color: #c4ef85; }
+#vm-result { padding: 12px; margin: 0 0 12px; border: 1px solid #415354; border-radius: 8px; overflow-wrap: anywhere; font-size: 14px; }
+#vm-result strong, #vm-result div { color: #c4ef85; }
+#vm-result p { margin: 5px 0 10px; }
+#vm-result small { margin-bottom: 0; }
 #vm-intake { margin: 10px 0; }
 #vm-intake summary { cursor: pointer; }
 #vm-intake label { margin-top: 8px; }

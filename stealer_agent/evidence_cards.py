@@ -236,7 +236,7 @@ Do not accept a claim merely because an operation ID is present."""
 
 def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, api_guidance=True,
                        operation_review=False, technique_review=False, card_selector=select_cards, flow_review=False,
-                        recover_sends=False, named_readers=False):
+                       recover_sends=False, named_readers=False, archive_review=True):
     """call_model(messages, schema, phase, evidence_records) owns telemetry/exposure logs."""
     cards = card_selector(evidence, max_cards=max_cards)
     from .module_scope import literal_scope, scope_note
@@ -346,7 +346,7 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
             accepted.append(structural_claim)
     if technique_review:
         from .technique_review import review_techniques
-        review_techniques(evidence, digest, call_model, journal, claims, accepted)
+        review_techniques(evidence, digest, call_model, journal, claims, accepted, archive_review=archive_review)
     uri_decisions = []
     selected_operations = {}
     reserved = 0
