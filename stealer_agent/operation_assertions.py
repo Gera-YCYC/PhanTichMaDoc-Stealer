@@ -10,7 +10,6 @@ import copy
 import json
 from jsonschema import Draft202012Validator
 
-from .grounding import validate_report
 from .journal import dump_json
 from .operation_context import valid_operations
 from .reader_origin import origin_label
@@ -167,6 +166,17 @@ def catalog(evidence, digest):
     return entries, omitted
 
 
+def field_arguments(evidence, digest):
+    """Return complete parser-bound .NET assertions for exact text and citation checks."""
+    sources = {eid: record for eid, record in evidence.items()
+               if record.get("tool") == "decompile_dotnet" and any(
+                   fact.get("operation") == "field_call_argument" for fact in record.get("operation_facts", []))}
+    if not sources:
+        return []
+    entries, _ = catalog(sources, digest)
+    return [entry for entry in entries if entry["operation"] == "field_call_argument"]
+
+
 def catch_context_ids(evidence, digest, claims):
     """Match the entire bound assertion. A catch argument alone proves no transfer role."""
     if not any(f.get('operation') == 'catch_message_argument' for record in evidence.values()
@@ -222,6 +232,7 @@ def create_operation_report(evidence, digest, call_model, journal, *, max_cards=
                           'No runtime execution or whole-module reachability is established.',
                           'IOC, ATT&CK, helper effects, dataflow and verdict are not established by this stage.']}
     dump_json(journal.directory / 'report.operation-candidates.json', raw)
+    from .grounding import validate_report
     checked = validate_report(raw, evidence, digest)
     checked.update(report_method=VERSION, candidate_claim_count=len(claims),
                    available_operation_count=len(entries), operation_selections=selections,

@@ -1,10 +1,10 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
-**Chạy trên web ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất 3 báo cáo sau một lần lỗi khởi động. Agent gọi thành công 5 công cụ trên hai định dạng. Từ 14/12 đến 20/12, số mục đúng tăng từ **39 lên 44 trong 76 mục** và F1 sau tự duyệt tăng từ **65,55% lên 71,54%**. Có 87/87 câu khớp trích dẫn, trong đó 82 câu đúng theo rà soát kỹ thuật. [Đối chiếu từng câu](docs/DOI_CHIEU_GHI_TEP.md)
+**Đợt web mới nhất ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất ba lượt với 51 lần gọi công cụ. Agent nhận diện đúng ASP.NET Compiler. PythonStealer và Gomorrah còn thiếu bằng chứng nối dữ liệu thu thập với đầu vào gửi nên giữ mức nghi vấn. Kết luận đúng **1/3**. Trên 76 mục của hai mẫu stealer, agent khớp **44 mục**, precision **95,65%**, recall **57,89%** và F1 **72,13%**. Cả 93 câu có trích dẫn khớp dòng, trong đó 88 câu đúng theo rà soát kỹ thuật. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do)
 
-**Kiểm thêm hai ý bị loại trên .NET.** Qwen đã giữ cả hai khi duyệt riêng bằng chứng lời gọi trên cùng bộ truy vấn. Trong web mở đợt 20/12 rồi chọn **Gomorrah · Kiểm lại lời gọi trong các câu đã loại**. [Dòng nguồn, kết quả và cách tái kiểm](docs/DO_PHU_THAO_TAC.md)
+**Xem hai câu .NET bị loại.** Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET**. Trên máy lab, nhấn C44 và C45 để đối chiếu từng câu với nguồn. Bản sửa giữ được cả hai khi kiểm lại trích dẫn cũ. Điểm trên vẫn lấy theo báo cáo thực tế của lượt web. [Kết quả và cách kiểm lại](docs/DOI_CHIEU_LOI_GOI.md)
 
-**Buổi 4 và 6 đã có nhật ký. Buổi 8 còn mở.** Tính lần đầu từng mẫu có 0/3 kết luận đúng. Sau khi chạy lại mẫu lành, kết quả là 1/3. Hai stealer vẫn thiếu bằng chứng nối đầu ra thu thập với dữ liệu gửi. Trên web vào **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Kiểm chứng đối số ghi tệp** để xem năm mục mới. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Việc nhóm cần hoàn thành](docs/CONG_VIEC_CON_LAI.md) · [Thí nghiệm riêng với 27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)
+**Buổi 4 và 6 đã có nhật ký. Buổi 8 còn mở.** Nhóm cần thêm 10 mục đúng để đạt recall 70%, kiểm lại bản sửa qua web, chấm độc lập và đo độ ổn định. [Công việc còn lại](docs/CONG_VIEC_CON_LAI.md) · [Đợt ghi tệp trước đó](docs/DOI_CHIEU_GHI_TEP.md) · [27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)
 
 [Cài trên máy mới](#cai-moi) · [Chạy web](#chay-web) · [Chạy bằng PowerShell hoặc CMD](#dong-lenh) · [Công việc còn lại](#ban-giao)
 

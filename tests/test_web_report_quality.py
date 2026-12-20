@@ -165,3 +165,29 @@ def test_cohort_breakdown_preserves_unreported_kinds_and_the_overall_denominator
     review["scores"]["final"]["atomic"]["correct"] += 1
     with pytest.raises(ValueError, match="Per-kind counts"):
         reference_breakdown(review)
+
+
+def test_field_replay_keeps_original_scores_and_decisions():
+    from eval.web_v5_review import FIELD_BATCH, checked_review, evaluate, verify_arguments
+
+    review = checked_review(field=True)
+    assert review["scores"]["raw"]["inherited"] == 82
+    assert review["scores"]["final"]["atomic"]["correct"] == 44
+    assert review["scores"]["final"]["atomic"]["missed"] == 32
+    case = review["cases"]["gomorrah"]
+    assert [row["id"] for row in review["argument_recheck"]] == ["C44", "C45"]
+    assert {row["id"] for row in case["claims"] if row["kept"]}.isdisjoint({"C44", "C45"})
+    assert sum(case["responses"] for case in review["report_replay"].values()) == 109
+    result = review["report_replay"]["gomorrah"]
+    assert result["retained"] == 46 and result["verdict"] == "suspicious"
+    result["verdict"] = "malicious"
+    with pytest.raises(ValueError, match="Report replay"):
+        verify_arguments(review, False)
+    result["verdict"] = "suspicious"
+    review["argument_recheck"][0]["signature"] = "0" * 64
+    with pytest.raises(ValueError, match="Argument replay"):
+        verify_arguments(review, False)
+    row = next(row for row in case["claims"] if row["origin"] == "writer")
+    row.update(origin="technical_review", reason="new assessment")
+    with pytest.raises(ValueError, match="must be retained"):
+        evaluate(review, batch_file=FIELD_BATCH)

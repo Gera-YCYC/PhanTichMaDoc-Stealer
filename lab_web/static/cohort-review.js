@@ -36,9 +36,11 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
   if (baseline) {
     const previous = baseline.scores.final.atomic;
     const current = review.scores.final.atomic;
-    section.append(el("h3", "Thay đổi so với báo cáo ngày 14/12"),
-      el("p", "Cùng mẫu, mô hình và cấu hình điều tra. Mã agent và công cụ VM đã thay đổi. " +
-        "F1 sau duyệt từ " + percent(previous.f1) + " lên " + percent(current.f1) + "."));
+    const previousTitle = review.argument_recheck ? "Đối số ghi tệp" : "14/12";
+    const currentTitle = review.argument_recheck ? "Đối số lời gọi" : "20/12";
+    section.append(el("h3", "So sánh với đợt " + previousTitle),
+      el("p", "Cùng mẫu, mô hình và cấu hình điều tra. F1 sau duyệt thay đổi từ " +
+        percent(previous.f1) + " thành " + percent(current.f1) + "."));
     const changes = [];
     for (const key of ["python", "gomorrah"]) {
       const old = baseline.scores[key].final.matched;
@@ -56,7 +58,36 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
       }
       changes.push([names[key], old.length, now.length, gained.length ? links : "—", lost.join(", ") || "0"]);
     }
-    table(["Mẫu", "14/12", "20/12", "Mục mới và câu gốc", "Mục mất"], changes, section);
+    table(["Mẫu", previousTitle, currentTitle, "Mục mới và câu gốc", "Mục mất"], changes, section);
+  }
+
+  if (review.argument_recheck) {
+    const {run, claims} = review.cases.gomorrah;
+    const block = el("section");
+    block.id = "argument-recheck";
+    block.append(el("h3", "Gomorrah · Hai câu bị loại ở bước kiểm tra trích dẫn"),
+      el("p", "Qwen đã chọn cả hai câu. Bộ lọc cũ hiểu tên hàm là khẳng định giải mã thành công. " +
+        "Khi kiểm lại trên nhật ký cũ, bản sửa chỉ xác nhận đối số tại lời gọi. " +
+        "Điểm bên trên tính theo báo cáo gốc."));
+    table(["Câu gốc", "Dòng nguồn", "Lượt chạy thật", "Kiểm lại trích dẫn"],
+      review.argument_recheck.map(result => {
+        const claim = claims.find(c => c.id === result.id && c.signature === result.signature);
+        const lines = claim.spans.map(([a, b]) => a === b ? a : a + "–" + b);
+        return [local.has(run) ? button(claim.id, () => openReportClaim(run, claim.id)) : claim.id,
+          lines.join(", "), "Loại", "Giữ làm ngữ cảnh"];
+      }), block);
+    const replay = el("details");
+    replay.id = "report-replay";
+    const exchanges = Object.values(review.report_replay).reduce((sum, item) => sum + item.responses, 0);
+    replay.append(el("summary", "Kiểm lại báo cáo với " + exchanges + " phản hồi Qwen đã lưu"),
+      el("p", "Chỉ dùng lại phản hồi khi câu hỏi, cấu trúc đầu ra và chứng cứ khớp với nhật ký. " +
+        "Các lượt chọn công cụ thuộc lần chạy gốc. Hai câu bổ sung chỉ mô tả đối số và được loại khỏi căn cứ kết luận."));
+    table(["Mẫu", "Phản hồi đã đối chiếu", "Câu giữ lúc chạy", "Câu giữ khi kiểm lại", "Kết luận khi kiểm lại"],
+      Object.entries(review.report_replay).map(([key, row]) => [
+        names[key], row.responses, review.scores[key].final.total, row.retained, row.verdict,
+      ]), replay);
+    block.append(replay);
+    section.append(block);
   }
 
   const study = review.field_comparison;
@@ -114,7 +145,8 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
           c.kept ? "Giữ" : "Loại", labels[c.label],
           c.spans.map(([a, b]) => a === b ? a : a + "–" + b).join(", "),
           c.units.join(", ") || "—",
-          c.reason || (c.origin === "component_v5"
+          c.reason || (c.origin === "writer" && "Khớp nguyên câu và dẫn chứng đã chấm ở đợt đối số ghi tệp.") ||
+          (c.origin === "component_v5"
             ? "Khớp nguyên câu, dữ liệu và dòng nguồn đã chấm ngày 14/12."
             : "Khớp nguyên văn nhận định, loại, giá trị, vị trí và trích dẫn đã chấm."),
         ]), parent);

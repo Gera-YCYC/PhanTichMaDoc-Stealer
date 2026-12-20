@@ -413,7 +413,9 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
     accepted = checked['claims']
     from .operation_assertions import catch_context_ids
     context_only = catch_context_ids(evidence, digest, accepted)
-    eligible = [c for c in accepted if c['kind'] == 'behavior' and c['id'] not in context_only]
+    argument_ids = checked.get("argument_context_claim_ids", [])
+    excluded = set(context_only + argument_ids)
+    eligible = [c for c in accepted if c['kind'] == 'behavior' and c['id'] not in excluded]
     verdict = {'verdict': 'inconclusive', 'verdict_claim_ids': []}
     support = {key: [] for key in SUPPORT_KEYS}
     read_review = None

@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator
 from .contracts import ATTACK, REPORT_SCHEMA
 from .indicator_candidates import source_expression
 from .module_scope import literal_citations_only, literal_scope
+from .operation_assertions import field_arguments
 
 
 _CRYPTO_CLAIM_RE = re.compile(
@@ -101,6 +102,8 @@ def citation_errors(claim: dict, evidence: dict, sample_sha256: str) -> list[str
 def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
     Draft202012Validator(REPORT_SCHEMA).validate(raw)
     accepted, rejected, seen = [], [], set()
+    arguments = field_arguments(evidence, sample_sha256)
+    argument_ids = []
     scope = literal_scope(evidence, sample_sha256)
     for claim in raw["claims"]:
         errors = []
@@ -129,7 +132,12 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
                 errors.append('literal_only_module_supports_data_observation_not_operation')
             if claim['kind'] == 'behavior' and not errors:
                 combined_quotes = "\n".join(ref.get("quote", "") for ref in claim["evidence"])
-                overclaim = _unsupported_behavior_overclaim(claim["text"], combined_quotes)
+                # A helper name inside a verified call site says nothing about its implementation.
+                text = claim["text"]
+                if any(text == entry["text"] and claim["evidence"] == entry["evidence"] for entry in arguments):
+                    argument_ids.append(claim["id"])
+                    text = re.sub(r'call named "[A-Za-z_][A-Za-z0-9_]*"\.', "named call.", text, count=1)
+                overclaim = _unsupported_behavior_overclaim(text, combined_quotes)
                 if overclaim:
                     errors.append(overclaim)
         if claim['kind']!='ioc' and claim['value']:
@@ -141,12 +149,16 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
         else:
             accepted.append(claim)
     accepted_ids = {c["id"] for c in accepted}
+    argument_ids = [key for key in argument_ids if key in accepted_ids]
     refs = raw["verdict_claim_ids"]
     verdict = raw["verdict"]
     reasons = []
     if verdict != "inconclusive" and (not refs or not set(refs) <= accepted_ids):
         verdict = "inconclusive"
         reasons.append("verdict_has_no_verified_claim_references")
+    if set(refs).intersection(argument_ids):
+        verdict = "inconclusive"
+        reasons.append("argument_context_cannot_establish_verdict")
     if rejected:
         # A rejected claim may affect the conclusion; never silently keep it.
         verdict = "inconclusive"
@@ -155,6 +167,8 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
         verdict = "inconclusive"
         reasons.append("metadata_and_ioc_candidates_do_not_establish_a_verdict")
     result = copy.deepcopy(raw)
+    if argument_ids:
+        result["argument_context_claim_ids"] = argument_ids
     if scope:
         result["literal_module_scope"] = scope
     result.update(verdict=verdict, proposed_verdict=raw["verdict"], claims=accepted, rejected_claims=rejected,

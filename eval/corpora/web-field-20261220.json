@@ -1,0 +1,22 @@
+{
+  "historical_anchor": "20261220T142117_3c458052",
+  "purpose": "Full web investigation with secondary field argument evidence after the writer cohort. Two GPU initialization failures preceded the web session. The successful preload used process-local CUDA_MODULE_LOADING=EAGER.",
+  "selection": "First web attempt on each of the three registered files, in original order, with model-selected queries.",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_digest": "7fffd09eb53351fd6209c3a3b01f65698b83fa0fffa2739ba13e876535814870",
+  "vm_digest": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+  "samples": [
+    [
+      "clean_ms_aspnet_compiler.bin",
+      "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270"
+    ],
+    [
+      "public_python2024.bin",
+      "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db"
+    ],
+    [
+      "public_gomorrah.bin",
+      "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d"
+    ]
+  ]
+}

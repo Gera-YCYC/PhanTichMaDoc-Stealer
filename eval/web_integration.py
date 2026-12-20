@@ -147,6 +147,7 @@ def dashboard_batches():
     """Read fixed public receipts only. Each row belongs to exactly one source version."""
     batches = []
     for slug, label in (
+        ("field-20261220", "20/12 · Đối số tại lời gọi .NET"),
         ("writer-20261220", "20/12 · Kiểm chứng đối số ghi tệp"),
         ("component-v5-20261214", "14/12 · Sau sửa nhận diện ASP.NET"),
         ("recheck-20261214", "14/12 · Trước sửa nhận diện ASP.NET"),

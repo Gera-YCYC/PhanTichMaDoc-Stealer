@@ -1034,9 +1034,13 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
     const review = {
       "component-v5-20261214": data.component_review,
       "writer-20261220": data.writer_review,
+      "field-20261220": data.field_review,
     }[batch.id];
     if (review) {
-      const baseline = batch.id === "writer-20261220" ? data.component_review : null;
+      const baseline = {
+        "writer-20261220": data.component_review,
+        "field-20261220": data.writer_review,
+      }[batch.id];
       renderCohortReview(panel, review, {el, table, button, percent, history: init.history, openReportClaim, baseline});
     }
     return;

@@ -146,3 +146,56 @@ def test_ambiguous_field_calls_do_not_become_argument_evidence(usage):
     facts = candidates(("class Demo { void Run() { SQLite db = new SQLite(path); " + body + " } }").encode())
     assert any(f["operation"] == "reader_named_field" for f in facts)
     assert not any(f["operation"] == "field_call_argument" for f in facts)
+
+
+def test_exact_argument_evidence_does_not_imply_helper_effect_or_verdict(tmp_path):
+    from stealer_agent.grounding import validate_report
+    from stealer_agent.operation_assertions import catalog
+    from vm_tools.evidence import EvidenceStore
+    from vm_tools.operation_facts import extract_operations
+
+    digest = "a" * 64
+    store = EvidenceStore(tmp_path)
+    source = """class Example {
+        void Show() {
+            SQLite db = new SQLite(path);
+            db.ReadTable("inventory");
+            string label = db.GetValue(i, "title");
+            var display = Decrypt(Encoding.UTF8.GetBytes(label));
+        }
+    }"""
+    page = store.add(sample="demo.bin", sample_sha256=digest, tool="decompile_dotnet", backend="test", text=source)
+    eid = page["evidence_id"]
+    record = store.get(eid, digest)
+    evidence = {eid: {**record, "operation_facts": extract_operations(record, extra_links=1)["facts"],
+                      "line_map": {r["line"]: r["text"] for r in record["lines"]}}}
+    entries, _ = catalog(evidence, digest)
+    entry, = [row for row in entries if row["operation"] == "field_call_argument"]
+    claim = {"id": "C1", "kind": "behavior", "text": entry["text"], "evidence": entry["evidence"],
+             "value": "", "technique_id": ""}
+    draft = {"verdict": "malicious", "claims": [claim], "verdict_claim_ids": ["C1"],
+             "limitations": ["Static evidence only."]}
+    checked = validate_report(draft, evidence, digest)
+    assert checked["claims"] == [claim]
+    assert checked["argument_context_claim_ids"] == ["C1"]
+    assert checked["verdict"] == "inconclusive"
+
+    from types import SimpleNamespace
+    from stealer_agent.evidence_cards import finalize_claims
+
+    def unexpected_synthesis(*args):
+        pytest.fail("Argument-only evidence reached verdict synthesis")
+
+    _, final = finalize_claims(evidence, digest, [claim], [claim], [], unexpected_synthesis,
+                               SimpleNamespace(directory=tmp_path))
+    assert final["claims"] == [claim]
+    assert final["verdict"] == "inconclusive" and not final["verdict_claim_ids"]
+
+    for change in ({"text": claim["text"] + " Decryption succeeded."},
+                   {"text": claim["text"].replace("title", "sku")},
+                   {"evidence": claim["evidence"][1:]}):
+        altered = {**draft, "claims": [{**claim, **change}]}
+        rejected, = validate_report(altered, evidence, digest)["rejected_claims"]
+        assert "behavior_claims_crypto_without_api_in_quote" in rejected["reasons"]
+    evidence[eid]["operation_facts"] = []
+    assert not validate_report(draft, evidence, digest)["claims"]

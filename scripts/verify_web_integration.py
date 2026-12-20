@@ -14,7 +14,7 @@ def verify(port):
     origin = f"http://127.0.0.1:{port}"
     base = ROOT / "deliverables/real-demo-evidence"
     cohorts = {name: json.loads((base / f"web-{name}.json").read_bytes())
-               for name in ("integration-v1", "recheck-20261214", "component-v5-20261214", "writer-20261220")}
+               for name in ("integration-v1", "recheck-20261214", "component-v5-20261214", "writer-20261220", "field-20261220")}
     errors, external, inspected = [], [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
@@ -63,6 +63,22 @@ def verify(port):
                     inspected.append({"width": width, "run": run["run"]})
             page.locator('[data-view="evaluation"]').click()
             page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
+            for claim in ("C44", "C45"):
+                page.get_by_label("Đợt kiểm chứng").select_option("field-20261220")
+                block = page.locator("#argument-recheck")
+                expect(block.get_by_role("row").filter(has_text=claim)).to_contain_text("Giữ làm ngữ cảnh")
+                replay = block.locator("#report-replay")
+                replay.locator("summary").click()
+                expect(replay).to_contain_text("109 phản hồi Qwen đã lưu")
+                result = replay.get_by_role("row").filter(has_text="Gomorrah")
+                expect(result.get_by_role("cell")).to_have_text(["Gomorrah", "47", "44", "46", "suspicious"])
+                expect(page.locator("#cohort-review").get_by_text(re.compile(r"^72,13\s*%$"))).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                block.get_by_role("button", name=claim, exact=True).click()
+                expect(page.locator("#run")).to_have_text(cohorts["field-20261220"]["attempts"][2]["run"])
+                expect(page.locator(f"#report-{claim} > summary")).to_be_focused()
+                page.locator('[data-view="evaluation"]').click()
+                page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
             page.get_by_label("Đợt kiểm chứng").select_option("writer-20261220")
             start = cohorts["writer-20261220"]["earlier_attempts"][0]
             expect(page.get_by_text(start["run"], exact=False)).to_be_visible()
