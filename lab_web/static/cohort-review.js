@@ -71,3 +71,52 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
   filter.onchange = showSample;
   showSample();
 }
+
+export function renderOperationWindow(panel, study, {el, table, names}) {
+  const cases = Object.entries(study.cases);
+  const total = key => cases.reduce((sum, [, row]) => sum + row[key], 0);
+  const added = cases.flatMap(([, row]) => row.covered_gaps.filter(item => item.after && !item.before));
+  const metrics = study.metrics;
+  panel.append(
+    el("h3", "Từ " + total("eligible_before") + " lên " + total("eligible_after") + " thao tác đủ căn cứ để duyệt"),
+    el("p", "Chạy lại " + total("searches") + " truy vấn ngày 14/12 trong VM. Khi các dòng cần thiết đã có sẵn, " +
+      "công cụ trả thêm tối đa 4 thao tác. Qwen duyệt từng đề xuất trên cùng các dòng nguồn."),
+  );
+  table(["Mẫu", "Truy vấn", "Giới hạn 4", "Giới hạn 8", "Qwen giữ"], cases.map(([key, row]) =>
+    [names[key], row.searches, row.eligible_before, row.eligible_after, row.selected]));
+  panel.append(
+    el("h3", added.length + " mục bỏ sót có thêm trích dẫn đủ dòng"),
+    el("p", "Các dòng tham chiếu của mỗi mục nay xuất hiện cùng nhau trong một nhận định. " +
+      "Cần chấm nội dung từng câu và chạy lại toàn bộ agent để tính recall và F1."),
+  );
+  for (const [key, row] of cases) {
+    const details = el("details");
+    const changes = row.covered_gaps.filter(item => item.after && !item.before);
+    details.append(el("summary", names[key] + " · " + changes.length + " mục mới đủ dòng"));
+    table(["Mục tham chiếu", "Dòng cần đối chiếu"],
+      changes.map(item => [item.unit, ranges(item.lines)]), details);
+    table(["Thao tác bổ sung", "Dòng gọi", "Qwen duyệt"],
+      row.added.map(item => [item.operation, item.line, item.selected ? "Giữ" : "Loại"]), details);
+    table(["Nhận định liên kết", "Khoảng dòng đã duyệt", "Qwen duyệt"],
+      row.flow.map(item => [item.route, item.ranges.map(([lo, hi]) => lo === hi ? lo : lo + "–" + hi).join(", "),
+        item.selected ? "Giữ" : "Loại"]), details);
+    details.append(el("p", "Nhật ký đối chiếu ngày 14/12 · " + row.source_run));
+    panel.append(details);
+  }
+  panel.append(
+    el("p", "Đã đối chiếu đường dẫn tệp nén với đối số đính kèm. Vẫn thiếu bằng chứng tệp dữ liệu có mặt lúc nén."),
+    el("p", total("vm_calls") + " lượt gọi VM · " + total("tool_errors") + " lỗi công cụ · " +
+      metrics.model_calls + " lượt gọi " + study.model + " · " +
+      metrics.inference_s.toLocaleString("vi") + " giây suy luận."),
+  );
+
+  function ranges(lines) {
+    const spans = [];
+    for (const line of lines) {
+      const last = spans.at(-1);
+      if (last && line === last[1] + 1) last[1] = line;
+      else spans.push([line, line]);
+    }
+    return spans.map(([lo, hi]) => lo === hi ? lo : lo + "–" + hi).join(", ");
+  }
+}

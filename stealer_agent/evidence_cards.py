@@ -349,17 +349,23 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
         review_techniques(evidence, digest, call_model, journal, claims, accepted)
     uri_decisions = []
     selected_operations = {}
+    reserved = 0
+    if flow_review:
+        from .flow_review import candidates, review
+        proposals = candidates(evidence, digest)
+        # URI candidates can also be supplied by the dedicated URI reviewer.
+        reserved = sum(p['kind'] == 'behavior' for p in proposals)
     if operation_review:
         from .operation_review import review_operations
         from .contracts import REPORT_SCHEMA
-        capacity = REPORT_SCHEMA['properties']['claims']['maxItems'] - len(claims)
+        capacity = max(0, REPORT_SCHEMA['properties']['claims']['maxItems'] - len(claims) - reserved)
         selected_operations = review_operations(evidence, digest, call_model, journal, claims, accepted, capacity)
         from .uri_evidence import review as review_relative_uris
-        uri_decisions = review_relative_uris(evidence, digest, call_model, journal, claims, accepted)
+        uri_decisions = review_relative_uris(evidence, digest, call_model, journal, claims, accepted,
+                                             reserved=reserved)
     if flow_review:
-        from .flow_review import review
         prior_claim_count = len(claims)
-        review(evidence, digest, call_model, journal, claims, accepted, rejected)
+        review(evidence, digest, call_model, journal, claims, accepted, rejected, proposals=proposals)
     raw, checked = finalize_claims(evidence, digest, claims, accepted, rejected, call_model, journal,
                                    review_roles=flow_review, named_readers=named_readers,
                                    send_candidates=selected_operations if recover_sends and flow_review else None)

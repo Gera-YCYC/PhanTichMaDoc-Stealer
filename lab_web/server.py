@@ -468,6 +468,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.named_reader_study import PUBLIC as named_file, published as named_result
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
                 from eval.web_integration import dashboard_batches
+                from eval.operation_window import PUBLIC as window_receipt, check_public
                 from eval.web_v5_review import REVIEW, checked_review
                 from eval.injection_suite_eval import published_studies
                 from eval.credential_read_study import comparison as read_comparison
@@ -534,6 +535,7 @@ class Handler(BaseHTTPRequestHandler):
                         "scope_study": scope_result() if scope_file.is_file() else None,
                         "web_integration": next((b for b in integration_batches if b["id"] == "integration-v1"), None),
                         "integration_batches": integration_batches,
+                        "operation_window": check_public(read(window_receipt)) if window_receipt.is_file() else None,
                         "component_review": checked_review() if REVIEW.is_file() else None,
                         "guard_study": guard_studies[-1] if guard_studies else None,
                         "guard_studies": guard_studies,

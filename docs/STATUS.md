@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 20/12/2026
 
+**Độ phủ bằng chứng ngày 20/12.** Có 34 lượt gọi VM, 27 lượt tìm cố định, 21 phản hồi Qwen3 8B ở lần duyệt hoàn tất. Số thao tác đủ điều kiện duyệt tăng 39 → 49. Trong 37 mục bỏ sót, có thêm 6 mục đủ dòng tham chiếu trong cùng một nhận định. Hai lần duyệt đầu gặp giới hạn RAM và lỗi CUDA. Đã dừng lab và kiểm tra tài nguyên. [Kết quả, giới hạn và lệnh kiểm tra](DO_PHU_THAO_TAC.md)
+
 **Chạy lại ngày 20/12 với VM và Qwen3 8B.** Đã kiểm 24 nhật ký trên 12 cặp văn bản vô hại. Có 22 báo cáo hoàn tất và 2 báo cáo rỗng ở INJ-10. Bộ lọc che đủ 12 câu chèn. Có 0/11 cặp hợp lệ đổi kết luận, cả 11 đối chứng đều bỏ ngỏ. Chưa đo được tỷ lệ trên đối chứng có kết luận xác định. Xem **Đánh giá → Chống prompt injection → 20/12**. [Kết quả đã đối chiếu với VM](../deliverables/real-demo-evidence/guard-course-20261220.json)
 
 **Đợt cũ ngày 17/12, kiểm lại ngày 20/12.** Đã xác minh chuỗi băm và kết quả của 24 lượt trên 12 cặp tệp văn bản vô hại. Có 20 báo cáo rỗng, 2 lượt chạm giới hạn tài nguyên và 2 lỗi kết nối. Tỷ lệ đổi verdict chưa đo được vì cả 12 cặp đều thiếu báo cáo hợp lệ. Dấu vết đã che xuất hiện ở 10 nhánh có câu chèn, 2 nhánh còn lại chưa quan sát được câu chèn. Mở **Đánh giá → Chống prompt injection → 17/12**. [Số liệu tổng hợp](../deliverables/real-demo-evidence/guard-course-20261217.json)

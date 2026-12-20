@@ -104,12 +104,12 @@ def pending_sites(candidates, accepted):
         yield site
 
 
-def review(evidence, digest, call_model, journal, claims, accepted):
+def review(evidence, digest, call_model, journal, claims, accepted, *, reserved=0):
     """Review at most two distinct missing values. Never propose a host, verdict or traffic."""
     decisions = []
     used_ids = {c["id"] for c in claims}
     for site in pending_sites(sites(evidence, digest), accepted):
-        if len(decisions) >= 2 or len(claims) >= REPORT_SCHEMA["properties"]["claims"]["maxItems"]:
+        if len(decisions) >= 2 or len(claims) + reserved >= REPORT_SCHEMA["properties"]["claims"]["maxItems"]:
             break
         value = site["value"]
         eid = site["evidence_id"]

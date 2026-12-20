@@ -5,11 +5,12 @@ import re
 
 from jsonschema import Draft202012Validator
 
+from .contracts import REPORT_SCHEMA
 from .investigation import exfiltration_chains, ledger
 from .operation_context import valid_operations
 
 
-METHOD = "transfer-evidence/2"
+METHOD = "transfer-evidence/3"
 IDENT = r"[A-Za-z_]\w*"
 # A relative path and an empty query-key prefix. Values, hosts, fragments and
 # encoded paths need separate handling. Never resolve or contact the address.
@@ -100,6 +101,65 @@ def upload_prefix(record, fact):
     return None
 
 
+def bounded_references(record, spans):
+    if not 1 <= len(spans) <= 6:
+        return None
+    refs = [reference(record, low, high) for low, high in spans]
+    if not all(refs) or sum(len(ref["quote"]) for ref in refs) > 4600:
+        return None
+    return refs
+
+
+def result_references(record, processed):
+    """Include callee definitions when the retrieved links cover the entire proof."""
+    original = [(r["line"], r["end"]) for r in processed["refs"]]
+    roles = processed.get("roles", {})
+    if not roles:
+        return bounded_references(record, original)
+    spans = []
+    for call, start, end in (
+        ("invocation", "operation", "transform_return"),
+        ("producer_call", "invocation", "producer_return"),
+    ):
+        for link in record.get("context_links", []):
+            if (link.get("call_line") != roles[call] or not link.get("callee_complete")
+                    or len(link["ranges"]) < 2):
+                continue
+            first = link["ranges"][1]["line"]
+            if first <= roles[start] <= roles[end] <= link["ranges"][1]["end_line"]:
+                spans.append((first, roles[end]))
+                break
+    if len(spans) == 2:
+        spans.extend((lo, hi) for lo, hi in original
+                     if not any(left <= lo <= hi <= right for left, right in spans))
+        refs = bounded_references(record, spans)
+        if refs:
+            return refs
+    return bounded_references(record, original)
+
+
+def archive_argument(record, trail):
+    """Cite the local binding from the checked VM witness without claiming file membership."""
+    groups = [
+        ("helper_archive", "path", "archive", "return"),
+        ("caller_result", "caller_argument"),
+        ("helper_attachment", "open_argument", "read_to_payload", "attach", "serialize"),
+    ]
+    for group in groups:
+        if any(key not in trail or trail[key]["eid"] != record["evidence_id"] for key in group):
+            return None
+        lines = [trail[key]["line"] for key in group]
+        if lines != sorted(set(lines)):
+            return None
+    # Separate the two calls. Unrelated intervening statements can contain masked data.
+    spans = [(trail[first]["line"], trail[last]["end"]) for first, last in (
+        ("helper_archive", "return"), ("caller_result", "caller_result"),
+        ("caller_argument", "caller_argument"), ("helper_attachment", "helper_attachment"),
+        ("open_argument", "serialize"),
+    )]
+    return bounded_references(record, spans)
+
+
 def candidates(evidence, digest):
     proposals = []
     graph = ledger(evidence, digest)
@@ -107,8 +167,8 @@ def candidates(evidence, digest):
         processed = edge.get("result_flow")
         if processed:
             rec = evidence[processed["refs"][0]["eid"]]
-            refs = [reference(rec, r["line"], r["end"]) for r in processed["refs"]]
-            if all(refs):
+            refs = result_references(rec, processed)
+            if refs:
                 proposals.append({
                     "route": "transformed_value_to_write", "kind":"behavior", "value":"",
                     "text": "When a row is processed, text derived from the transformation result is formatted "
@@ -151,6 +211,15 @@ def candidates(evidence, digest):
         payload = trail["read_to_payload"]
         attach = trail["attach"]
         serialize = trail["serialize"]
+        binding = archive_argument(rec, trail)
+        if binding:
+            proposals.append({
+                "route": "archive_result_argument", "kind": "behavior", "value": "",
+                "text": "The caller assigns the archive helper's returned path to a local variable. "
+                        "That variable appears as the attachment argument in the other call. "
+                        "The receiving helper opens that parameter in binary mode.",
+                "evidence": binding,
+            })
         refs = [
             reference(
                 rec,
@@ -161,6 +230,24 @@ def candidates(evidence, digest):
             reference(rec, attach["line"], serialize["end"]),
         ]
         if all(refs):
+            # Include the actual message constructor when the full local span is available.
+            # The payload proof still stands on its own if earlier lines are masked.
+            for fact in valid_operations(rec):
+                if fact["operation"] not in {"mime_attach", "mime_serialize"}:
+                    continue
+                spans = fact["ranges"]
+                if len(spans) < 3 or spans[-1]["line"] not in (attach["line"], serialize["line"]):
+                    continue
+                constructor = spans[-2]["line"]
+                if trail["helper_attachment"]["line"] < constructor < open_ref["line"]:
+                    complete = bounded_references(rec, [
+                        (spans[0]["line"], spans[0]["end_line"]),
+                        (trail["helper_attachment"]["line"], trail["helper_attachment"]["end"]),
+                        (constructor, serialize["end"]),
+                    ])
+                    if complete:
+                        refs = complete
+                        break
             proposals.append(
                 {
                     "route": "attachment_payload",
@@ -261,12 +348,15 @@ def candidates(evidence, digest):
     return proposals
 
 
-def review(evidence, digest, call_model, journal, claims, accepted, rejected):
+def review(evidence, digest, call_model, journal, claims, accepted, rejected, *, proposals=None):
     """Review each distinct proposition before the ordinary verdict synthesis."""
+    if proposals is None:
+        proposals = candidates(evidence, digest)
+    capacity = max(0, REPORT_SCHEMA["properties"]["claims"]["maxItems"] - len(claims))
     known_iocs = {c["value"] for c in accepted if c["kind"] == "ioc"}
     entries = [
         p
-        for p in candidates(evidence, digest)
+        for p in proposals
         if not p["value"] or p["value"] not in known_iocs
     ]
     entries.sort(key=lambda p: (p["route"] != "collection_to_send_chain",))
@@ -274,7 +364,7 @@ def review(evidence, digest, call_model, journal, claims, accepted, rejected):
         "flow_review_inventory",
         method=METHOD,
         routes=[p["route"] for p in entries],
-        capacity=max(0, 50 - len(claims)),
+        capacity=capacity,
     )
     schema = {
         "type": "object",
@@ -285,7 +375,7 @@ def review(evidence, digest, call_model, journal, claims, accepted, rejected):
         },
         "required": ["supported", "assessment"],
     }
-    for p in entries[: max(0, 50 - len(claims))]:
+    for p in entries[: capacity]:
         refs = p["evidence"]
         eid = refs[0]["evidence_id"]
         rows = {

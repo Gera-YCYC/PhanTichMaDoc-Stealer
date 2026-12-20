@@ -92,6 +92,8 @@ xychart-beta
 
 **37 mục bị bỏ sót nằm ở đâu?** Kiểm lại yêu cầu tạo nhận định trong nhật ký cho thấy 14 mục thiếu dòng từ khâu lấy chứng cứ, 17 mục đã có đủ dòng trong một yêu cầu, 3 mục nằm rải rác ở nhiều yêu cầu và 3 mục mất khi tự duyệt. Các nhóm loại trừ nhau. Có đủ dòng chỉ cho biết mô hình đã nhận văn bản. Muốn biết câu có đúng hay không vẫn phải đối chiếu ý nghĩa với đáp án. Trên web, chọn một báo cáo rồi mở **Bỏ sót** để xem từng mã.
 
+**Thử lại ngày 20/12.** Trên 27 truy vấn cố định, 11 truy vấn trả thêm thao tác, số thao tác phân biệt đủ căn cứ tăng 39 → 49. Trong 37 mục thiếu, số mục có đủ dòng trong một nhận định ở hai bước duyệt thao tác và liên kết tăng 2 → 8. Sáu mục mới này cần người chấm đối chiếu ý nghĩa. Chỉ số recall trong bảng dưới tính trên bản đầy đủ ngày 14/12. [Chi tiết phép đo và nhật ký](docs/DO_PHU_THAO_TAC.md)
+
 **Nguồn chấm.** Có 53/83 câu khớp đánh giá cũ theo nội dung, loại, giá trị, tệp, công cụ, vị trí và trích dẫn. Đã rà kỹ thuật 30 câu còn lại, gồm cả trường hợp hai phiếu cũ tách ý khác nhau. Chưa có người chấm độc lập xác nhận. Bấm **Đánh giá → Ba mẫu chạy cùng bản agent → 14/12 · Sau sửa nhận diện ASP.NET** để xem từng nhận định và lý do. Máy có nhật ký gốc mở được cả câu đã loại. [Mã đối chiếu](eval/web_v5_review.py)
 
 | Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |

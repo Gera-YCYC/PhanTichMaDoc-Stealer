@@ -4,6 +4,8 @@
 
 Hoàn thành agent ReAct phân tích tĩnh stealer .NET và PyInstaller bằng SLM cục bộ theo 12 ảnh môn học và đề xuất gốc. Mốc 4 và 6 đã có nhật ký. Mốc 8 yêu cầu bảng đo có nguồn cho từng tiêu chí ở bản nghiệm thu. Kho làm việc hiện tại là [repo nhóm](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer). Nhóm lưu mã nguồn, hướng dẫn kỹ thuật, dữ liệu huấn luyện đã lọc và biên nhận tổng hợp trên Git. Mẫu, khóa, dữ liệu VM và nhật ký thô ở môi trường lab riêng.
 
+**Kết quả mới của bước tìm chứng cứ.** VM đã trả thêm 10 thao tác trên cùng 27 truy vấn. Qwen3 8B đã duyệt đủ 49 thao tác và 8 nhận định liên kết. Cần chấm độc lập 6 mục mới đủ dòng, chạy lại cả ba mẫu trên cùng bản và đối chiếu kết quả cuối. Cạnh ghi → nén vẫn thiếu chứng cứ về sự hiện diện của tệp. [Đối chiếu ngày 20/12](DO_PHU_THAO_TAC.md)
+
 Ưu tiên kiểm chứng cạnh đọc → xử lý → ghi → gửi, đo riêng nhận định có nguồn và nhận định đúng, rồi kiểm tra trên dữ liệu giữ riêng. Chỉ xác nhận liên kết mà công cụ chứng minh được. Hai đợt 14/12 cho kết quả 0/3 rồi 1/3 verdict đúng. Rà kỹ thuật bản sau cho thấy 39/76 mục đúng sau duyệt, thiếu 15 mục để đạt recall 70%. Trong 37 mục thiếu, 17 mục đã có đủ dòng trong một lượt hỏi, 14 thiếu dòng từ công cụ, 3 bị phân tán, 3 mất khi duyệt. Ưu tiên tìm lại từng ý dựa trên bằng chứng và đối chiếu với người chấm độc lập. Đã ghi 0/11 cặp thử đổi kết luận ngày 20/12, cả 11 đối chứng đều bỏ ngỏ. Cần đo thêm với đối chứng có kết luận xác định. Trạng thái từng chỉ số nằm ở [mục 4.1](../BIEU_DO_THONG_SO_DU_AN.md#tien-do). [Phân công kỹ thuật](CONG_VIEC_CON_LAI.md)
 
 ## Sản phẩm nhóm trình diễn

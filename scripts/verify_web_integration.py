@@ -33,6 +33,12 @@ def verify(port):
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 844})
             page.locator('[data-view="evaluation"]').click()
+            page.get_by_label("Mẫu dùng để đối chiếu").select_option("operation-window")
+            expect(page.get_by_text("Từ 39 lên 49 thao tác", exact=False)).to_be_visible()
+            for sample, unit in (("PythonStealer", "PY24-A26"), ("Gomorrah", "chrome-origin_url")):
+                page.locator("summary").filter(has_text=sample + " · ").filter(has_text="mục mới đủ dòng").click()
+                expect(page.get_by_role("cell", name=unit, exact=True)).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_label("Mẫu dùng để đối chiếu").select_option("guard-study")
             page.get_by_label("Đợt thử câu chèn").select_option("20261220")
             expect(page.get_by_text("11/12 cặp đủ điều kiện", exact=False)).to_be_visible()

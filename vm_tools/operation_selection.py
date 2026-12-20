@@ -1,0 +1,43 @@
+"""Choose bounded operation facts from a static search and its linked context."""
+
+PRIMARY_LIMIT = 4
+TOTAL_LIMIT = 8
+ROW_BUDGET = 4000
+
+
+def select_operations(record, facts, anchors, visible, context):
+    """Extra slots may reuse evidence, never extend the set of retrieved lines."""
+    present = visible | {row["line"] for row in context["lines"]}
+    callees = [link["ranges"][1] for link in context.get("context_links", [])
+               if len(link["ranges"]) >= 2]
+
+    def priority(fact):
+        call = fact["ranges"][-1]
+        start, end = call["line"], call["end_line"]
+        hit = any(start <= n <= end for n in anchors)
+        shown = any(n in visible for n in range(start, end + 1))
+        callee = any(r["line"] <= start and end <= r["end_line"] for r in callees)
+        distance = min((abs(start - n) for n in anchors), default=0)
+        return (not hit, not shown, not callee, distance, start)
+
+    chosen, rows, seen = [], {}, set()
+    used = 0
+    for fact in sorted(facts, key=priority):
+        site = fact["ranges"][-1]
+        if fact["fact_id"] in seen or present.isdisjoint(range(site["line"], site["end_line"] + 1)):
+            continue
+        numbers = {n for span in fact["ranges"]
+                   for n in range(span["line"], span["end_line"] + 1)}
+        if len(chosen) >= PRIMARY_LIMIT and numbers.difference(present, rows):
+            continue
+        extra = [record["lines"][n - 1] for n in sorted(numbers.difference(rows))]
+        cost = sum(len(row["text"]) + 50 for row in extra)
+        if used + cost > ROW_BUDGET:
+            continue
+        chosen.append(fact)
+        seen.add(fact["fact_id"])
+        rows.update({row["line"]: row for row in extra})
+        used += cost
+        if len(chosen) >= TOTAL_LIMIT:
+            break
+    return chosen, rows

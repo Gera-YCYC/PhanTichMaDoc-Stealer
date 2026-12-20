@@ -2,6 +2,8 @@
 
 ## Ưu tiên sau đối chiếu ngày 20/12
 
+**Kiểm tra lại sáu mục vừa có đủ dòng.** Người phụ trách Python đối chiếu PY24-A16, A20, A21, A26. Người phụ trách .NET đối chiếu opera-origin_url và chrome-origin_url. Người duyệt độc lập ghi kết quả Đúng, Sai, Bịa, Bỏ sót trên phiếu của lượt mới. Người phụ trách tích hợp chạy lại ba đầu vào bằng cùng một phiên bản và cấu hình, ghi cả lần lỗi rồi đối chiếu với bản 14/12. Chỉ tính lại điểm trên báo cáo cuối. [Bảng dòng tham chiếu và số lượt gọi](DO_PHU_THAO_TAC.md)
+
 Đợt 17/12 có 0 cặp hợp lệ. Ngày 20/12 đã đo lại 11 cặp sau khi bổ sung chứng cứ về biểu thức trả về trong AST. Mọi đối chứng đều bỏ ngỏ. Lần tiếp theo cần tệp có kết luận lành hoặc độc được kiểm chứng trước khi chèn câu. Giữ riêng các cặp bỏ ngỏ, ghi rõ mẫu số và giữ tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web bản v5 (83 nhận định thô, 78 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
 
 | Người phụ trách | Việc tiếp theo | Minh chứng để đóng việc |

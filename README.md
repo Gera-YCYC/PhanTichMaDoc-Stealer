@@ -1,5 +1,7 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
+**Đo riêng bước tìm và duyệt bằng chứng ngày 20/12.** Khi dùng lại 27 truy vấn trên VM, số thao tác đủ điều kiện duyệt tăng từ 39 lên 49. Sáu mục từng bỏ sót nay có đủ dòng trong một nhận định được Qwen giữ. Điểm toàn báo cáo vẫn lấy từ lần chạy đầu–cuối ngày 14/12. Trong web chọn **Đánh giá → Độ phủ bằng chứng · 4 và 8 thao tác**. [Dòng tham chiếu và cách tái kiểm](docs/DO_PHU_THAO_TAC.md)
+
 **Cập nhật 20/12/2026.** Agent đã gọi 5 công cụ thành công trên hai định dạng và tạo đủ nhật ký cho 3 mẫu. Nhóm đã đạt mốc buổi 4 và 6. Ở đợt đo ngày 14/12 sau khi sửa nhận diện ASP.NET, agent kết luận đúng **1/3** tệp. Cả **78/78** nhận định giữ lại có trích dẫn khớp dòng gốc trong VM. Phiếu kỹ thuật ghi 72 câu đúng, 3 sai và 3 thiếu căn cứ. Trên 76 mục của hai stealer, báo cáo giữ 39 mục đúng, F1 đạt **65,55%**. Phần nghiệm thu buổi 8 còn mở. [Bảng 4.1 và các tiêu chí còn thiếu](BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Việc cần làm tiếp](docs/CONG_VIEC_CON_LAI.md)
 
 [Cài trên máy mới](#cai-moi) · [Chạy web](#chay-web) · [Chạy bằng PowerShell hoặc CMD](#dong-lenh) · [Công việc còn lại](#ban-giao)

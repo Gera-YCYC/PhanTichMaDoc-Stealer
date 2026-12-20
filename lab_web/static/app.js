@@ -1,4 +1,4 @@
-import { renderCohortReview } from "./cohort-review.js";
+import { renderCohortReview, renderOperationWindow } from "./cohort-review.js";
 import { renderGuardAudit } from "./guard-audit.js";
 import { renderEmberStudy } from "./ember-capa.js";
 import { renderReadComparison, renderReadReview, renderNamedReaders, renderScopeStudy } from "./credential-read.js";
@@ -905,6 +905,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   if (data.repeat_series && repeatability) selector.add(new Option("Độ ổn định qua ba lần thử liên tiếp", "repeat-series"));
   const batches = data.integration_batches ?? (data.web_integration ? [data.web_integration] : []);
   if (batches.length) selector.add(new Option("Ba mẫu chạy cùng bản agent", "web-integration"));
+  if (data.operation_window) selector.add(new Option("Độ phủ bằng chứng · 4 và 8 thao tác", "operation-window"));
   const studies = data.guard_studies ?? (data.guard_study ? [data.guard_study] : []);
   if (studies.length) selector.add(new Option("Chống prompt injection", "guard-study"));
   selector.value = sample;
@@ -915,6 +916,10 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "operation-window") {
+    renderOperationWindow(panel, data.operation_window, {el, table, names});
+    return;
+  }
   if (sample === "guard-study") {
     const study = studies.find(s => s.date === panel.dataset.guardDate) ?? studies[0];
     if (studies.length > 1) {
