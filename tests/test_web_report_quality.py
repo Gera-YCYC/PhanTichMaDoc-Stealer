@@ -50,3 +50,31 @@ def test_cross_format_batch_counts_samples_once_and_preserves_verdicts():
         for name in ("correct", "incorrect", "unsupported", "missed"):
             assert summary[name] == sum(r[stage][name] for r in graded)
         assert summary["correct"] + summary["missed"] == 97
+
+
+def test_dashboard_preserves_completed_and_correct_as_separate_counts():
+    from eval.web_integration import dashboard_batches
+
+    batches = {b["id"]: b for b in dashboard_batches()}
+    before = batches["recheck-20261214"]
+    after = batches["component-v5-20261214"]
+    assert before["same_build"] and after["same_build"]
+    assert before["completed"] == after["completed"] == 3
+    assert before["correct_verdicts"] == 0
+    assert after["correct_verdicts"] == 1
+    assert after["cited"] == after["claims"] == 78
+    assert len(after["successful_tools"]) == 5
+    assert [r["sha256"] for r in before["attempts"]] == [r["sha256"] for r in after["attempts"]]
+    assert after["attempts"][0]["verdict"] == "benign"
+    assert all(row["missing_roles"] == ["data_link_claim_ids"] for row in after["attempts"][1:])
+
+
+def test_receipt_rejects_inconsistent_counts_and_successful_tools():
+    from eval.web_integration import PUBLIC, read, summary
+
+    original = read(PUBLIC)
+    for key, value in [("claims_with_raw_citation", 500), ("distinct_tools", ["unknown_tool"])]:
+        modified = deepcopy(original)
+        modified["attempts"][0][key] = value
+        with pytest.raises(ValueError):
+            summary(modified)

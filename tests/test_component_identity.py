@@ -225,3 +225,19 @@ def test_aspnet_regbrowsers_verifies_browser_enumeration_and_registration():
         41: "other.PrecompileApplication(callback);",
     }
     assert compiler_site(broken, DIGEST) is None
+
+
+def test_precompiler_reuses_only_the_proven_manager_binding():
+    for receiver in ("_manager", "this._manager"):
+        lines = {8: f"{receiver} = new ClientBuildManager(a, b, c, options);",
+                 9: f"{receiver}.PrecompileApplication(callback);"}
+        records = {"ev": {"tool": "decompile_dotnet", "status": "ok", "sample_sha256": DIGEST,
+                          "output_sha256": "3" * 64, "line_map": lines}}
+        assert compiler_site(records, DIGEST)[2:] == (8, 9)
+        assert compiler_site(records, DIGEST, allow_assignment=False) is None
+        lines[10] = lines[9]
+        lines[9] = f"{receiver} = other;"
+        assert compiler_site(records, DIGEST) is None
+        lines[9] = "different.PrecompileApplication(callback);"
+        del lines[10]
+        assert compiler_site(records, DIGEST) is None

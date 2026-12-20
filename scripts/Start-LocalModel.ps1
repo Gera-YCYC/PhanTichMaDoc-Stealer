@@ -6,6 +6,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
+$localRuntime = Join-Path $projectRoot 'private\ollama-runtime.txt'
+if (-not $OllamaExe -and (Test-Path -LiteralPath $localRuntime -PathType Leaf)) {
+    $OllamaExe = (Get-Content -LiteralPath $localRuntime -Raw -Encoding UTF8).Trim()
+}
 if (-not $OllamaExe) {
     $discovered = Get-Command ollama.exe -ErrorAction SilentlyContinue
     $candidates = @(
@@ -18,8 +22,11 @@ if (-not $OllamaExe) {
 if (-not $ModelDirectory) { $ModelDirectory = Join-Path $projectRoot 'private\ollama-models' }
 $receiptDirectory = Join-Path $projectRoot 'evidence\local\ollama'
 New-Item -ItemType Directory -Force -Path $receiptDirectory | Out-Null
-if (-not $OllamaExe -or -not (Test-Path -LiteralPath $OllamaExe)) { throw 'Install Ollama for Windows or pass -OllamaExe with an existing runtime path' }
+if (-not $OllamaExe -or -not (Test-Path -LiteralPath $OllamaExe)) { throw 'Set -OllamaExe, check private/ollama-runtime.txt or install Ollama for Windows.' }
 if (-not (Test-Path -LiteralPath $ModelDirectory)) { throw 'Existing model directory not found' }
+$OllamaExe = (Get-Item -LiteralPath $OllamaExe).FullName
+$ModelDirectory = (Resolve-Path -LiteralPath $ModelDirectory).ProviderPath
+if ([IO.Path]::GetFileName($OllamaExe) -ne 'ollama.exe') { throw 'Expected an ollama.exe runtime' }
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
     throw "Port $Port is already occupied; inspect its owner before reusing it"
 }

@@ -466,7 +466,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.consecutive_runs import read_examples
                 from eval.named_reader_study import PUBLIC as named_file, published as named_result
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
-                from eval.web_integration import PUBLIC as integration_file, summary as integration_result
+                from eval.web_integration import dashboard_batches
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
                 from eval.credential_verdict_replay import PUBLIC as replay_file, verify as verify_replay
@@ -477,7 +477,9 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.component_study import OUT as component_receipt, web_results as component_results
                 from eval.guard_claims import OUT as guard_claim_receipt
 
+                integration_batches = dashboard_batches()
                 base = ROOT / "deliverables/real-demo-evidence"
+                guard_file = base / "guard-course-20261217.json"
                 order = read(order_file) if order_file.is_file() else None
                 read_study = read_comparison()
                 read_study["replay"] = verify_replay(read(replay_file), read_study["explicit"])
@@ -527,7 +529,9 @@ class Handler(BaseHTTPRequestHandler):
                         "model_identity_pairs": identity_pairs(),
                         "named_reader": named_result() if named_file.is_file() else None,
                         "scope_study": scope_result() if scope_file.is_file() else None,
-                        "web_integration": integration_result() if integration_file.is_file() else None,
+                        "web_integration": next((b for b in integration_batches if b["id"] == "integration-v1"), None),
+                        "integration_batches": integration_batches,
+                        "guard_study": read(guard_file) if guard_file.is_file() else None,
                         "credential_read": read_study,
                         "source_programs": verify_programs(read(program_file)) if program_file.is_file() else None,
                         "archive_order": {**order, "scores": score_order(order)} if order else None,

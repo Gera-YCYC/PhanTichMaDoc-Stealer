@@ -127,6 +127,25 @@ def candidates(source):
         if any(n.child_by_field_name('name') is not None for n in args.named_children):
             continue
         api = text(function)
+        if api in {"File.WriteAllText", "System.IO.File.WriteAllText"} and len(arguments) == 2:
+            # Resolve only unambiguous calls with simple path and data operands.
+            shadowed = declared_types | aliases | value_names
+            imported = visible_import(call, b"using System.IO;") if api.startswith("File.") else None
+            if api.startswith("File.") and (not imported or "File" in shadowed):
+                continue
+            if api.startswith("System.") and "System" in shadowed:
+                continue
+            if not all(arg.isidentifier() for arg in arguments) or call.parent.type != "expression_statement":
+                continue
+            results.append({
+                "operation": "file_write",
+                "api": "System.IO.File.WriteAllText",
+                "inputs": {"file_path_expression": arguments[0], "data_expression": arguments[1]},
+                "result": {"meaning": "void_static_write"},
+                "binding": "direct_static_file_write",
+                "source_ranges": ([span(imported)] if imported else []) + [span(call)],
+            })
+            continue
         if function.type == 'member_access_expression' and text(function.child_by_field_name('name')) == 'UploadFile':
             receiver = function.child_by_field_name('expression')
             if not receiver or receiver.type != 'identifier' or len(arguments) != 2:

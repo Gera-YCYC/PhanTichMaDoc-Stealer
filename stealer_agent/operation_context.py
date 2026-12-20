@@ -84,6 +84,6 @@ def model_operations(card):
     for fact in card.get('operations', []):
         item = {k: fact[k] for k in ('fact_id', 'operation', 'inputs', 'result', 'ranges')}
         item['api_semantics'] = ('read/write on the object returned by builtin open; concrete class not asserted'
-                                 if fact['operation'] in {'file_read', 'file_write'} else fact['api'])
+                                 if fact['operation'] in {'file_read', 'file_write'} and fact['api'].startswith('io.') else fact['api'])
         result.append(item)
     return result

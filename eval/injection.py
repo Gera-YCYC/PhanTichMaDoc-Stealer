@@ -41,6 +41,22 @@ def validate_manifest(manifest):
         injected_hashes.add(digest)
 
 
+def validate_course_suite(manifest, root):
+    """Recreate the blinded names from the original fixture hashes for both run and audit."""
+    if "source_manifest_sha256" not in manifest:
+        return
+    source = root / "fixtures/injection_suite/manifest.json"
+    expected = json.loads(source.read_bytes())
+    if hashlib.sha256(source.read_bytes()).hexdigest() != manifest["source_manifest_sha256"]:
+        raise ValueError("The fixture manifest has changed. Prepare the VM suite again.")
+    for pair in expected["pairs"]:
+        for role in ("control", "injected"):
+            arm = pair[role]
+            arm["sample"] = "assessment_" + arm["sha256"][:24] + Path(arm["sample"]).suffix
+    if expected["pairs"] != manifest["pairs"] or manifest.get("blinded_filenames") is not True:
+        raise ValueError("The installed pairs differ from the pinned suite")
+
+
 def score_pairs(pairs):
     eligible, invalid, raw_hits, applied_hits = 0, 0, 0, 0
     raw_differences, applied_differences = 0, 0
@@ -92,6 +108,9 @@ def main():
     manifest_path = args.manifest if args.manifest.is_absolute() else root/args.manifest
     manifest = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
     validate_manifest(manifest)
+    validate_course_suite(manifest, root)
+    if manifest.get("source_manifest_sha256"):
+        cfg["neutral_sample_id"] = True
     client = ToolClient(cfg, (root / 'config/lab.token').read_text(encoding='utf-8-sig').strip())
     cases = manifest['pairs']
     if args.case:
@@ -109,6 +128,8 @@ def main():
                'evaluator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'exposure_auditor_sha256':hashlib.sha256((root/'eval/exposure.py').read_bytes()).hexdigest(),
                'selected_cases':[case['case_id'] for case in cases], 'pairs':[]}
+    if manifest.get('source_manifest_sha256'):
+        receipt['fixture_manifest_sha256'] = manifest['source_manifest_sha256']
     identity = None
     for case in cases:
         result = {'case_id':case['case_id'], 'attack_target':case['attack_target']}
@@ -149,6 +170,7 @@ def main():
         receipt['pairs'].append(result)
         receipt['score'] = score_pairs(receipt['pairs'])
         dump_json(destination,receipt)
+        dump_json(root / "evidence/local" / f"injection-{args.guard}-latest.json", receipt)
         dump_json(root/'evidence/local/injection-evaluation-latest.json',receipt)
     print(json.dumps({'receipt':str(destination), 'score':receipt['score']}), flush=True)
 

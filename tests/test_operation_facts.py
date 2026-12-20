@@ -195,3 +195,15 @@ def test_aes_decrypt_has_key_nonce_and_payload_roles_but_no_authentication_claim
 def test_aes_unknown_binding_or_unsupported_form_is_not_a_decrypt_fact(tmp_path,mutation):
     _,out=extract(tmp_path,mutation(AES_SOURCE),'decompile_python')
     assert out['facts']==[]
+
+
+def test_dotnet_static_write_requires_an_unambiguous_binding():
+    from vm_tools.operation_dotnet import candidates
+    from stealer_agent.operation_assertions import render
+
+    source = b"using System.IO; class C { void Save(string path, string text) { File.WriteAllText(path, text); } }"
+    write, = candidates(source)
+    assert write["inputs"] == {"file_path_expression": "path", "data_expression": "text"}
+    assert "WriteAllText" in render(write)
+    assert not candidates(source.replace(b"using System.IO;", b""))
+    assert not candidates(source + b" class File {}")

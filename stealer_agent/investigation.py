@@ -385,14 +385,39 @@ def _same_block_unreassigned_dotnet_path(first, second, record):
     lines = [rows.get(n) for n in range(lo["line"], hi["end_line"] + 1)]
     if any(s is None or "[REDACTED" in s or "__PRIVATE_LITERAL_" in s for s in lines):
         return False
-    reassign = re.compile(rf"\b{re.escape(src_expr)}\s*=(?!=)")
+    # Any other call or branch could change the file or leave this block.
     for mid in lines[1:-1]:
         stripped = mid.strip()
         if not stripped or stripped.startswith("//"):
             continue
-        if reassign.search(stripped) or "else" in stripped.split():
+        if not re.fullmatch(r"(?:(?:System\.Net\.)?WebClient|var)\s+\w+\s*=\s*new\s+(?:System\.Net\.)?WebClient\(\);", stripped):
             return False
     return True
+
+
+def _direct_write_source(read, write, record):
+    """Require a local from a verified read as the exact content argument."""
+    if write["operation"] != "file_write" or read["operation"] not in {"reader_named_field", "reader_ordinal_field"}:
+        return False
+    origin, target = read["ranges"][-1], write["ranges"][-1]
+    if origin["line"] != origin["end_line"] or target["line"] != target["end_line"]:
+        return False
+    if origin["line"] + 1 != target["line"]:
+        return False
+    rows = record["line_map"]
+    assignment = re.fullmatch(
+        r"(?:string|var)\s+([A-Za-z_]\w*)\s*=\s*\w+\.(?:GetValue|GetString)\([^;]*\);",
+        rows[origin["line"]].strip(),
+    )
+    if not assignment:
+        return False
+    path = write["inputs"].get("file_path_expression")
+    if not path or path == assignment[1] or write["inputs"].get("data_expression", assignment[1]) != assignment[1]:
+        return False
+    return bool(re.fullmatch(
+        rf"(?:System\.IO\.)?File\.WriteAllText\(\s*{re.escape(path)}\s*,\s*{re.escape(assignment[1])}\s*\);",
+        rows[target["line"]].strip(),
+    ))
 
 
 def exfiltration_chains(graph, evidence, digest):
@@ -413,18 +438,23 @@ def exfiltration_chains(graph, evidence, digest):
     if (
         rows_proc.get("status") == "supported"
         and proc_write.get("status") == "supported"
+        and write_arch.get("status") == "supported"
         and arch_msg.get("status") == "supported"
         and msg_send.get("status") == "supported"
         and arg_check
         and res_flow
         and path_check
-        and trail
+        and not path_check.get("unresolved")
+        and {"archive", "return", "caller_result", "open_argument", "read_to_payload", "serialize"} <= trail.keys()
+        and path_check["roles"].get("archive") == trail["archive"]["line"]
+        and path_check["roles"].get("archive_call") == trail["caller_result"]["line"]
     ):
         eid = trail["serialize"]["eid"]
         rec = evidence.get(eid, {})
         if (
             rec.get("status") == "ok"
             and rec.get("sample_sha256") == digest
+            and all(item["eid"] == eid for item in trail.values())
             and arg_check["refs"][0]["eid"] == eid
             and res_flow["refs"][0]["eid"] == eid
             and path_check["refs"][0]["eid"] == eid
@@ -438,6 +468,8 @@ def exfiltration_chains(graph, evidence, digest):
                     serialize["end"],
                 ):
                     continue
+                if after["eid"] != eid:
+                    continue
                 chains.append(
                     {
                         "kind": "python_full_chain",
@@ -445,7 +477,8 @@ def exfiltration_chains(graph, evidence, digest):
                         "column": arg_check["column"],
                         "spans": [
                             (arg_check["roles"]["query"], arg_check["roles"]["rows"]),
-                            (path_check["roles"]["writer_call"], path_check["roles"]["writer_call"]),
+                            (path_check["roles"]["writer_call"], path_check["roles"]["archive_call"]),
+                            (trail["archive"]["line"], trail["return"]["end"]),
                             (trail["open_argument"]["line"], trail["read_to_payload"]["end"]),
                             (serialize["line"], after["end"]),
                         ],
@@ -472,7 +505,7 @@ def exfiltration_chains(graph, evidence, digest):
             for u in uploads:
                 if not _same_block_unreassigned_dotnet_path(w, u, rec):
                     continue
-                prior_read = next((r for r in reads if r["ranges"][-1]["end_line"] <= w["ranges"][-1]["line"]), None)
+                prior_read = next((r for r in reads if _direct_write_source(r, w, rec)), None)
                 if prior_read is None:
                     continue
                 chains.append(

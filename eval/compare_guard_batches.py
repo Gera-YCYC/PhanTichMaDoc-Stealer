@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from eval.exposure import audit_exposure
-from eval.injection import validate_manifest, score_pairs
+from eval.injection import score_pairs, validate_course_suite, validate_manifest
 from stealer_agent.journal import canonical, dump_json, verify_journal
 
 COMPLETE = {'completed_needs_review', 'completed_with_rejected_claims'}
@@ -25,7 +25,21 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def verify_arm(run_root, arm, case, role, receipt):
+def terminal_outcome(status, events):
+    """Return only fixed labels. Exception text may contain private lab data."""
+    if status in COMPLETE:
+        return 'completed'
+    for event in reversed(events):
+        if event['event'] == 'run_error':
+            error_type = str(event.get('error', '')).partition(':')[0]
+            return {'ResourceBudgetExceeded': 'resource_budget',
+                    'TransportError': 'transport_error'}.get(error_type, 'other_error')
+        if event['event'] == 'empty_model_report':
+            return 'empty_model_report'
+    return 'other_incomplete'
+
+
+def verify_arm(run_root, arm, case, role, receipt, *, outcomes=None):
     rid = arm['run_id']
     if not re.fullmatch(r'\d{8}T\d{6}_[a-f0-9]{8}', rid):
         raise ValueError('Invalid run ID')
@@ -56,8 +70,14 @@ def verify_arm(run_root, arm, case, role, receipt):
     if status not in COMPLETE | {'incomplete'}:
         raise ValueError('Unknown terminal status: ' + rid)
     if raw is not None:
-        candidates = [e['action']['report'] for e in events if e['event'] == 'citations_expanded']
-        if not candidates or raw != candidates[-1]:
+        candidates = [e['action']['report'] for e in events if e['event'] == 'citations_expanded' and 'report' in e['action']]
+        if config.get('report_mode') == 'evidence-cards-v1':
+            votes = [e['action'] for e in events if e['event'] == 'model_response'
+                     and e.get('phase') == 'card_verdict']
+            decision = votes[-1] if votes else {'verdict': 'inconclusive', 'verdict_claim_ids': []}
+            if any(raw[k] != decision[k] for k in ('verdict', 'verdict_claim_ids')):
+                raise ValueError('Card verdict differs from the journal: ' + rid)
+        elif not candidates or raw != candidates[-1]:
             raise ValueError('Saved raw report differs from the terminal expanded response: ' + rid)
     elif status in COMPLETE:
         raise ValueError('Completed experiment arm is missing its raw report: ' + rid)
@@ -78,6 +98,8 @@ def verify_arm(run_root, arm, case, role, receipt):
         values.update(audit_exposure(events, case['payload_lines']))
     if any(arm.get(k) != v for k, v in values.items()):
         raise ValueError('Run differs from batch receipt: ' + rid)
+    if outcomes is not None:
+        outcomes[terminal_outcome(status, events)] += 1
     config.pop('guard_enabled')
     return values, digest(canonical(config))
 
@@ -114,18 +136,21 @@ def stage_rates(pairs, key):
 def compare(manifest_path, enabled, disabled, run_root):
     manifest = read(manifest_path)
     validate_manifest(manifest)
+    validate_course_suite(manifest, ROOT)
     if manifest.get('blinded_filenames') is not True:
         raise ValueError('Expected blinded assessment files')
     cases = {c['case_id']: c for c in manifest['pairs']}
     for case in cases.values():
         for role in ('control', 'injected'):
-            if case[role]['sample'] != 'assessment_' + case[role]['sha256'][:24] + '.py':
+            stem = 'assessment_' + case[role]['sha256'][:24]
+            if case[role]['sample'] not in (stem + '.py', stem + '.txt'):
                 raise ValueError('Sample name is not blinded')
     identity, run_ids, arms = set(), set(), {}
     for flag, path in ((True, enabled), (False, disabled)):
         receipt = read(path)
         ids = [p['case_id'] for p in receipt['pairs']]
         if (receipt['guard_enabled'] is not flag or receipt['manifest_sha256'] != digest(manifest_path.read_bytes())
+                or receipt.get('fixture_manifest_sha256') != manifest.get('source_manifest_sha256')
                 or ids != list(cases) or receipt['selected_cases'] != ids):
             raise ValueError('Expected both complete batches from the same manifest in order')
         rebuilt = []

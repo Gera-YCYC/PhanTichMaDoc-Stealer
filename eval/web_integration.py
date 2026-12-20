@@ -1,10 +1,12 @@
 """Measure one frozen build on a .NET stealer, a Python stealer and a clean control."""
 import argparse
 from collections import Counter
+from pathlib import Path
 from hashlib import sha256
 import json
 
 from eval.consecutive_runs import measure, started
+from eval.coursework_gates import summarize_efficiency
 from eval.verdict_reference import expected_verdict
 from lab_web.cases import ROOT, RUN, directory, read, samples
 from scripts.report_experiment_receipt import additional_measurements
@@ -32,7 +34,7 @@ def first_attempts(plan):
     return selected
 
 
-def collect(plan):
+def collect(plan, *, plan_file=PLAN):
     rows = []
     for (name, digest), log in zip(plan["samples"], first_attempts(plan), strict=True):
         first = started(log)
@@ -73,23 +75,34 @@ def collect(plan):
                        yara=[{k: scan[k] for k in ("rule_sha256", "matched", "scan_journal_sha256")}
                              for scan in measurements.get("subsequent_vm_yara_scans", [])])
         rows.append(row)
-    return {"plan_sha256": sha256(PLAN.read_bytes()).hexdigest(), "attempts": rows}
+    return {"plan_sha256": sha256(plan_file.read_bytes()).hexdigest(), "attempts": rows}
 
 
-def summary(data=None):
+def summary(data=None, *, plan_file=PLAN):
     data = read(PUBLIC) if data is None else data
-    plan = read(PLAN)
+    plan = read(plan_file)
     rows = data["attempts"]
-    if (data["plan_sha256"] != sha256(PLAN.read_bytes()).hexdigest()
+    if (data["plan_sha256"] != sha256(plan_file.read_bytes()).hexdigest()
             or [[r["sample"], r["sha256"]] for r in rows] != plan["samples"]
             or rows[0]["run"] != plan["historical_anchor"] or len({r["run"] for r in rows}) != len(rows)):
         raise ValueError("Receipt no longer matches the planned cases")
+    if len(rows) != 3 or len({r["sha256"] for r in rows}) != len(rows):
+        raise ValueError("Each batch requires three distinct inputs")
     for r in rows:
         if not r["expected"] or r["expected"] != expected_verdict(ROOT, r["sha256"]):
             raise ValueError("Wrong external file disposition")
         if r["journal_tip"] and (sum(r["calls"].values()) != r["metrics"]["tool_calls"]
                                   or sum(r["observations"].values()) != sum(r["calls"].values())):
             raise ValueError("Missing calls or observations")
+        if r["status"].startswith("completed"):
+            if not r["journal_tip"] or not r["journal_sha256"] or not r["config_sha256"]:
+                raise ValueError("Missing journal or settings for a completed run")
+            if not 0 <= r["claims_with_raw_citation"] <= r["claims"]:
+                raise ValueError("Invalid number of cited claims")
+            if any(tool not in r["calls"] for tool in r["distinct_tools"]):
+                raise ValueError("Tool absent from the call log")
+            if sum(r["observations"].values()) - r["observations"].get("ok", 0) != r["metrics"]["tool_errors"]:
+                raise ValueError("Tool error count differs from the observation log")
     comparable = len({r["config_sha256"] for r in rows}) == 1 and all(
         r["isolated"] and (r["model"], r["source"], r["vm"]) ==
         (plan["model_digest"], plan["source_digest"], plan["vm_digest"]) for r in rows)
@@ -98,18 +111,50 @@ def summary(data=None):
             "correct_verdicts": sum(r["verdict"] == r["expected"] for r in finished), "total": len(rows)}
 
 
+def dashboard_batches():
+    """Read fixed public receipts only. Each row belongs to exactly one source version."""
+    batches = []
+    for slug, label in (
+        ("component-v5-20261214", "14/12 · Sau sửa nhận diện ASP.NET"),
+        ("recheck-20261214", "14/12 · Trước sửa nhận diện ASP.NET"),
+        ("integration-v1", "30/11 · Bản bàn giao"),
+    ):
+        receipt = PUBLIC.with_name(f"web-{slug}.json")
+        if not receipt.is_file():
+            continue
+        result = summary(read(receipt), plan_file=PLAN.with_name(receipt.name))
+        completed = [row for row in result["attempts"] if row["status"].startswith("completed")]
+        counts = set()
+        measurements = []
+        for row in completed:
+            counts.update(row["distinct_tools"])
+            measurements.append({**row["metrics"], "model": row["model"], "steps": row["react_steps"]})
+        batches.append({
+            **result,
+            "id": slug,
+            "label": label,
+            "successful_tools": sorted(counts),
+            "claims": sum(r["claims"] for r in completed),
+            "cited": sum(r["claims_with_raw_citation"] for r in completed),
+            "elapsed_mean_s": summarize_efficiency(measurements)["averages"]["elapsed_s"],
+        })
+    return batches
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, default=PLAN)
+    parser.add_argument("--receipt", type=Path, default=PUBLIC)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--collect", action="store_true")
     mode.add_argument("--verify-private", action="store_true")
     args = parser.parse_args()
     if args.collect or args.verify_private:
-        observed = collect(read(PLAN))
-        summary(observed)
-        if args.collect and not PUBLIC.exists():
-            dump_json(PUBLIC, observed)
-        if read(PUBLIC) != observed:
+        observed = collect(read(args.plan), plan_file=args.plan)
+        summary(observed, plan_file=args.plan)
+        if args.collect and not args.receipt.exists():
+            dump_json(args.receipt, observed)
+        if read(args.receipt) != observed:
             raise ValueError("Published receipt differs from private journals")
-    result = summary()
+    result = summary(read(args.receipt), plan_file=args.plan)
     print(json.dumps({k: v for k, v in result.items() if k != "attempts"}))

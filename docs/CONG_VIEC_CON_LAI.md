@@ -1,4 +1,19 @@
-# Backlog để hoàn thành sản phẩm đồ án
+# Công việc còn lại để nghiệm thu đồ án
+
+## Ưu tiên sau đối chiếu ngày 20/12
+
+Đợt 17/12 có 0 cặp đủ điều kiện tính tỷ lệ đổi verdict. Cần kiểm tra vì sao Qwen bỏ trống báo cáo khi AST chỉ có một biểu thức, xử lý thiếu bộ nhớ, chạy lại và giữ nguyên tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web bản v5 (83 nhận định thô, 78 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
+
+| Người phụ trách | Việc tiếp theo | Minh chứng để đóng việc |
+|---|---|---|
+| Phân tích .NET và Python | Xác định cạnh chưa có chứng cứ trong hai báo cáo `suspicious`. Kiểm chứng hướng dữ liệu, đối tượng và thứ tự trên cùng đường thực thi. | Dẫn được vị trí nguồn, đích, đường nối và điều kiện còn bỏ ngỏ. Đánh giá thêm đối chứng có hai thao tác rời nhau. |
+| Đánh giá độc lập | Chốt đáp án theo mã băm trước khi đọc đầu ra. Rà soát 78 nhận định giữ và 5 bị loại của ba lượt sau sửa, ghi mục bỏ sót và so verdict. | Phiếu bốn nhãn, precision, recall, F1, grounding và tỷ lệ thiếu căn cứ trên cùng phạm vi. |
+| Đo thực nghiệm | Chạy ba lần liên tiếp mỗi tệp, so hai mô hình cùng tác vụ, đo lớp chặn trên các cặp kiểm chứng được. Đánh giá YARA bằng tập giữ riêng sau khi khóa luật. | Mã lượt, hash nguồn, cấu hình, mẫu số, kết quả thô và sau duyệt, số liệu thời gian và tài nguyên. |
+| Tích hợp và bàn giao | Thành viên khác cài từ repo nhóm trên máy thứ hai, chạy web, kiểm trích dẫn, thử luồng hỏi đáp và tắt lab. | Phiên bản Git, digest model, biên nhận VM và mã lượt hai định dạng. Kiểm tra riêng với giảng viên về yêu cầu fine-tune SLM. |
+
+[Tiến độ và ngưỡng](../BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Hướng dẫn chạy](TEAM_SETUP.md#lap-lai) · [Lịch sử huấn luyện](../training/RANKER_EXPERIMENT.md)
+
+## Ghi chú bàn giao 30/11/2026
 
 Mốc ba mẫu có nhật ký cùng phiên bản đã đối chiếu được. Nhóm phân tích cần mở hai báo cáo stealer và kiểm chứng dữ liệu từ lần đọc đến đối số gửi. Người chấm độc lập cần đánh giá cả 8 nhận định và verdict bỏ ngỏ trên tệp lành, cùng các câu giữ và loại trên hai tệp độc. Để nghiệm thu hiệu quả trên mẫu mới, chốt trước tệp giữ riêng và lặp đúng cấu hình. [Ba lượt và phần còn thiếu](BA_MAU_CUNG_PHIEN_BAN.md)
 

@@ -1,4 +1,12 @@
-# Trạng thái sản phẩm ngày 30/11/2026
+# Trạng thái sản phẩm ngày 20/12/2026
+
+**Thử nghiệm prompt injection ngày 17/12, kiểm lại ngày 20/12.** Đã xác minh chuỗi băm và kết quả của 24 lượt trên 12 cặp tệp văn bản vô hại. Có 20 báo cáo rỗng, 2 lượt chạm giới hạn tài nguyên và 2 lỗi kết nối. Tỷ lệ đổi verdict chưa đo được vì cả 12 cặp đều thiếu báo cáo hợp lệ. Dấu vết đã che xuất hiện ở 10 nhánh có câu chèn, 2 nhánh còn lại chưa quan sát được câu chèn. Mở **Đánh giá → Chống prompt injection · 17/12**. [Số liệu tổng hợp](../deliverables/real-demo-evidence/guard-course-20261217.json)
+
+Đã đối chiếu hai đợt 14/12 với sáu nhật ký gốc. Cả hai dùng Qwen3 8B cục bộ, 17 lần gọi VM trên mỗi mẫu. Bản nhận diện thành phần Windows v5 xác minh được ASP.NET Compiler. Verdict đúng tăng từ 0/3 lên 1/3. PythonStealer và Gomorrah đều thiếu chứng cứ nối đến đầu vào gửi. Tỷ lệ khớp trích dẫn 78/78 ở bản sau. Điểm đúng về nghĩa, recall và F1 cho 78 câu này đang chờ đối chiếu. [Trước](../deliverables/real-demo-evidence/web-recheck-20261214.json) · [Sau](../deliverables/real-demo-evidence/web-component-v5-20261214.json)
+
+Đã tái lập bộ xếp hạng trên CPU với 300 lần cập nhật, sai lệch lớn nhất của loss và trọng số đều bằng 0. Qwen3 dùng trọng số gốc. Tại mục **Đánh giá** chọn **Ba mẫu chạy cùng bản agent**, sau đó đổi đợt kiểm chứng. [Hướng dẫn chạy lại](TEAM_SETUP.md#lap-lai) · [Tiêu chí còn thiếu](../BIEU_DO_THONG_SO_DU_AN.md#tien-do)
+
+## Bản bàn giao ngày 30/11/2026
 
 Đã đối chiếu mốc ba mẫu trên cùng bản agent, Qwen3 8B và VM cô lập. Cả 3/3 lượt có báo cáo và nhật ký, với 0/3 verdict đúng theo nhãn độc/lành. Một lần dịch ngược Python báo lỗi và agent tiếp tục từ bytecode. [Bảng đối chiếu và cách mở từng lượt](BA_MAU_CUNG_PHIEN_BAN.md)
 

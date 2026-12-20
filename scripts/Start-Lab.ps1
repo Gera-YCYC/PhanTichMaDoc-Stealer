@@ -1,5 +1,5 @@
 param([ValidateRange(0,1024)][int]$PromptCacheMiB = 256, [string]$Config = 'config/host.example.json',
-      [string]$ModelDirectory)
+      [string]$ModelDirectory, [string]$OllamaExe)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 if (-not $ModelDirectory) { $ModelDirectory=Join-Path $projectRoot 'private\ollama-models' }
@@ -22,30 +22,48 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'VM failed to start' }
         $vmStartedHere=$true
     }
+    $sshOptions = @(
+        '-n', '-i', 'private/lab-vm/admin_ed25519', '-o', 'BatchMode=yes',
+        '-o', 'StrictHostKeyChecking=yes', '-o', 'UserKnownHostsFile=private/lab-vm/known_hosts',
+        '-o', 'ConnectTimeout=4', '-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=2',
+        'labadmin@192.168.56.101'
+    )
     $ready=$false
-    $bootDeadline=[DateTime]::UtcNow.AddSeconds(120)
+    $bootDeadline=[DateTime]::UtcNow.AddSeconds(180)
     while ([DateTime]::UtcNow -lt $bootDeadline) {
-        # Windows PowerShell treats redirected native stderr as an error record.
-        # During boot, a closed SSH port should consume one retry.
-        $ready = & {
-            $ErrorActionPreference='Continue'
-            & ssh -i private/lab-vm/admin_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=private/lab-vm/known_hosts -o ConnectTimeout=3 labadmin@192.168.56.101 'test -f /opt/stealer-lab/BOOTSTRAP_READY' 2>$null
-            $LASTEXITCODE -eq 0
+        # ConnectTimeout only covers connection setup. Bound the remote check too.
+        $probeArgs = $sshOptions + @('test', '-f', '/opt/stealer-lab/BOOTSTRAP_READY')
+        $probe = Start-Process -FilePath 'ssh.exe' -ArgumentList $probeArgs -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru
+        try {
+            $null = $probe.Handle  # Keep ExitCode available under Windows PowerShell 5.1.
+            if ($probe.WaitForExit(10000)) {
+                if ($probe.ExitCode -eq 0) {
+                    $ready=$true
+                    break
+                }
+            } else {
+                $probe.Kill()
+                $probe.WaitForExit()
+            }
+        } finally {
+            $probe.Dispose()
         }
-        if ($ready) { break }
         Start-Sleep -Seconds 1
     }
-    if (-not $ready) { throw 'VM did not report bootstrap readiness on pinned SSH within two minutes.' }
+    if (-not $ready) { throw 'VM did not report bootstrap readiness on pinned SSH within three minutes.' }
     $epoch=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-    & ssh -i private/lab-vm/admin_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=private/lab-vm/known_hosts labadmin@192.168.56.101 "sudo date -u -s '@$epoch'; sudo systemctl start stealer-lab.service"
+    & ssh @sshOptions "sudo date -u -s '@$epoch'; sudo systemctl start stealer-lab.service"
     if ($LASTEXITCODE -ne 0) { throw 'VM service failed' }
     $listener = Get-NetTCPConnection -LocalPort 11435 -State Listen -ErrorAction SilentlyContinue
     if (-not $listener) {
-        & .\scripts\Start-LocalModel.ps1 -ModelDirectory $ModelDirectory -PromptCacheMiB $PromptCacheMiB
+        & .\scripts\Start-LocalModel.ps1 -ModelDirectory $ModelDirectory -PromptCacheMiB $PromptCacheMiB -OllamaExe $OllamaExe
         $modelStartedHere=$true
     } else {
         $receipt = Get-Content -LiteralPath 'evidence/local/ollama/process.json' -Raw | ConvertFrom-Json
         $owned = Get-Process -Id $receipt.pid -ErrorAction Stop
+        if ($OllamaExe -and (Resolve-Path -LiteralPath $OllamaExe).ProviderPath -ne $owned.Path) {
+            throw 'A different Ollama executable is running on the lab port.'
+        }
         $recordedStart = [DateTimeOffset]$receipt.started
         if ($listener.OwningProcess -ne $receipt.pid -or $owned.Path -ne $receipt.executable -or
             $owned.StartTime.ToUniversalTime().Ticks -ne $recordedStart.UtcDateTime.Ticks -or

@@ -1,0 +1,173 @@
+{
+  "plan_sha256": "3a09fdbbc17c5d3b0e7ee600e063d7ac633d5a46c17a814f682da90d3b9192fd",
+  "attempts": [
+    {
+      "run": "20261214T055803_118e62ef",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "vm": "6ab39f5c71d1120d4fd0a48172e8c21e42e186c722a19b389949bf9b322332e0",
+      "source": "d3f3c3c58f0935a365e30eda9325583a97ecad5dfb2ebc85613c343cfe5f7368",
+      "isolated": true,
+      "status": "completed_needs_review",
+      "journal_tip": "90538fcd10aa19200b7b7b571f95695d0d651fb419fb7bd0cdb8a9ff65d930f2",
+      "verdict": "benign",
+      "sample": "clean_ms_aspnet_compiler.bin",
+      "sha256": "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270",
+      "config_sha256": "b179a551cc2764a6c32b5d84cbde262e61e93e9e4cf88f10773f5005d5174bdb",
+      "journal_sha256": "9fcf2dfe628808890e4e5264222da44c8e1149edb77dcb59d8f47be9d1d812ce",
+      "expected": "benign",
+      "branch": ".NET",
+      "metrics": {
+        "model_calls": 30,
+        "tool_calls": 17,
+        "tool_errors": 0,
+        "elapsed_s": 249.828,
+        "prompt_tokens": 55672,
+        "completion_tokens": 1967,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 32280576,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "calls": {
+        "identify": 1,
+        "decompile_dotnet": 1,
+        "search_evidence": 11,
+        "read_evidence": 4
+      },
+      "claims": 3,
+      "rejected": 0,
+      "yara": [
+        {
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "matched": false,
+          "scan_journal_sha256": "cb94fc839d02b8eea5ba50550dbbd09d79c926d378b13cf099baebe4015c6956"
+        }
+      ],
+      "react_steps": 18,
+      "observations": {
+        "ok": 17
+      },
+      "claims_with_raw_citation": 3,
+      "distinct_tools": [
+        "decompile_dotnet",
+        "identify"
+      ],
+      "missing_roles": [
+        "sensitive_collection_claim_ids",
+        "outbound_transfer_claim_ids",
+        "data_link_claim_ids"
+      ]
+    },
+    {
+      "run": "20261214T060220_7bc19f8f",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "vm": "6ab39f5c71d1120d4fd0a48172e8c21e42e186c722a19b389949bf9b322332e0",
+      "source": "d3f3c3c58f0935a365e30eda9325583a97ecad5dfb2ebc85613c343cfe5f7368",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "journal_tip": "446393195b28cebc06d6de3aca051fa7ca56c709a17406a8bbbe7e7393f4e6a3",
+      "verdict": "suspicious",
+      "sample": "public_python2024.bin",
+      "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "config_sha256": "b179a551cc2764a6c32b5d84cbde262e61e93e9e4cf88f10773f5005d5174bdb",
+      "journal_sha256": "ad6b3091dd7b659900704b0510d75d62c4dd1bc864819a5e12d1acb6e001740b",
+      "expected": "malicious",
+      "branch": "pyinstaller",
+      "metrics": {
+        "model_calls": 56,
+        "tool_calls": 17,
+        "tool_errors": 1,
+        "elapsed_s": 487.8522,
+        "prompt_tokens": 100220,
+        "completion_tokens": 3710,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 32342016,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "calls": {
+        "identify": 1,
+        "unpack_pyinstaller": 1,
+        "decompile_python": 1,
+        "disassemble_python": 1,
+        "decode_python_literals": 1,
+        "search_evidence": 12
+      },
+      "claims": 36,
+      "rejected": 3,
+      "yara": [
+        {
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "matched": true,
+          "scan_journal_sha256": "00c7fe60f6f442c5898d974ed9f833d5f64df183f9e70ee6996b5bb69aefd180"
+        }
+      ],
+      "react_steps": 18,
+      "observations": {
+        "ok": 16,
+        "error": 1
+      },
+      "claims_with_raw_citation": 36,
+      "distinct_tools": [
+        "decode_python_literals",
+        "disassemble_python",
+        "identify",
+        "unpack_pyinstaller"
+      ],
+      "missing_roles": [
+        "data_link_claim_ids"
+      ]
+    },
+    {
+      "run": "20261214T061037_e2de6870",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "vm": "6ab39f5c71d1120d4fd0a48172e8c21e42e186c722a19b389949bf9b322332e0",
+      "source": "d3f3c3c58f0935a365e30eda9325583a97ecad5dfb2ebc85613c343cfe5f7368",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "journal_tip": "5979de7d32e470190d6f0d0a255489531060578bdfbf11b997622522e9177509",
+      "verdict": "suspicious",
+      "sample": "public_gomorrah.bin",
+      "sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+      "config_sha256": "b179a551cc2764a6c32b5d84cbde262e61e93e9e4cf88f10773f5005d5174bdb",
+      "journal_sha256": "89ffc06d55b16c9a4cd9e9d6df981ad69e94ab215828db1310feecb089b46d2d",
+      "expected": "malicious",
+      "branch": "dotnet",
+      "metrics": {
+        "model_calls": 67,
+        "tool_calls": 17,
+        "tool_errors": 0,
+        "elapsed_s": 597.7189,
+        "prompt_tokens": 118870,
+        "completion_tokens": 4397,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 32702464,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "calls": {
+        "identify": 1,
+        "decompile_dotnet": 1,
+        "search_evidence": 15
+      },
+      "claims": 39,
+      "rejected": 2,
+      "yara": [
+        {
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "matched": true,
+          "scan_journal_sha256": "afc7f9c68bb40dcb87575f6862f62df0fd37a6f1792bd793254f33c23dce0586"
+        }
+      ],
+      "react_steps": 18,
+      "observations": {
+        "ok": 17
+      },
+      "claims_with_raw_citation": 39,
+      "distinct_tools": [
+        "decompile_dotnet",
+        "identify"
+      ],
+      "missing_roles": [
+        "data_link_claim_ids"
+      ]
+    }
+  ]
+}

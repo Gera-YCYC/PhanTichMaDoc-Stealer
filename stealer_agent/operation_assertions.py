@@ -85,7 +85,7 @@ APIS = {
     'response_text_decode': 'System.Text.Encoding.ASCII.GetString',
     'file_copy': {'shutil.copy','shutil.copy2'},
     'file_read': {'io.TextIOBase.read','io.BufferedIOBase.read'},
-    'file_write': {'io.TextIOBase.write','io.BufferedIOBase.write'},
+    'file_write': {'io.TextIOBase.write','io.BufferedIOBase.write','System.IO.File.WriteAllText'},
     'base64_decode': 'base64.b64decode', 'dpapi_unprotect': 'win32crypt.CryptUnprotectData',
     'smtp_connect': {'smtplib.SMTP','smtplib.SMTP_SSL'}, 'smtp_starttls': 'smtplib.SMTP.starttls',
     'smtp_login': 'smtplib.SMTP.login', 'mime_set_payload': 'email.message.Message.set_payload',
@@ -105,6 +105,10 @@ def render(fact):
     if operation not in TEMPLATES or fact.get('api') not in allowed:
         raise ValueError('Unsupported operation/API pairing')
     meaning, keys, template = TEMPLATES[operation]
+    if fact["api"] == "System.IO.File.WriteAllText":
+        meaning = "void_static_write"
+        keys = ("file_path_expression", "data_expression")
+        template = "File.WriteAllText receives path expression {file_path_expression} and content expression {data_expression}."
     if fact.get('result', {}).get('meaning') != meaning or set(fact.get('inputs', {})) != set(keys):
         raise ValueError('Unknown argument/return contract')
     values = {}

@@ -2,6 +2,31 @@
 
 Để thử kết nối bằng phần mềm công khai lành tính, bật web rồi chọn **rich_export_format.py**. Dự án đã kèm đúng tệp Rich 13.4.2 cùng giấy phép. Bước đồng bộ khi bật lab tự đặt tệp vào VM sau khi đối chiếu SHA-256. Chọn **Chạy điều tra**, mở **Nhận định** và xem dòng chứng minh cấu trúc toàn bộ mô-đun. Sau đó nhóm có thể dùng cùng giao diện để trình diễn hồ sơ stealer .NET hoặc PyInstaller. [Cách đối chiếu URL và hành vi](DOI_CHIEU_URL_PYTHON.md)
 
+<a id="lap-lai"></a>
+## Chạy lại trên máy đã dựng lab
+
+Mở PowerShell tại thư mục dự án. Chạy `.\scripts\Start-Web.ps1`, giữ cửa sổ này để xem trạng thái. Nếu máy lưu Ollama hoặc kho model ở vị trí khác, thay đường dẫn trong lệnh sau cho khớp máy.
+
+```powershell
+.\scripts\Start-Web.ps1 -OllamaExe 'D:\Ollama\ollama.exe' -ModelDirectory 'D:\Ollama\models'
+```
+
+Có thể ghi một dòng đường dẫn tuyệt đối tới `ollama.exe` trong `private\ollama-runtime.txt`. Tham số `-OllamaExe` có ưu tiên cao nhất. Kho trọng số mặc định là `private\ollama-models`. Script đồng bộ công cụ, kiểm SHA-256 và xác nhận VM cô lập. Đợi dòng `StealerLab: http://127.0.0.1:4180` và kiểm tra trạng thái Ollama cùng VM trên web.
+
+**Demo một mẫu.** Mở [StealerLab](http://127.0.0.1:4180), chọn mẫu có trong VM, nhấn **Chạy điều tra**. Chọn **Nhật ký** để xem hành động do Qwen đề xuất, lệnh agent cho phép và kết quả VM. Từ **Nhận định** mở trích dẫn, rồi vào **Bản đồ chứng cứ** để xem đường nối nào còn thiếu. Mỗi lần quét YARA có biên nhận riêng. Khi **Đánh giá → Ba mẫu chạy cùng bản agent** hiển thị các đợt cũ, xem ngày và mã lượt để phân biệt với lần đang demo.
+
+**Đo độ ổn định.** Đợi web rảnh và mở PowerShell thứ hai tại cùng thư mục. Đảm bảo đã chuẩn bị đủ ba mẫu có SHA-256 khớp danh mục. Chạy lệnh sau một lần.
+
+```powershell
+.\scripts\Measure-Web.ps1 -Rounds 3
+```
+
+Mỗi vòng lần lượt xử lý ASP.NET Compiler, PythonStealer và Gomorrah bằng cùng API phân tích tĩnh. Ba vòng tạo chín lượt. Dùng `-Rounds 1` để chạy một lượt mỗi tệp. Script in mã lượt đầu tiên của từng mẫu và dừng khi có tác vụ khác hoặc báo cáo dang dở. Giữ nguyên mã nguồn, cấu hình, VM và model trong cả đợt. Đóng cửa sổ đo giữa chừng có thể để lại lượt đang xử lý trên web.
+
+Để kiểm tra một mẫu, mở **Lịch sử → Chấm báo cáo → Kiểm ba lượt liên tiếp** từ lượt đầu của tệp đó. Cũng có thể dùng `.\.venv\Scripts\python.exe -m eval.consecutive_runs MA_LUOT_DAU` sau khi thay mã. Mỗi lần thử được giữ theo thứ tự thời gian, kể cả lần dừng sớm. [Cách tính độ ổn định](SO_BA_LUOT_LIEN_TIEP.md)
+
+Khi tất cả lượt kết thúc, chọn **Tắt lab** trong giao diện. Nhật ký chi tiết và phiếu chấm riêng nằm trên máy chạy. Muốn xem số liệu đã công bố khi chỉ có bản clone Git, dùng `.\scripts\Start-Web.ps1 -HistoryOnly`. [Đọc đúng số liệu trước và sau sửa](../BIEU_DO_THONG_SO_DU_AN.md#tien-do)
+
 ## Chuẩn bị model cho web trên máy mới
 
 Nếu máy đã có `qwen3:8b` trong một kho Ollama khác, dùng trực tiếp thư mục chứa `blobs` và `manifests` hoặc `manifests-v2`. Ví dụ sau dùng đường dẫn mà thành viên thay bằng kho của mình. Lệnh đầu đọc và kiểm SHA-256 các tệp trên đĩa. Lệnh thứ hai mở web và VM, rồi đối chiếu digest do Ollama phục vụ với manifest đã chọn.

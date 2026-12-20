@@ -1,6 +1,6 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
-**Bàn giao ngày 30/11/2026.** Nhóm đã đạt **buổi 4** (agent gọi được ít nhất hai công cụ thật) và **buổi 6** (ba mẫu có nhật ký). **Buổi 8 còn mở.** Cùng một bản agent đã hoàn tất 3/3 báo cáo, nhưng kết luận độc/lành đúng **0/3**. Thành viên tiếp nhận có thể demo hệ thống ngay trên máy đã dựng hoặc dùng hướng dẫn dưới đây để cài lab riêng. [Bảng tiến độ và lời trình bày với giảng viên](docs/TIEN_DO_2026-11-30.md) · [Việc nhóm cần làm tiếp](docs/CONG_VIEC_CON_LAI.md)
+**Cập nhật 17/12/2026.** Agent đã gọi 5 công cụ thành công trên hai định dạng và tạo đủ nhật ký cho 3 mẫu. Nhóm đã đạt mốc buổi 4 và 6. Ở đợt đo ngày 14/12 sau khi sửa nhận diện ASP.NET, agent kết luận đúng **1/3** tệp. Cả **78/78** nhận định giữ lại có trích dẫn khớp dòng gốc trong VM. Phần nghiệm thu buổi 8 còn mở. [Bảng 4.1 và các tiêu chí còn thiếu](BIEU_DO_THONG_SO_DU_AN.md#tien-do) · [Việc cần làm tiếp](docs/CONG_VIEC_CON_LAI.md)
 
 [Cài trên máy mới](#cai-moi) · [Chạy web](#chay-web) · [Chạy bằng PowerShell hoặc CMD](#dong-lenh) · [Công việc còn lại](#ban-giao)
 
@@ -24,21 +24,21 @@ Một lượt chạy đi từ **chọn tệp trong VM → kiểm SHA-256 → Qwe
 
 **Lưu ý cho người vận hành.** Giải nén mẫu chỉ trong VM bằng bước nhập của dự án. Không chạy tệp mẫu trên Windows, không gửi tệp lên dịch vụ AI đám mây. Trong lúc agent đang điều tra, giữ nguyên phiên dịch vụ VM để các mã chứng cứ còn trỏ đúng dữ liệu. [Quy định trên slide và cách bố trí lab](docs/YEU_CAU_GIANG_VIEN.md)
 
-## Kết quả tại thời điểm bàn giao
+## Kết quả gần nhất trên ba mẫu phát triển
 
 Slide mô tả mẫu I là tệp .NET **5.632 byte**, mẫu J là tệp PyInstaller **khoảng 8 MB**. Giảng viên không phát hai tệp này. Nhóm dùng Gomorrah **85.041 byte** và PythonStealer **22.183.360 byte** làm mẫu công khai thay thế theo định dạng, kèm một trình biên dịch ASP.NET lành để kiểm kết luận. Mỗi tệp có nhãn đối chiếu theo SHA-256. [Nguồn và kích thước các mẫu](config/public-samples.json) · [Đối chứng ASP.NET](docs/CHAM_NHAN_DINH_ASPNET.md)
 
-| Ba lượt cùng phiên bản Qwen3 8B | Phản hồi model / lệnh VM | Câu giữ | Kết luận agent / nhãn đối chiếu |
-|---|---:|---:|---|
-| Gomorrah · .NET | 63 / 17 | 39 | Đáng ngờ / Độc |
-| PythonStealer · PyInstaller | 55 / 17 | 39 | Đáng ngờ / Độc |
-| ASP.NET Compiler · .NET | 37 / 17 | 8 | Chưa xác định / Lành |
+| Mẫu | Lượt 14/12 sau sửa | Phản hồi Qwen / lần gọi VM | Câu giữ / loại | Verdict / nhãn tham chiếu |
+|---|---|---:|---:|---|
+| ASP.NET Compiler · .NET | `20261214T055803_118e62ef` | 30 / 17 | 3 / 0 | Lành / Lành |
+| PythonStealer · PyInstaller | `20261214T060220_7bc19f8f` | 56 / 17 | 36 / 3 | Đáng ngờ / Độc |
+| Gomorrah · .NET | `20261214T061037_e2de6870` | 67 / 17 | 39 / 2 | Đáng ngờ / Độc |
 
-Cả **86/86 câu giữ** có ít nhất một trích dẫn khớp dòng VM. Độ đúng về nghĩa còn cần chấm từng câu. Riêng trên 40 mục tham chiếu của Gomorrah, bản sau duyệt tìm đúng 19 mục và bỏ sót 21. Precision đạt **90,5%**, recall **47,5%**, F1 **62,3%**. Mục tiêu môn học lần lượt là **80%, 70%, 75%** và verdict đúng **100%**. [Mã lượt, thời gian và log](docs/BA_MAU_CUNG_PHIEN_BAN.md) · [Phiếu chấm Gomorrah](docs/CHAM_GOMORRAH.md)
+Cùng Qwen3 8B, cùng cấu hình và VM cô lập trong mỗi đợt. Trước khi sửa, ASP.NET được xếp `inconclusive`. Bản sau xác minh thêm phép gán và lần gọi trên cùng đối tượng trong mã ILSpy, kết hợp với tham chiếu Windows đã ký. Hai stealer còn thiếu liên kết giữa dữ liệu đã thu thập và đầu vào của thao tác gửi. Đánh giá từng câu cần đối chiếu độc lập với đáp án. [Trước sửa](deliverables/real-demo-evidence/web-recheck-20261214.json) · [Sau sửa](deliverables/real-demo-evidence/web-component-v5-20261214.json) · [Ba lượt cũ ngày 30/11](docs/BA_MAU_CUNG_PHIEN_BAN.md)
 
 | Phần đã có thể kiểm lại | Giới hạn cần ghi khi báo cáo |
 |---|---|
-| Bản đồ chứng cứ, hỏi đáp có gọi công cụ và mở được dòng nguồn. Ở một lượt Python, pycdc báo lỗi và agent tiếp tục từ bytecode. | Cần chứng minh đường đi của dữ liệu đến đối số gửi và cải thiện khả năng nhận đúng tệp lành. [Kết quả ba mẫu](docs/BA_MAU_CUNG_PHIEN_BAN.md) |
+| Bản đồ chứng cứ, hỏi đáp có gọi công cụ và mở được dòng nguồn. Ở một lượt Python, pycdc báo lỗi và agent tiếp tục từ bytecode. | Cần chứng minh đường đi của dữ liệu đến đối số gửi và kiểm tra thêm tệp lành độc lập. [Kết quả ba mẫu](docs/BA_MAU_CUNG_PHIEN_BAN.md) |
 | Agent sinh, biên dịch, kiểm thử rồi sửa luật YARA. Sau sửa, luật khớp 5/5 mẫu độc phát triển và báo nhầm 0/39 tệp sạch. | Cần đo TPR trên mẫu độc giữ riêng sau khi khóa luật. [Các lần sửa và kết quả quét](docs/YARA_REAL_CORPUS.md) |
 | Đã đo độ lặp lại qua ba lượt. PythonStealer đạt 70%, Instaloader đạt 60%. Ở một đợt ba stealer trước đó, 4/69 câu thiếu căn cứ về nghĩa (5,80%). | Đích ổn định ≥80%, bịa ≤5%, dẫn chứng ≥90%. Cần đánh giá độc lập trên bản cuối. [Độ ổn định](docs/SO_BA_LUOT_LIEN_TIEP.md) · [Đợt chấm ba stealer](docs/CHAM_BA_MAU_WEB.md) |
 | Thử prompt injection trên 10 cặp tệp ở mỗi chế độ. Sau duyệt, verdict đổi 0/10 khi bật và 0/10 khi tắt lớp chặn. | Cả 10 tệp lành đối chứng đều bị bỏ ngỏ. Cần thử lại với bản cuối, nhiều định dạng và vị trí chèn theo đề xuất. [Thiết kế và kết quả phép thử](docs/NATIVE_TOOLS_AND_EXPOSURE.md) |
@@ -126,9 +126,11 @@ Digest Qwen3 8B của đợt bàn giao là `500a1f067a9f782620b40bee6f7b0c89e17a
 <a id="chay-web"></a>
 ## Chạy bằng giao diện web
 
+Khi máy dùng bản Ollama đặt riêng, có thể truyền `-OllamaExe` và `-ModelDirectory` cho lệnh khởi động. Để đo tự động ba mẫu qua API của chính web, dùng cửa sổ PowerShell thứ hai sau khi lab sẵn sàng. [Đường dẫn runtime và cách lặp phép đo](docs/TEAM_SETUP.md#lap-lai)
+
 1. Trong PowerShell ở gốc repo, chạy `.\scripts\Start-Web.ps1`. Script khởi động VM và Ollama, đồng bộ mã công cụ, kiểm môi trường rồi in địa chỉ web. Giữ cửa sổ này mở.
 2. Mở **http://127.0.0.1:4180**. Khi thấy **Ollama sẵn sàng** và **VM cô lập**, chọn **Gomorrah** hoặc **PythonStealer** rồi bấm **Chạy điều tra**. Ghi mã lượt xuất hiện trong **Nhật ký**. Ba lượt bàn giao mất khoảng 5–14 phút mỗi lượt trên máy phát triển.
-3. Vào **Nhận định**, chọn một câu rồi mở dòng nguồn. Trong **Bản đồ chứng cứ**, chọn đường nối để xem agent đã kiểm tra gì. Dùng **Hỏi tiếp về đường nối này** để yêu cầu điều tra thêm. Trong **Đánh giá → Ba mẫu chạy cùng bản agent**, đối chiếu lượt đang trình bày với ba kết quả đã lưu.
+3. Vào **Nhận định**, chọn một câu rồi mở dòng nguồn. Trong **Bản đồ chứng cứ**, chọn đường nối để xem agent đã kiểm tra gì. Dùng **Hỏi tiếp về đường nối này** để yêu cầu điều tra thêm. Trong **Đánh giá → Ba mẫu chạy cùng bản agent**, chọn **Đợt kiểm chứng** để xem cùng ba tệp trước và sau khi sửa ASP.NET. Nhấn mã lượt để mở nhật ký nếu máy có lưu lượt đó.
 4. Mục **Gán nhãn** có thao tác **Train lại 300 bước trên CPU**. Mục **YARA** có lịch sử sửa luật. Muốn chạy lại *toàn bộ* thí nghiệm sinh luật và đo báo nhầm, chuẩn bị corpus `real-v3` theo hướng dẫn riêng. [Hồ sơ train](docs/HUAN_LUYEN_TRUY_VAN.md) · [Cài corpus YARA](docs/YARA_REAL_CORPUS.md)
 5. Khi lượt chạy xong, bấm **Tắt lab** để đóng web và giải phóng VM, RAM/VRAM của model. Chỉ đóng tab trình duyệt thì tiến trình trên máy vẫn còn.
 

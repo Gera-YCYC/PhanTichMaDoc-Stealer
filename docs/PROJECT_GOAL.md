@@ -1,5 +1,11 @@
 # Goal và điều kiện nghiệm thu
 
+## Mục tiêu đang thực hiện ngày 20/12/2026
+
+Hoàn thành agent ReAct phân tích tĩnh stealer .NET và PyInstaller bằng SLM cục bộ theo 12 ảnh môn học và đề xuất gốc. Mốc 4 và 6 đã có nhật ký. Mốc 8 yêu cầu bảng đo có nguồn cho từng tiêu chí ở bản nghiệm thu. Kho làm việc hiện tại là [repo nhóm](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer). Nhóm lưu mã nguồn, hướng dẫn kỹ thuật, dữ liệu huấn luyện đã lọc và biên nhận tổng hợp trên Git. Mẫu, khóa, dữ liệu VM và nhật ký thô ở môi trường lab riêng.
+
+Ưu tiên kiểm chứng cạnh đọc → xử lý → ghi → gửi, đo riêng nhận định có nguồn và nhận định đúng, rồi kiểm tra trên dữ liệu giữ riêng. Chỉ xác nhận liên kết mà công cụ chứng minh được. Hai đợt 14/12 cho kết quả 0/3 rồi 1/3 verdict đúng. Trạng thái từng chỉ số nằm ở [mục 4.1](../BIEU_DO_THONG_SO_DU_AN.md#tien-do). [Phân công kỹ thuật](CONG_VIEC_CON_LAI.md)
+
 ## Sản phẩm nhóm trình diễn
 
 Khi demo, nhóm phải phân biệt mục tiêu do bộ điều phối đặt, lựa chọn Qwen thực sự được phép đưa ra, kết quả VM trả và kết luận đã đủ chứng cứ. Cần giữ cả lần Qwen suy luận sai và trường hợp chưa chứng minh được liên kết. [Hai lượt chạy cùng mẫu và điểm của toàn báo cáo](CHAM_GOMORRAH.md)

@@ -11,7 +11,7 @@ function Get-RunningLab {
 }
 & .\scripts\Stop-LocalModel.ps1
 if (Get-RunningLab) {
-    & ssh -i private/lab-vm/admin_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=private/lab-vm/known_hosts -o ConnectTimeout=5 labadmin@192.168.56.101 'sudo poweroff'
+    & ssh -n -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -i private/lab-vm/admin_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=private/lab-vm/known_hosts -o ConnectTimeout=5 labadmin@192.168.56.101 'sudo poweroff'
     # SSH may disconnect during a successful shutdown. Verify the VM itself.
     $deadline=[DateTime]::UtcNow.AddSeconds(45)
     while (Get-RunningLab) {

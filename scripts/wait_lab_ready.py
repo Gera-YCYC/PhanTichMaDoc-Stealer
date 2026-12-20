@@ -15,7 +15,8 @@ args=parser.parse_args()
 cfg=json.loads((ROOT/args.config).read_text(encoding='utf-8-sig'))
 cfg['timeout_s']=3
 token=(ROOT/'config/lab.token').read_text().strip()
-deadline=time.monotonic()+45
+timeout_seconds = 240  # First GPU discovery may take minutes on a cold drive.
+deadline = time.monotonic() + timeout_seconds
 error=None
 while time.monotonic()<deadline:
     try:
@@ -29,4 +30,4 @@ while time.monotonic()<deadline:
         error=type(exc).__name__
         time.sleep(1)
 else:
-    raise SystemExit('Lab not ready after 45 seconds ('+str(error)+'). Inspect model/service logs; no sample was run.')
+    raise SystemExit(f'Lab not ready after {timeout_seconds} seconds ({error}). Inspect model/service logs; no sample was run.')

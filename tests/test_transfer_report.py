@@ -100,7 +100,12 @@ def test_graded_coordinates_must_contain_the_frozen_witness():
         audit.audit(receipt)
 
 
-def test_python_full_chain_produces_single_link_candidate(monkeypatch):
+@pytest.mark.parametrize("edge_status,unresolved,expect_link", [
+    ("partial", "file_presence_at_archive_time", False),
+    ("supported", "file_presence_at_archive_time", False),
+    ("supported", None, True),
+])
+def test_python_chain_requires_archive_evidence(monkeypatch, edge_status, unresolved, expect_link):
     roles = [
         "helper_archive",
         "path",
@@ -138,9 +143,11 @@ def test_python_full_chain_produces_single_link_candidate(monkeypatch):
         },
         {
             "id": "write-archive",
-            "status": "partial",
+            "status": edge_status,
             "path_check": {
-                "roles": {"source_call": 10, "writer_call": 12, "writer": 14, "open": 15, "write": 16},
+                "unresolved": unresolved,
+                "roles": {"source_call": 10, "writer_call": 12, "writer": 14, "open": 15, "write": 16,
+                          "archive": 22, "archive_call": 24},
                 "refs": [{"eid": "ev_0123456789abcdef", "line": 12, "end": 16}],
             },
         },
@@ -164,9 +171,12 @@ def test_python_full_chain_produces_single_link_candidate(monkeypatch):
         }
     }
     found = [p for p in flow.candidates(records, "a" * 64) if p["route"] == "collection_to_send_chain"]
-    assert len(found) == 1
-    assert "password_value" in found[0]["text"]
-    assert len(found[0]["evidence"]) == 4
+    if expect_link:
+        assert len(found) == 1
+        assert "password_value" in found[0]["text"]
+        assert len(found[0]["evidence"]) == 5
+    else:
+        assert found == []
 
 
 def test_dotnet_path_upload_chain_rejects_reassigned_variable(monkeypatch):
@@ -214,6 +224,16 @@ def test_dotnet_path_upload_chain_rejects_reassigned_variable(monkeypatch):
     }
     chains = exfiltration_chains({"edges": []}, {"ev_abcdef0123456789": rec}, digest)
     assert len(chains) == 1 and chains[0]["kind"] == "dotnet_path_upload_chain"
+
+    unrelated = deepcopy(rec)
+    unrelated["line_map"][11] = "File.WriteAllText(outPath, unrelatedValue);"
+    # Recompute the evidence hash so content binding, not a stale hash, is tested.
+    unrelated_write = unrelated["operation_facts"][1]
+    unrelated_write["inputs"]["data_expression"] = "unrelatedValue"
+    unrelated_write["rows_sha256"] = sha256(canonical([[11, unrelated["line_map"][11]]])).hexdigest()
+    body = {key: value for key, value in unrelated_write.items() if key != "fact_id"}
+    unrelated_write["fact_id"] = "op_" + sha256(canonical(body)).hexdigest()[:16]
+    assert exfiltration_chains({"edges": []}, {rec["evidence_id"]: unrelated}, digest) == []
 
     # Reassignment between write and upload must break the chain.
     reassigned = deepcopy(rec)

@@ -7,8 +7,9 @@ import subprocess
 
 V1 = "windows-addin-host/1"
 V2 = "windows-addin-host/2"
-VERSION = "windows-addin-host/3"
+V3 = "windows-addin-host/3"
 V4 = "windows-component/4"
+VERSION = "windows-component/5"
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/Read-WindowsComponentReference.ps1"
 PURPOSE = "expose_addin_service_over_ipc"
 COMPILER_PURPOSE = "precompile_aspnet_application"
@@ -62,7 +63,13 @@ def service_site(evidence, digest):
     return None
 
 
-def compiler_site(evidence, digest):
+CBM_ASSIGNMENT = re.compile(
+    r"((?:this\.)?[A-Za-z_]\w*)\s*=\s*new\s+(?:System\.Web\.Compilation\.)?ClientBuildManager\([^;]+\);"
+)
+CBM_FIELD_CALL = re.compile(r"((?:this\.)?[A-Za-z_]\w*)\.PrecompileApplication\([^;]*\);")
+
+
+def compiler_site(evidence, digest, *, allow_assignment=True):
     """Locate bound ClientBuildManager construction and PrecompileApplication call in ILSpy output."""
     for eid, source in evidence.items():
         if (source.get("tool") != "decompile_dotnet" or source.get("status") != "ok"
@@ -72,13 +79,22 @@ def compiler_site(evidence, digest):
         for line in sorted(lines):
             first = lines.get(line, "").strip()
             created = CBM_CREATE.fullmatch(first)
+            if allow_assignment and not created:
+                created = CBM_ASSIGNMENT.fullmatch(first)
             if not created:
                 continue
             var = created[1]
             for end in range(line + 1, line + 6):
                 if end not in lines:
                     break
-                called = CBM_PRECOMPILE.fullmatch(lines[end].strip())
+                statement = lines[end].strip()
+                if not statement or statement.startswith("//"):
+                    continue
+                call_pattern = CBM_FIELD_CALL if allow_assignment else CBM_PRECOMPILE
+                called = call_pattern.fullmatch(statement)
+                if allow_assignment and not called:
+                    # A second assignment, branch or intervening operation breaks the binding.
+                    break
                 if called and called[1] == var:
                     ref = {"eid": eid, "line": line, "end": end, "output_sha256": source["output_sha256"]}
                     rows = [{"line": n, "text": lines[n].strip()} for n in range(line, end + 1)]
@@ -109,7 +125,7 @@ def regbrowsers_site(evidence, digest):
 
 def _assess_aspnet_utility(proof, matched, evidence, digest, call_model):
     if matched["filename"] == "aspnet_compiler.exe":
-        site = compiler_site(evidence, digest)
+        site = compiler_site(evidence, digest, allow_assignment=proof["method"] == VERSION)
         purpose = COMPILER_PURPOSE
         task = ("From the numbered C# lines, classify their joint static function. "
                 "Identify the ClientBuildManager construction line and the PrecompileApplication call line. "
@@ -149,14 +165,14 @@ def _assess_aspnet_utility(proof, matched, evidence, digest, call_model):
 
 def assess(report, evidence, file_facts, references, call_model, *, method=VERSION):
     base = report["verdict"]
-    if method not in (V1, V2, VERSION, V4):
+    if method not in (V1, V2, V3, V4, VERSION):
         raise ValueError("Unknown component method")
     proof = {"method":method, "behavior_verdict":base, "status":"no_reference_match", "refs":[]}
     facts = file_facts or {}
     digest = facts.get("sha256")
     if not references:
         return {**proof, "status":"reference_unavailable"}
-    allow_extended = method in (VERSION, V4)
+    allow_extended = method in (V3, V4, VERSION)
     matched = next((r for r in references if trusted_reference(r, digest, facts.get("size_bytes"), allow_extended=allow_extended)), None)
     if not matched or facts.get("format") != "PE .NET":
         return proof
@@ -185,7 +201,7 @@ def assess(report, evidence, file_facts, references, call_model, *, method=VERSI
     proof["decision"] = decision
     expected = {"purpose":PURPOSE, "registration_line":ref["line"]+1, "publication_line":ref["end"]}
     correct = decision == expected
-    if not correct and method in (V2, VERSION, V4):
+    if not correct and method in (V2, V3, V4, VERSION):
         # Consult fixed API contracts only after a conflict with the ILSpy call sites.
         # Require two identifiers and both source coordinates as well as the purpose.
         contracts = {"ChannelServices.RegisterChannel":"Registers a .NET Remoting channel.",
@@ -203,7 +219,7 @@ def assess(report, evidence, file_facts, references, call_model, *, method=VERSI
              "framework API glossary. Select the APIs actually invoked to register a channel and publish an object, "
              "and their lines. Select none when absent. Finally select the joint purpose. Mere mentions are insufficient."},
             {"role":"user","content":json.dumps({"code":rows, "api_glossary":contracts}, ensure_ascii=False)}]
-        if method in (VERSION, V4):
+        if method in (V3, V4, VERSION):
             review_messages, review_schema = role_review(rows, contracts, review_schema)
         reviewed = call_model(review_messages, review_schema, "component_api_review", rows)
         proof["api_review"] = reviewed
@@ -269,7 +285,7 @@ def verify_record(result, records, events):
                         method=proof["method"])
         if replay != proof:
             raise ValueError("Bằng chứng thành phần khác dòng ILSpy hoặc bản tham chiếu đã lưu.")
-    elif proof.get("method") not in (V1, V2, VERSION, V4) or proof != {"method":proof["method"], "behavior_verdict":base,
+    elif proof.get("method") not in (V1, V2, V3, V4, VERSION) or proof != {"method":proof["method"], "behavior_verdict":base,
             "status":proof["status"], "refs":[]} or (
             proof["status"] not in {"no_reference_match", "reference_unavailable"}):
         raise ValueError("Thiếu bản tham chiếu cho kết luận.")

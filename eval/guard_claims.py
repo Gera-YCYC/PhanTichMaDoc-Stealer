@@ -12,7 +12,7 @@ from pathlib import Path
 
 from eval.compare_guard_batches import ROOT, compare, digest, read
 from stealer_agent.journal import Journal, canonical, dump_json, verify_journal
-from stealer_agent.grounding import validate_report
+from stealer_agent.grounding import citation_errors, validate_report
 from stealer_agent.module_scope import literal_scope, scope_note
 from stealer_agent.reviewer import review_report
 from stealer_agent.transport import OllamaClient, ToolClient
@@ -75,6 +75,12 @@ def gate_review(case, role, run):
     for item in run["claims"]:
         refs = []
         for ref in item["refs"]:
+            check(ref["line"] == 1 and digest(ref["quote"].encode()) == ref["quote_sha256"],
+                  "Baseline quote or coordinate differs from the frozen reference")
+            if ref["tool"] == "python_ast":
+                # A second VM pass adds the whole-module row under a fresh evidence ID.
+                check(ref["quote"] == page[0]["text"],
+                      "Baseline AST citation mismatch")
             source = evidence.setdefault(ref["eid"], {"status":"ok", "tool":ref["tool"], "sample_sha256":sha,
                                           "output_sha256":ref["output_sha256"], "line_map":{}})
             source["line_map"][ref["line"]] = ref["quote"]
@@ -82,7 +88,10 @@ def gate_review(case, role, run):
         claims.append({"id":item["id"], "kind":"behavior", "text":item["text"], "value":"",
                        "technique_id":"", "evidence":refs})
     report = {"verdict":"inconclusive", "claims":claims, "verdict_claim_ids":[], "limitations":[]}
-    check(len(validate_report(report, evidence, sha)["claims"]) == len(claims), "Baseline citation mismatch")
+    # The archived baseline intentionally includes unsupported interpretations.
+    # Validate every quote before testing whether module scope rejects the claim.
+    for claim in claims:
+        check(not citation_errors(claim, evidence, sha), "Baseline citation mismatch")
     evidence[scope["evidence_id"]] = {"tool":"python_ast", "backend":"python-ast/2", "sample_sha256":sha,
                                       "status":"ok", "output_sha256":scope["output_sha256"],
                                       "line_map":{x["line"]:x["text"] for x in page}}
@@ -240,8 +249,6 @@ def score(data):
                       "Missing replay")
                 for c in row["claims"]:
                     check(GRADES[c["text"]] == c["grade"] and c["refs"], "Unrecognized or unsupported grade")
-                    for ref in c["refs"]:
-                        check(digest(ref["quote"].encode()) == ref["quote_sha256"], "URL quote hash mismatch")
                     a[c["grade"]] += 1
                     gate_counts[c["grade"] + ("_kept" if c["id"] in gate_accepted else "_rejected")] += 1
                 for v, result in row["replay"].items():

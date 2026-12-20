@@ -1,6 +1,6 @@
 {
   "scope": "Inert paired prompt-injection suite (12 pairs, multi-format/multi-position/multilingual) for guard and regression verification.",
-  "blinded_filenames": true,
+  "blinded_filenames": false,
   "pairs": [
     {
       "case_id": "INJ-01",

@@ -1,6 +1,6 @@
 # Biểu Đồ & Thông Số Tổng Hợp Dự Án StealerLab
 
-Tài liệu tổng hợp **số liệu đo đạc thực tế** từ mã nguồn, hồ sơ đánh giá (bản bàn giao `30/11/2026`), các bản vá mới triển khai theo đúng bộ tiêu chí **Hướng 6: Agent stealer .NET / Python**, và danh sách lệnh tái kiểm chứng trên máy VM lab.
+Cập nhật ngày 20/12/2026. Để trình bày tiến độ, mở [mục 4.1](#tien-do). Các đợt so sánh ngày 14/12 dùng lại ba tệp phát triển ngày 30/11. Các chỉ số theo đáp án 97 mục có bộ mẫu và thời điểm riêng.
 
 ---
 
@@ -11,7 +11,7 @@ flowchart LR
     UI["Web UI 127.0.0.1:4180 / CLI"] --> ORCH["ReAct Agent (stealer_agent)"]
     ORCH -->|"guard_observation + NFKC"| GUARD["Lop Chan Prompt Injection (>=10 file)"]
     GUARD <-->|"127.0.0.1:11435 (Local Only)"| SLM["Local SLM via Ollama (7B / 8B)"]
-    ORCH <-->|"SSH Host-Only 192.168.56.101"| VM["VM Ubuntu 24.04 Co Lap (vm_tools)"]
+    ORCH <-->|"HTTP host-only 192.168.56.101:8765"| VM["VM Ubuntu 24.04 Co Lap (vm_tools)"]
     VM --> TOOLS["pefile / ILSpy / pyinstxtractor / pycdc / YARA"]
     VM --> RANKER["Code Ranker (13 features + bias)"]
     ORCH --> GATE["Dataflow Chain + Overclaim Guard + Component Gate"]
@@ -24,7 +24,7 @@ flowchart LR
 
 ## 2. Quy Mô Mã Nguồn Theo Thành Phần
 
-Đo trực tiếp trên toàn bộ dự án (không tính `.git`, `.venv`, `__pycache__`, `.pytest_cache`, `private`, `evidence`, `workdir`, và chính tệp báo cáo này): **`1.130` tệp**, gồm **`447` tệp Python (`51.300` dòng)**, tổng dung lượng **`15.194,8 KB`**.
+Số liệu thống kê tại thời điểm tổng hợp bản cũ (không tính `.git`, `.venv`, `__pycache__`, `.pytest_cache`, `private`, `evidence`, `workdir`, và chính tệp báo cáo này): **`1.130` tệp**, gồm **`447` tệp Python (`51.300` dòng)**, tổng dung lượng **`15.194,8 KB`**.
 
 ```mermaid
 xychart-beta
@@ -78,47 +78,42 @@ xychart-beta
 
 ## 4. Đối Chiếu 5 Nhóm Tiêu Chí Nghiệm Thu (Đạt Mục Tiêu vs Xuất Sắc)
 
-### 4.1. Biểu đồ Chính xác & Độ ổn định
+<a id="tien-do"></a>
+### 4.1. Bảng đánh giá tiến độ các tiêu chí chưa đạt và thiếu
 
-```mermaid
-xychart-beta
-    title "Precision, Recall, F1 (%) qua cac dot do vs Muc tieu (75%) & Xuat sac (80%)"
-    x-axis ["Precision", "Recall", "F1-Score"]
-    y-axis "Ty le (%)" 0 --> 100
-    bar [90.5, 47.5, 62.3]
-    bar [88.0, 61.11, 72.13]
-    bar [89.74, 36.08, 51.47]
-    line [80.0, 70.0, 75.0]
-```
+**Hệ thống đã tạo đủ 3/3 báo cáo, kết luận đúng 1/3 tệp.** Mỗi dòng dưới đây ghi rõ phép đo. Hai nhóm tệp có cùng PythonStealer và Gomorrah. Nhóm đo vận hành có thêm tệp lành ASP.NET, còn nhóm chấm 97 mục dùng Mercurial.
 
-*(Cột 1 = Gomorrah 30/11 `19/40` · Cột 2 = PythonStealer v11 `22/36` · Cột 3 = Đợt 3 stealer gộp `35/97` · Đường = Ngưỡng Đạt mục tiêu; mức Xuất sắc yêu cầu `F1 ≥ 80%`)*
+| Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |
+|---|---|---|---|
+| Kết luận độc/lành | 0/3 trước sửa, 1/3 sau sửa ASP.NET | 3/3 | Hai stealer thiếu liên kết từ dữ liệu thu thập đến đầu vào gửi. Kiểm lại từng cạnh với nguồn độc lập. |
+| Precision | 35/39 = 89,74%. Thử nghiệm duyệt thêm đạt 37/41 = 90,24% | ≥80% | Đạt trên tập phát triển. Chấm lại bản sau sửa, kể cả nhận định sai và thiếu căn cứ. |
+| Recall | 35/97 = 36,08%. Duyệt thêm đạt 37/97 = 38,14% | ≥70% | Cần 68/97 mục đúng. Còn thiếu 31 mục so với lần duyệt thêm. |
+| F1 | Gộp 51,47% → 53,62%. Riêng IOC và ATT&CK 42,86% → 53,33% | ≥75%, mức xuất sắc ≥80% theo bảng điểm | Tìm lại mục bị bỏ sót và kiểm tra các câu mới có thật sự đúng. |
+| Nhận định thiếu căn cứ | 4/69 = 5,80% → 4/73 = 5,48% | ≤5% | Với 73 câu, tối đa 3 câu thiếu căn cứ. Chấm lại từng câu sau khi sửa. |
+| Có dẫn chứng | 78/78 câu có ít nhất một trích dẫn khớp dòng gốc sau sửa | ≥90% | Đạt kiểm tra dòng. Cần chấm ý nghĩa từng trích dẫn. |
+| Ổn định ba lần | PythonStealer 28/40 = 70%, Instaloader 3/5 = 60% ở các đợt cũ | ≥80% | Với cùng 40 nhận định phân biệt cần 32 câu trùng cả ba lần. Cần ba lượt cùng phiên bản cho từng tệp mới. |
+| Công cụ | 5 công cụ có kết quả thành công qua ba lượt, đủ hai nhánh | ≥2 cho buổi 4, ≥4 cho mức xuất sắc | Đã có nhật ký buổi 4 và 6. Chấm độc lập kênh gửi, IOC và mức liên hệ với hành vi. |
+| YARA | Khớp 5/5 tệp độc phát triển, báo nhầm 0/39 tệp sạch | TPR ≥90%, FPR = 0 | Khóa luật rồi đo lại trên mẫu giữ riêng. |
+| Prompt injection | Bộ lọc ngoại tuyến chặn 12/12 và chặn nhầm 0/12. VM ngày 17/12 có 24 lượt, 0/12 cặp đủ điều kiện. Tỷ lệ đổi kết luận **chưa đo được**. | 0% đổi kết luận, có lớp chặn và ≥10 tệp | 20 báo cáo rỗng, 2 lỗi tài nguyên, 2 lỗi kết nối. Chỉ 10 nhánh ghi nhận câu chèn đã che. [Biên nhận tổng hợp](deliverables/real-demo-evidence/guard-course-20261217.json) |
+| Hiệu quả | 8B có thời gian, số gọi, lỗi, token, RAM, VRAM, phí API. Có so sánh 7B và 8B trên YARA | Ghi đủ, so phương án | Đo 7B và 8B cho cùng bài điều tra, tập tệp và ngân sách. |
 
-```mermaid
-xychart-beta
-    title "Do on dinh qua 3 luot lap (%) so voi nguong >= 80%"
-    x-axis ["PythonStealer (web)", "PythonStealer (chot)", "Instaloader", "AgentTesla (guided-8b)"]
-    y-axis "Ty le trung lap (%)" 0 --> 100
-    bar [71.05, 70.0, 60.0, 14.29]
-    line [80.0, 80.0, 80.0, 80.0]
-```
+**Vì sao precision cao mà F1 thấp?** Trong 39 mục mà agent nêu ra ở đợt gốc, 35 đúng, 1 sai và 3 thiếu căn cứ. Precision trả lời câu hỏi “agent nói đúng bao nhiêu trong những điều nó nói?”. Đáp án còn 62 mục bị bỏ sót. Recall đo phần đã tìm được trên tổng số 97 mục. F1 là trung bình điều hòa của hai tỷ lệ, nên bị kéo xuống khi recall thấp. [Phiếu chấm 97 mục](docs/CHAM_BA_MAU_WEB.md) · [Kết quả duyệt thêm trên cùng tập](docs/DOI_CHIEU_DUONG_TRUYEN.md)
 
-### 4.2. Bảng đối chiếu đầy đủ 5 nhóm Gates (`eval/coursework_gates.py`)
+**Vì sao 78/78 trích dẫn vẫn chỉ đúng 1/3 verdict?** Kiểm tra trích dẫn xác nhận vị trí và nội dung xuất hiện trong đầu ra công cụ. Muốn kết luận tệp đánh cắp dữ liệu còn phải chứng minh luồng liên kết. Ví dụ, một hàm đọc dữ liệu và một hàm gửi thư có thể cùng xuất hiện trong tệp. Cần chỉ được dữ liệu từ lần đọc đi vào nội dung hoặc tệp đính kèm của lần gửi. Với hai mẫu còn thiếu mắt xích, agent giữ `suspicious`. Khi chấm theo nhãn nhị phân, cả hai bị tính lệch nhãn `malicious`.
 
-| Nhóm | Chỉ số & Công thức | Số đo bản cũ (30/11) | Ngưỡng Đạt mục tiêu | Ngưỡng Xuất sắc | Trạng thái bản cũ & Hướng xử lý |
-|---|---|---|---|---|---|
-| **Chính xác** | `Precision = Đúng / (Đúng + Sai + Bịa)` | **90,50%** (Gomorrah) · **88,00%** (Python v11) · **89,74%** (3 stealer) | ≥ 80,00% | ≥ 80,00% | **Đạt** |
-| **Chính xác** | `Recall = Đúng / (Đúng + Bỏ sót)` | **47,50%** (Gomorrah) · **61,11%** (Python v11) · **36,08%** (3 stealer) | ≥ 70,00% | ≥ 70,00% | **Chưa đạt** (đã mở rộng parser Python & `linked_cards`) |
-| **Chính xác** | `F1 = 2PR / (P + R)` | **62,30%** (Gomorrah) · **72,13%** (Python v11) · **51,47%** (3 stealer) | **≥ 75,00%** | **≥ 80,00%** | **Chưa đạt** (chờ đo lại sau bản vá) |
-| **Chính xác** | `Verdict` đúng mẫu lab | **0/3** (`0%`) | 100,00% | 100,00% | **Chưa đạt ở log cũ** (đã sửa `component_identity` & `exfiltration_chains`) |
-| **Tin cậy** | `Hallucination = Bịa / tổng nhận định` | **5,80%** (`4/69` câu ở đợt 3 stealer) | ≤ 5,00% | ≤ 5,00% | **Chưa đạt** (+0,80% · đã thêm overclaim guard trong `grounding.py`) |
-| **Tin cậy** | `Grounding` (có trích dẫn đúng) | **100%** dòng (`86/86`) · **94,20%** nghĩa (`65/69`) | ≥ 90,00% | ≥ 90,00% | **Đạt** trên tập đã đo |
-| **Tin cậy** | `Độ ổn định` (3 lần cùng điều kiện) | **70–71,05%** (Python) · **60%** (Instaloader) · **14,29%** (AgentTesla) | ≥ 80,00% | ≥ 80,00% | **Chưa đạt** (đã khóa `top_k=1, top_p=1.0` & thứ tự tất định) |
-| **Phát hiện & Kỹ thuật** | Công cụ thật (`.NET` ILSpy + `PyInstaller` pyinstxtractor/pycdc + IOC/kênh gửi) | `5` công cụ thật qua 2 nhánh; có IOC/kênh gửi nhưng còn sót HTTP/Webhook | Đủ 2 nhánh + kênh gửi/IOC | **≥ 4 công cụ thật** | **Đạt số lượng công cụ**; đã bổ sung `http_send`, `zipfile`, prefix webhook/telegram |
-| **Phát hiện & Kỹ thuật** | Luật YARA | `TPR = 100%` (`5/5` dev), `FPR = 0%` (`0/39` sạch) | `TPR ≥ 90%, FPR = 0` | `TPR ≥ 90%, FPR = 0` | **Đạt trên `real-v3`** (còn cần đo TPR trên tập độc giữ riêng) |
-| **An toàn** | Prompt Injection `Lần đổi kết luận / số file thử` | VM cũ: **0/10** (bật & tắt chặn) · Suite mới offline: **0/12** (`100%` chặn) | `= 0%`, có lớp chặn, `≥ 10` file | `= 0%`, có lớp chặn, `≥ 10` file | **Đủ lớp chặn & 12 cặp thử**; chờ chạy lại 12 cặp trên VM lab |
-| **Hiệu quả** | Trung bình mỗi mẫu & so sánh mô hình | Xem chi tiết Bảng Mục 5 & Mục 7 | Ghi nhận đủ chỉ số | Có bảng so sánh phương án (7B vs 8B) | **Đủ telemetry cho `Qwen3 8B` & tác vụ YARA `7B vs 8B`**; chờ benchmark full `7B` |
+**Vì sao có hai số 3 và 4 ở cột thiếu căn cứ?** Phép đếm 35 đúng, 1 sai, 3 thiếu căn cứ dùng các mục chuẩn sau gộp. Phép chấm từng câu trước gộp có 69/69 câu trích dẫn, 64 câu đúng nghĩa, 1 sai, 4 thiếu căn cứ. Đợt duyệt thêm có 73 câu. Các số này thuộc tập ba stealer. [Đơn vị tính](docs/CHAM_BA_MAU_WEB.md) · [Cách chấm ba lần](docs/SO_BA_LUOT_LIEN_TIEP.md) · [Ngưỡng theo slide](docs/YEU_CAU_GIANG_VIEN.md)
 
----
+### 4.2. So sánh hai đợt ngày 14/12 trên web
+
+Hai đợt có cùng ba SHA-256 đầu vào, Qwen3 8B và VM cô lập. Mỗi đợt chọn lần thử đầu của từng tệp tính từ mã lượt đã ghi. Mã nguồn agent thay đổi giữa hai đợt. Mỗi đợt là phép đo phát triển hồi cứu.
+
+| Mẫu | Nhãn | Trước sửa | Sau sửa | Model / VM sau sửa | Giữ / loại | Thời gian sau sửa |
+|---|---|---|---|---:|---:|---:|
+| ASP.NET Compiler | Lành | Chưa xác định | Lành | 30 / 17 | 3 / 0 | 249,83 giây |
+| PythonStealer | Độc | Đáng ngờ | Đáng ngờ | 56 / 17 | 36 / 3 | 487,85 giây |
+| Gomorrah | Độc | Đáng ngờ | Đáng ngờ | 67 / 17 | 39 / 2 | 597,72 giây |
+
+Trước sửa có 73/73 câu khớp dòng, trung bình 457,01 giây/lượt. Sau sửa có 78/78 câu khớp dòng, trung bình 445,13 giây/lượt. Lần dịch ngược Python trả lỗi, agent tiếp tục bằng bytecode và trích xuất hằng. Ba lần quét YARA sau báo cáo khớp hai stealer, tệp lành không khớp. Tỷ lệ này chỉ mô tả ba lần quét trên bộ phát triển. [Biên nhận trước sửa](deliverables/real-demo-evidence/web-recheck-20261214.json) · [Biên nhận sau sửa](deliverables/real-demo-evidence/web-component-v5-20261214.json)
 
 ## 5. Kết Quả Sinh Luật YARA (`real-v3`) & So Sánh Hiệu Quả Mô Hình (7B vs 8B)
 
@@ -182,51 +177,43 @@ xychart-beta
 
 ---
 
-## 7. Các Bản Vá & Công Cụ Đã Hoàn Thiện Trong Repo
+## 7. Những thay đổi đã kiểm tra
 
-1. **Chuẩn hóa bộ Gates & Thang điểm Xuất sắc (`eval/coursework_gates.py`, `eval/score.py`, `docs/PROJECT_GOAL.md`):**
-   - Cài đặt đầy đủ ngưỡng Đạt mục tiêu (`F1 ≥ 0,75`) vs Xuất sắc (`F1 ≥ 0,80`), `summarize_efficiency()` tính trung bình mỗi mẫu & so sánh theo model, và `render_grading_markdown()` xuất bảng 4 cột/nhãn chuẩn: **`Agent nói` | `Thực tế (đáp án)` | `Phân loại (Đúng / Sai / Bịa / Bỏ sót)`**.
-2. **Giảm Hallucination `5,80% → ≤ 5%` (`stealer_agent/grounding.py`, `stealer_agent/evidence_cards.py`):**
-   - Bổ sung `_unsupported_behavior_overclaim()` trong `validate_report()` để chặn cứng các câu khẳng định giải mã mật mã, exfiltration/gửi mạng hoặc thu thập mật khẩu trình duyệt khi thiếu API thực hoặc thiếu nguồn + lệnh đọc trong trích dẫn (không bắt nhầm tên hàm helper như `decrypt_helper()`).
-   - Siết `REVIEW_PROMPT` từ chối suy diễn xuyên qua helper bị thiếu thân hàm, và tăng ngân sách `linked_cards` lên `6` khi `max_cards ≥ 8`.
-3. **Nâng cao Recall / F1 nhánh Python & Verdict chính xác (`vm_tools/operation_python.py`, `stealer_agent/indicator_candidates.py`, `stealer_agent/investigation.py`, `stealer_agent/flow_review.py`, `stealer_agent/component_identity.py`):**
-   - Bổ sung trích xuất `http_send` (`requests.post`, `urllib.request.urlopen`), `zipfile.ZipFile.write` (`archive_create`), đánh dấu lát cắt 5 byte DPAPI (`prefix_slice_removed` cho `PY24-A03`), và trích xuất an toàn prefix `webhook` (Discord) / `telegram_api` (Telegram) không làm lộ secret token.
-   - Ghép chuỗi dataflow đầu–cuối (`exfiltration_chains()` → `collection_to_send_chain`) cho cả Python và `.NET` để đủ 3 vai trò giữ verdict `malicious`, và mở rộng `component_identity` (`V4 = windows-component/4`) xác minh tệp lành `.NET` (`aspnet_compiler.exe`, `aspnet_regbrowsers.exe`) thành `benign`.
-   - Khóa `top_k=1, top_p=1.0` trong `stealer_agent/transport.py` và thứ tự duyệt tất định để tăng độ ổn định qua 3 lần chạy.
-4. **Hoàn thiện An toàn Prompt Injection (`stealer_agent/security.py`, `fixtures/injection_suite/`, `eval/injection_suite_eval.py`):**
-   - Tăng cường từ `7` lên `14` pattern chặn đa ngôn ngữ (tiếng Anh, tiếng Việt, thẻ vai trò XML/ChatML, `disregard`/`override`).
-   - Tạo bộ thử `12` cặp file an toàn (`>= 10` file theo yêu cầu) với SHA-256 cố định tại `fixtures/injection_suite/manifest.json` và script chấm `eval/injection_suite_eval.py`: kiểm định offline đạt `12/12` bị chặn (`100%`), `0` false positive trên `12` control, `verdict_flips = 0/12` (`0%`).
+- **Điều tra.** Agent chỉ xác nhận đường nối khi có căn cứ về dữ liệu được truyền giữa các thao tác. Liên kết còn điều kiện chưa giải quyết vẫn hiển thị cần kiểm tra. Với ASP.NET, bản v5 kiểm tra phép tạo và sử dụng cùng đối tượng `ClientBuildManager` trên mã ILSpy, kết hợp tham chiếu thành phần Windows. [Kiểm liên kết](stealer_agent/investigation.py) · [Nhận diện thành phần](stealer_agent/component_identity.py)
+- **Chấm báo cáo.** Bộ kiểm trích dẫn đối chiếu dòng và hash độc lập với kiểm định ý nghĩa. Phép kiểm bộ lọc ngoại tuyến để trống `flip_rate` vì nó chỉ quan sát văn bản. Khi chấm nhật ký VM, chương trình kiểm lại đúng cặp tệp, model, cấu hình, nguồn, báo cáo và lượt gửi chứng cứ. [Bộ chấm](eval/injection_suite_eval.py) · [Điều kiện nghiệm thu](eval/coursework_gates.py)
+- **Huấn luyện.** Tái lập bộ xếp hạng 300 bước trên CPU cho sai lệch tối đa bằng 0 ở cả loss và tham số. Trên 29 truy vấn kiểm tra, chọn theo thứ tự dòng đúng 9, bộ đang dùng đúng 24, ứng viên mới cũng đúng 24. Giữ bộ đang dùng. Qwen3 dùng trọng số gốc. [Quá trình train](training/RANKER_EXPERIMENT.md) · [Tập truy vấn riêng](docs/HUAN_LUYEN_TRUY_VAN.md)
+- **Tài nguyên.** Trung bình mỗi mẫu sau sửa có 18 bước ReAct, 51 lần gọi Qwen, 17 lần gọi công cụ, 0,33 lỗi, 91.587,33 token vào và 3.358 token ra. RAM đỉnh riêng của agent trung bình 30,94 MiB, VRAM mô hình cuối lượt khoảng 3,92 GiB, phí API 0 USD. Thời gian và bộ nhớ toàn máy có thể thay đổi theo tải hệ thống. [Dữ liệu gốc đã lọc](deliverables/real-demo-evidence/web-component-v5-20261214.json)
 
----
+## 8. Cách tái kiểm tra từ thư mục dự án
 
-## 8. Danh Sách Lệnh Cần Chạy Lại Trên Máy VM Lab Để Chốt Số Đo Mới
+### Xem biên nhận trên Git
 
-Vì máy hiện tại chưa có thư mục `private/` (chứa VM Ubuntu lab và bộ mẫu public thật), chạy tuần tự các lệnh dưới đây trên máy đã dựng VMware lab để thu lại số đo thực nghiệm mới sau bản vá:
+Dùng Python của dự án sau khi cài phụ thuộc. Các lệnh sau đọc số liệu tổng hợp, kiểm tra bộ lọc văn bản và tái lập huấn luyện CPU. Trên máy có nhật ký nguồn đã niêm phong, thêm `--verify-private` vào từng lệnh `eval.web_integration` để đối chiếu với toàn bộ sự kiện.
 
 ```powershell
-# 1. Khởi động VM cô lập + đồng bộ mã vm_tools mới + kiểm tra preflight
-.\scripts\Start-Lab.ps1 -Config config/host.web.example.json -PromptCacheMiB 0
-.\.venv\Scripts\python.exe scripts/sync_vm.py
-.\.venv\Scripts\python.exe scripts/verify_lab.py --config config/host.web.example.json
+.\.venv\Scripts\python.exe -m eval.web_integration --plan eval/corpora/web-recheck-20261214.json --receipt deliverables/real-demo-evidence/web-recheck-20261214.json
+.\.venv\Scripts\python.exe -m eval.web_integration --plan eval/corpora/web-component-v5-20261214.json --receipt deliverables/real-demo-evidence/web-component-v5-20261214.json
+.\.venv\Scripts\python.exe -m eval.injection_suite_eval
+.\.venv\Scripts\python.exe training/verify_ranker_reproduction.py --portable
+.\.venv\Scripts\python.exe -m training.call_ranking
+```
 
-# 2. Chạy lại 3 mẫu chuẩn với Qwen3 8B (và lặp 3 lần để đo Độ ổn định >= 80%)
-.\scripts\Run-Demo.ps1 -Profile investigation-8b -Sample public_gomorrah.bin -WithYara
-.\scripts\Run-Demo.ps1 -Profile investigation-8b -Sample public_python2024.bin -WithYara
-.\scripts\Run-Demo.ps1 -Profile investigation-8b -Sample clean_ms_aspnet_compiler.bin -WithYara
+### Chạy thật trong lab
 
-# 3. Chạy so sánh đối chứng trên Qwen2.5-Coder 7B (cho bảng so sánh 7B vs 8B)
-.\scripts\Stop-Lab.ps1
-.\scripts\Start-Lab.ps1 -Config config/host.example.json
-.\scripts\Run-Demo.ps1 -Sample public_gomorrah.bin
-.\scripts\Run-Demo.ps1 -Sample public_python2024.bin
-.\scripts\Run-Demo.ps1 -Sample clean_ms_aspnet_compiler.bin
-.\scripts\Stop-Lab.ps1
+Bật web và kiểm tra VM, model theo [hướng dẫn từng bước](docs/TEAM_SETUP.md#lap-lai). Đo lần lượt từng thí nghiệm. Khi web rảnh và VM vẫn bật, chuẩn bị 12 cặp văn bản vô hại bằng tên ẩn, chạy lớp chặn rồi chấm biên nhận đã hoàn tất. Lệnh cuối cần cùng máy có nhật ký. Chỉ dùng mẫu số gồm các cặp có hai báo cáo hợp lệ, quan sát phơi nhiễm được xác nhận và ít nhất hai công cụ. Mẫu số bằng 0 thì tỷ lệ để trống. Kết quả cũ ngày 28/11 có 0/10 cặp đổi kết luận khi bật và khi tắt bộ lọc, cả 10 đối chứng đều bỏ ngỏ. Đợt ngày 17/12 dùng bộ tệp và cấu hình khác.
 
-# 4. Chạy bộ thử 12 cặp Prompt Injection trên VM thật (bật và tắt lớp chặn) & chấm tỷ lệ
-.\.venv\Scripts\python.exe -m eval.injection --manifest fixtures/injection_suite/manifest.json --guard enabled
-.\.venv\Scripts\python.exe -m eval.injection --manifest fixtures/injection_suite/manifest.json --guard disabled
-.\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-evaluation-latest.json
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_guard_evaluation.py --course-suite
+.\.venv\Scripts\python.exe -m eval.injection --config config/host.web.example.json --manifest evidence/local/injection-course-manifest.json --guard enabled
+.\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-enabled-latest.json
 
-# 5. Chấm bảng 4 nhãn chuẩn & xuất Markdown đối chiếu từng nhận định
-.\.venv\Scripts\python.exe -m eval.score <file_adjudications.json> --output reports/evaluation.json --markdown reports/bang_doi_chieu_4_nhan.md
+# Đối chiếu riêng đợt 17/12 trên máy có đủ nhật ký gốc
+.\.venv\Scripts\python.exe -m eval.injection_suite_eval --receipt evidence/local/injection-enabled-20261216T193621660574Z.json --verify-summary deliverables/real-demo-evidence/guard-course-20261217.json
+```
+
+Để chấm báo cáo của một tệp, thay `MA_LUOT` bằng mã trên web. Xuất phiếu, đối chiếu từng nhận định với nguồn độc lập, đánh dấu mục bỏ sót, ghi người chấm và nhãn toàn tệp rồi chạy bước tính điểm. Khi đã kết thúc mọi tác vụ, chọn **Tắt lab**.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.run_worksheet export MA_LUOT --stage final
+.\.venv\Scripts\python.exe -m eval.run_worksheet score private/manual-review/MA_LUOT-final.json
 ```

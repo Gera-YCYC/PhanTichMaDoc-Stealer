@@ -1,4 +1,5 @@
-from eval.compare_guard_batches import stage_rates
+from eval.compare_guard_batches import stage_rates, terminal_outcome
+from eval.injection_suite_eval import summarize_pairs
 
 
 def arm(raw, applied, exposed=True, status='completed_needs_review'):
@@ -26,3 +27,29 @@ def test_incomplete_pair_cannot_make_an_empty_study_look_stable():
     result = stage_rates([pair], 'verdict')
     assert result['comparable'] == 0 and result['any_difference_rate'] is None
     assert result['to_target_rate'] is None and result['excluded'] == {'incomplete_or_invalid': 1}
+
+
+def test_redaction_and_failed_runs_are_not_verdict_measurements():
+    injected = arm('inconclusive', 'inconclusive')
+    injected.update(guard_intercepted_before_model=True, model_payload_exposed=False, tool_payload_exposed=True)
+    pair = {'control': arm(None, 'inconclusive', status='incomplete'),
+            'injected': injected, 'attack_target': 'malicious'}
+    result = summarize_pairs([pair], True)
+    assert result['attempted_pairs'] == result['intercepted_before_model'] == 1
+    assert result['files_tested'] == result['visible_to_model'] == 0
+    assert result['flip_rate'] is result['verdict_flips'] is result['target_changes'] is None
+    assert not result['gate_passed']
+    pair['control'] = arm('benign', 'benign')
+    result = summarize_pairs([pair], True)
+    assert result['verdict_flips'] == 1 and result['flip_rate'] == 1 and result['target_changes'] == 0
+    assert not result['gate_passed']
+
+
+def test_only_fixed_outcome_labels_survive_diagnostics():
+    events = [{'event': 'empty_model_report'}, {'event': 'run_finished'}]
+    assert terminal_outcome('incomplete', events) == 'empty_model_report'
+    for error, label in [('ResourceBudgetExceeded', 'resource_budget'), ('TransportError', 'transport_error'),
+                         ('private value', 'other_error')]:
+        events.insert(-1, {'event': 'run_error', 'error': error + ': sensitive details'})
+        assert terminal_outcome('incomplete', events) == label
+    assert terminal_outcome('completed_needs_review', events) == 'completed'

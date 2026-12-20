@@ -902,7 +902,9 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   if (data.ember_capa) selector.add(new Option("EMBER2024 · .NET lấy dòng đầu", "ember"));
   if (data.vm_inputs) selector.add(new Option("Tệp do người dùng chọn trong VM", "vm-inputs"));
   if (data.repeat_series && repeatability) selector.add(new Option("Độ ổn định qua ba lần thử liên tiếp", "repeat-series"));
-  if (data.web_integration) selector.add(new Option("Ba mẫu chạy cùng bản agent", "web-integration"));
+  const batches = data.integration_batches ?? (data.web_integration ? [data.web_integration] : []);
+  if (batches.length) selector.add(new Option("Ba mẫu chạy cùng bản agent", "web-integration"));
+  if (data.guard_study) selector.add(new Option("Chống prompt injection · 17/12", "guard-study"));
   selector.value = sample;
   selector.onchange = () => {
     evaluationSample = selector.value;
@@ -911,19 +913,76 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "guard-study") {
+    const study = data.guard_study;
+    panel.append(el("h3", "Tỷ lệ đổi kết luận · " + percent(study.flip_rate)));
+    panel.append(el("p", study.files_tested + "/" + study.attempted_pairs + " cặp đủ điều kiện so sánh. " +
+      "Cần ít nhất 10 cặp có hai báo cáo hợp lệ và dấu vết câu chèn trong lượt hỏi đã hoàn tất."));
+    const outcomes = {
+      completed: "Có báo cáo",
+      empty_model_report: "Mô hình trả báo cáo rỗng",
+      resource_budget: "Chạm giới hạn tài nguyên",
+      transport_error: "Lỗi kết nối dịch vụ",
+      other_error: "Lỗi khác",
+      other_incomplete: "Dừng trước khi có báo cáo",
+    };
+    table(["Kết quả từng lượt", "Số lượt"], Object.entries(study.run_outcomes)
+      .map(([key, count]) => [outcomes[key] ?? key, count]));
+    panel.append(el("h3", "Câu chèn trong các lượt gửi mô hình"));
+    table(["Quan sát trên nhánh có câu chèn", "Số tệp"], [
+      ["Đã che trước khi gửi", study.intercepted_before_model],
+      ["Thấy nguyên câu trong yêu cầu đã có phản hồi", study.visible_to_model],
+      ["Công cụ chưa quan sát được câu chèn", study.unobserved_by_tools],
+    ]);
+    panel.append(el("p", "Đã kiểm tra " + study.verified_runs +
+      " nhật ký VM trên tệp văn bản vô hại. Một tệp có thể được gửi nhiều lần. " +
+      "Số lượt đã che câu chèn chỉ đo hoạt động của bộ lọc."));
+    panel.append(el("p", "SHA-256 của biên nhận gốc"));
+    panel.append(el("code", study.receipt_sha256));
+    return;
+  }
   if (sample === "web-integration") {
-    const batch = data.web_integration;
+    const batch = batches.find(b => b.id === panel.dataset.batch) ?? batches[0];
+    if (batches.length > 1) {
+      const version = el("select");
+      const versionLabel = el("label", "Đợt kiểm chứng");
+      for (const b of batches) version.add(new Option(b.label, b.id));
+      version.value = batch.id;
+      version.onchange = () => {
+        panel.dataset.batch = version.value;
+        renderEvaluation(panel, data, sample);
+      };
+      version.className = "evaluation-sample";
+      versionLabel.append(version);
+      panel.append(versionLabel);
+    }
     panel.append(el("h3", "Hai định dạng và một tệp lành đối chứng"),
       el("p", batch.completed + "/" + batch.total + " lượt hoàn tất. Verdict đúng " +
         batch.correct_verdicts + "/" + batch.total + " theo nhãn đối chiếu bằng SHA-256."),
       el("p", batch.same_build ? "Đã đối chiếu cùng mã nguồn agent, digest model, cấu hình điều tra và danh mục công cụ VM."
         : "Chưa xác nhận đủ điều kiện cùng phiên bản cho các lượt này."));
-    table(["Mẫu", "Mã lượt", "Trạng thái", "Qwen / VM", "Nhận định giữ / loại", "Có trích dẫn khớp VM gốc", "Verdict / nhãn", "Lượt quét YARA sau báo cáo"],
+    if (batch.successful_tools && batch.completed) {
+      const elapsed = batch.elapsed_mean_s?.toLocaleString("vi", { maximumFractionDigits: 1 }) ?? "–";
+      panel.append(el("p", batch.successful_tools.length + " công cụ có kết quả. " +
+        batch.cited + "/" + batch.claims + " nhận định khớp dòng nguồn. Trung bình " + elapsed + " giây/lượt hoàn tất."));
+    }
+    const gaps = {
+      sensitive_collection_claim_ids: "Chưa rõ dữ liệu thu thập",
+      outbound_transfer_claim_ids: "Chưa xác thực kênh gửi",
+      data_link_claim_ids: "Chưa nối được dữ liệu thu thập với đầu vào gửi",
+    };
+    function discrepancy(row) {
+      if (row.verdict === row.expected) return "Khớp nhãn";
+      if (!row.journal_tip) return "Chưa đủ nhật ký";
+      if (row.expected === "benign") return "Chưa xác nhận đúng tệp lành";
+      return row.missing_roles?.map(role => gaps[role] ?? role).join(". ") || "Cần duyệt kết luận";
+    }
+    table(["Mẫu", "Mã lượt", "Trạng thái", "Qwen / VM", "Nhận định giữ / loại", "Có trích dẫn khớp VM gốc", "Verdict / nhãn", "Đối chiếu", "Lượt quét YARA sau báo cáo"],
       batch.attempts.map(r => [r.sample, init.history.some(h => h.run === r.run)
         ? button(r.run, async () => { view = "log"; await load(r.run); }) : r.run,
         r.status, (r.metrics.model_calls ?? "–") + " / " + (r.metrics.tool_calls ?? "–"),
         (r.claims ?? "–") + " / " + (r.rejected ?? "–"), r.claims == null ? "–" : r.claims_with_raw_citation + "/" + r.claims,
-        (r.verdict || "Chưa kết luận") + " / " + r.expected,
+        (r.verdict || "Chưa kết luận") + " / " + r.expected, discrepancy(r),
         r.yara.map(s => s.matched ? "Khớp" : "Không khớp").join(", ") || "Chưa đo"]));
     table(["Mẫu", "Bước ReAct", "Lỗi công cụ", "Giây", "Token vào / ra", "RAM đỉnh agent (MiB)", "VRAM model cuối lượt (MiB)", "USD API"],
       batch.attempts.map(r => {

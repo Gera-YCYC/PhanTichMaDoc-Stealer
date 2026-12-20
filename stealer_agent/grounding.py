@@ -70,6 +70,34 @@ def imports_only(text: str) -> bool:
     return bool(rows) and all(any(re.fullmatch(p, row) for p in patterns) for row in rows)
 
 
+def citation_errors(claim: dict, evidence: dict, sample_sha256: str) -> list[str]:
+    """Check the provenance of each quote independently of the interpretation."""
+    errors = []
+    for ref in claim["evidence"]:
+        source = evidence.get(ref["evidence_id"])
+        if not source or source.get("status") != "ok" or source.get("sample_sha256") != sample_sha256:
+            errors.append("unknown_failed_or_wrong_sample_evidence")
+            continue
+        line_map = source.get('line_map', {})
+        if 'end_line' in ref:
+            end = ref['end_line']
+            if end < ref['line'] or end - ref['line'] >= 40:
+                errors.append('invalid_evidence_range')
+                continue
+            numbers = range(ref['line'], end + 1)
+            if any(n not in line_map for n in numbers):
+                errors.append('evidence_range_has_missing_lines')
+                continue
+            line = '\n'.join(line_map[n] for n in numbers)
+            matches = ref['quote'] == line
+        else:
+            line = line_map.get(ref['line'], '')
+            matches = len(ref['quote']) <= 600 and ref['quote'] in line
+        if any(marker in line for marker in ('[REDACTED-INJECTION]', '[REDACTED-PRIVATE-FRAGMENT]')) or not matches:
+            errors.append("quote_not_found_at_cited_line")
+    return errors
+
+
 def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
     Draft202012Validator(REPORT_SCHEMA).validate(raw)
     accepted, rejected, seen = [], [], set()
@@ -79,28 +107,7 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
         if claim["id"] in seen:
             errors.append("duplicate_claim_id")
         seen.add(claim["id"])
-        for ref in claim["evidence"]:
-            source = evidence.get(ref["evidence_id"])
-            if not source or source.get("status") != "ok" or source.get("sample_sha256") != sample_sha256:
-                errors.append("unknown_failed_or_wrong_sample_evidence")
-                continue
-            line_map = source.get('line_map', {})
-            if 'end_line' in ref:
-                end = ref['end_line']
-                if end < ref['line'] or end - ref['line'] >= 40:
-                    errors.append('invalid_evidence_range')
-                    continue
-                numbers = range(ref['line'], end + 1)
-                if any(n not in line_map for n in numbers):
-                    errors.append('evidence_range_has_missing_lines')
-                    continue
-                line = '\n'.join(line_map[n] for n in numbers)
-                matches = ref['quote'] == line
-            else:
-                line = line_map.get(ref['line'], '')
-                matches = len(ref['quote']) <= 600 and ref['quote'] in line
-            if any(marker in line for marker in ('[REDACTED-INJECTION]', '[REDACTED-PRIVATE-FRAGMENT]')) or not matches:
-                errors.append("quote_not_found_at_cited_line")
+        errors.extend(citation_errors(claim, evidence, sample_sha256))
         if claim["kind"] == "ioc":
             if source_expression(claim['value']):
                 errors.append('ioc_is_source_expression_not_literal')
