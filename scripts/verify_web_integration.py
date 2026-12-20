@@ -1,4 +1,4 @@
-"""Verify the three original cohorts and the guard study against local web history."""
+"""Verify four measured cohorts and the guard study against local web history."""
 import argparse
 import json
 import re
@@ -14,7 +14,7 @@ def verify(port):
     origin = f"http://127.0.0.1:{port}"
     base = ROOT / "deliverables/real-demo-evidence"
     cohorts = {name: json.loads((base / f"web-{name}.json").read_bytes())
-               for name in ("integration-v1", "recheck-20261214", "component-v5-20261214")}
+               for name in ("integration-v1", "recheck-20261214", "component-v5-20261214", "writer-20261220")}
     errors, external, inspected = [], [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
@@ -63,8 +63,22 @@ def verify(port):
                     inspected.append({"width": width, "run": run["run"]})
             page.locator('[data-view="evaluation"]').click()
             page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
-            page.get_by_label("Đợt kiểm chứng").select_option("component-v5-20261214")
+            page.get_by_label("Đợt kiểm chứng").select_option("writer-20261220")
+            start = cohorts["writer-20261220"]["earlier_attempts"][0]
+            expect(page.get_by_text(start["run"], exact=False)).to_be_visible()
+            expect(page.get_by_text("có 0/3 kết luận đúng", exact=False)).to_be_visible()
             review = page.locator("#cohort-review")
+            expect(review.get_by_text(re.compile(r"^71,54\s*%$"))).to_be_visible()
+            expect(review.get_by_role("row").filter(has_text="MITRE ATT&CK")).to_contain_text("1/4")
+            expect(review.get_by_role("row").filter(has_text="Quan sát mã")).to_contain_text("Chưa đo")
+            expect(review.get_by_role("button", name="chrome-origin_url · C43")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            review.get_by_role("button", name="PY24-A16 · C38", exact=True).click()
+            expect(page.locator("#run")).to_have_text(cohorts["writer-20261220"]["attempts"][1]["run"])
+            expect(page.locator("#report-C38 > summary")).to_be_focused()
+            page.locator('[data-view="evaluation"]').click()
+            page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
+            page.get_by_label("Đợt kiểm chứng").select_option("component-v5-20261214")
             expect(review.get_by_text(re.compile(r"^65,55\s*%$"))).to_be_visible()
             review.get_by_label("Báo cáo cần kiểm tra").select_option("gomorrah")
             expect(review.get_by_text("Bỏ sót 20 mục sau tự duyệt")).to_be_visible()

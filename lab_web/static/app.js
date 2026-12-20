@@ -917,7 +917,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   label.append(selector);
   panel.append(label);
   if (sample === "operation-window") {
-    renderOperationWindow(panel, data.operation_window, {el, table, names});
+    renderOperationWindow(panel, data.operation_window, {el, table, names, report: data.writer_review});
     return;
   }
   if (sample === "guard-study") {
@@ -1023,8 +1023,21 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
           mib(m.model_vram_bytes_after_run), m.api_cost_usd ?? "–"];
       }));
     panel.append(el("p", "Một câu có trích dẫn vẫn có thể diễn giải sai. Các số trên đo ba tệp phát triển, mỗi tệp một lượt."));
-    if (batch.id === "component-v5-20261214" && data.component_review) {
-      renderCohortReview(panel, data.component_review, {el, table, button, percent, history: init.history, openReportClaim});
+    if (batch.first_attempt_correct != null) {
+      panel.append(el("p", "Tính lần đầu của từng mẫu, kể cả lần khởi động lỗi, có " +
+        batch.first_attempt_correct + "/" + batch.total + " kết luận đúng."));
+    }
+    for (const earlier of batch.earlier_attempts ?? []) {
+      panel.append(el("p", "Lần khởi động trước đợt này (" + earlier.run +
+        ") gặp HTTP 500 khi nạp mô hình, trước lượt gọi công cụ đầu tiên. Ba kết quả trên thuộc lần chạy lại."));
+    }
+    const review = {
+      "component-v5-20261214": data.component_review,
+      "writer-20261220": data.writer_review,
+    }[batch.id];
+    if (review) {
+      const baseline = batch.id === "writer-20261220" ? data.component_review : null;
+      renderCohortReview(panel, review, {el, table, button, percent, history: init.history, openReportClaim, baseline});
     }
     return;
   }

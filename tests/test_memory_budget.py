@@ -33,3 +33,30 @@ def test_think_is_opt_in_boolean_transport_option():
 def test_available_memory_measurement_is_nullable_or_positive():
     value=available_memory_bytes()
     assert value is None or type(value) is int and value>0
+
+
+def test_recovery_rechecks_ram_and_bounds_temporary_unloading(monkeypatch):
+    from stealer_agent.engine import recover_memory
+
+    calls = []
+    events = []
+
+    class Model:
+        def unload(self):
+            calls.append("unload")
+
+    class Log:
+        def append(self, event, **fields):
+            events.append((event, fields))
+
+    monkeypatch.setattr("stealer_agent.engine.time.sleep", lambda seconds: calls.append(seconds))
+    readings = iter([100, 320, 100, 120, 150, 290, None] + [70] * 8)
+    monkeypatch.setattr("stealer_agent.engine.available_memory_bytes", lambda: next(readings))
+    assert recover_memory(Model(), Log(), 3, 256) == 320
+    assert "unload" not in calls
+    assert recover_memory(Model(), Log(), 4, 256) == 290
+    assert calls.count("unload") == 1
+    assert recover_memory(Model(), Log(), 5, 256) is None
+    assert recover_memory(Model(), Log(), 6, 256) == 70
+    assert calls.count("unload") == 2
+    assert events[-1] == ("memory_recheck", {"step": 6, "attempt": 8, "available_bytes": 70})

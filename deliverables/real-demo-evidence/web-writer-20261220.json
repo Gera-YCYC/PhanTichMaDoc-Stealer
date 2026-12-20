@@ -1,0 +1,181 @@
+{
+  "plan_sha256": "cfd0fbaf96cb8fbaae6ab4874b7a832bc9c983e59ded4291dc4e43fabd475ead",
+  "attempts": [
+    {
+      "run": "20261220T124936_1f0befd0",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "source": "6f94d4e40ee7385e9e4b1b7c1163e8ebcb38d5c6a70d75b9ab641d139adf0800",
+      "isolated": true,
+      "status": "completed_needs_review",
+      "journal_tip": "9571f97f8fe39739bf4e5e21cf2a767ed542b64067fb7a3441653beec69dc320",
+      "verdict": "benign",
+      "sample": "clean_ms_aspnet_compiler.bin",
+      "sha256": "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270",
+      "config_sha256": "b179a551cc2764a6c32b5d84cbde262e61e93e9e4cf88f10773f5005d5174bdb",
+      "journal_sha256": "e095dc83519362ac251ff92a6923c975c5cfa4b9ffbe988337491a1a10e07ee2",
+      "expected": "benign",
+      "branch": ".NET",
+      "metrics": {
+        "model_calls": 30,
+        "tool_calls": 17,
+        "tool_errors": 0,
+        "elapsed_s": 266.5677,
+        "prompt_tokens": 55521,
+        "completion_tokens": 1953,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 31629312,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "calls": {
+        "identify": 1,
+        "decompile_dotnet": 1,
+        "search_evidence": 11,
+        "read_evidence": 4
+      },
+      "claims": 3,
+      "rejected": 0,
+      "yara": [
+        {
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "matched": false,
+          "scan_journal_sha256": "0a08530afa531ca2a1f0e89642c1d6a98e2e7d1e0a28c3f68567e3226ead467e"
+        }
+      ],
+      "react_steps": 18,
+      "observations": {
+        "ok": 17
+      },
+      "claims_with_raw_citation": 3,
+      "distinct_tools": [
+        "decompile_dotnet",
+        "identify"
+      ],
+      "missing_roles": [
+        "sensitive_collection_claim_ids",
+        "outbound_transfer_claim_ids",
+        "data_link_claim_ids"
+      ]
+    },
+    {
+      "run": "20261220T125409_a835931a",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "source": "6f94d4e40ee7385e9e4b1b7c1163e8ebcb38d5c6a70d75b9ab641d139adf0800",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "journal_tip": "4a0c2ccdd30270a3346d90eecd63b2e516113bcafdf8d79dbd76add8567b3a11",
+      "verdict": "suspicious",
+      "sample": "public_python2024.bin",
+      "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "config_sha256": "b179a551cc2764a6c32b5d84cbde262e61e93e9e4cf88f10773f5005d5174bdb",
+      "journal_sha256": "79605e3fe113c0e912f3d0502c3d2303904f29e98b032287cdca3261d896bcef",
+      "expected": "malicious",
+      "branch": "pyinstaller",
+      "metrics": {
+        "model_calls": 58,
+        "tool_calls": 17,
+        "tool_errors": 1,
+        "elapsed_s": 494.1673,
+        "prompt_tokens": 100433,
+        "completion_tokens": 3955,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 32751616,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "calls": {
+        "identify": 1,
+        "unpack_pyinstaller": 1,
+        "decompile_python": 1,
+        "disassemble_python": 1,
+        "decode_python_literals": 1,
+        "search_evidence": 12
+      },
+      "claims": 40,
+      "rejected": 3,
+      "yara": [
+        {
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "matched": true,
+          "scan_journal_sha256": "beb7b78922912d0866a09b0701bf05e0a8577ee019f576ccbb647c0b46192335"
+        }
+      ],
+      "react_steps": 18,
+      "observations": {
+        "ok": 16,
+        "error": 1
+      },
+      "claims_with_raw_citation": 40,
+      "distinct_tools": [
+        "decode_python_literals",
+        "disassemble_python",
+        "identify",
+        "unpack_pyinstaller"
+      ],
+      "missing_roles": [
+        "data_link_claim_ids"
+      ]
+    },
+    {
+      "run": "20261220T130226_4ac86491",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "source": "6f94d4e40ee7385e9e4b1b7c1163e8ebcb38d5c6a70d75b9ab641d139adf0800",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "journal_tip": "c33f0572942add8a49dd2608c7d65f21a605743c491cdf0c5b40ec8bc8f86149",
+      "verdict": "suspicious",
+      "sample": "public_gomorrah.bin",
+      "sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+      "config_sha256": "b179a551cc2764a6c32b5d84cbde262e61e93e9e4cf88f10773f5005d5174bdb",
+      "journal_sha256": "245cef4e5b13279b66a4eacc95983d72ec4ff8e942422392824a584005cb2501",
+      "expected": "malicious",
+      "branch": "dotnet",
+      "metrics": {
+        "model_calls": 63,
+        "tool_calls": 17,
+        "tool_errors": 0,
+        "elapsed_s": 551.967,
+        "prompt_tokens": 114235,
+        "completion_tokens": 4158,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 33599488,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "calls": {
+        "identify": 1,
+        "decompile_dotnet": 1,
+        "search_evidence": 15
+      },
+      "claims": 44,
+      "rejected": 3,
+      "yara": [
+        {
+          "rule_sha256": "c6233bca3df66af8c2e4b0c7fcff3a14b7071866eca7931354c6e4eab7d57ae9",
+          "matched": true,
+          "scan_journal_sha256": "31d6148f5600c450193d08d3788d83283e59d6141e54416c0ba2fc77e556a29f"
+        }
+      ],
+      "react_steps": 18,
+      "observations": {
+        "ok": 17
+      },
+      "claims_with_raw_citation": 44,
+      "distinct_tools": [
+        "decompile_dotnet",
+        "identify"
+      ],
+      "missing_roles": [
+        "data_link_claim_ids"
+      ]
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "run": "20261220T124752_9f95a981",
+      "status": "incomplete",
+      "journal_sha256": "9b33719e2f2d2d0ae18dad885232014b924152202605fd1126709b85b8bf27b5",
+      "reason": "HTTP 500 while loading the local model before the first tool call"
+    }
+  ]
+}

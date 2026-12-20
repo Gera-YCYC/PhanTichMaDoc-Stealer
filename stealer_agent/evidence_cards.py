@@ -352,7 +352,7 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
     reserved = 0
     if flow_review:
         from .flow_review import candidates, review
-        proposals = candidates(evidence, digest)
+        proposals = candidates(evidence, digest, writer_details=True)
         # URI candidates can also be supplied by the dedicated URI reviewer.
         reserved = sum(p['kind'] == 'behavior' for p in proposals)
     if operation_review:

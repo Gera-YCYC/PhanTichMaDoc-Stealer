@@ -2,14 +2,14 @@
 
 ## Ưu tiên sau đối chiếu ngày 20/12
 
-**Kiểm tra lại sáu mục vừa có đủ dòng.** Người phụ trách Python đối chiếu PY24-A16, A20, A21, A26. Người phụ trách .NET đối chiếu opera-origin_url và chrome-origin_url. Người duyệt độc lập ghi kết quả Đúng, Sai, Bịa, Bỏ sót trên phiếu của lượt mới. Người phụ trách tích hợp chạy lại ba đầu vào bằng cùng một phiên bản và cấu hình, ghi cả lần lỗi rồi đối chiếu với bản 14/12. Chỉ tính lại điểm trên báo cáo cuối. [Bảng dòng tham chiếu và số lượt gọi](DO_PHU_THAO_TAC.md)
+**Đối chiếu 32 mục còn thiếu.** Bản web mới khớp 44/76 mục. Người phụ trách Python rà 14 mục, ưu tiên A20, A21 và chứng cứ tệp có mặt lúc nén. Người phụ trách .NET rà 18 mục, ưu tiên hai ý có căn cứ bị loại cùng phần suy diễn ở C6 và C8. Người phụ trách tích hợp đo lại độ ổn định từng tệp và giữ đủ cả lần dừng. Người chấm độc lập kiểm lại 93 câu và các mục bỏ sót bằng đáp án đã chốt. [Kết quả ba mẫu và cách mở từng câu](DOI_CHIEU_GHI_TEP.md)
 
-Đợt 17/12 có 0 cặp hợp lệ. Ngày 20/12 đã đo lại 11 cặp sau khi bổ sung chứng cứ về biểu thức trả về trong AST. Mọi đối chứng đều bỏ ngỏ. Lần tiếp theo cần tệp có kết luận lành hoặc độc được kiểm chứng trước khi chèn câu. Giữ riêng các cặp bỏ ngỏ, ghi rõ mẫu số và giữ tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web bản v5 (83 nhận định thô, 78 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
+Đợt 17/12 có 0 cặp hợp lệ. Ngày 20/12 đã đo lại 11 cặp sau khi bổ sung chứng cứ về biểu thức trả về trong AST. Mọi đối chứng đều bỏ ngỏ. Lần tiếp theo cần tệp có kết luận lành hoặc độc được kiểm chứng trước khi chèn câu. Giữ riêng các cặp bỏ ngỏ, ghi rõ mẫu số và giữ tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu chấm riêng cho 3 lượt web ngày 20/12 (93 nhận định thô, 87 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
 
 | Người phụ trách | Việc tiếp theo | Minh chứng để đóng việc |
 |---|---|---|
 | Phân tích .NET và Python | Xác định cạnh chưa có chứng cứ trong hai báo cáo `suspicious`. Kiểm chứng hướng dữ liệu, đối tượng và thứ tự trên cùng đường thực thi. | Dẫn được vị trí nguồn, đích, đường nối và điều kiện còn bỏ ngỏ. Đánh giá thêm đối chứng có hai thao tác rời nhau. |
-| Đánh giá độc lập | Chốt đáp án theo mã băm trước khi đọc đầu ra. Đối chiếu độc lập phiếu 83 câu, nhất là 30 câu chấm kỹ thuật mới. Kiểm lại cách tách ý trong các câu ghép và 37/76 mục bỏ sót. | Phiếu bốn nhãn, precision, recall, F1, grounding và tỷ lệ thiếu căn cứ trên cùng phạm vi. |
+| Đánh giá độc lập | Chốt đáp án theo mã băm trước khi đọc đầu ra. Đối chiếu độc lập phiếu 93 câu, nhất là 32 câu chấm kỹ thuật mới. Kiểm lại cách tách ý trong các câu ghép và 32/76 mục bỏ sót. | Phiếu bốn nhãn, precision, recall, F1, grounding và tỷ lệ thiếu căn cứ trên cùng phạm vi. |
 | Đo thực nghiệm | Chạy ba lần liên tiếp mỗi tệp, so hai mô hình cùng tác vụ, đo lớp chặn trên các cặp kiểm chứng được. Đánh giá YARA bằng tập giữ riêng sau khi khóa luật. | Mã lượt, hash nguồn, cấu hình, mẫu số, kết quả thô và sau duyệt, số liệu thời gian và tài nguyên. |
 | Tích hợp và bàn giao | Thành viên khác cài từ repo nhóm trên máy thứ hai, chạy web, kiểm trích dẫn, thử luồng hỏi đáp và tắt lab. | Phiên bản Git, digest model, biên nhận VM và mã lượt hai định dạng. Kiểm tra riêng với giảng viên về yêu cầu fine-tune SLM. |
 

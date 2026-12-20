@@ -75,13 +75,36 @@ def collect(plan, *, plan_file=PLAN):
                        yara=[{k: scan[k] for k in ("rule_sha256", "matched", "scan_journal_sha256")}
                              for scan in measurements.get("subsequent_vm_yara_scans", [])])
         rows.append(row)
-    return {"plan_sha256": sha256(plan_file.read_bytes()).hexdigest(), "attempts": rows}
+    report = {"plan_sha256": sha256(plan_file.read_bytes()).hexdigest(), "attempts": rows}
+    if plan.get("earlier_attempts"):
+        report["earlier_attempts"] = []
+        for start in plan["earlier_attempts"]:
+            if not RUN.fullmatch(start["run"]) or start["run"] >= plan["historical_anchor"]:
+                raise ValueError("Invalid pre-cohort run")
+            log = directory(start["run"]) / "events.jsonl"
+            earlier = measure(log, plan["samples"][0][1])
+            if (sha256(log.read_bytes()).hexdigest() != start["journal_sha256"]
+                    or earlier["sample"] != plan["samples"][0][0]
+                    or earlier["status"] != start["status"] or not earlier["isolated"]
+                    or (earlier["model"], earlier["source"], earlier["vm"]) !=
+                    (plan["model_digest"], plan["source_digest"], plan["vm_digest"])):
+                raise ValueError("Earlier attempt differs from the declared run")
+            entries = [json.loads(line) for line in log.read_bytes().splitlines()]
+            errors = [e["error"] for e in entries if e["event"] == "run_error"]
+            if not any("HTTP Error 500" in error for error in errors) or any(
+                e["event"] in ("action_dispatched", "model_response") for e in entries
+            ):
+                raise ValueError("Unexpected warm-up failure")
+            report["earlier_attempts"].append(start)
+    return report
 
 
 def summary(data=None, *, plan_file=PLAN):
     data = read(PUBLIC) if data is None else data
     plan = read(plan_file)
     rows = data["attempts"]
+    if data.get("earlier_attempts", []) != plan.get("earlier_attempts", []):
+        raise ValueError("Missing pre-cohort attempt")
     if (data["plan_sha256"] != sha256(plan_file.read_bytes()).hexdigest()
             or [[r["sample"], r["sha256"]] for r in rows] != plan["samples"]
             or rows[0]["run"] != plan["historical_anchor"] or len({r["run"] for r in rows}) != len(rows)):
@@ -107,14 +130,24 @@ def summary(data=None, *, plan_file=PLAN):
         r["isolated"] and (r["model"], r["source"], r["vm"]) ==
         (plan["model_digest"], plan["source_digest"], plan["vm_digest"]) for r in rows)
     finished = [r for r in rows if r["journal_tip"] and r["status"].startswith("completed")]
-    return {"attempts": rows, "same_build": comparable, "completed": len(finished),
-            "correct_verdicts": sum(r["verdict"] == r["expected"] for r in finished), "total": len(rows)}
+    correct = sum(r["verdict"] == r["expected"] for r in finished)
+    result = {"attempts": rows, "same_build": comparable, "completed": len(finished),
+              "correct_verdicts": correct, "total": len(rows)}
+    if plan.get("earlier_attempts"):
+        # The plan records an incomplete first start on the control, before the retry anchor.
+        if any(r["status"] != "incomplete" or r["run"] >= rows[0]["run"] for r in plan["earlier_attempts"]):
+            raise ValueError("Invalid pre-cohort outcome")
+        result["first_attempt_correct"] = sum(
+            r["verdict"] == r["expected"] for r in finished if r["run"] != rows[0]["run"]
+        )
+    return result
 
 
 def dashboard_batches():
     """Read fixed public receipts only. Each row belongs to exactly one source version."""
     batches = []
     for slug, label in (
+        ("writer-20261220", "20/12 · Kiểm chứng đối số ghi tệp"),
         ("component-v5-20261214", "14/12 · Sau sửa nhận diện ASP.NET"),
         ("recheck-20261214", "14/12 · Trước sửa nhận diện ASP.NET"),
         ("integration-v1", "30/11 · Bản bàn giao"),
@@ -122,7 +155,9 @@ def dashboard_batches():
         receipt = PUBLIC.with_name(f"web-{slug}.json")
         if not receipt.is_file():
             continue
-        result = summary(read(receipt), plan_file=PLAN.with_name(receipt.name))
+        data = read(receipt)
+        result = summary(data, plan_file=PLAN.with_name(receipt.name))
+        result["earlier_attempts"] = data.get("earlier_attempts", [])
         completed = [row for row in result["attempts"] if row["status"].startswith("completed")]
         counts = set()
         measurements = []

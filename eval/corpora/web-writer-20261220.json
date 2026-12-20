@@ -1,0 +1,30 @@
+{
+  "historical_anchor": "20261220T124936_1f0befd0",
+  "purpose": "Development run through the managed web agent after expanding adjacent facts and identifying individual writer arguments. Same registered inputs and model as the December 14 component-v5 series.",
+  "selection": "First attempt on each input from this retry anchor, including any incomplete results. The earlier failed start is recorded separately.",
+  "earlier_attempts": [
+    {
+      "run": "20261220T124752_9f95a981",
+      "status": "incomplete",
+      "journal_sha256": "9b33719e2f2d2d0ae18dad885232014b924152202605fd1126709b85b8bf27b5",
+      "reason": "HTTP 500 while loading the local model before the first tool call"
+    }
+  ],
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_digest": "6f94d4e40ee7385e9e4b1b7c1163e8ebcb38d5c6a70d75b9ab641d139adf0800",
+  "vm_digest": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+  "samples": [
+    [
+      "clean_ms_aspnet_compiler.bin",
+      "bcb6a8883c6066a943302d00489d3bb5a5a2419d00f5db7defea9fedadae2270"
+    ],
+    [
+      "public_python2024.bin",
+      "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db"
+    ],
+    [
+      "public_gomorrah.bin",
+      "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d"
+    ]
+  ]
+}

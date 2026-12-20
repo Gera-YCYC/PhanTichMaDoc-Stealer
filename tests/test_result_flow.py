@@ -69,3 +69,40 @@ def test_conditional_reassignment_leaves_the_consumer_unresolved():
         "    store(selected)\n"
     ).body
     assert writer_calls(caller.body, caller.body[0], writer, "content") == []
+
+
+def test_writer_arguments_are_specific_to_each_checked_call():
+    from stealer_agent.flow_review import writer_proposals
+
+    rows = {
+        1: "def store(group, title, content):",
+        2: '    with open(base + f"/{group}/{title}.txt", "w") as stream:',
+        3: "        stream.write(content)",
+        8: "first = notes()",
+        9: "second = agenda()",
+        10: 'store(group, "meeting", first)',
+        11: 'store(group, "draft", second)',
+    }
+    record = {"evidence_id": "local", "line_map": rows}
+    path = {"roles": {"writer": 1, "open": 2, "write": 3, "source_call": 8, "writer_call": 10}}
+    processed = {"roles": {"producer_call": 8, "writer_call": 10, "write": 3},
+                 "refs": [{"eid": "local"}],
+                 "calls": [{"definition": 8, "call": 10, "same_binding": True},
+                           {"definition": 9, "call": 11, "same_binding": False}]}
+
+    def items():
+        return list(writer_proposals(record, path, processed))
+
+    first, second = items()
+    assert "first" in first["text"] and '"meeting"' in first["text"] and "draft" not in first["text"]
+    assert "second" in second["text"] and '"draft"' in second["text"] and "first" not in second["text"]
+    assert [r["line"] for r in second["evidence"]] == [1, 9, 11]
+    for changed in ['store(group, "draft", first)', 'store(group, title, second)',
+                    'store(group, "[REDACTED]", second)', 'other(group, "draft", second)']:
+        rows[11] = changed
+        assert items() == [first]
+    processed["refs"][0]["eid"] = "different"
+    assert items() == []
+    processed["refs"][0]["eid"] = "local"
+    rows[3] = "other.write(content)"
+    assert items() == []

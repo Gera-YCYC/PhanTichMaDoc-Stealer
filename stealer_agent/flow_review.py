@@ -160,9 +160,30 @@ def archive_argument(record, trail):
     return bounded_references(record, spans)
 
 
-def candidates(evidence, digest):
+def writer_proposals(record, path, processed):
+    from .writer_destinations import writer_arguments
+
+    sites = path["roles"]
+    for item in writer_arguments(record, path, processed):
+        refs = bounded_references(record, [
+            (sites["writer"], sites["write"]), (item["definition"], item["definition"]),
+            (item["call"], item["call"]),
+        ])
+        if refs:
+            yield {
+                "route": "writer_argument", "kind": "behavior", "value": "",
+                "text": f'The call to {item["writer"]} passes the local variable {item["local"]} '
+                        f'as the content argument and "{item["label"]}" as the filename component. '
+                        'In the writer, the content parameter is the argument to write().',
+                "evidence": refs,
+            }
+
+
+def candidates(evidence, digest, *, writer_details=False):
     proposals = []
     graph = ledger(evidence, digest)
+    flows = {edge["result_flow"]["refs"][0]["eid"]: edge["result_flow"]
+             for edge in graph["edges"] if edge.get("result_flow")}
     for edge in graph["edges"]:
         processed = edge.get("result_flow")
         if processed:
@@ -193,6 +214,11 @@ def candidates(evidence, digest):
             continue
         rec = evidence[check["refs"][0]["eid"]]
         sites = check["roles"]
+        if writer_details:
+            details = list(writer_proposals(rec, check, flows.get(rec["evidence_id"])))
+            proposals.extend(details)
+            if any(p["evidence"][-1]["line"] == sites["writer_call"] for p in details):
+                continue
         refs = [reference(rec, sites[k], sites[k]) for k in ("source_call", "writer_call", "writer", "open", "write")]
         if all(refs):
             proposals.append({

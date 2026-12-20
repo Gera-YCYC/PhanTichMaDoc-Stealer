@@ -114,3 +114,54 @@ def test_reference_duplicates_and_repeated_mistakes_count_once():
     assert result["atomic"]["correct"] == result["atomic"]["incorrect"] == 1
     assert result["atomic"]["missed"] == 1
     assert result["atomic"]["precision"] == result["atomic"]["recall"] == 0.5
+
+
+def test_writer_batch_preserves_the_failed_control_and_retry():
+    from eval.web_integration import PLAN, dashboard_batches, read, summary
+    from eval.web_v5_review import WRITER_BATCH
+
+    batch = next(b for b in dashboard_batches() if b["id"] == "writer-20261220")
+    assert batch["same_build"] and batch["claims"] == batch["cited"] == 87
+    assert batch["first_attempt_correct"] == 0 and batch["correct_verdicts"] == 1
+    assert [r["status"] for r in batch["earlier_attempts"]] == ["incomplete"]
+    changed = read(WRITER_BATCH)
+    del changed["earlier_attempts"]
+    with pytest.raises(ValueError, match="Missing pre-cohort"):
+        summary(changed, plan_file=PLAN.with_name(WRITER_BATCH.name))
+
+
+def test_writer_grades_keep_exact_matches_and_new_claims_separate():
+    from eval.web_v5_review import WRITER_BATCH, checked_review, evaluate
+
+    prior = checked_review()
+    current = checked_review(writer=True)
+    assert current["scores"]["raw"]["inherited"] == 61
+    assert current["scores"]["final"]["claims"] == {"correct": 82, "incorrect": 4, "unsupported": 1}
+    for name, added in (("python", {"PY24-A16", "PY24-A17", "PY24-A26"}),
+                        ("gomorrah", {"opera-origin_url", "chrome-origin_url"})):
+        old = set(prior["scores"][name]["final"]["matched"])
+        new = set(current["scores"][name]["final"]["matched"])
+        assert new == old | added and not old & added
+    row = next(r for r in current["cases"]["python"]["claims"] if r["origin"] == "component_v5")
+    row["spans"][0][1] += 1
+    with pytest.raises(ValueError, match="Different component review"):
+        evaluate(current, batch_file=WRITER_BATCH)
+    row.update(origin="technical_review", reason="modified")
+    with pytest.raises(ValueError, match="must be retained"):
+        evaluate(current, batch_file=WRITER_BATCH)
+
+
+def test_cohort_breakdown_preserves_unreported_kinds_and_the_overall_denominator():
+    from eval.web_v5_review import checked_review, reference_breakdown
+
+    review = checked_review(writer=True)
+    groups = reference_breakdown(review)
+    assert {key: (m["correct"], m["missed"]) for key, m in groups.items()} == {
+        "behavior": (40, 27), "ioc": (3, 1), "attack": (1, 3), "observation": (0, 1),
+    }
+    assert groups["observation"]["precision"] is None
+    assert groups["observation"]["recall"] == 0
+    assert groups["behavior"]["incorrect"] == 2 and groups["behavior"]["unsupported"] == 1
+    review["scores"]["final"]["atomic"]["correct"] += 1
+    with pytest.raises(ValueError, match="Per-kind counts"):
+        reference_breakdown(review)

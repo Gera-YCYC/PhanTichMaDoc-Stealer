@@ -28,6 +28,25 @@ class ResourceBudgetExceeded(RuntimeError):
     pass
 
 
+def recover_memory(model, journal, step, floor):
+    """Wait between requests only. A low reading always requires a confirmed recovery."""
+    journal.append("memory_pause", step=step, floor_bytes=floor)
+    for attempt in range(1, 9):
+        if attempt == 4:
+            try:
+                model.unload()
+            except Exception as error:
+                journal.append("model_unload_failed", step=step, error=type(error).__name__)
+                return None
+            journal.append("model_unloaded", step=step, reason="memory_pause")
+        time.sleep(2)
+        free = available_memory_bytes()
+        journal.append("memory_recheck", step=step, attempt=attempt, available_bytes=free)
+        if free is None or free >= floor:
+            return free
+    return free
+
+
 def limit_type_verdict(report, selected_type):
     if selected_type and report['verdict'] == 'benign':
         proof = report.get('component_assessment') or {}
@@ -137,14 +156,28 @@ class Agent:
         file_facts = None
         card_report = self.config.get('report_mode') == 'evidence-cards-v1'
 
+        floor = self.config.get('minimum_free_ram_mb', 256) * 1024**2
+        recovery_count = 0
+
         def check_memory(step):
+            nonlocal recovery_count
             free = available_memory_bytes()
-            if free is not None:
-                previous = metrics['minimum_observed_host_available_memory_bytes']
-                metrics['minimum_observed_host_available_memory_bytes'] = min(previous, free) if previous is not None else free
-                journal.append('host_memory_observed', step=step, available_bytes=free, scope='between requests; not whole-run peak')
-                if free < self.config.get('minimum_free_ram_mb', 256) * 1024 * 1024:
-                    raise ResourceBudgetExceeded('Host available RAM below configured floor; inference stopped to avoid thrashing')
+            if free is None:
+                return
+            previous = metrics['minimum_observed_host_available_memory_bytes']
+            metrics['minimum_observed_host_available_memory_bytes'] = min(previous, free) if previous is not None else free
+            journal.append('host_memory_observed', step=step, available_bytes=free, scope='between requests; not whole-run peak')
+            if free >= floor:
+                return
+            if metrics['model_calls'] and recovery_count < 2 and hasattr(self.llm, 'unload'):
+                recovery_count += 1
+                free = recover_memory(self.llm, journal, step, floor)
+                if free is not None:
+                    metrics['minimum_observed_host_available_memory_bytes'] = min(
+                        metrics['minimum_observed_host_available_memory_bytes'], free)
+                if free is not None and free >= floor:
+                    return
+            raise ResourceBudgetExceeded('Host available RAM below configured floor; inference stopped to avoid thrashing')
 
         def report_call(request_messages, schema, phase, request_evidence):
             request_id = self.config.get('max_steps', 12) + metrics['model_calls'] + 1

@@ -1,0 +1,2818 @@
+{
+  "scope": "development_technical_review",
+  "human_reviewers": 0,
+  "batch_sha256": "f51fdb492a8cd2d0be4cfbc02812fc9d809ee0a4bc33e2a4cf89c0ecea9364d0",
+  "component_review_sha256": "d1964fdc6645de16c25b4d0bb5236f7af823bcc1652c486dafaf64765a901857",
+  "cases": {
+    "aspnet": {
+      "run": "20261220T124936_1f0befd0",
+      "profile_sha256": null,
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "430daf3c87464e26fd80325ac904e2f63d0f19e202581c5ec016541564bcdca6",
+          "spans": [
+            [
+              629,
+              660
+            ]
+          ],
+          "label": "incorrect",
+          "units": [],
+          "errors": [
+            "argument-role"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "cd8c62ccff5674c244f4bdbf38216a6bf26074e0a006c4310838231b5085fb35",
+          "spans": [
+            [
+              804,
+              835
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C3",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "3c713c1a4e77a02689f393aa30d5506d17807e455bf37cff202010241ea4988e",
+          "spans": [
+            [
+              303,
+              332
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        }
+      ]
+    },
+    "python": {
+      "run": "20261220T125409_a835931a",
+      "profile_sha256": "867160826749591744456751238da1396cedd707d22e970374b413f13d8a7b8b",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "71bfe56bbf5963963888cefc414d62b2c9eea5945ca080a76d47e3bd8042a8db",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A35"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "94 gắn phần nội dung văn bản vào thư. Câu nói về phần thân, khác với tệp đính kèm."
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "365748931ac3e894672f8661e0355824aa0ff0b123e086c852fce30722b8821e",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "278–279 và 286 xác nhận định dạng ZIP, thư mục đầu vào và đường dẫn được trả về."
+        },
+        {
+          "id": "C3",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "e26193c637475349b375574f2e648438b0d8b8e4e65a8d14434f1398f05a5cdd",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A27"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "Trường cấu hình máy chủ có cùng giá trị với mục tham chiếu ở phần cấu hình gửi thư. Chỉ chấm đích tĩnh."
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "627d27f101dd2cad89e6f901bcfbfb18b10c576a62eb9e00b08aa2ff048c1104",
+          "spans": [
+            [
+              295,
+              310
+            ],
+            [
+              233,
+              259
+            ],
+            [
+              270,
+              273
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "305 truyền thư mục tạm vào tham số thứ ba ở 233. 242–245 ghép tên, sao chép rồi mở bản sao bằng SQLite. Câu thiếu tên nguồn nên chưa khớp A32."
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "6d6a68bc8db97098c50f62a54a32b32cbf9780d110701591ea37ecb33e008251",
+          "spans": [
+            [
+              295,
+              310
+            ],
+            [
+              233,
+              259
+            ],
+            [
+              270,
+              273
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A36"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "253–257 định dạng các mục và gọi hàm ghi. 270–273 dùng tên nhận từ đối số để mở và ghi tệp văn bản."
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "911d553eb6b96bd201a8db04b8626c924f2172df07328f52d392436bba93e4bc",
+          "spans": [
+            [
+              289,
+              304
+            ],
+            [
+              134,
+              154
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "incorrect",
+          "units": [
+            "PY24-A09"
+          ],
+          "errors": [
+            "table-name"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9039e2e0964b3589b8b70d1413e733ac396680eee3b0f5dc5bb1f5d446bd6065",
+          "spans": [
+            [
+              289,
+              304
+            ],
+            [
+              134,
+              154
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "incorrect",
+          "units": [],
+          "errors": [
+            "table-name"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a4389b114f6162a594b10f2dee83035b0f994816f0f8bda84458255a5d969bf1",
+          "spans": [
+            [
+              298,
+              313
+            ],
+            [
+              116,
+              131
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A15"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "bdb31b095d0d2767495f1d83bf55eab8c8f6d9a4da055c7bdc54f58ff09f2a68",
+          "spans": [
+            [
+              298,
+              313
+            ],
+            [
+              116,
+              131
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A30"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f5cb4b2bd927164a7744666130e5efa035b2cc171e7fe00970f1974d5a67aae1",
+          "spans": [
+            [
+              288,
+              301
+            ],
+            [
+              52,
+              66
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A01"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "56 và 59–60 có thao tác mở và đọc đúng tệp. Chỉ tính một lần dù còn hai câu nêu lại."
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "f420e1437863a1b6f446af5188a5a40a7490c8f363c44320aaf85b05f31b025d",
+          "spans": [
+            [
+              288,
+              301
+            ],
+            [
+              52,
+              66
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "63–66 cho thấy lời gọi xử lý và biến trả về trong mã tĩnh. Câu thiếu chi tiết về định dạng và phần tiền tố cần cho A02, A03."
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "10c074014e35592622f35fe4f6c85412e5ab885a57fc46747ebdc4052be50c26",
+          "spans": [
+            [
+              326,
+              338
+            ],
+            [
+              288,
+              323
+            ]
+          ],
+          "label": "incorrect",
+          "units": [],
+          "errors": [
+            "directory-as-file"
+          ],
+          "origin": "technical_review",
+          "reason": "326 có lệnh thử xóa nhưng gọi đích là tệp bị sai kiểu. Cùng biểu thức tại 279 chỉ thư mục đầu vào của thao tác nén."
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "0a58bde6a17baafa1fbdad1e339329f8a2f92297f62d418533c3bb9d5e112ad3",
+          "spans": [
+            [
+              326,
+              338
+            ],
+            [
+              288,
+              323
+            ]
+          ],
+          "label": "unsupported",
+          "units": [],
+          "errors": [
+            "unproven-archive-member"
+          ],
+          "origin": "technical_review",
+          "reason": "288–323 cho thấy các lời gọi. Thiếu chứng cứ tệp kết quả thực sự nằm trong bản nén và được chuyển đi."
+        },
+        {
+          "id": "C14",
+          "kind": "attack",
+          "kept": true,
+          "signature": "b23ae9f66655dbeb575bb47ec2767f70f69d37ded84e4515a3745f05ea0ab7e3",
+          "spans": [
+            [
+              131,
+              147
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A28"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "674917cfccee79ed1228504b1e17fad9618bc33c1be6e0265dae7fa4a9c226e8",
+          "spans": [
+            [
+              12,
+              12
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              73,
+              73
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A04"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C16",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "75da51597d3c6aca5971ad85086bbe172de235b12c19c08ea28e46772cb3e52f",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              143,
+              143
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A08"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "43ed1676ea6da43ba0296814b73b95b5332ba744b077be57396335354851ab28",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              142,
+              142
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A07"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b247762edf015436dcaa89d29b8a06ff43a2948efe49c29bd1e8499d0c90e11e",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A06"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C19",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c61e7df2ffe7fc1b707898ac089c493c545c471b5d84b92a0235a9ecd7f3cca2",
+          "spans": [
+            [
+              59,
+              59
+            ],
+            [
+              60,
+              60
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A01"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "59–60 đọc từ đúng đối tượng vừa mở. Trùng ý với C10."
+        },
+        {
+          "id": "C20",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b47cdf34ccfde26ad8ca8058bf17639cf7c7591bfdd23644ddb2fcdb4aab6d9a",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              94,
+              94
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A35"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C21",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "15e5ce2ebbdeee9d55cdb1a68407bccf831fab465ffc6bf86434318b23673474",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              279,
+              279
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "dd7199ec851abe33738f4659d74d9d21fd57a5e96c5d49a9f426b31ea316b640",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              109,
+              109
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A25"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d76746fe4ad64dd7506780c2a6b9da3179081d331cfb04422250ebae590e7ab0",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              108,
+              108
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A24"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f76b0cfffe546aa8d67188d98cc95d24ffd3c26811d97f696e0a7c4fea28f67d",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              107,
+              107
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A23"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "0b3842810ce626569d15d4a5050fd22dbcfe09ecaf105bbd004f4258c935b663",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A22"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a8c553bf6a632a670b51c09fee72cba126cd058ae9320db5d78d672f4c131698",
+          "spans": [
+            [
+              123,
+              123
+            ],
+            [
+              124,
+              124
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "fe14877b73f6cccd03534a8f42d603f19c12258ae1e5992ccc99c91a011257a3",
+          "spans": [
+            [
+              96,
+              96
+            ],
+            [
+              98,
+              98
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9d9b4cd8797de1893e2ab465e918bd760f7565190d3782047eb8e62b683db18a",
+          "spans": [
+            [
+              271,
+              271
+            ],
+            [
+              273,
+              273
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A36"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "198af97549c22547ab98e35cc23d235bcc946ef7f5f3b4785e31c00ea7e07fc9",
+          "spans": [
+            [
+              128,
+              128
+            ],
+            [
+              129,
+              129
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "3f51ee0d38782c9d4d3ccebad1dc2e26c5d3a7e689c547072dac50b7435b64fc",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              139,
+              139
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "431a25c6c067c684616941524451aae9b217dfd32fc0c4e0410bbb63bdf721a0",
+          "spans": [
+            [
+              56,
+              56
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A01"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "56 có phép đọc cùng nguồn trên một dòng. Trùng ý với C10."
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "09ac763792a645e34280287a322d69584272ce3c19c675f7f1bc0917a9ee4b19",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ],
+            [
+              246,
+              246
+            ],
+            [
+              247,
+              247
+            ],
+            [
+              248,
+              248
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c447e1031ea04f1a3cfad802c814bf71bdf143376fb14dffcd0f4887fddae825",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ],
+            [
+              246,
+              246
+            ],
+            [
+              247,
+              247
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A33"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5c7719912ef566519c16573a6c6b6806b389a4a2243485b45a32faba1ab42d70",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "37ce84b599872ad45b47ef89a0d1aa37b4277c8aa1d14e3c40f8e826d8c29aaa",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              244,
+              244
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "36ca1f4db6c2334b35f0f1590a01d6711a33348eb5e46ee60b0627c83af1a6d0",
+          "spans": [
+            [
+              140,
+              144
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A09"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "3d9dbe0c56d0e4ebdabb991a31ef33f0c56bee95d7c02cd8ec82f21530b4c76c",
+          "spans": [
+            [
+              69,
+              75
+            ],
+            [
+              134,
+              154
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              124
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "134–154 xác định hàm tạo giá trị. 299, 308 và 116–124 nối giá trị trả về với phép ghi có điều kiện. Câu thiếu tên đầu ra cụ thể của A16."
+        },
+        {
+          "id": "C38",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a71e73736cdb5f0a0e8eadf69ed39cd51378c1cbfb1cd636b081280c4dbe8d88",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A16"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "299 định nghĩa biến tại nơi gọi. 308 chỉ rõ biến và tên đầu ra, 116–124 xác nhận đúng đối số nội dung đi vào phép ghi."
+        },
+        {
+          "id": "C39",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "2e2e342d7b07533b25e544eb9e54b20ef899d0cb688d4ead34dc1a5dbd2e312e",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              300,
+              300
+            ],
+            [
+              309,
+              309
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A17"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "300 và 309 có cặp biến và tên đầu ra thứ hai. Vị trí đối số khớp tham số nội dung ở 116–124."
+        },
+        {
+          "id": "C40",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "33959aa13ee9bf992f9fd6c0127f8e1b81ca8c3830988a82893d089503e65c42",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              301,
+              301
+            ],
+            [
+              310,
+              310
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "301 và 310 khớp chữ ký và phép ghi ở 116–124 cho dữ liệu lịch sử. Nằm ngoài 36 mục chuẩn."
+        },
+        {
+          "id": "C41",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f664a174daaec1ab3e6a40f28548848dd51a43729779b752364c66a18d881cfc",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              302,
+              302
+            ],
+            [
+              311,
+              311
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "302 và 311 xác định cặp đối số của lịch sử tải xuống ở 116–124. Đây là bước ghi, khác thao tác truy vấn ở A31."
+        },
+        {
+          "id": "C42",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "4d2cd73fd9dd9c8dcaed7f72c67967a77e88b5139e888f9575fd8e508b3fdc58",
+          "spans": [
+            [
+              276,
+              286
+            ],
+            [
+              315,
+              315
+            ],
+            [
+              323,
+              323
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              103
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A26"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "276–286, 315 và 323 nối giá trị trả về với đối số đính kèm. 82 và 96 xác nhận vị trí tham số được mở. Nội dung bản nén vẫn cần kiểm tra."
+        },
+        {
+          "id": "C43",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "4608b3902a3e0e1b4b82bc6d2bdb6880d794d192d2e9e76e267443f810052af6",
+          "spans": [
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              98
+            ],
+            [
+              102,
+              103
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A19"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        }
+      ],
+      "gaps": {
+        "in_one_request": [
+          "PY24-A02",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "retrieved_but_not_in_requests": [
+          "PY24-A03"
+        ],
+        "split_across_requests": [
+          "PY24-A05",
+          "PY24-A29"
+        ],
+        "missing_from_retrieval": [
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A31"
+        ]
+      }
+    },
+    "gomorrah": {
+      "run": "20261220T130226_4ac86491",
+      "profile_sha256": "70e21746dcb8a4110f16032d8dfec73b31741d67110a79fab4e2f0c033f9569f",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "c779ba8b7903015be1ef6994a2f0a7badd9d1b47182e4bb43f1d2e4236a5bef8",
+          "spans": [
+            [
+              3714,
+              3729
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3711 và 3723 xác nhận bảng và đối số tên trường. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "62637959c30ee4b413383a1f6c715575eea7c4cb93784e7ef59e6bbca95c96e5",
+          "spans": [
+            [
+              3714,
+              3729
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3711 và 3724 xác nhận tên trường ở trình đọc thứ nhất. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C3",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9f37abda1f8cfdd8fa75a9926d418bf69e775440d7ee0ab1c7146536865e1010",
+          "spans": [
+            [
+              3763,
+              3778
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3760 và 3772 có cùng thao tác trên trình đọc thứ hai. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "78ece302745f9b9e58bef1b6b150597a42b186469c38db08633fc52ec97517c5",
+          "spans": [
+            [
+              3763,
+              3778
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3760 và 3773 cùng phạm vi của trình đọc thứ hai. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "519402b5fee41999386794ab7154df544fa8d95eab399411fbf53b1777ee5e64",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-password_value"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "1055–1056 và 1069 xác nhận đúng nguồn và trường được đọc ở nhánh Opera."
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "ff731feceaeb9bb7757f5c4131073482ff7c6bd57c3219897348068047ef94ba",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "label": "unsupported",
+          "units": [
+            "opera-decrypt-call"
+          ],
+          "errors": [
+            "opera-helper-success"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a52ffbed8ea6dada06a31eddf012593ae4abf3e4df8a0ea0733c1fc994692f4e",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-password_value"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "1103–1104 và 1117 xác nhận nguồn Chrome, bảng và đối số tên trường."
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "e4c7b1da43997331e05b881e6b81b8aea43738884ebbb2f800d2c1d6f692e1a8",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "label": "unsupported",
+          "units": [
+            "chrome-decrypt-call"
+          ],
+          "errors": [
+            "chrome-helper-success"
+          ],
+          "origin": "technical_review",
+          "reason": "1117–1118 có lời gọi hàm. 793–828 chưa đủ căn cứ cho cơ chế bên trong hay kết quả xử lý."
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "e5c962310468da132411416aaf8492a955630ef77a07a30399230c22b3e7b38c",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "62f43587da420b0eeca558bbb122371b10ced9e5f4408bc5956da5fadb3138fb",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-ascii"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "52971d1cd758622fef55711894958f91e977e55b146a0a13dbd13765afca7637",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "emails-upload"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3603 xác nhận các biểu thức đối số tại lời gọi tải tệp. Chỉ chấm lời gọi tĩnh."
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "eee2e89ca3da433d85025cca7a073262ba046a5ce76fd1dd3b35f8ca58d1b640",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "emails-ascii"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3603–3604 cho thấy biến nhận phản hồi và phép chuyển đổi sang văn bản."
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "label": "unsupported",
+          "units": [],
+          "errors": [
+            "unproven-working-directory"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C14",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a9970a586660bb3c6abb020d3181cb449fbbca7418bbffe98f986391eb1bbfbd",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "late-one-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d6a916f8989dd1c865137841adae662171edee0eab97891095a6d5d5e2442cb5",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "late-two-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C16",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "362d0c486ec35f5248e213b7ec440c6932305509ae47d406d201b9f8aa393cb8",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ca6d3cd5e55b925b5928d921df2f1da5b4b242a36d7a7b22deca1e1064eedbae",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-upload"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b595bf3d5f15d8db77325accb6807f2cbe5ab083387f50751b73d17cdadd2d6a",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-ascii"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C19",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "25a490327559dc84ee9b2073ab42511b8a5d1b526c993c7d71e98c8160a73ba8",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C20",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ec16de8f7bca500b4cd1f8140ed332bcaeae06139c34ff9994ed6595e42c325a",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C21",
+          "kind": "attack",
+          "kept": true,
+          "signature": "05b6f64a23d1695e3f61300daf8b3504371e0c52b227a38ffcdd1688f0b6abab",
+          "spans": [
+            [
+              1054,
+              1073
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "506d0f95f61ab181f7d886c95b9caaafb03ec7583d01a95bf1f230868f0d72ba",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "1f30d988588373cc511fb612b40918ed298fbdb1b4035579d4535f182cb3e2a6",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3682,
+              3682
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "8d5f52b71c666ab89b526a8dc9497d23574d1638fb7c11fb5058b9ea24bce2eb",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3656,
+              3656
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5faa2c8235fcc78a8b88aa667869f10a3bee29f30591561d33cdca61812ff492",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "bc85691aa88be7ed2e758f018a39936b5f8dc89d45f1347d6b197964a9c364b4",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3723,
+              3723
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "afed3d56189258550ebcdf2c3bad1c6806569a4e55a105c562ca79646b387b45",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3772,
+              3772
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "db4379964629611c7b34ff67fb9882082206c17ded51f9605578368a0f55ad0e",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3724,
+              3724
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "066e54ebbc7983655af14b275dab4f8a86eabd331382979bcb51d018d29edb70",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3773,
+              3773
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "48474a14de4a3ee5a5d9672c62ebbf08d50a34efe5bfc994d2aa7aecf03bd2e5",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3725,
+              3725
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3710–3711 và 3725 xác nhận đối số tháng trong cùng phạm vi. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "75764beff22db8fc4ebc34b1bfac20966c7fc9fc6e860a11bb6242c3fd84aba8",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3774,
+              3774
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3759–3760 và 3774 xác nhận đối số tháng của trình đọc thứ hai. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5c603458b97c2051e8cf87fa96840d149ea14fa9d834de98e8c04371d570e5c5",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3726,
+              3726
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3710–3711 và 3726 xác nhận đối số năm của trình đọc thứ nhất. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b96d4152c5242ce0ef4ee49cd11dda02900058d08e5d8e99480b91d793258fbd",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3775,
+              3775
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "3759–3760 và 3775 xác nhận đối số năm của trình đọc thứ hai. Ngoài 40 mục chuẩn."
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9e874efaa86f45078df752d886218e7a99ece1b1ed569af4dd58fe5642e52f90",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "emails-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c5ee17105b46b309019a9a0260df2dbeb5bc9324a3de098b73e73a7bbbc3de8b",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3604,
+              3604
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "emails-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "e606b432e8307a9347b2cccb6e6da6d2c4371bee707e7759ea1545496fba8b2e",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3578,
+              3578
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "passwords-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f57a136b478ecd12321a993e535a5e4b13355688dbd6d9e313d4e8feb8cab7b4",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "passwords-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C38",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "48e0efe5212a11573ca6d5df7eda074609599dc9a8505dc960aacb8952a1e707",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1069,
+              1069
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-password_value",
+            "opera-table"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C39",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "24cf7c866aefd161bb0fe4713efd9b6eada908ef81127e024168844de3135fef",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1117,
+              1117
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-password_value",
+            "chrome-table"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C40",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "6cc8005331252c685a27b23bf6cb258c6191f1ca88368b53b0cb4c2860463ab3",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1068,
+              1068
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-table",
+            "opera-username_value"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C41",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ec62bee6f3c9580e9fa62e41a7b9cf304117132e9edf4d7170654bc3ddc60de4",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1116,
+              1116
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-table",
+            "chrome-username_value"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C42",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "787fb0f2a6cafac9c340f583b2f3cf5a891d0b19bf8583951bbf8803e6d3dd09",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1067,
+              1067
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-origin_url",
+            "opera-table"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "1055–1056 và 1067 xác nhận nguồn Opera, bảng và trường địa chỉ gốc. Bảng đã được tính ở câu khác."
+        },
+        {
+          "id": "C43",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "1d120adc695f93234024b56fd5e01c4ed494440a88bf3b5842ee573b164b618a",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1115,
+              1115
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-origin_url",
+            "chrome-table"
+          ],
+          "errors": [],
+          "origin": "technical_review",
+          "reason": "1103–1104 và 1115 xác nhận nguồn Chrome, bảng và trường địa chỉ gốc. Bảng chỉ được tính một lần."
+        },
+        {
+          "id": "C44",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "32b82a6965a3db9c913a544116f79eecf891e32b841a1df48f911db9e1f086a9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3630,
+              3630
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "info-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C45",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "750a8e6173450b9a74aef0fbbb635067fd502f513dd076cbf934f647a90f0b78",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "info-upload"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C46",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "c16fc8a36186b5f3973acf6b631af1121ccc94688bf4947354a76407a47a89f9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3573,
+              3577
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "logs-fragment"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C47",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "b2ab08370ba8e490e3d26d4efd98ebc9b72db795140e4b32dc8a39aef5bc3002",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3677,
+              3681
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-fragment"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        }
+      ],
+      "gaps": {
+        "in_one_request": [
+          "opera-open",
+          "opera-account",
+          "chrome-open",
+          "chrome-account",
+          "late-one-upload",
+          "late-two-ascii",
+          "decrypt-declaration",
+          "browser-attack"
+        ],
+        "lost_at_review": [
+          "opera-decrypt-call",
+          "chrome-decrypt-call"
+        ],
+        "missing_from_retrieval": [
+          "dpapi",
+          "utf8",
+          "capture",
+          "save-capture",
+          "self-read",
+          "config-split",
+          "config-field",
+          "screen-attack"
+        ]
+      }
+    }
+  },
+  "scores": {
+    "aspnet": {
+      "raw": {
+        "claims": {
+          "correct": 2,
+          "incorrect": 1,
+          "unsupported": 0
+        },
+        "total": 3,
+        "unsupported_rate": 0.0
+      },
+      "final": {
+        "claims": {
+          "correct": 2,
+          "incorrect": 1,
+          "unsupported": 0
+        },
+        "total": 3,
+        "unsupported_rate": 0.0
+      }
+    },
+    "python": {
+      "raw": {
+        "claims": {
+          "correct": 39,
+          "incorrect": 3,
+          "unsupported": 1
+        },
+        "total": 43,
+        "unsupported_rate": 0.023255813953488372,
+        "matched": [
+          "PY24-A01",
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 22,
+          "incorrect": 2,
+          "unsupported": 1,
+          "missed": 14,
+          "precision": 0.88,
+          "recall": 0.6111111111111112,
+          "f1": 0.7213114754098361
+        }
+      },
+      "final": {
+        "claims": {
+          "correct": 37,
+          "incorrect": 3,
+          "unsupported": 0
+        },
+        "total": 40,
+        "unsupported_rate": 0.0,
+        "matched": [
+          "PY24-A01",
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 22,
+          "incorrect": 2,
+          "unsupported": 0,
+          "missed": 14,
+          "precision": 0.9166666666666666,
+          "recall": 0.6111111111111112,
+          "f1": 0.7333333333333333
+        }
+      }
+    },
+    "gomorrah": {
+      "raw": {
+        "claims": {
+          "correct": 44,
+          "incorrect": 0,
+          "unsupported": 3
+        },
+        "total": 47,
+        "unsupported_rate": 0.06382978723404255,
+        "matched": [
+          "cc-ascii",
+          "cc-upload",
+          "chrome-decrypt-call",
+          "chrome-origin_url",
+          "chrome-password_value",
+          "chrome-table",
+          "chrome-username_value",
+          "emails-ascii",
+          "emails-upload",
+          "info-ascii",
+          "info-upload",
+          "late-one-ascii",
+          "late-two-upload",
+          "logs-fragment",
+          "opera-decrypt-call",
+          "opera-origin_url",
+          "opera-password_value",
+          "opera-table",
+          "opera-username_value",
+          "passwords-ascii",
+          "passwords-upload",
+          "screen-ascii",
+          "screen-fragment",
+          "screen-upload"
+        ],
+        "missed": [
+          "browser-attack",
+          "capture",
+          "chrome-account",
+          "chrome-open",
+          "config-field",
+          "config-split",
+          "decrypt-declaration",
+          "dpapi",
+          "late-one-upload",
+          "late-two-ascii",
+          "opera-account",
+          "opera-open",
+          "save-capture",
+          "screen-attack",
+          "self-read",
+          "utf8"
+        ],
+        "atomic": {
+          "correct": 24,
+          "incorrect": 0,
+          "unsupported": 3,
+          "missed": 16,
+          "precision": 0.8888888888888888,
+          "recall": 0.6,
+          "f1": 0.7164179104477612
+        }
+      },
+      "final": {
+        "claims": {
+          "correct": 43,
+          "incorrect": 0,
+          "unsupported": 1
+        },
+        "total": 44,
+        "unsupported_rate": 0.022727272727272728,
+        "matched": [
+          "cc-ascii",
+          "cc-upload",
+          "chrome-origin_url",
+          "chrome-password_value",
+          "chrome-table",
+          "chrome-username_value",
+          "emails-ascii",
+          "emails-upload",
+          "info-ascii",
+          "info-upload",
+          "late-one-ascii",
+          "late-two-upload",
+          "logs-fragment",
+          "opera-origin_url",
+          "opera-password_value",
+          "opera-table",
+          "opera-username_value",
+          "passwords-ascii",
+          "passwords-upload",
+          "screen-ascii",
+          "screen-fragment",
+          "screen-upload"
+        ],
+        "missed": [
+          "browser-attack",
+          "capture",
+          "chrome-account",
+          "chrome-decrypt-call",
+          "chrome-open",
+          "config-field",
+          "config-split",
+          "decrypt-declaration",
+          "dpapi",
+          "late-one-upload",
+          "late-two-ascii",
+          "opera-account",
+          "opera-decrypt-call",
+          "opera-open",
+          "save-capture",
+          "screen-attack",
+          "self-read",
+          "utf8"
+        ],
+        "atomic": {
+          "correct": 22,
+          "incorrect": 0,
+          "unsupported": 1,
+          "missed": 18,
+          "precision": 0.9565217391304348,
+          "recall": 0.55,
+          "f1": 0.6984126984126984
+        }
+      }
+    },
+    "raw": {
+      "claims": {
+        "correct": 85,
+        "incorrect": 4,
+        "unsupported": 4
+      },
+      "total": 93,
+      "unsupported_rate": 0.043010752688172046,
+      "atomic": {
+        "correct": 46,
+        "incorrect": 2,
+        "unsupported": 4,
+        "missed": 30,
+        "precision": 0.8846153846153846,
+        "recall": 0.6052631578947368,
+        "f1": 0.71875
+      },
+      "inherited": 61
+    },
+    "final": {
+      "claims": {
+        "correct": 82,
+        "incorrect": 4,
+        "unsupported": 1
+      },
+      "total": 87,
+      "unsupported_rate": 0.011494252873563218,
+      "atomic": {
+        "correct": 44,
+        "incorrect": 2,
+        "unsupported": 1,
+        "missed": 32,
+        "precision": 0.9361702127659575,
+        "recall": 0.5789473684210527,
+        "f1": 0.7154471544715447
+      },
+      "inherited": 60
+    }
+  }
+}

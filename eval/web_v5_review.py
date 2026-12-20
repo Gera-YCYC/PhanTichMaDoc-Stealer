@@ -1,4 +1,4 @@
-"""Replay the development review of the 14 December cohort without exporting source text."""
+"""Verify one complete cohort at a time without exporting source text."""
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -15,6 +15,8 @@ from lab_web.cases import records_for
 
 BATCH = EVIDENCE / "web-component-v5-20261214.json"
 REVIEW = EVIDENCE / "web-component-v5-review.json"
+WRITER_BATCH = EVIDENCE / "web-writer-20261220.json"
+WRITER_REVIEW = EVIDENCE / "web-writer-review.json"
 PROFILES = {"aspnet": None, "python": PROFILE, "gomorrah": dotnet_profiles()["gomorrah"][1]}
 LABELS = ("correct", "incorrect", "unsupported")
 
@@ -84,7 +86,20 @@ def inherited(atoms, units):
             "origin": "identical_signature"}
 
 
-def check_case(name, case, receipt, private):
+def component_grades(name):
+    """Use only unambiguous, exact grades from the sealed December 14 cohort."""
+    case = read(REVIEW)["cases"][name]
+    profile = PROFILES[name]
+    require(case["profile_sha256"] == (digest(profile) if profile else None), "Different reference profile")
+    grades = {}
+    for row in case["claims"]:
+        assessment = {k: row[k] for k in ("kind", "label", "units", "errors", "spans")}
+        if grades.setdefault(row["signature"], assessment) != assessment:
+            grades[row["signature"]] = None
+    return {key: value for key, value in grades.items() if value is not None}
+
+
+def check_case(name, case, receipt, private, *, component=None):
     path = PROFILES[name]
     profile = read(path) if path else None
     units = {u["id"]: u for u in profile["units"]} if profile else {}
@@ -97,8 +112,15 @@ def check_case(name, case, receipt, private):
         original = list(proposals(case["run"], receipt["journal_sha256"], profile))
         donors = previous_grades(name, path)
     for index, row in enumerate(rows):
+        require(row["id"] == f"C{index + 1}" and all(c in "0123456789abcdef" for c in row["signature"]),
+                "Invalid claim position or signature")
         require(row["label"] in LABELS and type(row["kept"]) is bool and row["origin"] in
-                {"identical_signature", "technical_review"}, "Invalid review decision")
+                {"identical_signature", "technical_review", "component_v5"}, "Invalid review decision")
+        prior_row = component.get(row["signature"]) if component is not None else None
+        if row["origin"] == "component_v5":
+            require(prior_row and all(row[k] == v for k, v in prior_row.items()), "Different component review")
+        elif prior_row:
+            raise ValueError("Matching component decision must be retained")
         require(len(set(row["units"])) == len(row["units"]) and all(
             key in units and units[key]["kind"] == row["kind"] for key in row["units"]), "Wrong kind or reference")
         require((row["label"] == "correct") == (row["errors"] == [])
@@ -110,6 +132,8 @@ def check_case(name, case, receipt, private):
             require(row.get("reason", "").strip(), "Missing assessment")
         if private:
             require(all(row[k] == value for k, value in original[index].items()), "Different text or citation")
+            if row["origin"] == "component_v5":
+                continue
             prior = donors.get(row["signature"])
             if prior:
                 require(all(row[k] == v for k, v in inherited(prior, units).items()), "Changed prior grade")
@@ -170,17 +194,25 @@ def gap_groups(name, case, scores):
     return groups
 
 
-def evaluate(data, *, private=False):
+def evaluate(data, *, private=False, batch_file=BATCH):
     """Report sentence quality and unique reference coverage with distinct denominators."""
-    batch = summary(read(BATCH), plan_file=PLAN.with_name(BATCH.name))
-    require(batch["same_build"] and data["batch_sha256"] == digest(BATCH)
+    batch = summary(read(batch_file), plan_file=PLAN.with_name(batch_file.name))
+    use_component = batch_file == WRITER_BATCH
+    if use_component:
+        require(data["component_review_sha256"] == digest(REVIEW), "Different donor cohort")
+        checked_review(private=private)
+        for old, new in zip(read(BATCH)["attempts"], batch["attempts"], strict=True):
+            require(all(old[k] == new[k] for k in ("sha256", "model", "config_sha256")),
+                    "Different input, model or investigation settings")
+    require(batch["same_build"] and data["batch_sha256"] == digest(batch_file)
             and set(data["cases"]) == set(PROFILES), "Wrong web cohort")
     require(data["scope"] == "development_technical_review" and data["human_reviewers"] == 0,
             "Review provenance must be retained")
     result = {}
     for name, receipt in zip(PROFILES, batch["attempts"], strict=True):
         case = data["cases"][name]
-        units = check_case(name, case, receipt, private)
+        units = check_case(name, case, receipt, private,
+                           component=component_grades(name) if use_component else None)
         rows = case["claims"]
         result[name] = {"raw": score(rows, units), "final": score([r for r in rows if r["kept"]], units)}
         if not units:
@@ -199,20 +231,47 @@ def evaluate(data, *, private=False):
             key: sum(result[name][stage]["atomic"][key] for name in ("python", "gomorrah"))
             for key in (*LABELS, "missed")
         })
-        totals["inherited"] = sum(r["origin"] == "identical_signature" for r in rows)
+        totals["inherited"] = sum(r["origin"] in ("identical_signature", "component_v5") for r in rows)
         result[stage] = totals
     return result
 
 
-def checked_review(*, private=False):
-    review = read(REVIEW)
-    require(evaluate(review, private=private) == review["scores"], "Published results differ from individual decisions")
+def reference_breakdown(review):
+    """Count each graded idea once within its sample and preserve all reference kinds."""
+    counts = {}
+    for name, path in PROFILES.items():
+        if not path:
+            continue
+        units = {u["id"]: u for u in read(path)["units"]}
+        rows = [row for row in review["cases"][name]["claims"] if row["kept"]]
+        for kind in sorted({u["kind"] for u in units.values()}):
+            group = {key: u for key, u in units.items() if u["kind"] == kind}
+            selected = [row for row in rows if row["kind"] == kind]
+            measured = score(selected, group)["atomic"]
+            totals = counts.setdefault(kind, Counter())
+            for field in (*LABELS, "missed"):
+                totals[field] += measured[field]
+    overall = review["scores"]["final"]["atomic"]
+    for field in (*LABELS, "missed"):
+        require(sum(group[field] for group in counts.values()) == overall[field],
+                "Per-kind counts differ from the final assessment")
+    return {kind: metrics(group) for kind, group in counts.items()}
+
+
+def checked_review(*, private=False, writer=False):
+    review = read(WRITER_REVIEW if writer else REVIEW)
+    scores = evaluate(review, private=private, batch_file=WRITER_BATCH if writer else BATCH)
+    require(scores == review["scores"], "Published results differ from individual decisions")
     return review
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-private", action="store_true")
+    parser.add_argument("--writer", action="store_true", help="Verify the 20 December writer cohort")
     args = parser.parse_args()
-    measured = checked_review(private=args.verify_private)["scores"]
-    print(json.dumps({k: measured[k] for k in ("raw", "final")}, indent=2))
+    result = checked_review(private=args.verify_private, writer=args.writer)
+    measured = {key: result["scores"][key] for key in ("raw", "final")}
+    if args.writer:
+        measured["final_by_kind"] = reference_breakdown(result)
+    print(json.dumps(measured, indent=2))

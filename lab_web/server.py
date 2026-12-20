@@ -469,7 +469,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
                 from eval.web_integration import dashboard_batches
                 from eval.operation_window import PUBLIC as window_receipt, check_public
-                from eval.web_v5_review import REVIEW, checked_review
+                from eval.web_v5_review import REVIEW, WRITER_REVIEW, checked_review, reference_breakdown
                 from eval.injection_suite_eval import published_studies
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
@@ -482,6 +482,9 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.guard_claims import OUT as guard_claim_receipt
 
                 integration_batches = dashboard_batches()
+                writer_review = checked_review(writer=True) if WRITER_REVIEW.is_file() else None
+                if writer_review:
+                    writer_review["final_by_kind"] = reference_breakdown(writer_review)
                 base = ROOT / "deliverables/real-demo-evidence"
                 guard_studies = published_studies()
                 order = read(order_file) if order_file.is_file() else None
@@ -537,6 +540,7 @@ class Handler(BaseHTTPRequestHandler):
                         "integration_batches": integration_batches,
                         "operation_window": check_public(read(window_receipt)) if window_receipt.is_file() else None,
                         "component_review": checked_review() if REVIEW.is_file() else None,
+                        "writer_review": writer_review,
                         "guard_study": guard_studies[-1] if guard_studies else None,
                         "guard_studies": guard_studies,
                         "credential_read": read_study,

@@ -33,7 +33,7 @@ Dùng 37 mục bị bỏ sót của bản 14/12 làm danh sách kiểm tra. Mộ
 | opera-origin_url | 1056, 1067 | Tên trường và đối tượng đọc tương ứng |
 | chrome-origin_url | 1104, 1115 | Cùng tên trường nhưng nguồn dữ liệu khác |
 
-Các mục trên chờ duyệt ngữ nghĩa và kiểm tra qua toàn bộ vòng ReAct. Kết quả dùng cho mục 4.1 vẫn là 39/76, recall 51,32%, F1 65,55%, verdict 1/3 ở đợt 14/12. Nhóm cần đạt ít nhất 54/76 để chạm recall 70%. [Bảng tiến độ](../BIEU_DO_THONG_SO_DU_AN.md#tien-do)
+Trong lượt truy vấn cố định, rà kỹ thuật cho thấy 5/6 mục khớp nghĩa. A16 thiếu tên biến và đầu ra. Ở lượt ReAct tự chọn truy vấn sau đó, agent nêu rõ A16, A17 và A26 cùng hai trường địa chỉ gốc. Báo cáo vẫn thiếu A20 và A21. Kết quả sau duyệt là 44/76, recall 57,89% và F1 71,54%. Nhóm cần người chấm độc lập kiểm lại cả hai phép đo. [Đối chiếu hai phạm vi](DOI_CHIEU_GHI_TEP.md)
 
 ## Điều kiện đo và giới hạn
 
@@ -42,7 +42,7 @@ Các mục trên chờ duyệt ngữ nghĩa và kiểm tra qua toàn bộ vòng 
 - **Giới hạn.** Tối đa 4 thao tác đầu dùng ngân sách dòng như cũ. Từ vị trí 5 đến 8, mọi dòng của lời gọi và phụ thuộc phải có sẵn. Tổng chi phí dòng vẫn tối đa 4.000 đơn vị. Worker bỏ bớt phần bổ sung nếu sát trần truyền 100.000 byte. Agent kiểm tra riêng từng nhóm tối đa 4 thao tác với Qwen.
 - **Máy thật và VM.** Phiên lab đã đối chiếu 93 tệp nguồn, 117 đầu vào đăng ký, 15 công cụ, VM cô lập. Đóng VM sau khi thu bằng chứng. Máy thật chỉ đưa đặc trưng qua bộ lọc tới Qwen3 8B cục bộ. Cấu hình nằm tại [host.web.example.json](../config/host.web.example.json).
 - **Tài nguyên.** Lượt duyệt đầu dừng sau 4 phản hồi vì RAM khả dụng xuống dưới 256 MiB. Lượt thứ hai gặp lỗi khởi tạo CUDA. Lượt thứ ba dùng lại đầy đủ dữ liệu VM và chạy từ đầu, với 21 phản hồi, 15.865 token đầu vào, 794 token đầu ra, tổng độ trễ suy luận 99,939 giây, RAM trống trước mỗi lượt tối thiểu 924.049.408 byte, VRAM quan sát tối đa 4.206.582.824 byte. Các số này chỉ tính lượt duyệt hoàn tất.
-- **Phạm vi.** 27 truy vấn lấy từ nhật ký cũ, không đo khả năng tự chọn truy vấn mới. Hai thay đổi về số thao tác và trích dẫn cùng áp dụng ở lượt duyệt. Cần đo tiếp kết luận sau lọc, tính ổn định và chất lượng trên tập giữ riêng.
+- **Phạm vi.** 27 truy vấn lấy từ nhật ký cũ, không đo khả năng tự chọn truy vấn mới. Hai thay đổi về số thao tác và trích dẫn cùng áp dụng ở lượt duyệt. Đợt chạy đầy đủ đã đo kết luận sau lọc. Cần kiểm tiếp độ ổn định và chất lượng trên tập giữ riêng.
 
 ## Kiểm tra lại
 

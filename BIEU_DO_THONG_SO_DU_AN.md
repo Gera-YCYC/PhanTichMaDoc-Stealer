@@ -1,6 +1,6 @@
 # Biểu Đồ & Thông Số Tổng Hợp Dự Án StealerLab
 
-Cập nhật ngày 20/12/2026. Để trình bày tiến độ, mở [mục 4.1](#tien-do). Các đợt so sánh ngày 14/12 dùng lại ba tệp phát triển ngày 30/11. Các chỉ số theo đáp án 97 mục có bộ mẫu và thời điểm riêng.
+Cập nhật ngày 20/12/2026. Để trình bày tiến độ, mở [mục 4.1](#tien-do). Các đợt so sánh ngày 14/12 và 20/12 dùng lại ba tệp phát triển ngày 30/11. Các chỉ số theo đáp án 97 mục có bộ mẫu và thời điểm riêng.
 
 ---
 
@@ -81,29 +81,37 @@ xychart-beta
 <a id="tien-do"></a>
 ### 4.1. Bảng đánh giá tiến độ các tiêu chí chưa đạt và thiếu
 
-**Đợt web 14/12 sau sửa nhận diện ASP.NET có 3 báo cáo và 1/3 kết luận đúng.** Qwen tự duyệt đã loại 5 câu. Bốn câu thiếu căn cứ và một câu đúng bị loại. Tỷ lệ thiếu căn cứ giảm, nhưng một phần chứng cứ đúng trong các câu bị loại cũng mất theo. F1 giảm 1,12 điểm phần trăm. [Phiếu 83 câu và danh sách bỏ sót](deliverables/real-demo-evidence/web-component-v5-review.json)
+**Ngày 20/12, agent tìm thêm 5 mục đúng, từ 39 lên 44 trong 76 mục tham chiếu.** F1 sau duyệt tăng từ 65,55% lên 71,54%. Lần đầu chạy ASP.NET gặp HTTP 500 trước lần gọi công cụ. Tính lần đầu từng mẫu có **0/3 verdict đúng**. Tính ba báo cáo hoàn tất sau khi chạy lại ASP.NET có **1/3 đúng**. Hai stealer còn thiếu bằng chứng nối dữ liệu thu thập với đầu vào gửi. [Biên nhận gồm cả lần lỗi](deliverables/real-demo-evidence/web-writer-20261220.json) · [Phiếu 93 câu](deliverables/real-demo-evidence/web-writer-review.json)
 
 | Giai đoạn | Đúng / Sai / Bịa theo câu trên 3 tệp | Đúng / Sai / Bịa / Bỏ sót theo ý trên 2 stealer | Precision | Recall | F1 |
 |---|---|---|---:|---:|---:|
-| Trước tự duyệt | 73 / 3 / 7 | 42 / 1 / 7 / 34 | 84,00% | 55,26% | 66,67% |
-| Sau tự duyệt | 72 / 3 / 3 | 39 / 1 / 3 / 37 | 90,70% | 51,32% | 65,55% |
+| 14/12 sau tự duyệt | 72 / 3 / 3 | 39 / 1 / 3 / 37 | 90,70% | 51,32% | 65,55% |
+| 20/12 trước tự duyệt | 85 / 4 / 4 | 46 / 2 / 4 / 30 | 88,46% | 60,53% | 71,88% |
+| 20/12 sau tự duyệt | 82 / 4 / 1 | 44 / 2 / 1 / 32 | 93,62% | 57,89% | 71,54% |
 
-**Cách chấm.** Dùng 36 mục PythonStealer và 40 mục Gomorrah có sẵn. Tệp lành ASP.NET có nhãn verdict và kiểm chứng từng câu, chưa có bộ đáp án để tính recall. Một câu vừa đúng về thao tác vừa suy diễn về dữ liệu có thể khớp một mục và mắc một lỗi. Tính mỗi ý một lần trong cùng mẫu. Chẳng hạn C6 và C7 Python cùng nhầm tên tệp với tên bảng, nên chấm hai câu sai và một lỗi riêng biệt. Mục đúng ngoài đáp án được ghi nhận theo câu. Khi loại một câu, chỉ giữ điểm của ý mà câu khác vẫn chứng minh được.
+**Cách chấm.** Dùng 36 mục PythonStealer và 40 mục Gomorrah. Tệp lành ASP.NET có nhãn verdict và chấm từng câu, chưa có bộ đáp án để tính recall. Một câu có thể vừa xác định đúng thao tác vừa suy diễn về kết quả. Mỗi ý chỉ tính một lần trong cùng mẫu. C6 và C7 Python cùng nhầm tên bảng nên có hai câu sai nhưng chỉ một lỗi sau gộp. Khi Qwen loại 6 câu, 3 câu thiếu căn cứ và 3 câu đúng bị loại. Trong số đó hai câu .NET có phần đúng về lời gọi nhưng suy diễn về kết quả, nên hai ý đúng cũng bị mất. [Đối chiếu từng câu với 14/12](docs/DOI_CHIEU_GHI_TEP.md) · [Phiếu cũ](deliverables/real-demo-evidence/web-component-v5-review.json)
 
-**37 mục bị bỏ sót nằm ở đâu?** Kiểm lại yêu cầu tạo nhận định trong nhật ký cho thấy 14 mục thiếu dòng từ khâu lấy chứng cứ, 17 mục đã có đủ dòng trong một yêu cầu, 3 mục nằm rải rác ở nhiều yêu cầu và 3 mục mất khi tự duyệt. Các nhóm loại trừ nhau. Có đủ dòng chỉ cho biết mô hình đã nhận văn bản. Muốn biết câu có đúng hay không vẫn phải đối chiếu ý nghĩa với đáp án. Trên web, chọn một báo cáo rồi mở **Bỏ sót** để xem từng mã.
+**Điểm từng nhóm sau tự duyệt ngày 20/12.** Cả 5 mục tăng thêm thuộc nhóm hành vi. Precision tính trên ý đúng trong đáp án và các lỗi riêng biệt. Chẳng hạn Gomorrah C21 được chấm đúng về nội dung nhưng nằm ngoài bốn mục ATT&CK tham chiếu. Chỉ có một mục ATT&CK khớp nên precision 100% đi kèm recall 25%. Mục quan sát mã chưa có dự đoán để tính precision. [Cách tính](eval/web_v5_review.py)
 
-**Thử lại ngày 20/12.** Trên 27 truy vấn cố định, 11 truy vấn trả thêm thao tác, số thao tác phân biệt đủ căn cứ tăng 39 → 49. Trong 37 mục thiếu, số mục có đủ dòng trong một nhận định ở hai bước duyệt thao tác và liên kết tăng 2 → 8. Sáu mục mới này cần người chấm đối chiếu ý nghĩa. Chỉ số recall trong bảng dưới tính trên bản đầy đủ ngày 14/12. [Chi tiết phép đo và nhật ký](docs/DO_PHU_THAO_TAC.md)
+| Nhóm | Khớp / tổng | Sai | Thiếu căn cứ | Bỏ sót | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hành vi | 40/67 | 2 | 1 | 27 | 93,02% | 59,70% | 72,73% |
+| IOC | 3/4 | 0 | 0 | 1 | 100% | 75% | 85,71% |
+| MITRE ATT&CK | 1/4 | 0 | 0 | 3 | 100% | 25% | 40% |
+| Quan sát mã | 0/1 | 0 | 0 | 1 | Chưa đo | 0% | 0% |
 
-**Nguồn chấm.** Có 53/83 câu khớp đánh giá cũ theo nội dung, loại, giá trị, tệp, công cụ, vị trí và trích dẫn. Đã rà kỹ thuật 30 câu còn lại, gồm cả trường hợp hai phiếu cũ tách ý khác nhau. Chưa có người chấm độc lập xác nhận. Bấm **Đánh giá → Ba mẫu chạy cùng bản agent → 14/12 · Sau sửa nhận diện ASP.NET** để xem từng nhận định và lý do. Máy có nhật ký gốc mở được cả câu đã loại. [Mã đối chiếu](eval/web_v5_review.py)
+**32 mục bỏ sót nằm ở đâu?** 14 mục thiếu dòng ngay từ công cụ, 13 mục đã có đủ dòng trong một lần hỏi, 2 mục nằm rải rác ở nhiều lần hỏi, 1 mục đủ dòng tại VM nhưng gửi thiếu cho Qwen và 2 mục mất khi tự duyệt. Những nhóm này loại trừ nhau. Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Kiểm chứng đối số ghi tệp**, chọn báo cáo rồi mở **Bỏ sót** để xem từng mã. [Phân biệt lượt tự chọn và 27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)
+
+**Nguồn chấm.** Trong 93 câu, 56 câu khớp nguyên nội dung và chứng cứ với bản 14/12, 5 câu khớp các đợt cũ hơn và 32 câu có đánh giá kỹ thuật mới. Cả bộ đang chờ người chấm độc lập. [Mã đối chiếu](eval/web_v5_review.py)
 
 | Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |
 |---|---|---|---|
-| Kết luận độc/lành | 0/3 trước sửa, 1/3 sau sửa ASP.NET | 3/3 | Hai stealer thiếu liên kết từ dữ liệu thu thập đến đầu vào gửi. Kiểm lại từng cạnh với nguồn độc lập. |
-| Precision | 39/43 = 90,70% | ≥80% | Đủ ngưỡng trên hai stealer phát triển. Kiểm lại các lỗi lặp và nhãn ngoài tập phát triển. |
-| Recall | 39/76 = 51,32%. Python 19/36, Gomorrah 20/40 | ≥70% | Cần ít nhất 54/76, thiếu 15 mục để chạm ngưỡng. |
-| F1 | 66,67% trước duyệt và 65,55% sau duyệt | ≥75%, xuất sắc ≥80% | Duyệt từng ý trong câu ghép. Kiểm tra trên tập giữ riêng. |
-| Nhận định thiếu căn cứ | 7/83 = 8,43% → 3/78 = 3,85% | ≤5% | Đạt sau tự duyệt theo phiếu kỹ thuật. Cần người chấm thứ hai. |
-| Có dẫn chứng | 78/78 có trích dẫn khớp dòng. 72/78 đúng nghĩa theo rà soát kỹ thuật | ≥90% | Duyệt độc lập 3 câu sai và 3 câu thiếu căn cứ trước. |
+| Kết luận độc/lành | 0/3 theo lần đầu, 1/3 ở ba báo cáo hoàn tất | 3/3 | Kiểm tra lại bước nạp model và hai đường nối dữ liệu đến đầu vào gửi. |
+| Precision | 44/47 = 93,62% | ≥80% | Đủ ngưỡng trên hai stealer phát triển. Kiểm lại các lỗi lặp và nhãn trên tập giữ riêng. |
+| Recall | 44/76 = 57,89%. Python 22/36, Gomorrah 22/40 | ≥70% | Cần ít nhất 54/76, thiếu 10 mục. |
+| F1 | 71,88% trước duyệt và 71,54% sau duyệt | ≥75%, xuất sắc ≥80% | Duyệt từng ý trong câu ghép và kiểm tra trên tập giữ riêng. |
+| Nhận định thiếu căn cứ | 4/93 = 4,30% → 1/87 = 1,15% | ≤5% | Đạt ngưỡng trong đợt phát triển, chờ người duyệt độc lập. |
+| Có dẫn chứng | 87/87 có trích dẫn khớp dòng. 82/87 đúng nghĩa theo rà soát kỹ thuật | ≥90% | Ưu tiên duyệt lại 4 câu sai và 1 câu thiếu căn cứ. |
 | Ổn định ba lần | PythonStealer 28/40 = 70%, Instaloader 3/5 = 60% ở các đợt cũ | ≥80% | Với cùng 40 nhận định phân biệt cần 32 câu trùng cả ba lần. Cần ba lượt cùng phiên bản cho từng tệp mới. |
 | Công cụ | 5 công cụ có kết quả thành công qua ba lượt, đủ hai nhánh | ≥2 cho buổi 4, ≥4 cho mức xuất sắc | Đã có nhật ký buổi 4 và 6. Chấm độc lập kênh gửi, IOC và mức liên hệ với hành vi. |
 | YARA | Khớp 5/5 tệp độc phát triển, báo nhầm 0/39 tệp sạch | TPR ≥90%, FPR = 0 | Khóa luật rồi đo lại trên mẫu giữ riêng. |
@@ -112,7 +120,7 @@ xychart-beta
 
 **Đợt cũ trên 97 mục.** Tập này có thêm Mercurial. Kết quả gốc và sau duyệt thêm lần lượt có precision 89,74% và 90,24%, recall 36,08% và 38,14%, F1 51,47% và 53,62%. Phép so sánh tác động của tự duyệt phải dùng cùng tập và cùng phiên bản. Trong 39 mục mà agent nêu ra ở đợt gốc, 35 đúng, 1 sai và 3 thiếu căn cứ. Precision trả lời câu hỏi “agent nói đúng bao nhiêu trong những điều nó nói?”. Đáp án còn 62 mục bị bỏ sót. Recall đo phần đã tìm được trên tổng số 97 mục. F1 là trung bình điều hòa của hai tỷ lệ, nên bị kéo xuống khi recall thấp. [Phiếu chấm 97 mục](docs/CHAM_BA_MAU_WEB.md) · [Kết quả duyệt thêm trên cùng tập](docs/DOI_CHIEU_DUONG_TRUYEN.md)
 
-**Vì sao 78/78 trích dẫn vẫn chỉ đúng 1/3 verdict?** Kiểm tra trích dẫn xác nhận vị trí và nội dung xuất hiện trong đầu ra công cụ. Muốn kết luận tệp đánh cắp dữ liệu còn phải chứng minh luồng liên kết. Ví dụ, một hàm đọc dữ liệu và một hàm gửi thư có thể cùng xuất hiện trong tệp. Cần chỉ được dữ liệu từ lần đọc đi vào nội dung hoặc tệp đính kèm của lần gửi. Với hai mẫu còn thiếu mắt xích, agent giữ `suspicious`. Khi chấm theo nhãn nhị phân, cả hai bị tính lệch nhãn `malicious`.
+**Vì sao 87/87 trích dẫn vẫn chỉ đúng 1/3 verdict ở ba báo cáo hoàn tất?** Kiểm tra trích dẫn xác nhận vị trí và nội dung xuất hiện trong đầu ra công cụ. Muốn kết luận tệp đánh cắp dữ liệu còn phải chứng minh luồng liên kết. Ví dụ, một hàm đọc dữ liệu và một hàm gửi thư có thể cùng xuất hiện trong tệp. Cần chỉ được dữ liệu từ lần đọc đi vào nội dung hoặc tệp đính kèm của lần gửi. Với hai mẫu còn thiếu mắt xích, agent giữ `suspicious`. Khi chấm theo nhãn nhị phân, cả hai bị tính lệch nhãn `malicious`.
 
 **Vì sao có hai số 3 và 4 ở cột thiếu căn cứ?** Phép đếm 35 đúng, 1 sai, 3 thiếu căn cứ dùng các mục chuẩn sau gộp. Phép chấm từng câu trước gộp có 69/69 câu trích dẫn, 64 câu đúng nghĩa, 1 sai, 4 thiếu căn cứ. Đợt duyệt thêm có 73 câu. Các số này thuộc tập ba stealer. [Đơn vị tính](docs/CHAM_BA_MAU_WEB.md) · [Cách chấm ba lần](docs/SO_BA_LUOT_LIEN_TIEP.md) · [Ngưỡng theo slide](docs/YEU_CAU_GIANG_VIEN.md)
 
@@ -195,7 +203,7 @@ xychart-beta
 - **Điều tra.** Agent chỉ xác nhận đường nối khi có căn cứ về dữ liệu được truyền giữa các thao tác. Liên kết còn điều kiện chưa giải quyết vẫn hiển thị cần kiểm tra. Với ASP.NET, bản v5 kiểm tra phép tạo và sử dụng cùng đối tượng `ClientBuildManager` trên mã ILSpy, kết hợp tham chiếu thành phần Windows. [Kiểm liên kết](stealer_agent/investigation.py) · [Nhận diện thành phần](stealer_agent/component_identity.py)
 - **Chấm báo cáo.** Bộ kiểm trích dẫn đối chiếu dòng và hash độc lập với kiểm định ý nghĩa. Phép kiểm bộ lọc ngoại tuyến để trống `flip_rate` vì nó chỉ quan sát văn bản. Khi chấm nhật ký VM, chương trình kiểm lại đúng cặp tệp, model, cấu hình, nguồn, báo cáo và lượt gửi chứng cứ. [Bộ chấm](eval/injection_suite_eval.py) · [Điều kiện nghiệm thu](eval/coursework_gates.py)
 - **Huấn luyện.** Tái lập bộ xếp hạng 300 bước trên CPU cho sai lệch tối đa bằng 0 ở cả loss và tham số. Trên 29 truy vấn kiểm tra, chọn theo thứ tự dòng đúng 9, bộ đang dùng đúng 24, ứng viên mới cũng đúng 24. Giữ bộ đang dùng. Qwen3 dùng trọng số gốc. [Quá trình train](training/RANKER_EXPERIMENT.md) · [Tập truy vấn riêng](docs/HUAN_LUYEN_TRUY_VAN.md)
-- **Tài nguyên.** Trung bình mỗi mẫu sau sửa có 18 bước ReAct, 51 lần gọi Qwen, 17 lần gọi công cụ, 0,33 lỗi, 91.587,33 token vào và 3.358 token ra. RAM đỉnh riêng của agent trung bình 30,94 MiB, VRAM mô hình cuối lượt khoảng 3,92 GiB, phí API 0 USD. Thời gian và bộ nhớ toàn máy có thể thay đổi theo tải hệ thống. [Dữ liệu gốc đã lọc](deliverables/real-demo-evidence/web-component-v5-20261214.json)
+- **Tài nguyên ngày 20/12.** Trung bình ba lượt hoàn tất có 18 bước ReAct, 50,33 lần gọi Qwen, 17 lần gọi công cụ, 0,33 lỗi, 90.063 token vào, 3.355,33 token ra và 437,57 giây. RAM đỉnh riêng của agent trung bình 31,15 MiB, VRAM mô hình cuối lượt khoảng 3,92 GiB, phí API 0 USD. Lượt dừng khi nạp mô hình mất 34,99 giây riêng. [Dữ liệu đã lọc](deliverables/real-demo-evidence/web-writer-20261220.json)
 
 ## 8. Cách tái kiểm tra từ thư mục dự án
 
@@ -207,6 +215,8 @@ Dùng Python của dự án sau khi cài phụ thuộc. Các lệnh sau đọc s
 .\.venv\Scripts\python.exe -m eval.web_integration --plan eval/corpora/web-recheck-20261214.json --receipt deliverables/real-demo-evidence/web-recheck-20261214.json
 .\.venv\Scripts\python.exe -m eval.web_integration --plan eval/corpora/web-component-v5-20261214.json --receipt deliverables/real-demo-evidence/web-component-v5-20261214.json
 .\.venv\Scripts\python.exe -m eval.web_v5_review
+.\.venv\Scripts\python.exe -m eval.web_integration --plan eval/corpora/web-writer-20261220.json --receipt deliverables/real-demo-evidence/web-writer-20261220.json
+.\.venv\Scripts\python.exe -m eval.web_v5_review --writer
 .\.venv\Scripts\python.exe -m eval.injection_suite_eval
 .\.venv\Scripts\python.exe training/verify_ranker_reproduction.py --portable
 .\.venv\Scripts\python.exe -m training.call_ranking

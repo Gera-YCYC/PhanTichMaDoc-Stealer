@@ -1,5 +1,5 @@
 /** Show technical grades for one version, with links only to matching local journals. */
-export function renderCohortReview(panel, review, {el, table, button, percent, history, openReportClaim}) {
+export function renderCohortReview(panel, review, {el, table, button, percent, history, openReportClaim, baseline}) {
   const labels = {correct: "Đúng", incorrect: "Sai", unsupported: "Thiếu căn cứ"};
   const names = {aspnet: "ASP.NET Compiler", python: "PythonStealer", gomorrah: "Gomorrah"};
   const stages = {raw: "Trước tự duyệt", final: "Sau tự duyệt"};
@@ -21,6 +21,43 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
       const m = review.scores[stage].atomic;
       return [name, m.correct, m.incorrect, m.unsupported, m.missed, percent(m.precision), percent(m.recall), percent(m.f1)];
     }), section);
+
+  if (review.final_by_kind) {
+    const kinds = {behavior: "Hành vi", ioc: "IOC", attack: "MITRE ATT&CK", observation: "Quan sát mã"};
+    section.append(el("h3", "Điểm từng nhóm sau tự duyệt"),
+      el("p", "Cột khớp đếm các ý đúng trong bộ đáp án. Khi chưa có ý để tính precision, ô sẽ hiện Chưa đo."));
+    table(["Nhóm", "Khớp / tổng", "Sai", "Thiếu căn cứ", "Bỏ sót", "Precision", "Recall", "F1"],
+      Object.entries(review.final_by_kind).map(([key, m]) => [
+        kinds[key] ?? key, m.correct + "/" + (m.correct + m.missed), m.incorrect, m.unsupported,
+        m.missed, percent(m.precision), percent(m.recall), percent(m.f1),
+      ]), section);
+  }
+
+  if (baseline) {
+    const previous = baseline.scores.final.atomic;
+    const current = review.scores.final.atomic;
+    section.append(el("h3", "Thay đổi so với báo cáo ngày 14/12"),
+      el("p", "Cùng mẫu, mô hình và cấu hình điều tra. Mã agent và công cụ VM đã thay đổi. " +
+        "F1 sau duyệt từ " + percent(previous.f1) + " lên " + percent(current.f1) + "."));
+    const changes = [];
+    for (const key of ["python", "gomorrah"]) {
+      const old = baseline.scores[key].final.matched;
+      const now = review.scores[key].final.matched;
+      const gained = now.filter(id => !old.includes(id));
+      const lost = old.filter(id => !now.includes(id));
+      const {run, claims} = review.cases[key];
+      const links = el("div");
+      for (const unit of gained) {
+        const claim = claims.find(c => c.kept && c.units.includes(unit));
+        const title = unit + " · " + claim.id;
+        const line = el("p");
+        line.append(local.has(run) ? button(title, () => openReportClaim(run, claim.id)) : title);
+        links.append(line);
+      }
+      changes.push([names[key], old.length, now.length, gained.length ? links : "—", lost.join(", ") || "0"]);
+    }
+    table(["Mẫu", "14/12", "20/12", "Mục mới và câu gốc", "Mục mất"], changes, section);
+  }
 
   const filter = el("select");
   for (const [id, title] of Object.entries(names)) filter.add(new Option(title, id));
@@ -59,7 +96,9 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
           c.kept ? "Giữ" : "Loại", labels[c.label],
           c.spans.map(([a, b]) => a === b ? a : a + "–" + b).join(", "),
           c.units.join(", ") || "—",
-          c.reason || "Khớp nguyên văn nhận định, loại, giá trị, vị trí và trích dẫn đã chấm.",
+          c.reason || (c.origin === "component_v5"
+            ? "Khớp nguyên câu, dữ liệu và dòng nguồn đã chấm ngày 14/12."
+            : "Khớp nguyên văn nhận định, loại, giá trị, vị trí và trích dẫn đã chấm."),
         ]), parent);
     }
     if (mistakes.length) rows(mistakes, detail);
@@ -72,7 +111,7 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
   showSample();
 }
 
-export function renderOperationWindow(panel, study, {el, table, names}) {
+export function renderOperationWindow(panel, study, {el, table, names, report}) {
   const cases = Object.entries(study.cases);
   const total = key => cases.reduce((sum, [, row]) => sum + row[key], 0);
   const added = cases.flatMap(([, row]) => row.covered_gaps.filter(item => item.after && !item.before));
@@ -87,14 +126,19 @@ export function renderOperationWindow(panel, study, {el, table, names}) {
   panel.append(
     el("h3", added.length + " mục bỏ sót có thêm trích dẫn đủ dòng"),
     el("p", "Các dòng tham chiếu của mỗi mục nay xuất hiện cùng nhau trong một nhận định. " +
-      "Cần chấm nội dung từng câu và chạy lại toàn bộ agent để tính recall và F1."),
+      "Cột cuối đối chiếu từng mục với một lượt ReAct riêng, trong đó Qwen tự chọn truy vấn. " +
+      "Điểm toàn báo cáo nằm ở mục Ba mẫu chạy cùng bản agent."),
   );
   for (const [key, row] of cases) {
     const details = el("details");
     const changes = row.covered_gaps.filter(item => item.after && !item.before);
     details.append(el("summary", names[key] + " · " + changes.length + " mục mới đủ dòng"));
-    table(["Mục tham chiếu", "Dòng cần đối chiếu"],
-      changes.map(item => [item.unit, ranges(item.lines)]), details);
+    const final = report?.scores[key]?.final;
+    table(["Mục tham chiếu", "Dòng cần đối chiếu", "Báo cáo ReAct ngày 20/12"], changes.map(item => {
+      let status = "Chưa đối chiếu";
+      if (final) status = final.matched.includes(item.unit) ? "Đã khớp" : "Còn thiếu";
+      return [item.unit, ranges(item.lines), status];
+    }), details);
     table(["Thao tác bổ sung", "Dòng gọi", "Qwen duyệt"],
       row.added.map(item => [item.operation, item.line, item.selected ? "Giữ" : "Loại"]), details);
     table(["Nhận định liên kết", "Khoảng dòng đã duyệt", "Qwen duyệt"],

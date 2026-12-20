@@ -151,3 +151,53 @@ def compare_calls(record, path):
         "calls": calls,
         "unresolved_lines": gaps,
     }
+
+
+def writer_arguments(record, path, processed):
+    """Name each writer's own local argument and output label from two checked VM proofs."""
+    if not processed or not processed.get("calls"):
+        return
+    if processed["refs"][0]["eid"] != record["evidence_id"]:
+        return
+    sites = path["roles"]
+    roles = processed["roles"]
+    if (roles["producer_call"], roles["writer_call"], roles["write"]) != (
+        sites["source_call"], sites["writer_call"], sites["write"]
+    ):
+        return
+    rows = record["line_map"]
+    writer = statement(rows.get(sites["writer"]), True)
+    opening = statement(rows.get(sites["open"]), True)
+    label_slot = filename_parameter(writer, opening)
+    output = statement(rows.get(sites["write"]))
+    if label_slot is None or not isinstance(output, ast.Expr) or not isinstance(output.value, ast.Call):
+        return
+    call = output.value
+    if (not isinstance(call.func, ast.Attribute) or call.func.attr != "write"
+            or not isinstance(call.func.value, ast.Name)
+            or not isinstance(opening.items[0].optional_vars, ast.Name)
+            or call.func.value.id != opening.items[0].optional_vars.id
+            or len(call.args) != 1 or call.keywords or not isinstance(call.args[0], ast.Name)):
+        return
+    params = [arg.arg for arg in writer.args.args]
+    if call.args[0].id not in params or not LITERAL.fullmatch(writer.name):
+        return
+    content_slot = params.index(call.args[0].id)
+    if content_slot == label_slot:
+        return
+    for item in processed["calls"]:
+        line, source = item["call"], item["definition"]
+        if item["same_binding"] != (source == sites["source_call"]):
+            continue
+        assignment = statement(rows.get(source))
+        if (not isinstance(assignment, ast.Assign) or len(assignment.targets) != 1
+                or not isinstance(assignment.targets[0], ast.Name) or not isinstance(assignment.value, ast.Call)):
+            continue
+        name = assignment.targets[0].id
+        if not LITERAL.fullmatch(name) or not call_literal(rows.get(line), writer, label_slot):
+            continue
+        # call_literal has checked the callee, exact arity and positional arguments.
+        args = statement(rows[line]).value.args
+        if isinstance(args[content_slot], ast.Name) and args[content_slot].id == name:
+            yield {"local": name, "writer": writer.name, "label": args[label_slot].value,
+                   "definition": source, "call": line}
