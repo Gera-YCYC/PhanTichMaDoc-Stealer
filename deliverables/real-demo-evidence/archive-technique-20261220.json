@@ -1,0 +1,273 @@
+{
+  "profile_sha256": "867160826749591744456751238da1396cedd707d22e970374b413f13d8a7b8b",
+  "runs": [
+    {
+      "run": "20261214T055803_118e62ef",
+      "journal_sha256": "9fcf2dfe628808890e4e5264222da44c8e1149edb77dcb59d8f47be9d1d812ce",
+      "candidates": 0
+    },
+    {
+      "run": "20261214T060220_7bc19f8f",
+      "journal_sha256": "ad6b3091dd7b659900704b0510d75d62c4dd1bc864819a5e12d1acb6e001740b",
+      "candidates": 1,
+      "eid": "ev_8101c77e78c34211",
+      "original": [
+        14,
+        3,
+        0,
+        15,
+        0,
+        19,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        10,
+        4,
+        0
+      ],
+      "grouped": [
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          134,
+          154
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          294,
+          315
+        ],
+        [
+          276,
+          286
+        ]
+      ]
+    },
+    {
+      "run": "20261214T061037_e2de6870",
+      "journal_sha256": "89ffc06d55b16c9a4cd9e9d6df981ad69e94ab215828db1310feecb089b46d2d",
+      "candidates": 0
+    },
+    {
+      "run": "20261220T124936_1f0befd0",
+      "journal_sha256": "e095dc83519362ac251ff92a6923c975c5cfa4b9ffbe988337491a1a10e07ee2",
+      "candidates": 0
+    },
+    {
+      "run": "20261220T125409_a835931a",
+      "journal_sha256": "79605e3fe113c0e912f3d0502c3d2303904f29e98b032287cdca3261d896bcef",
+      "candidates": 1,
+      "eid": "ev_9b2059d86c584a99",
+      "original": [
+        14,
+        3,
+        0,
+        15,
+        0,
+        8,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        10,
+        10,
+        10,
+        10,
+        10,
+        12,
+        0
+      ],
+      "grouped": [
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          134,
+          154
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          294,
+          315
+        ],
+        [
+          276,
+          286
+        ]
+      ]
+    },
+    {
+      "run": "20261220T130226_4ac86491",
+      "journal_sha256": "245cef4e5b13279b66a4eacc95983d72ec4ff8e942422392824a584005cb2501",
+      "candidates": 0
+    },
+    {
+      "run": "20261220T142117_3c458052",
+      "journal_sha256": "bf5c751a2288171fbdd32ba89aae0eadffda866a49c80f4c6cfccf33b0add397",
+      "candidates": 0
+    },
+    {
+      "run": "20261220T142726_7fb6bbe1",
+      "journal_sha256": "b2a236f789096729903682000ad8016cd42f9f860185d63bd54164045e742fae",
+      "candidates": 1,
+      "eid": "ev_5986e4fd66234b81",
+      "original": [
+        14,
+        3,
+        0,
+        15,
+        0,
+        19,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        10,
+        10,
+        10,
+        10,
+        10,
+        12,
+        0
+      ],
+      "grouped": [
+        [
+          10,
+          10
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          134,
+          154
+        ],
+        [
+          116,
+          124
+        ],
+        [
+          294,
+          315
+        ],
+        [
+          276,
+          286
+        ]
+      ]
+    },
+    {
+      "run": "20261220T143647_99332a09",
+      "journal_sha256": "33cb1deb368560fa8155d5ccf1a3301785b23d7db007c8767b70b1dee0328e5d",
+      "candidates": 0
+    }
+  ],
+  "stage": {
+    "kind": "real-model-technique-stage-on-captured-vm-features",
+    "run_id": "20261220T160958_bd62003a",
+    "source_run": "20261220T142726_7fb6bbe1",
+    "sample_sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "metrics": {
+      "model_calls": 2,
+      "prompt_tokens": 1650,
+      "completion_tokens": 130,
+      "minimum_free_ram_bytes": 1228414976,
+      "elapsed_s": 42.9645
+    },
+    "source_journal_sha256": "b2a236f789096729903682000ad8016cd42f9f860185d63bd54164045e742fae",
+    "stage_journal_sha256": "d5a9c1654215f316cc3d8ba581fb808c6721a6805710b8fec5976250854c52b7",
+    "code_sha256": "1e002413b57e1f769347f4e0958e9011cc0de062761a2fa6f7820a392216dab5",
+    "selected": [
+      {
+        "technique_id": "T1555.003",
+        "source": [
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 131,
+            "end_line": 147
+          }
+        ]
+      },
+      {
+        "technique_id": "T1560.002",
+        "source": [
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 10,
+            "end_line": 10
+          },
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 25,
+            "end_line": 25
+          },
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 134,
+            "end_line": 154
+          },
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 116,
+            "end_line": 124
+          },
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 294,
+            "end_line": 315
+          },
+          {
+            "evidence_id": "ev_5986e4fd66234b81",
+            "line": 276,
+            "end_line": 286
+          }
+        ]
+      }
+    ],
+    "full_agent_run": false,
+    "config_sha256": "46fb32bcdce252796d35d2eaba20c07f445e71bf081143ec06021446bc02460e",
+    "manifest_sha256": "e246b13e3512dcea7ee1f19c58a59dd0542027cf7356bbe2b719c7cb4ffe8bc5"
+  },
+  "graph": {
+    "write_archive": "partial",
+    "unresolved": "file_presence_at_archive_time",
+    "archive_message": "supported",
+    "message_send": "partial",
+    "complete_paths": 0
+  }
+}

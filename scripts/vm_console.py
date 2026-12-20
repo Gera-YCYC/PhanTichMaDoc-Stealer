@@ -10,6 +10,7 @@ import select
 import tempfile
 import termios
 import subprocess
+import sys
 import time
 
 ACTIVE = Path("/sys/class/tty/tty0/active")
@@ -72,7 +73,7 @@ def current_session(folder):
     return found[0]
 
 
-def show(console):
+def show(console, observe):
     config = json.loads(Path("/opt/stealer-lab/config/vm.json").read_bytes())
     folder = Path(config["evidence_dir"])
     log = current_session(folder)
@@ -92,7 +93,7 @@ def show(console):
                                         capture_output=True, text=True, timeout=3)
                 route = subprocess.check_output(["ip", "route", "show", "default"], timeout=3)
                 check_at = time.monotonic() + 5
-            if select.select([console], [], [], 0)[0]:
+            if not observe and select.select([console], [], [], 0)[0]:
                 choice = os.read(console, 128).strip()
                 if choice in (b"1", b"2", b"3") and time.monotonic() >= next_request:
                     print("check:" + choice.decode("ascii"), flush=True)
@@ -111,8 +112,9 @@ def show(console):
                 f"  Ubuntu   |   stealer-lab.service: {visible(status.stdout.strip())}   |   RAM available: {available} MiB",
                 "  Default route: " + ("PRESENT" if route.strip() else "none") + "   |   Session: " + visible(log.parent.name),
                 "",
+                "  LIVE  |  Static analysis in this VM  |  Agent on Windows" if observe else
                 "  STATIC CHECK  |  1 PythonStealer   2 Gomorrah .NET   3 ASP.NET   + Enter",
-                "  " + hint,
+                "  " + ("Session totals from the current VM service" if observe else hint),
                 "",
                 "  Calls: {calls}     Completed: {done}     OK: {ok}     Rejected: {rejected}".format(**counts),
                 "",
@@ -164,7 +166,7 @@ def main():
                 os.setgroups([])
                 os.setgid(account.pw_gid)
                 os.setuid(account.pw_uid)
-                show(console)
+                show(console, "--observe" in sys.argv)
             except BrokenPipeError:
                 os._exit(0)
             except BaseException:

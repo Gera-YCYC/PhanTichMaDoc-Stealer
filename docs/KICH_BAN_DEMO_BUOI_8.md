@@ -1,20 +1,26 @@
 # Kịch bản quay StealerLab · Buổi 8
 
-**Thời lượng dự kiến 6 phút 40 giây.** Chỉ đọc phần trích dẫn. Dừng một nhịp ở mỗi con số hoặc dòng chứng cứ để người xem kịp theo dõi. Nếu quay một mình, thu riêng cửa sổ StealerLab và đặt lời thoại ở cửa sổ khác.
+## Quay từ lúc máy ảo còn tắt
 
-**Quay trực tiếp với máy ảo.** Ở thư mục dự án chạy `.\scripts\Start-Web.ps1 -ShowVM`. Giữ cửa sổ điều khiển và cửa sổ theo dõi mở. Quay cả màn hình nếu cần chuyển giữa Chrome và VMware. Màn hình Ubuntu có chữ **STEALERLAB / VM TOOL MONITOR**. Nếu web đã bật, có thể mở riêng màn hình VM từ PowerShell thứ hai bằng `.\.venv\Scripts\python.exe -m scripts.show_vm`.
+**Bắt đầu ở cửa sổ `Demo-Buoi-8.cmd`.** Mở tệp này ở thư mục gốc trên máy lab đã cài đặt. Nếu đã có phiên lab đang mở, chờ lượt hiện tại kết thúc, bấm **Tắt lab** và chờ PowerShell xác nhận VM và Ollama đã dừng. Các mẫu, công cụ và trọng số đã được cài từ trước. Phần trình diễn bắt đầu từ lúc khởi động hệ thống.
 
-**Đoạn quay trực tiếp nên đặt sau câu mở đầu** · Chọn `public_python2024.bin` trong **Mẫu trong VM**, bấm **Kiểm tra nhanh trong VM**, chuyển sang VMware. Chỉ ba dòng `OK` liên tiếp và 12 ký tự đầu SHA-256. Thử lại với `public_gomorrah.bin` để thấy công cụ cuối thay đổi. Có thể thao tác ở menu VMware bằng cách bấm vào vùng đen rồi nhấn **1 + Enter** cho Python, **2 + Enter** cho Gomorrah, **3 + Enter** cho ASP.NET. Đợi ít nhất 6 giây giữa hai lần chọn. Khi VMware đang giữ chuột, bấm **Ctrl + Alt** để về Windows. Nếu giao diện VM chưa nhận phím, dùng nút trên web. Số Calls là tổng lượt gọi của phiên dịch vụ VM.
+1. Bật ghi toàn màn hình khi thấy dòng **Nhan Enter de bat dau khoi dong lab**. Nhấn **Enter** một lần. Có thể thay thao tác này bằng lệnh `.\scripts\Start-Web.ps1 -ShowVM` từ PowerShell tại thư mục gốc.
+2. Quay VMware bật Ubuntu. Chờ khởi động, kiểm tra mô hình, đồng bộ mã và xác nhận cách ly. Giữ các cửa sổ điều khiển mở. Khi hiện `stealer-lab login:`, để trống và chờ cửa sổ điều khiển đến bước `[3/3]`. Kết nối dùng khóa SSH đã cấu hình trên máy lab. Màn hình Ubuntu tự chuyển sang **VM TOOL MONITOR**. Khi VMware giữ chuột, nhấn **Ctrl + Alt** để về Windows.
+3. Đặt cửa sổ web mới bên trái, VMware bên phải. Nếu cần, mở [Điều tra mới](http://127.0.0.1:4180/#new) sau khi web sẵn sàng. Trên máy ảo chỉ vào `Default route: none`, mã phiên và `Calls: 0`. Trên web chỉ vào tên mô hình, trạng thái VM, **Chưa chạy** và các bộ đếm 0. Lịch sử lúc này đang thu gọn.
+4. Trong **Mẫu trong VM** chọn `public_python2024.bin`. Bấm thẳng **Chạy điều tra** một lần. Để dành **Kiểm tra nhanh trong VM** cho phần phụ sau khi quay, vì nút này gọi ba công cụ theo quy trình cố định và làm tăng bộ đếm VM.
+5. Mở **Nhật ký**, đọc mã lượt mới trên web. Dòng mới nhất xuất hiện phía trên. Quay lúc agent gọi công cụ đầu tiên, VM hiện `START` rồi trả trạng thái và phần đầu SHA-256. Đối chiếu với thông tin của cùng mẫu sau khi có báo cáo. Trong lúc Qwen tổng hợp, số yêu cầu mô hình có thể tăng dù công cụ VM đang chờ.
+6. Sau khi hoàn tất, giữ nguyên mã lượt. Ghi lại số lần gọi, thời gian và kết luận của chính lượt vừa chạy. Mở **Bản đồ chứng cứ** → chọn một nút và một đường nối → **Nhận định** → **Hỏi đáp**. Hỏi “Mắt xích nào còn thiếu bằng chứng?” rồi mở trích dẫn. Xem tiếp **YARA**, **Gán nhãn**, **Đánh giá**. Với .NET, chọn `public_gomorrah.bin` và điều tra lượt mới. Có thể dùng `clean_ms_aspnet_compiler.bin` làm đối chứng lành. Bộ đếm trên VM tính cả phiên dịch vụ, bộ đếm trên web tính riêng từng lượt.
+7. Kết thúc bằng **Tắt lab**, chờ xác nhận dừng. Muốn quay lại từ lúc máy tắt, mở lại tệp khởi động. Làm mới trang chỉ thay đổi giao diện và giữ nguyên phiên VM.
 
-> Em chọn một tệp có sẵn trong máy ảo. Mỗi dòng vàng cho biết công cụ bắt đầu, dòng xanh là kết quả vừa trả về. Em đối chiếu mã băm để chắc chắn các bước đang xét cùng tệp. Với mẫu Python, sau nhận dạng và kiểm tra định dạng, hệ thống đi vào nhánh PyInstaller. Với mẫu .NET, hệ thống gọi ILSpy. Đây là bước kiểm tra công cụ theo quy trình cố định, còn bây giờ em sẽ trình bày cách agent chọn hành động.
+**Lời thoại khi máy khởi động**
 
-**Quay lượt ReAct mới** · Trên web chọn lại Python, bấm **Chạy điều tra** đúng một lần sau khi bắt đầu ghi hình. Tab **Nhật ký** cho thấy mã lượt mới và tiến trình. Đặt cạnh VMware hoặc chuyển cửa sổ khi có bước gọi công cụ. Lúc Qwen suy luận hoặc duyệt kết quả, VM có thể chưa nhận thêm lệnh. Chờ báo cáo của đúng lượt đó. Khi cắt đoạn chờ, giữ mã lượt ở hai đầu. Một lượt mới có thể đi qua các bước khác và cho số liệu khác. Dùng số liệu đúng trên màn hình. Nếu lượt dừng do tài nguyên, giữ thông báo lỗi và chuyển sang ca đã lưu có mã bên dưới.
+> Em bắt đầu từ lúc máy ảo đang tắt. Windows chạy giao diện và mô hình Qwen3 8B. Ubuntu giữ mẫu và cung cấp các công cụ phân tích tĩnh. Khi web sẵn sàng, bộ đếm trên máy ảo vẫn bằng 0. Bây giờ em chọn mẫu và yêu cầu agent bắt đầu. Mỗi dòng mới bên phải là một sự kiện của dịch vụ trong VM. Nhóm em đọc cấu trúc và mã của mẫu, không thực thi mẫu.
 
-**Quay lại phần phân tích kết quả** · Tám cảnh dưới đây dùng lượt Python thật đã lưu ngày 20/12 và bảng đánh giá của cùng đợt. Khi chuyển từ lượt vừa chạy sang lượt này, nói rõ “Em xin mở lại lượt mà nhóm đã đối chiếu từng nhận định để trình bày bảng điểm.” Thời lượng 6 phút 40 giây tính riêng tám cảnh.
+**Thời lượng.** Dự trù khoảng 10 phút cho một lượt Python, cộng thời gian khởi động và thuyết trình. Nếu rút ngắn phần chờ, giữ mã lượt ở cả hai đầu đoạn cắt. Lỗi công cụ, bước thay thế và kết luận chưa đủ chứng cứ đều là kết quả cần giải thích.
 
-**Mở trước khi quay.** [Ca PythonStealer ngày 20/12](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1). Nếu cần mở lại lab từ thư mục dự án, chạy `.\scripts\Start-Web.ps1` trong PowerShell. Tại **Lịch sử** tìm `7fb6bbe1` rồi chọn đúng lượt. Máy phải có nhật ký gốc để mở chứng cứ. Đối chiếu `public_python2024.bin`, `suspicious`, 17 lần gọi công cụ, 59 lần gọi model, 559 giây. Phóng vừa màn hình để thấy cả hai cột.
+## Tám cảnh trình bày kết quả đã chấm
 
-**Phần trực tiếp.** Kiểm tra trạng thái lab và train mô hình xếp hạng trên CPU. Phần điều tra đọc nhật ký ReAct thật đã lưu. Nút **Chạy điều tra** khởi tạo lượt khác. Lượt Python gốc mất hơn 9 phút. Khi chỉ xem lại, có thể mở lab bằng `.\scripts\Start-Web.ps1 -HistoryOnly` sau khi tắt phiên hiện tại và dùng phương án đọc bảng ở cảnh 6.
+Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Nếu tiếp tục với lượt vừa chạy, đọc đúng số liệu và chứng cứ đang hiện. Muốn đối chiếu điểm đã chấm, nói rõ “Em xin mở lượt nhóm đã đối chiếu từng nhận định để trình bày bảng điểm.” Mở **Lịch sử**, tìm `7fb6bbe1` hoặc mở [lượt Python ngày 20/12](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1). Lượt cũ này có 17 lần gọi công cụ, 59 lần gọi mô hình, 559 giây. Nếu chỉ đọc kết quả, dùng `.\scripts\Start-Web.ps1 -HistoryOnly` và bỏ qua thao tác train trực tiếp.
 
 ## 00:00–00:35 · Câu hỏi điều tra
 
@@ -75,6 +81,9 @@
 - **02:20–03:00** · Chốt bằng 1/3 verdict, 44/76 ý, F1 72,13% và mục tiêu cải thiện recall.
 
 ## Phiếu nhắc khi vấn đáp
+
+- **Tại sao dùng Ubuntu cho tệp Windows?** Các công cụ đọc cấu trúc PE, mã .NET và gói Python ở dạng tĩnh. Nhóm chọn Ubuntu Server 2 GB để máy 12 GB còn tài nguyên chạy Qwen. Đề xuất ban đầu dự trù Windows + FLARE-VM 4–6 GB. Việc quan sát hành vi thực thi bằng Procmon hay Sysmon sẽ cần thêm môi trường Windows cô lập.
+- **Vì sao công cụ có sẵn?** Cài đặt là bước chuẩn bị môi trường. Mỗi lần khởi động tạo phiên dịch vụ mới. Thời điểm agent gọi công cụ nằm trong nhật ký trên VM và trong báo cáo của từng lượt.
 
 - **Vì sao chọn Qwen3 8B?** Hướng 6 yêu cầu tối thiểu 7B. Qwen3 8B đáp ứng quy mô, chạy cục bộ qua Ollama và đã cho phản hồi có cấu trúc đối chiếu được với VM. Chưa đủ phép so cùng điều kiện để nói 8B tốt hơn 7B trên toàn bài.
 - **I và J ở đâu?** Slide ghi I là .NET 5.632 byte và J là PyInstaller khoảng 8 MB. Nhóm dùng mẫu công khai cùng nền tảng do chưa có bộ gốc. Gomorrah 85.041 byte và PythonStealer 22.183.360 byte. Điểm là kết quả kỹ thuật trên bộ phát triển.

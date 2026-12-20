@@ -166,6 +166,13 @@ def locate(run, profile_path, reviews, historical=None):
     }
 
 
+def python_origins():
+    historical = {}
+    for run in ("20261127T211223_9602dfdd", "20261127T230331_8bd30a1f"):
+        historical.update(reconstruct(events(run)))
+    return historical
+
+
 def evaluate(branch="python"):
     if branch != "python":
         from eval.web_report_quality import dotnet_profiles
@@ -175,9 +182,7 @@ def evaluate(branch="python"):
             "runs": [locate(run, profile_path, "web-dotnet-quality")],
             "scope": "Rows in the pinned ILSpy output and logged report requests. Presence does not establish a complete data flow or human validation.",
         }
-    historical = {}
-    for run in ("20261127T211223_9602dfdd", "20261127T230331_8bd30a1f"):
-        historical.update(reconstruct(events(run)))
+    historical = python_origins()
     return {
         "runs": [
             locate(run, PROFILE, "web-python-quality", historical)

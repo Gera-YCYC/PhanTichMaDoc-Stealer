@@ -77,7 +77,7 @@ try {
     }
     & '.\.venv\Scripts\python.exe' scripts/wait_lab_ready.py --config $Config --manifest @manifests
     if ($LASTEXITCODE -ne 0) { throw 'VM/model not ready; do not start the demo yet' }
-    Write-Output 'Lab ready; use scripts/Run-Demo.ps1.'
+    Write-Output 'Lab ready.'
 } catch {
     try {
         if ($modelStartedHere) { & .\scripts\Stop-LocalModel.ps1 }

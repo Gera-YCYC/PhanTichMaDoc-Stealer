@@ -1,6 +1,7 @@
 """Loopback UI. Browser inputs never become commands, paths or arbitrary VM actions."""
 
 import argparse
+from datetime import datetime, timezone
 import json
 from hashlib import sha256
 import os
@@ -84,6 +85,34 @@ def health():
     except (OSError, ValueError, RuntimeError):
         pass
     return result
+
+
+def live_progress(run, sample):
+    """Count dispatched requests from the current job only, ignoring an unfinished last line."""
+    from stealer_agent.journal import verified_entries
+
+    raw = (directory(run) / "events.jsonl").read_bytes()
+    lines = raw[:raw.rfind(b"\n") + 1].splitlines()
+    if not lines:
+        return None
+    entries = verified_entries(lines)
+    first = next(entries)
+    if first["event"] != "run_started" or first["sample"] != sample:
+        raise ValueError("Nhật ký không khớp với mẫu đang chạy.")
+    started = datetime.fromisoformat(first["timestamp"])
+    calls = models = 0
+    for event in entries:
+        if event["event"] == "run_finished":
+            result = event["result"]
+            if result["run_id"] != run or result["sample"] != sample:
+                raise ValueError("Báo cáo không khớp mã lượt.")
+            return {k: result["metrics"][k] for k in ("tool_calls", "model_calls", "elapsed_s")}
+        if event["event"] == "sample_binding" and event["run"] != run:
+            raise ValueError("Nhật ký không khớp mã lượt.")
+        calls += event["event"] == "action_dispatched"
+        models += event["event"] == "model_request"
+    elapsed = (datetime.now(timezone.utc) - started).total_seconds()
+    return {"tool_calls": calls, "model_calls": models, "elapsed_s": max(0, int(elapsed))}
 
 
 def reserve(kind):
@@ -447,6 +476,11 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/job":
                 with LOCK:
                     snapshot = {**JOB, "lines": list(JOB["lines"])}
+                if snapshot["active"] and snapshot.get("kind") == "analyze" and snapshot.get("run"):
+                    try:
+                        snapshot["progress"] = live_progress(snapshot["run"], snapshot["sample"])
+                    except (OSError, ValueError, KeyError, TypeError):
+                        snapshot["progress"] = None
                 return self.reply(200, snapshot)
             if p == "/api/yara":
                 return self.reply(200, yara_history())
@@ -485,6 +519,7 @@ class Handler(BaseHTTPRequestHandler):
                     PUBLIC as window_receipt, ARCHIVE_PUBLIC, FIELD_PUBLIC, check_public, field_results,
                 )
                 from eval.archive_operations import dashboard as archive_dashboard
+                from eval.archive_technique import PUBLIC as technique_file, dashboard as technique_dashboard
                 from eval.web_v5_review import FIELD_REVIEW, REVIEW, WRITER_REVIEW, checked_review, reference_breakdown
                 from eval.injection_suite_eval import published_studies
                 from eval.credential_read_study import comparison as read_comparison
@@ -501,6 +536,8 @@ class Handler(BaseHTTPRequestHandler):
                 field_review = checked_review(field=True) if FIELD_REVIEW.is_file() else None
                 if field_review:
                     field_review["final_by_kind"] = reference_breakdown(field_review)
+                    if technique_file.is_file():
+                        field_review["archive_technique"] = technique_dashboard(read(technique_file))
                     if ARCHIVE_PUBLIC.is_file():
                         archive = check_public(read(ARCHIVE_PUBLIC), archive=True)
                         field_review["archive_comparison"] = archive_dashboard(archive)

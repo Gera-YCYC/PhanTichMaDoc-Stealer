@@ -41,7 +41,7 @@ export function sourceWindow(record, {el, api, button}) {
   select.onchange = changeSource;
   start.oninput = () => { end.value = start.value; clear(); };
   end.oninput = clear;
-  async function lookup() {
+  async function lookup(journalHash) {
     const ticket = ++revision, a = start.valueAsNumber, b = end.valueAsNumber;
     if (!(Number.isInteger(a) && Number.isInteger(b) && 1 <= a && a <= b && b-a < 12 && b <= 100000000)) {
       out.textContent = "Chọn từ 1 đến 12 dòng liên tiếp.";
@@ -56,6 +56,10 @@ export function sourceWindow(record, {el, api, button}) {
       return;
     }
     if (ticket !== revision) return;
+    if (journalHash && result.journal_sha256 !== journalHash) {
+      out.textContent = "Nhật ký tại máy khác với bản dùng để đối chiếu.";
+      return;
+    }
     out.replaceChildren(el("p", "Đã kiểm " + result.inspected + " yêu cầu ở bốn bước. Các bước khác có " +
       Object.values(result.other_phases).reduce((a,b) => a+b, 0) + " yêu cầu ngoài phạm vi đối chiếu."));
     if (result.unsupported.length)
@@ -86,14 +90,15 @@ export function sourceWindow(record, {el, api, button}) {
   controls.append(button("Tra dòng trong nhật ký", lookup));
   box.append(controls, range, out);
   changeSource();
-  box.showLine = async (eid, n) => {
+  box.showLine = async (eid, n, last = n, journalHash) => {
     select.value = eid;
     if (!select.value) throw Error("Nguồn không có trong lượt này.");
     changeSource();
-    start.value = end.value = n;
+    start.value = n;
+    end.value = last;
     box.open = true;
     box.scrollIntoView({block:"start"});
-    await lookup();
+    await lookup(journalHash);
   };
   return box;
 }

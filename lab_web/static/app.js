@@ -58,9 +58,12 @@ async function api(path, body) {
   return obj;
 }
 function updateMeta() {
-  const v = init.samples[$("#sample").value];
-  $("#filemeta").textContent =
-    v.branch + " · " + v.bytes.toLocaleString("vi") + " byte";
+  const name = $("#sample").value;
+  const v = init.samples[name];
+  $("#filemeta").textContent = v ? v.branch + " · " + v.bytes.toLocaleString("vi") + " byte" : "";
+  if ($("#selected-file")) $("#selected-file").textContent = name;
+  $("#start").disabled = !v || job.active || init.history_only;
+  $("#vm-check").disabled = !v || job.active || init.history_only || $("#vm-check").dataset.pending === "1";
 }
 async function bootstrap() {
   init = await api("init");
@@ -99,6 +102,50 @@ function historyView() {
     h.append("Chưa có lượt phân tích mẫu thật trên máy.");
   else if (!h.childElementCount) h.append("Chưa tìm thấy lượt phù hợp.");
 }
+function showMetrics(verdict, metrics) {
+  $("#metrics").replaceChildren(
+    ...[
+      [verdict, "Verdict của agent"],
+      [metrics?.tool_calls ?? "…", "Lần gọi công cụ"],
+      [metrics?.model_calls ?? "…", "Lần gọi model"],
+      [metrics ? Math.round(metrics.elapsed_s) + " s" : "…", "Thời gian"],
+    ].map(([v, k]) => {
+      const d = el("div");
+      d.append(el("b", v), el("small", k));
+      return d;
+    }),
+  );
+}
+
+function followInvestigation() {
+  request++;
+  renderVersion++;
+  record = item = answerResult = questionDraft = null;
+  view = "log";
+  $("#history-filter").value = "";
+  $("#history-group").open = false;
+  $("#vm-result").hidden = true;
+  $("#panel").replaceChildren();
+  $("#banner").textContent = "";
+  $("#meta").textContent = "";
+  $("#run").textContent = "";
+  $("#title").textContent = "Đang bắt đầu điều tra";
+  $("#metrics").replaceChildren();
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("selected", b.dataset.view === view));
+  history.replaceState(null, "", "#new");
+  historyView();
+}
+
+function showLiveLog() {
+  $("#title").textContent = job.sample;
+  $("#run").textContent = job.run || "Đang tạo mã lượt";
+  $("#meta").textContent = "ReAct · Bước mới nhất ở trên cùng";
+  showMetrics("Đang chạy", job.progress);
+  const panel = $("#panel");
+  panel.replaceChildren(el("h2", "Nhật ký trực tiếp"));
+  for (const line of [...job.lines].reverse()) panel.append(el("div", line, "card"));
+}
+
 async function load(id, initial = false) {
   const n = ++request;
   const r = await api("case/" + id);
@@ -110,18 +157,7 @@ async function load(id, initial = false) {
   $("#run").textContent = r.run;
   $("#title").textContent = r.sample;
   $("#meta").textContent = init.samples[r.sample].branch + "  ·  " + r.model + "  ·  SHA-256 " + r.sha;
-  $("#metrics").replaceChildren(
-    ...[
-      [r.verdict, "Verdict của agent"],
-      [r.metrics.tool_calls, "Lần gọi công cụ"],
-      [r.metrics.model_calls, "Lần gọi model"],
-      [Math.round(r.metrics.elapsed_s) + " s", "Thời gian"],
-    ].map(([v, k]) => {
-      const d = el("div");
-      d.append(el("b", v), el("small", k));
-      return d;
-    }),
-  );
+  showMetrics(r.verdict, r.metrics);
   historyView();
   if (initial && (view === "evaluation" || view === "yara")) return;
   await render();
@@ -134,8 +170,7 @@ async function check() {
   }
   const h = await api("health");
   $("#health").textContent =
-    "● Ollama " +
-    (h.ollama ? "sẵn sàng" : "chưa kết nối") +
+    "● " + (h.ollama ? h.model + " · Ollama sẵn sàng" : "Ollama chưa kết nối") +
     "　·　VM " +
     (h.vm ? "cô lập" : "chưa kết nối");
   if (h.free_host_bytes != null) {
@@ -705,6 +740,15 @@ function map(panel) {
     panel.append(section);
   }
 }
+async function openSourceRange(run, eid, first, last = first, journalHash) {
+  view = "qa";
+  await load(run);
+  if (record?.run !== run || view !== "qa") return;
+  const box = document.querySelector("#source-window");
+  if (!box) throw Error("Lượt này thiếu dữ liệu tra dòng.");
+  await box.showLine(eid, first, last, journalHash);
+}
+
 async function openReportClaim(run, claimId) {
   view = "claims";
   if (record?.run === run) await render();
@@ -1060,7 +1104,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
         "writer-20261220": data.component_review,
         "field-20261220": data.writer_review,
       }[batch.id];
-      renderCohortReview(panel, review, {el, table, button, percent, history: init.history, openReportClaim, baseline});
+      renderCohortReview(panel, review, {el, table, button, percent, history: init.history, openReportClaim, openSourceRange, baseline});
     }
     return;
   }
@@ -1168,14 +1212,8 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   }
   if (data.source_sections?.[sample]) {
     const study = data.source_sections[sample];
-    const openLine = init.history.some(item => item.run === study.run) ? async (n) => {
-      view = "qa";
-      await load(study.run);
-      if (record?.run === study.run && view === "qa") {
-        const box = document.querySelector("#source-window");
-        if (box) await box.showLine(study.eid, n);
-      }
-    } : null;
+    const openLine = init.history.some(item => item.run === study.run)
+      ? n => openSourceRange(study.run, study.eid, n) : null;
     sectionStudy(panel, study, {el, button, table, openLine});
   }
   if (data.guard_claims) renderGuardAudit(panel, data.guard_claims, el, table);
@@ -2436,6 +2474,10 @@ async function render() {
     panel.append(paired);
   }
   if (!record) {
+    if (job.active && job.kind === "analyze" && view === "log") {
+      showLiveLog();
+      return;
+    }
     panel.append(
       el("p", "Chọn một lượt đã chạy hoặc bắt đầu điều tra mẫu trong VM."),
     );
@@ -3008,8 +3050,9 @@ async function launch(kind) {
   if (kind === "analyze" && $("#fresh-context").checked) options.fresh_context = true;
   await api(kind, options);
   if (kind === "analyze") {
-    view = "log";
-    await render();
+    followInvestigation();
+    job = {active: true, kind, sample: options.sample, lines: []};
+    $("#start").disabled = true;
   }
   await poll();
 }
@@ -3019,9 +3062,16 @@ async function poll() {
   try {
     const old = job;
     job = await api("job");
+    if (job.active && job.kind === "analyze" &&
+        (!old.active || old.kind !== "analyze" || (old.run && old.run !== job.run))) {
+      followInvestigation();
+    }
     $("#close-lab").disabled = job.active;
-    $("#start").disabled = job.active || init.history_only;
-    $("#vm-check").disabled = job.active || init.history_only || $("#vm-check").dataset.pending === "1";
+    if (job.active && job.kind === "analyze") $("#sample").value = job.sample;
+    $("#sample").disabled = job.active;
+    const canStart = !job.active && !init.history_only && Boolean($("#sample").value);
+    $("#start").disabled = !canStart;
+    $("#vm-check").disabled = !canStart || $("#vm-check").dataset.pending === "1";
     for (const control of document.querySelectorAll("button[data-claim-review]")) {
       control.disabled = job.active || init.history_only || control.dataset.pending === "1";
     }
@@ -3033,10 +3083,18 @@ async function poll() {
       : job.error || (job.yara_run ? "Đã ghi lượt YARA " + job.yara_run : "");
     if (!job.active && old.active && !["vm-check", "question", "claim-review", "dotnet-supplement", "field-review"].includes(old.kind)) {
       await bootstrap();
-      if (job.run) await load(job.run);
-      else await render();
+      if (job.run && init.history.some(entry => entry.run === job.run)) {
+        if (job.kind === "analyze") history.replaceState(null, "", "#run=" + job.run);
+        await load(job.run);
+      } else if (old.kind === "analyze") {
+        $("#title").textContent = "Lượt điều tra đã dừng";
+        $("#metrics").replaceChildren();
+        $("#banner").textContent = job.error || "Chưa có báo cáo của lượt này.";
+      } else await render();
     }
-    if (job.active && view === "log") {
+    if (job.active && view === "log" && job.kind === "analyze") {
+      if (!record) showLiveLog();
+    } else if (job.active && view === "log") {
       const p = $("#panel");
       p.replaceChildren(el("h2", "Nhật ký trực tiếp · " + (job.sample || job.kind)));
       if (job.run) p.append(el("small", job.run));
@@ -3120,7 +3178,20 @@ try {
   if (!request && !renderVersion) {
     const runId = new URLSearchParams(location.hash.slice(1)).get("run");
     const match = init.history.find(entry => entry.run === runId);
-    if (match) {
+    if (location.hash === "#new" && !init.history_only) {
+      $("#history-group").open = false;
+      $("#title").textContent = "Điều tra mới";
+      $("#meta").textContent = "Chọn mẫu trong VM rồi bấm Chạy điều tra để bắt đầu.";
+      showMetrics("Chưa chạy", {tool_calls: 0, model_calls: 0, elapsed_s: 0});
+      const selection = el("strong");
+      selection.id = "selected-file";
+      $("#panel").replaceChildren(selection);
+      const placeholder = new Option("Chọn mẫu…", "", true, true);
+      placeholder.disabled = true;
+      $("#sample").prepend(placeholder);
+      $("#sample").value = "";
+      updateMeta();
+    } else if (match) {
       $("#history-filter").value = match.run;
       if (Object.hasOwn(init.samples, match.sample)) {
         $("#sample").value = match.sample;

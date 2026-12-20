@@ -134,7 +134,7 @@ Digest Qwen3 8B của đợt bàn giao là `500a1f067a9f782620b40bee6f7b0c89e17a
 <a id="chay-web"></a>
 ## Chạy bằng giao diện web
 
-**Demo có cửa sổ VMware.** Trên máy lab đã cài đặt, chạy `.\scripts\Start-Web.ps1 -ShowVM`. Màn hình Ubuntu cập nhật từ nhật ký dịch vụ mỗi giây trong tối đa hai giờ. Trong Chrome chọn mẫu rồi bấm **Kiểm tra nhanh trong VM** để đối chiếu tên công cụ và 12 ký tự đầu SHA-256. Menu trong VM hỗ trợ phím 1, 2 hoặc 3 rồi Enter. Thao tác này chạy quy trình tĩnh cố định và lưu biên nhận vào `evidence/local/vm-checks/`. Để quay vòng ReAct mới, bấm **Chạy điều tra** trên web và theo dõi **Nhật ký** cùng VMware. [Kịch bản và thao tác trực tiếp](docs/KICH_BAN_DEMO_BUOI_8.md)
+**Quay từ lúc máy ảo tắt.** Trên máy lab đã cài đặt, mở [Demo-Buoi-8.cmd](Demo-Buoi-8.cmd), bật quay rồi nhấn **Enter**. Có thể chạy trực tiếp `.\scripts\Start-Web.ps1 -ShowVM`. Chờ Ubuntu hiện `Calls: 0` và web mở [Điều tra mới](http://127.0.0.1:4180/#new). Chọn mẫu rồi bấm **Chạy điều tra**. Bộ đếm trên web dành cho lượt hiện tại. Bảng trong VMware đọc nhật ký của cả phiên dịch vụ mỗi giây trong tối đa hai giờ. Nút **Kiểm tra nhanh trong VM** thực hiện ba thao tác cố định, nên dùng riêng sau khi quay ReAct. Kết thúc bằng **Tắt lab**. [Kịch bản và lời thoại](docs/KICH_BAN_DEMO_BUOI_8.md)
 
 Khi máy dùng bản Ollama đặt riêng, có thể truyền `-OllamaExe` và `-ModelDirectory` cho lệnh khởi động. Để đo tự động ba mẫu qua API của chính web, dùng cửa sổ PowerShell thứ hai sau khi lab sẵn sàng. [Đường dẫn runtime và cách lặp phép đo](docs/TEAM_SETUP.md#lap-lai)
 

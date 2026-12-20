@@ -14,7 +14,9 @@ Hoàn thành agent ReAct phân tích tĩnh stealer .NET và PyInstaller bằng S
 
 ## Sản phẩm nhóm trình diễn
 
-**Quay demo buổi 8.** Mở `.\scripts\Start-Web.ps1 -ShowVM` để xem đồng thời web và nhật ký trong VMware. Kiểm tra nhanh đã chạy trên PythonStealer, Gomorrah và ASP.NET với 9 lần gọi công cụ thành công. Con số này đo hoạt động của công cụ. Điểm agent lấy từ nhật ký ReAct có phản hồi mô hình. Phiên bản hiện tại kiểm tra thêm điều kiện bỏ qua lệnh ghi trước khi nén. Cần đo lại toàn trình để cập nhật điểm. [Kịch bản quay](KICH_BAN_DEMO_BUOI_8.md)
+**Quay demo buổi 8.** [Tệp khởi động](../Demo-Buoi-8.cmd) chờ Enter trước khi bật VMware và Ollama. Mở màn hình điều tra mới, chọn mẫu và bấm **Chạy điều tra**. Thống kê của lượt hiện tại lấy từ nhật ký theo mã lượt. Bảng trong VMware cộng dồn cả phiên dịch vụ. [Kịch bản quay](KICH_BAN_DEMO_BUOI_8.md)
+
+**Đối chiếu A29.** Trên ba nhật ký Python, mỗi câu hỏi cũ có tối đa 19/28, 15/28 và 19/28 dòng. Sau khi gom, cả ba có đủ 28 dòng. Qwen duyệt riêng đợt cuối và giữ T1560.002. Cần kiểm lại trên các lượt toàn trình và chấm độc lập. [Phạm vi đối chiếu](DOI_CHIEU_LOI_GOI.md#kiem-a29)
 
 Khi demo, nhóm phải phân biệt mục tiêu do bộ điều phối đặt, lựa chọn Qwen thực sự được phép đưa ra, kết quả VM trả và kết luận đã đủ chứng cứ. Cần giữ cả lần Qwen suy luận sai và trường hợp chưa chứng minh được liên kết. [Hai lượt chạy cùng mẫu và điểm của toàn báo cáo](CHAM_GOMORRAH.md)
 

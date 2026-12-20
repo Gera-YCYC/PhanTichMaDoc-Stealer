@@ -1,5 +1,5 @@
 /** Show technical grades for one version, with links only to matching local journals. */
-export function renderCohortReview(panel, review, {el, table, button, percent, history, openReportClaim, baseline}) {
+export function renderCohortReview(panel, review, {el, table, button, percent, history, openReportClaim, openSourceRange, baseline}) {
   const labels = {correct: "Đúng", incorrect: "Sai", unsupported: "Thiếu căn cứ"};
   const names = {aspnet: "ASP.NET Compiler", python: "PythonStealer", gomorrah: "Gomorrah"};
   const stages = {raw: "Trước tự duyệt", final: "Sau tự duyệt"};
@@ -89,6 +89,32 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
       original.append(local.has(archive.run) ? button(title, () => openReportClaim(archive.run, id)) : title, " ");
     }
     block.append(original);
+    section.append(block);
+  }
+
+  const archiveStudy = review.archive_technique;
+  if (archiveStudy && archiveStudy.run === review.cases.python.run) {
+    const block = el("details");
+    block.id = "archive-technique";
+    block.append(el("summary", "PythonStealer · Vì sao Qwen bỏ sót " + archiveStudy.technique + "?"),
+      el("p", "Mục A29 có " + archiveStudy.count + " dòng tham chiếu. Trong mỗi lượt gốc, các dòng này nằm rải rác " +
+        "ở nhiều câu hỏi. Bảng so sánh số dòng có mặt trong một câu hỏi trước và sau khi gom chứng cứ."));
+    const versions = ["14/12 · Thành phần", "20/12 · Ghi tệp", "20/12 · Lời gọi"];
+    table(["Đợt", "Số câu hỏi gốc", "Nhiều nhất", "Sau khi gom"], archiveStudy.rows.map((row, i) => [
+      versions[i], row.requests, row.best + "/" + archiveStudy.count, row.grouped + "/" + archiveStudy.count,
+    ]), block);
+    block.append(el("p", "Qwen chỉ duyệt lại đợt cuối. Trong " + archiveStudy.model_calls + " lần gọi (" +
+      archiveStudy.elapsed_s.toLocaleString("vi", {maximumFractionDigits: 1}) + " giây), mô hình giữ T1555.003 và " +
+      archiveStudy.technique + ". Mã cho thấy khả năng nén có điều kiện. Chưa xác nhận tệp có mặt lúc nén. " +
+      "Điểm và kết luận ở trên thuộc lượt ReAct gốc."));
+    const sources = el("div", undefined, "actions");
+    for (const [first, last] of archiveStudy.required) {
+      const title = "Dòng " + first + "–" + last;
+      sources.append(local.has(archiveStudy.run)
+        ? button(title, () => openSourceRange(archiveStudy.run, archiveStudy.eid, first, last, archiveStudy.journal_sha256))
+        : el("span", title));
+    }
+    block.append(sources);
     section.append(block);
   }
 

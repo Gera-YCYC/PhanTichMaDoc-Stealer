@@ -26,7 +26,7 @@ body {
     sans-serif;
 }
 header {
-  height: 66px;
+  min-height: 66px;
   border-bottom: 1px solid #344044;
   display: flex;
   align-items: center;
@@ -35,6 +35,7 @@ header {
   background: #121e20;
 }
 .brand {
+  white-space: nowrap;
   font-size: 23px;
   letter-spacing: -1px;
 }
@@ -202,6 +203,11 @@ article {
 #banner:not(:empty) {
   color: #ffddaa;
   margin-bottom: 14px;
+}
+#history-group > summary {
+  cursor: pointer;
+  margin: 16px 0;
+  font-weight: 600;
 }
 #history {
   max-height: 54vh;
@@ -382,7 +388,11 @@ textarea {
   font-size: 13px;
   overflow-wrap: anywhere;
 }
+#close-lab { white-space: nowrap; }
+#selected-file { overflow-wrap: anywhere; color: #ceef9f; }
 @media (max-width: 900px) {
+  header { gap: 10px; padding: 10px 16px; }
+  header .context { display: none; }
   main {
     grid-template-columns: 210px 1fr;
   }
@@ -406,11 +416,14 @@ textarea {
     max-height: 90px;
   }
   header {
-    padding: 0 14px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
     gap: 8px;
   }
-  .context {
-    display: none;
+  #health {
+    order: 3;
+    width: 100%;
+    font-size: 13px;
   }
   article {
     padding: 20px 14px;

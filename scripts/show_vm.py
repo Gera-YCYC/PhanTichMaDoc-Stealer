@@ -46,7 +46,7 @@ def main():
         local = build_opener(ProxyHandler({}))
         for _ in range(30):
             try:
-                with local.open(origin + "/api/init", timeout=3) as response:
+                with local.open(origin + "/api/init", timeout=45) as response:
                     state = json.load(response)
                 if not state["managed_lab"] or state["history_only"]:
                     raise SystemExit("Live lab required.")
@@ -55,16 +55,21 @@ def main():
                 time.sleep(1)
         else:
             raise SystemExit("The web lab did not respond.")
-        demo = "20261220T142726_7fb6bbe1"
-        fragment = "#run=" + demo if any(item["run"] == demo for item in state["history"]) else ""
-        webbrowser.open_new(origin + "/" + fragment)
+        # The operator chooses a sample after the VM monitor has drawn its first frame.
+        print("Waiting for the VM console before opening a new investigation.", flush=True)
     subprocess.Popen([work / "vmware.exe", vmx], cwd=ROOT)
     print("VM console active. Keep this window open until the demo ends.", flush=True)
     viewer = Path(__file__).with_name("vm_console.py")
     command = ["ssh", *SSH, "-o", "ConnectTimeout=6", DEST, "sudo -n python3 -"]
+    if args.open_browser:
+        command[-1] += " --observe"
+    opened = False
     with viewer.open("rb") as script, subprocess.Popen(command, stdin=script, stdout=subprocess.PIPE) as guest:
         for line in guest.stdout:
-            if line in CHECKS:
+            if args.open_browser and not opened and line == b"live\n":
+                webbrowser.open_new_tab(origin + "/#new")
+                opened = True
+            elif not args.open_browser and line in CHECKS:
                 try:
                     request_check(origin, CHECKS[line])
                 except (ValueError, OSError, KeyError):

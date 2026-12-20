@@ -102,3 +102,25 @@ python -m eval.operation_window collect --archive --study kiem-thu-moi
 python -m eval.operation_window review --archive --study kiem-thu-moi
 python -m eval.operation_window report --archive --study kiem-thu-moi
 ```
+
+<a id="kiem-a29"></a>
+## Mục A29 và kỹ thuật nén T1560.002
+
+Trong **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET**, mở phần PythonStealer về T1560.002. Trên máy có nhật ký tương ứng, bấm **Dòng 116–124**, **Dòng 276–286**, **Dòng 308–315** để xem các quan sát VM và những yêu cầu đã nhận từng đoạn. Các khoảng này thuộc bộ đáp án kỹ thuật PY24-A29.
+
+| Lượt Python | Số yêu cầu tạo hoặc duyệt chứng cứ | Nhiều nhất trong một yêu cầu cũ | Bộ chọn sau sửa | Qwen duyệt lại riêng |
+|---|---:|---:|---:|---|
+| `20261214T060220_7bc19f8f` | 18 | 19/28 | 28/28 | Chưa đo |
+| `20261220T125409_a835931a` | 22 | 15/28 | 28/28 | Chưa đo |
+| `20261220T142726_7fb6bbe1` | 22 | 19/28 | 28/28 | Giữ T1560.002 |
+
+Phép kiểm tính các dòng tham chiếu trong bốn bước tạo câu, duyệt thao tác, duyệt kỹ thuật và duyệt luồng. Cả ba lượt đều đã có đủ dòng khi gộp tất cả câu hỏi. Mỗi đợt còn kiểm thêm hai nhật ký .NET. Bộ chọn không đề xuất gói chứng cứ nén này ở cả sáu nhật ký đó. Đây là ba lần đo trên cùng ba tệp phát triển.
+
+Qwen3 8B đã nhận hai yêu cầu riêng trên đặc trưng VM của lượt cuối, dùng 1.650 token vào, 130 token ra trong 42,9645 giây. Cả hai trích dẫn qua kiểm tra nguồn. T1555.003 vốn có ở C14, T1560.002 mô tả khả năng nén có điều kiện. Chưa xác nhận nội dung thực sự nằm trong bản nén hay được gửi. Kết quả này chưa chứng minh nguyên nhân duy nhất của việc bỏ sót. Điểm toàn trình lấy theo báo cáo gốc.
+
+Từ thư mục dự án, lệnh đầu đối chiếu [biên nhận đã lọc](../deliverables/real-demo-evidence/archive-technique-20261220.json) với các đợt đo và đáp án. Lệnh sau cần mã nguồn phiên bản đo, các nhật ký riêng và thư mục phép kiểm `20261220T160958_bd62003a`. Nó kiểm chuỗi băm, dựng lại yêu cầu, đối chiếu phản hồi Ollama và kiểm các dòng dẫn chứng đã lưu.
+
+```powershell
+python -m eval.archive_technique
+python -m eval.archive_technique --replay
+```
