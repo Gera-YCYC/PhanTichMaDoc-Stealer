@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from .syntax_context import related_contexts
 from .operation_facts import extract_operations
-from .operation_selection import PRIMARY_LIMIT, select_operations
+from .operation_selection import PRIMARY_LIMIT, archive_operations, select_operations
 
 if len(sys.argv) != 2:
     raise SystemExit('Expected one trusted snapshot path')
@@ -55,7 +55,10 @@ else:
             for role in witness['roles']:
                 n=role['line']
                 rows[n]=request['record']['lines'][n-1]
-            result.update(lines=[rows[n] for n in sorted(rows)],archive_link=witness)
+            result.update(lines=[rows[n] for n in sorted(rows)], archive_link=witness)
+            chosen.extend(archive_operations(
+                request["record"], operations["facts"], chosen, visible | rows.keys(), witness
+            ))
     except (KeyError, ValueError, TypeError, SyntaxError, RecursionError):
         result['archive_link_status']='unavailable'
     if request.get('verify_staging'):

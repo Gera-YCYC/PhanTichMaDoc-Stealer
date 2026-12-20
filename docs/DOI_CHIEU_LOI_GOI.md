@@ -57,3 +57,48 @@ python -m eval.web_v5_review --field
 ```
 
 Để đo bản sửa từ đầu, chạy web với VM và model theo [hướng dẫn của nhóm](TEAM_SETUP.md), sau đó dùng `.\scripts\Measure-Web.ps1 -Rounds 1` ở cửa sổ PowerShell thứ hai. Giữ mã lượt đầu tiên, đối chiếu từng câu theo nội dung và dòng trích dẫn vì mã C có thể đổi. Mỗi lần thay mã nguồn cần đo lại chuỗi ổn định trên cùng phiên bản. [Việc còn lại](CONG_VIEC_CON_LAI.md)
+
+## Kiểm lại hai thao tác xử lý thư trên PythonStealer
+
+**Điểm khác biệt nằm ở lần đính kèm thứ hai.** Trong lượt `20261220T142726_7fb6bbe1`, C20 trích dòng 94 và được chấm cho A35. A20 cần dòng 102, nơi chương trình dùng chính phần MIME đã nhận dữ liệu từ tệp. C1 có cả ý đọc tệp và đính kèm nhưng bị loại khi duyệt chung. C43 còn giữ ý đọc tệp. A21 cần thấy lệnh chuyển thư thành chuỗi trên đúng đối tượng. [Phiếu trước và sau duyệt](../deliverables/real-demo-evidence/web-field-review.json)
+
+Ở bước 7 của lượt gốc, VM chọn ba thao tác, rồi bộ kiểm tra đường đi của tệp nén mới trả thêm vị trí đính kèm và chuyển thư thành chuỗi. Bản sửa xét tiếp hai vị trí đúng với các vai trò trong đường đi đã kiểm chứng. Tất cả dòng dùng để xác định thư viện, đối tượng và lời gọi phải có sẵn. Mỗi tìm kiếm tối đa 8 thao tác, dùng chung ngân sách 4.000 ký tự tính cả chi phí từng dòng. [Bộ chọn trong VM](../vm_tools/operation_selection.py) · [Kiểm tra giới hạn](../tests/test_operation_selection.py)
+
+| Mục kiểm tra | Dòng đối chiếu | Kết quả duyệt riêng |
+|---|---|---|
+| A20 · Đính kèm phần MIME | 16, 90, 102 | Qwen giữ lời gọi. Phần nối với nội dung tệp còn trích 82 và 90–103. |
+| A21 · Chuyển thư thành chuỗi | 16, 90, 103 | Qwen giữ lời gọi trên cùng đối tượng thư. |
+| Chuỗi thư → đối số gửi | 103–109 cùng bằng chứng đính kèm | Đủ căn cứ tĩnh cho đối số. Việc gửi thành công còn bỏ ngỏ. |
+| Ghi tệp → nén | 123–124, 308–315, 276–286 | Đường dẫn nằm dưới thư mục nén. Chưa xác nhận tệp còn hiện diện lúc nén. |
+
+### Phạm vi phép đo
+
+Nhóm giữ thứ tự và tham số của 12 truy vấn Python và 15 truy vấn .NET ở đợt lời gọi. Mỗi truy vấn phải trả lại đúng các dòng, nhóm tìm kiếm và liên kết cú pháp cũ. Đã so khớp 93 tệp giữa máy thật với VM cô lập. Trong 34 lần gọi công cụ, bước 3 trên Python báo lỗi dịch ngược như lượt gốc. Agent vẫn có chứng cứ do công cụ khác cung cấp. Sau khi thu dữ liệu, VM được tắt để dành RAM cho Qwen3 8B cục bộ. [Biên nhận tổng hợp](../deliverables/real-demo-evidence/archive-operations-20261220.json)
+
+| Mẫu | Truy vấn | Thao tác cũ → mới | Thao tác Qwen giữ | Nhận định liên kết được giữ |
+|---|---:|---:|---:|---:|
+| PythonStealer | 12 | 21 → 23 | 23 | 6 |
+| Gomorrah | 15 | 26 → 26 | 26 | 2 |
+
+Qwen trả 21 phản hồi trong 116,846 giây suy luận, dùng 16.123 token vào và 850 token ra. Trên 12 tìm kiếm Python, chỉ lượt tìm thứ hai tăng từ 3 lên 5 thao tác. Hai mục A20 và A21 đều có đủ dòng tham chiếu trong nhận định được duyệt. Bản đồ chuyển cạnh thư → đối số gửi từ `partial` sang `supported`. Cạnh ghi → nén vẫn `partial` nên số đường nối đầy đủ từ đầu đến cuối bằng 0. [Mã đối chiếu hai bản đồ](../eval/archive_operations.py)
+
+Đây là kết quả kiểm tra từng thao tác và liên kết trên truy vấn cố định. Lượt ReAct tự chọn truy vấn có thể đi theo hướng khác. Nhóm dùng báo cáo web gốc để tính điểm 44/76 và F1 72,13% cho tới khi chấm xong lượt mới.
+
+### Mở và kiểm tra lại
+
+1. Chạy `.\scripts\Start-Web.ps1 -HistoryOnly` rồi vào **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET**.
+2. Mở **PythonStealer · Kiểm lại hai thao tác xử lý thư**. Trên máy có nhật ký gốc, nhấn C1, C20 hoặc C43 để đối chiếu với báo cáo cũ. Bản Git có các bảng và số dòng đã lọc.
+3. Chạy lệnh đầu bên dưới trong môi trường Python của dự án để kiểm biên nhận công khai. Lệnh thứ hai cần cả nhật ký gốc lẫn nhật ký thu mới trong `private/operation-window`. Lệnh đó dựng lại câu hỏi và đối chiếu từng phản hồi đã lưu.
+
+```powershell
+python -m eval.operation_window public --archive
+python -m eval.operation_window verify --archive
+```
+
+Để đo một đợt mới trên máy lab có hai nhật ký gốc, bật lab qua `.\scripts\Start-Web.ps1` và chờ xác minh VM xong. Mở PowerShell thứ hai tại thư mục dự án, kích hoạt môi trường và chạy ba lệnh dưới khi web rảnh. Thay `kiem-thu-moi` bằng tên mới cho từng đợt. Kết quả riêng nằm ở `private/operation-window/kiem-thu-moi/review-1/summary.json`. Đóng lab bằng nút trên web khi hoàn tất. [Hướng dẫn cài và chạy](TEAM_SETUP.md#lap-lai)
+
+```powershell
+python -m eval.operation_window collect --archive --study kiem-thu-moi
+python -m eval.operation_window review --archive --study kiem-thu-moi
+python -m eval.operation_window report --archive --study kiem-thu-moi
+```

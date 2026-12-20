@@ -468,7 +468,10 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.named_reader_study import PUBLIC as named_file, published as named_result
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
                 from eval.web_integration import dashboard_batches
-                from eval.operation_window import PUBLIC as window_receipt, FIELD_PUBLIC, check_public, field_results
+                from eval.operation_window import (
+                    PUBLIC as window_receipt, ARCHIVE_PUBLIC, FIELD_PUBLIC, check_public, field_results,
+                )
+                from eval.archive_operations import dashboard as archive_dashboard
                 from eval.web_v5_review import FIELD_REVIEW, REVIEW, WRITER_REVIEW, checked_review, reference_breakdown
                 from eval.injection_suite_eval import published_studies
                 from eval.credential_read_study import comparison as read_comparison
@@ -485,6 +488,9 @@ class Handler(BaseHTTPRequestHandler):
                 field_review = checked_review(field=True) if FIELD_REVIEW.is_file() else None
                 if field_review:
                     field_review["final_by_kind"] = reference_breakdown(field_review)
+                    if ARCHIVE_PUBLIC.is_file():
+                        archive = check_public(read(ARCHIVE_PUBLIC), archive=True)
+                        field_review["archive_comparison"] = archive_dashboard(archive)
                 writer_review = checked_review(writer=True) if WRITER_REVIEW.is_file() else None
                 if writer_review:
                     writer_review["final_by_kind"] = reference_breakdown(writer_review)

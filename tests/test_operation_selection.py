@@ -5,7 +5,7 @@ from copy import deepcopy
 import pytest
 
 from stealer_agent import flow_review
-from vm_tools.operation_selection import select_operations
+from vm_tools.operation_selection import archive_operations, select_operations
 
 
 def select(sites, *, anchors=(2, 3, 4, 5), linked=(), visible=(), long_line=None):
@@ -34,6 +34,37 @@ def test_priority_and_row_budget_apply_to_primary_and_supplemental_slots():
     assert kept == [6, 5, 7, 4, 8, 2]
     assert 3 not in rows
     assert select(sites, long_line=1) == ([], set())
+
+
+def test_archive_calls_use_only_present_rows_from_the_verified_part(tmp_path):
+    from test_archive_link import SOURCE
+    from vm_tools.archive_link import find_witness
+    from vm_tools.evidence import EvidenceStore
+    from vm_tools.operation_facts import extract_operations
+
+    source = SOURCE.replace("    with open", "    msg.attach(note)\n    with open")
+    store = EvidenceStore(tmp_path)
+    page = store.add(sample="draft.txt", sample_sha256="a" * 64,
+                     tool="decompile_python", backend="test", text=source)
+    record = store.get(page["evidence_id"], page["sample_sha256"])
+    facts = extract_operations(record)["facts"]
+    first, second = [f for f in facts if f["operation"] == "mime_attach"]
+    serialize, = [f for f in facts if f["operation"] == "mime_serialize"]
+    present = {row["line"] for row in record["lines"]}
+    witness = find_witness(record, facts, present)
+
+    def additional(selected, rows=present):
+        return archive_operations(record, facts + facts, selected, rows, witness)
+
+    assert additional([]) == [second, serialize]
+    assert additional([first, second]) == [serialize]
+    for binding in second["ranges"][:2]:
+        assert additional([], present - {binding["line"]}) == []
+    assert additional([], present - {second["ranges"][-1]["line"]}) == [serialize]
+    assert additional([dict(first, fact_id=str(i)) for i in range(7)]) == [second]
+    assert additional([dict(first, fact_id=str(i)) for i in range(8)]) == []
+    record["lines"][second["ranges"][0]["line"] - 1]["text"] = "x" * 4000
+    assert additional([]) == []
 
 
 def test_archive_argument_requires_coherent_roles_and_individually_visible_spans(tmp_path):
@@ -135,3 +166,44 @@ def test_field_experiment_keeps_the_two_dropped_claims_separate_from_the_final_s
     next(f for f in row["added"] if f["operation"] == "field_call_argument")["selected"] = False
     with pytest.raises(ValueError, match="Argument vote"):
         check_field_comparison(receipt)
+
+
+def test_archive_comparison_checks_original_lines_and_does_not_upgrade_the_verdict():
+    from eval.archive_operations import dashboard
+    from eval.operation_window import ARCHIVE_PUBLIC, check_public, read
+
+    receipt = check_public(read(ARCHIVE_PUBLIC), archive=True)
+    summary = dashboard(receipt)
+    assert (summary["before"], summary["after"], summary["searches"]) == (21, 23, 12)
+    assert summary["message_send"] == "supported" and summary["write_archive"] == "partial"
+    assert all(v["selected"] for v in summary["sites"])
+    assert [(v["route"], v["selected"]) for v in summary["flows"]] == [
+        ("attachment_payload", True), ("attachment_to_send", True)
+    ]
+    changed = deepcopy(receipt)
+    changed["archive_check"]["sites"][0]["lines"][-1] = [94, 94]
+    with pytest.raises(ValueError, match="Different MIME source"):
+        check_public(changed, archive=True)
+    changed = deepcopy(receipt)
+    changed["archive_check"]["after"]["complete_paths"] = 1
+    with pytest.raises(ValueError, match="Unsupported complete path"):
+        check_public(changed, archive=True)
+    changed = deepcopy(receipt)
+    changed["cases"]["python"]["covered_gaps"].pop()
+    with pytest.raises(ValueError, match="MIME coverage"):
+        check_public(changed, archive=True)
+
+
+def test_archive_comparison_rejects_a_different_attachment_or_missing_row():
+    from eval.operation_window import check_archive_extension
+
+    before = {"lines": [{"line": i} for i in (1, 2, 4, 5)],
+              "archive_link": {"roles": [{"role": "attach", "line": 4}, {"role": "serialize", "line": 5}]}}
+    fact = {"operation": "mime_attach", "ranges": [{"line": 1, "end_line": 2}, {"line": 4, "end_line": 4}]}
+    after = {**before, "operation_facts": [fact]}
+    check_archive_extension(before, after)
+    for index, start, end in ((-1, 2, 2), (0, 1, 3)):
+        changed = deepcopy(after)
+        changed["operation_facts"][0]["ranges"][index].update(line=start, end_line=end)
+        with pytest.raises(ValueError, match="Unbound MIME call"):
+            check_archive_extension(before, changed)

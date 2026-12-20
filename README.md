@@ -2,6 +2,8 @@
 
 **Đợt web mới nhất ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất ba lượt với 51 lần gọi công cụ. Agent nhận diện đúng ASP.NET Compiler. PythonStealer và Gomorrah còn thiếu bằng chứng nối dữ liệu thu thập với đầu vào gửi nên giữ mức nghi vấn. Kết luận đúng **1/3**. Trên 76 mục của hai mẫu stealer, agent khớp **44 mục**, precision **95,65%**, recall **57,89%** và F1 **72,13%**. Cả 93 câu có trích dẫn khớp dòng, trong đó 88 câu đúng theo rà soát kỹ thuật. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do)
 
+**Kiểm lại A20 và A21 trên PythonStealer.** Trong đợt **20/12 · Đối số tại lời gọi .NET**, mở **PythonStealer · Kiểm lại hai thao tác xử lý thư**. Với cùng 12 truy vấn, số thao tác Python đủ chứng cứ để duyệt tăng từ 21 lên 23. Qwen giữ cả hai thao tác mới. Quan hệ ghi tệp → nén vẫn cần kiểm tra. [Xem từng dòng chứng cứ](docs/DOI_CHIEU_LOI_GOI.md#kiểm-lại-hai-thao-tác-xử-lý-thư-trên-pythonstealer)
+
 **Xem hai câu .NET bị loại.** Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET**. Trên máy lab, nhấn C44 và C45 để đối chiếu từng câu với nguồn. Bản sửa giữ được cả hai khi kiểm lại trích dẫn cũ. Điểm trên vẫn lấy theo báo cáo thực tế của lượt web. [Kết quả và cách kiểm lại](docs/DOI_CHIEU_LOI_GOI.md)
 
 **Buổi 4 và 6 đã có nhật ký. Buổi 8 còn mở.** Nhóm cần thêm 10 mục đúng để đạt recall 70%, kiểm lại bản sửa qua web, chấm độc lập và đo độ ổn định. [Công việc còn lại](docs/CONG_VIEC_CON_LAI.md) · [Đợt ghi tệp trước đó](docs/DOI_CHIEU_GHI_TEP.md) · [27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)

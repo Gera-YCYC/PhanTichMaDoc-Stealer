@@ -108,6 +108,8 @@ xychart-beta
 
 **Kiểm lại sau khi sửa bộ lọc.** Ở lượt tự chọn truy vấn, Qwen chọn C44 và C45 nhưng bộ kiểm tra trích dẫn coi tên hàm là khẳng định về hiệu quả xử lý. Bản sửa giữ được hai câu dưới dạng ngữ cảnh khi kiểm lại trên cùng nhật ký. Đợt mới cần chạy lại từ đầu để tính ảnh hưởng đến điểm. [Lượt tự chọn](docs/DOI_CHIEU_LOI_GOI.md) · [27 truy vấn cố định](docs/DO_PHU_THAO_TAC.md)
 
+**Kiểm riêng Python với truy vấn cố định.** Thao tác đính kèm ở dòng 102 và chuyển thư thành chuỗi ở dòng 103 đã có trích dẫn. Qwen giữ cả hai khi duyệt riêng. Cạnh thư → đối số gửi có căn cứ tĩnh, nhưng cạnh ghi → nén còn thiếu bằng chứng về sự hiện diện của tệp. Điểm toàn trình trong bảng tính theo lượt web gốc. [Phép kiểm A20 và A21](docs/DOI_CHIEU_LOI_GOI.md#kiểm-lại-hai-thao-tác-xử-lý-thư-trên-pythonstealer)
+
 **Nguồn chấm.** Trong 101 câu, 76 câu khớp nguyên nội dung và chứng cứ với đợt ghi tệp, 6 câu khớp bản 14/12 và 19 câu có đánh giá kỹ thuật mới. Cả bộ đang chờ người chấm độc lập. [Mã đối chiếu](eval/web_v5_review.py)
 
 | Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |

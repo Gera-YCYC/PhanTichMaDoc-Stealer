@@ -1,0 +1,458 @@
+{
+  "archive_check": {
+    "source_files": 93,
+    "source_digest": "8e0e46c00d1c5f2a524c68c94ed41deeec17e6609ae205ddf6dbcf06bfc3cc9d",
+    "sites": [
+      {
+        "operation": "mime_attach",
+        "lines": [
+          [
+            16,
+            16
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            102,
+            102
+          ]
+        ]
+      },
+      {
+        "operation": "mime_serialize",
+        "lines": [
+          [
+            16,
+            16
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            103,
+            103
+          ]
+        ]
+      }
+    ],
+    "before": {
+      "write_archive": "partial",
+      "unresolved": "file_presence_at_archive_time",
+      "archive_message": "supported",
+      "message_send": "partial",
+      "complete_paths": 0
+    },
+    "after": {
+      "write_archive": "partial",
+      "unresolved": "file_presence_at_archive_time",
+      "archive_message": "supported",
+      "message_send": "supported",
+      "complete_paths": 0
+    }
+  },
+  "scope": "fixed-search-and-review-only",
+  "full_agent_run": false,
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "config_sha256": "46fb32bcdce252796d35d2eaba20c07f445e71bf081143ec06021446bc02460e",
+  "retrieval_sha256": "0730d063bffdb06b546b05ef3feafdaab84137cf3fbf8e4b8a2262cf9c2073ca",
+  "review_sha256": "4d71a3385f5e2c789dcc32e8440bbc2e02b25458d1cda9cf549cdf68d37c4d84",
+  "study": "archive-operations-20261220",
+  "attempt": 1,
+  "cases": {
+    "python": {
+      "source_run": "20261220T142726_7fb6bbe1",
+      "source_journal_sha256": "b2a236f789096729903682000ad8016cd42f9f860185d63bd54164045e742fae",
+      "vm_calls": 17,
+      "tool_errors": 1,
+      "searches": 12,
+      "per_search": [
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "eligible_before": 21,
+      "eligible_after": 23,
+      "selected": 23,
+      "added": [
+        {
+          "operation": "mime_attach",
+          "line": 102,
+          "selected": true
+        },
+        {
+          "operation": "mime_serialize",
+          "line": 103,
+          "selected": true
+        }
+      ],
+      "flow": [
+        {
+          "ranges": [
+            [
+              140,
+              144
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "selected": true,
+          "route": "selected_column_to_helper"
+        },
+        {
+          "ranges": [
+            [
+              69,
+              75
+            ],
+            [
+              134,
+              154
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              124
+            ]
+          ],
+          "selected": true,
+          "route": "transformed_value_to_write"
+        },
+        {
+          "ranges": [
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              116
+            ],
+            [
+              123,
+              123
+            ],
+            [
+              124,
+              124
+            ]
+          ],
+          "selected": true,
+          "route": "result_to_writer"
+        },
+        {
+          "ranges": [
+            [
+              276,
+              286
+            ],
+            [
+              315,
+              315
+            ],
+            [
+              323,
+              323
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              103
+            ]
+          ],
+          "selected": true,
+          "route": "archive_result_argument"
+        },
+        {
+          "ranges": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ]
+          ],
+          "selected": true,
+          "route": "attachment_payload"
+        },
+        {
+          "ranges": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ],
+            [
+              103,
+              109
+            ]
+          ],
+          "selected": true,
+          "route": "attachment_to_send"
+        }
+      ],
+      "covered_gaps": [
+        {
+          "unit": "PY24-A20",
+          "lines": [
+            90,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "PY24-A21",
+          "lines": [
+            90,
+            102,
+            103
+          ],
+          "before": false,
+          "after": true
+        }
+      ],
+      "model_calls": 12
+    },
+    "gomorrah": {
+      "source_run": "20261220T143647_99332a09",
+      "source_journal_sha256": "33cb1deb368560fa8155d5ccf1a3301785b23d7db007c8767b70b1dee0328e5d",
+      "vm_calls": 17,
+      "tool_errors": 0,
+      "searches": 15,
+      "per_search": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "eligible_before": 26,
+      "eligible_after": 26,
+      "selected": 26,
+      "added": [],
+      "flow": [
+        {
+          "ranges": [
+            [
+              15,
+              15
+            ],
+            [
+              3573,
+              3577
+            ]
+          ],
+          "selected": true,
+          "route": "upload_uri_prefix"
+        },
+        {
+          "ranges": [
+            [
+              15,
+              15
+            ],
+            [
+              3677,
+              3681
+            ]
+          ],
+          "selected": true,
+          "route": "upload_uri_prefix"
+        }
+      ],
+      "covered_gaps": [
+        {
+          "unit": "opera-open",
+          "lines": [
+            1055
+          ],
+          "before": true,
+          "after": true
+        },
+        {
+          "unit": "opera-decrypt-call",
+          "lines": [
+            1069,
+            1070
+          ],
+          "before": false,
+          "after": true
+        },
+        {
+          "unit": "chrome-open",
+          "lines": [
+            1103
+          ],
+          "before": true,
+          "after": true
+        },
+        {
+          "unit": "chrome-decrypt-call",
+          "lines": [
+            1117,
+            1118
+          ],
+          "before": false,
+          "after": true
+        }
+      ],
+      "model_calls": 9
+    }
+  },
+  "metrics": {
+    "model_calls": 21,
+    "inference_s": 116.846,
+    "min_free_before_bytes": 342335488,
+    "max_observed_vram_bytes": 4075217223,
+    "prompt_tokens": 16123,
+    "completion_tokens": 850,
+    "memory_pauses": 0
+  }
+}

@@ -1,11 +1,13 @@
-"""Recheck the fixed 14 December search requests using the isolated static VM."""
+"""Recheck fixed web search requests using the isolated static VM."""
 
 import argparse
 import json
 import re
 import time
 
-from eval.web_v5_review import BATCH, ROOT, PROFILES, REVIEW, digest, events, read, require, source_id
+from eval.web_v5_review import (
+    BATCH, FIELD_BATCH, FIELD_REVIEW, ROOT, PROFILES, REVIEW, digest, events, read, require, source_id,
+)
 from eval.web_report_exposure import required_rows
 from scripts.replay_card_report import reconstruct
 from stealer_agent.journal import Journal, verify_journal, record_model_request, dump_json
@@ -22,12 +24,16 @@ STUDY = ROOT / "private/operation-window"
 CASES = ("python", "gomorrah")
 
 
-def sources(case):
-    row = read(BATCH)["attempts"][CASES.index(case) + 1]
+def sources(case, *, archive=False):
+    row = read(FIELD_BATCH if archive else BATCH)["attempts"][CASES.index(case) + 1]
     log = events(row["run"])
     require(digest(ROOT / "runs" / row["run"] / "events.jsonl") == row["journal_sha256"], "Source hash")
     require(log[-1]["event"] == "run_finished" and log[-1]["result"]["sample_sha256"] == row["sha256"],
             "Unexpected endpoint")
+    if archive:
+        settings = log[0]["config"]
+        require(all(settings.get(k) == v for k, v in read(CONFIG).items() if k != "token_env"),
+                "Search or model configuration changed")
     return row, log
 
 
@@ -68,13 +74,22 @@ def steps(case, row, log, exchange):
         yield step, name, old, result
 
 
-def collect(directory):
+def collect(directory, *, archive=False):
     cfg = read(CONFIG)
     client = ToolClient(cfg, (ROOT / "config/lab.token").read_text().strip())
     health = client.inspect()
     require(STATIC.issubset(health["tools"]), "Missing VM tools")
+    details = {}
+    if archive:
+        verification = read(ROOT / "evidence/local/lab-verification.json")
+        files = verification["host_source"]
+        require(verification["source_matches_vm"] and not verification["vm"]["default_routes"]
+                and files and files == verification["vm"]["source"]
+                and all(digest(ROOT / name) == expected for name, expected in files.items())
+                and verification["health"] == health, "Verify the current isolated VM and source before collecting")
+        details["source"] = files
     journal = Journal(directory / "retrieval")
-    journal.append("retrieval_started", health=health, config_sha256=digest(CONFIG))
+    journal.append("retrieval_started", health=health, config_sha256=digest(CONFIG), **details)
 
     def exchange(case, step, name, args):
         result = client.call(name, args)
@@ -82,7 +97,7 @@ def collect(directory):
         return result
 
     for case in CASES:
-        row, log = sources(case)
+        row, log = sources(case, archive=archive)
         count = sum(1 for _ in steps(case, row, log, exchange))
         print(case, "VM calls", count, flush=True)
     journal.append("retrieval_complete")
@@ -98,8 +113,26 @@ def primary(facts):
     return [{k: v for k, v in fact.items() if k not in ("evidence_id", "fact_id", "output_sha256")} for fact in facts]
 
 
-def paired(directory, case):
-    row, original = sources(case)
+def check_archive_extension(before, current):
+    """A follow-up pass may add facts, never replace retrievals or change their rows."""
+    old, new = (r.get("operation_facts", []) for r in (before, current))
+    require(len(old) <= len(new) <= 8 and primary(old) == primary(new[:len(old)]), "Changed operation prefix")
+    if len(new) == len(old):
+        return
+    trail = before.get("archive_link", {}).get("roles")
+    require(trail and trail == current.get("archive_link", {}).get("roles"), "Changed archive trail")
+    roles = {item["role"]: item["line"] for item in trail}
+    sites = {("mime_attach", roles["attach"]), ("mime_serialize", roles["serialize"])}
+    available = {row["line"] for row in before["lines"]}
+    for fact in new[len(old):]:
+        site = fact["operation"], fact["ranges"][-1]["line"]
+        require(site in sites and all(n in available for span in fact["ranges"]
+                                      for n in range(span["line"], span["end_line"] + 1)), "Unbound MIME call")
+        sites.remove(site)
+
+
+def paired(directory, case, *, archive=False):
+    row, original = sources(case, archive=archive)
     data = load_events(directory / "retrieval/events.jsonl")
     require(data[0]["config_sha256"] == digest(CONFIG), "Different collection config")
     require(data[-1]["event"] == "retrieval_complete", "Incomplete collection")
@@ -119,7 +152,10 @@ def paired(directory, case):
             for key in ("lines", "search_groups", "context_links", "total_lines", "retrieval_model_sha256"):
                 require(current.get(key) == before.get(key), f"{case} {step}: changed {key}")
             old, new = (obs.get("operation_facts", []) for obs in (before, current))
-            require(primary(new[:4]) == primary(old) and len(new) <= 8, f"Different primary facts {case} {step}")
+            if archive:
+                check_archive_extension(before, current)
+            else:
+                require(primary(new[:4]) == primary(old) and len(new) <= 8, f"Different primary facts {case} {step}")
             counts.append([len(old), len(new)])
         clean, _ = guard_observation(current)
         updated.append({"event": "action_dispatched", "step": step, "action": name})
@@ -142,11 +178,11 @@ def paired(directory, case):
     return row, after, extra, stats
 
 
-def run_review(directory, attempt):
+def run_review(directory, attempt, *, archive=False):
     cfg = read(CONFIG)
     model = OllamaClient(cfg)
     identity = model.inspect()
-    cases = {case: paired(directory, case) for case in CASES}
+    cases = {case: paired(directory, case, archive=archive) for case in CASES}
     require(all(row["model"] == identity["digest"] for row, *_ in cases.values()), "Model change")
     journal = Journal(directory / f"review-{attempt}")
     journal.append("review_started", model=identity["digest"], tag=identity["tag"],
@@ -194,11 +230,11 @@ def run_review(directory, attempt):
 PUBLIC = ROOT / "deliverables/real-demo-evidence/operation-window-20261220.json"
 
 
-def gap_coverage(case, evidence, accepted):
+def gap_coverage(case, evidence, accepted, *, archive=False):
     """Row coverage of a single assertion, independent of its semantic grade."""
-    row, original = sources(case)
+    row, original = sources(case, archive=archive)
     profile = read(PROFILES[case])
-    prior_review = read(REVIEW)["cases"][case]
+    prior_review = read(FIELD_REVIEW if archive else REVIEW)["cases"][case]
     require(prior_review["run"] == row["run"] and prior_review["profile_sha256"] == digest(PROFILES[case]),
             "Different baseline")
     old_eid = source_id(profile, original)
@@ -235,7 +271,7 @@ def gap_coverage(case, evidence, accepted):
     return result
 
 
-def verify_review(directory, attempt):
+def verify_review(directory, attempt, *, archive=False):
     """Rebuild every projected request and check selections against the recorded replies."""
     retrieval = directory / "retrieval/events.jsonl"
     path = directory / f"review-{attempt}/events.jsonl"
@@ -244,7 +280,8 @@ def verify_review(directory, attempt):
     require(first["event"] == "review_started" and records[-1]["event"] == "review_complete"
             and first["retrieval_sha256"] == digest(retrieval)
             and first["config_sha256"] == digest(CONFIG), "Incomplete or mismatched review")
-    health = load_events(retrieval)[0]["health"]
+    manifest = load_events(retrieval)[0]
+    health = manifest["health"]
     checks = health["isolation"]["checks"]
     require(health["environment"] == "vm" and all(checks[k] is True for k in (
         "vm_hardware", "no_default_gateway", "operator_attestations")), "Unverified VM")
@@ -273,8 +310,15 @@ def verify_review(directory, attempt):
         responses.append(answer)
         return answer["response"]
 
+    comparison = {}
     for case in CASES:
-        row, evidence, extra, stats = paired(directory, case)
+        row, evidence, extra, stats = paired(directory, case, archive=archive)
+        if archive and case == "python":
+            from eval.archive_operations import compare
+            _, original = sources(case, archive=True)
+            comparison["archive_check"] = compare(
+                original, evidence, extra, row["sha256"], manifest["source"]
+            )
         require(row["model"] == first["model"], "Model mismatch")
         audit.append("case_started", case=case, source_run=row["run"])
         entries, _ = catalog(evidence, row["sha256"])
@@ -290,13 +334,14 @@ def verify_review(directory, attempt):
         flow = [{"ranges": [[r["line"], r["end_line"]] for r in c["evidence"]],
                  "selected": c["id"] in kept_ids} for c in claims[first_flow:]]
         result[case] = {**stats, "selected": len(selected), "added": added, "flow": flow,
-                        "covered_gaps": gap_coverage(case, evidence, accepted),
+                        "covered_gaps": gap_coverage(case, evidence, accepted, archive=archive),
                         "model_calls": len(responses) - offset}
     require(next(stream, None) is None, "Unaccounted event")
     votes = [e["route"] for e in records if e["event"] == "flow_review_decision"]
     for item, route in zip((f for branch in result.values() for f in branch["flow"]), votes, strict=True):
         item["route"] = route
     return {
+        **comparison,
         "scope": "fixed-search-and-review-only", "full_agent_run": False,
         "model": first["tag"], "model_digest": first["model"], "config_sha256": first["config_sha256"],
         "retrieval_sha256": digest(retrieval), "review_sha256": digest(path),
@@ -313,7 +358,7 @@ def verify_review(directory, attempt):
     }
 
 
-def check_public(data):
+def check_public(data, *, archive=False):
     """Check public counts and frozen source references without needing the private VM."""
     require(re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", data["study"]) and type(data["attempt"]) is int
             and data["attempt"] > 0, "Invalid study or attempt")
@@ -321,7 +366,7 @@ def check_public(data):
             and set(data["cases"]) == set(CASES), "Wrong study scope")
     for key in ("retrieval_sha256", "review_sha256", "config_sha256"):
         require(re.fullmatch("[0-9a-f]{64}", data[key]), "Missing provenance")
-    for case, old in zip(CASES, read(BATCH)["attempts"][1:], strict=True):
+    for case, old in zip(CASES, read(FIELD_BATCH if archive else BATCH)["attempts"][1:], strict=True):
         result = data["cases"][case]
         require(result["source_run"] == old["run"] and result["source_journal_sha256"] == old["journal_sha256"]
                 and old["model"] == data["model_digest"], "Wrong cohort")
@@ -330,14 +375,17 @@ def check_public(data):
                 and result["searches"] == old["calls"]["search_evidence"] == len(result["per_search"]),
                 "Missing VM response")
         for a, b in result["per_search"]:
-            require(0 <= a <= 4 and a <= b <= 8 and (a == 4 or a == b), "Invalid expansion")
+            if archive:
+                require(0 <= a <= b <= 8 and b - a <= (2 if case == "python" else 0), "Invalid MIME expansion")
+            else:
+                require(0 <= a <= 4 and a <= b <= 8 and (a == 4 or a == b), "Invalid expansion")
         additions = {(item["operation"], item["line"]) for item in result["added"]}
         require(len(additions) == len(result["added"]) and len(additions) <= sum(
             b - a for a, b in result["per_search"]), "Duplicate or unaccounted addition")
         require(result["eligible_before"] + len(result["added"]) == result["eligible_after"]
                 and sum(x["selected"] for x in result["added"]) <= result["selected"] <= result["eligible_after"],
                 "Inconsistent selection")
-        gaps = {key for g in read(REVIEW)["cases"][case]["gaps"].values() for key in g}
+        gaps = {key for g in read(FIELD_REVIEW if archive else REVIEW)["cases"][case]["gaps"].values() for key in g}
         units = {u["id"]: u for u in read(PROFILES[case])["units"]}
         seen = set()
         for item in result["covered_gaps"]:
@@ -348,10 +396,14 @@ def check_public(data):
             require(sorted(expected) == item["lines"], "Different reference rows")
     require(data["metrics"]["model_calls"] == sum(r["model_calls"] for r in data["cases"].values()),
             "Missing model response")
+    if archive:
+        from eval.archive_operations import validate
+        validate(data, read(FIELD_REVIEW), read(PROFILES["python"]))
     return data
 
 
 FIELD_PUBLIC = PUBLIC.with_name("field-argument-20261220.json")
+ARCHIVE_PUBLIC = PUBLIC.with_name("archive-operations-20261220.json")
 
 
 def projected_claims(entries):
@@ -490,11 +542,17 @@ def main():
     parser.add_argument("stage", choices=("collect", "review", "report", "verify", "public"))
     parser.add_argument("--study")
     parser.add_argument("--attempt", type=int)
-    parser.add_argument("--field-use", action="store_true", help="Check the additional .NET call arguments")
+    experiment = parser.add_mutually_exclusive_group()
+    experiment.add_argument("--field-use", action="store_true", help="Check the additional .NET call arguments")
+    experiment.add_argument("--archive", action="store_true", help="Recheck MIME calls on the 20 December searches")
     args = parser.parse_args()
-    receipt = FIELD_PUBLIC if args.field_use else PUBLIC
+    receipt = PUBLIC
+    if args.field_use:
+        receipt = FIELD_PUBLIC
+    elif args.archive:
+        receipt = ARCHIVE_PUBLIC
     if args.stage == "public":
-        result = check_field_comparison(read(receipt)) if args.field_use else check_public(read(receipt))
+        result = check_field_comparison(read(receipt)) if args.field_use else check_public(read(receipt), archive=args.archive)
     else:
         published = read(receipt) if args.stage == "verify" else {}
         study = args.study or published.get("study")
@@ -503,13 +561,14 @@ def main():
             parser.error("Specify --study and a positive attempt")
         directory = STUDY / study
         if args.stage == "collect":
-            return collect(directory)
+            return collect(directory, archive=args.archive)
         if args.stage == "review":
-            return run_review(directory, attempt)
+            return run_review(directory, attempt, archive=args.archive)
         if args.field_use:
             result = field_comparison(directory, attempt)
         else:
-            result = check_public(verify_review(directory, attempt))
+            result = verify_review(directory, attempt, archive=args.archive)
+            check_public(result, archive=args.archive)
         if args.stage == "verify":
             require(result == published, "Different receipt")
         else:

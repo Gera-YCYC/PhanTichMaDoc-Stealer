@@ -1,4 +1,4 @@
-"""Verify four measured cohorts and the guard study against local web history."""
+"""Verify measured cohorts and the guard study against local web history."""
 import argparse
 import json
 import re
@@ -63,6 +63,20 @@ def verify(port):
                     inspected.append({"width": width, "run": run["run"]})
             page.locator('[data-view="evaluation"]').click()
             page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
+            for claim in ("C1", "C20", "C43"):
+                page.get_by_label("Đợt kiểm chứng").select_option("field-20261220")
+                archive = page.locator("#archive-comparison")
+                archive.locator("summary").click()
+                expect(archive.get_by_role("row").filter(has_text="A20")).to_contain_text("16, 90, 102")
+                expect(archive.get_by_role("row").filter(has_text="A21")).to_contain_text("16, 90, 103")
+                expect(archive.get_by_role("row").filter(has_text="đối số gửi")).to_contain_text("103–109")
+                expect(archive).to_contain_text("từ 21 lên 23")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                archive.get_by_role("button", name=re.compile("^" + claim + " ·")).click()
+                expect(page.locator("#run")).to_have_text(cohorts["field-20261220"]["attempts"][1]["run"])
+                expect(page.locator(f"#report-{claim} > summary")).to_be_focused()
+                page.locator('[data-view="evaluation"]').click()
+                page.get_by_label("Mẫu dùng để đối chiếu").select_option("web-integration")
             for claim in ("C44", "C45"):
                 page.get_by_label("Đợt kiểm chứng").select_option("field-20261220")
                 block = page.locator("#argument-recheck")

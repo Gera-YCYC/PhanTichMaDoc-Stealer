@@ -61,6 +61,37 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
     table(["Mẫu", previousTitle, currentTitle, "Mục mới và câu gốc", "Mục mất"], changes, section);
   }
 
+  const archive = review.archive_comparison;
+  if (archive && archive.run === review.cases.python.run) {
+    const block = el("details");
+    block.id = "archive-comparison";
+    const formatLines = ranges => ranges.map(([a, b]) => a === b ? a : a + "–" + b).join(", ");
+    const labels = {
+      mime_attach: "A20 · Đính kèm phần MIME",
+      mime_serialize: "A21 · Chuyển thư thành chuỗi",
+      attachment_payload: "Nội dung tệp → phần đính kèm",
+      attachment_to_send: "Thư đã tạo → đối số gửi",
+    };
+    block.append(el("summary", "PythonStealer · Kiểm lại hai thao tác xử lý thư"),
+      el("p", "Giữ cố định " + archive.searches + " truy vấn Python. Số thao tác đủ dòng để Qwen duyệt tăng từ " +
+        archive.before + " lên " + archive.after + ". Điểm ở trên thuộc lượt điều tra gốc."));
+    table(["Thao tác hoặc liên kết", "Dòng dẫn chứng", "Qwen duyệt riêng"],
+      [...archive.sites, ...archive.flows].map(item => [
+        labels[item.operation ?? item.route], formatLines(item.lines ?? item.ranges), item.selected ? "Giữ" : "Loại",
+      ]), block);
+    if (archive.message_send === "supported" && archive.write_archive === "partial") {
+      block.append(el("p", "Mã nguồn cho thấy chuỗi vừa tạo được dùng làm đối số gửi. " +
+        "Vẫn thiếu bằng chứng tệp đã ghi còn tồn tại lúc nén. Việc gửi thành công cũng chưa được xác nhận."));
+    }
+    const original = el("p", "Đối chiếu báo cáo gốc ");
+    for (const [id, label] of [["C1", "câu ghép bị loại"], ["C20", "lần đính kèm ở dòng 94"], ["C43", "đọc tệp"]]) {
+      const title = id + " · " + label;
+      original.append(local.has(archive.run) ? button(title, () => openReportClaim(archive.run, id)) : title, " ");
+    }
+    block.append(original);
+    section.append(block);
+  }
+
   if (review.argument_recheck) {
     const {run, claims} = review.cases.gomorrah;
     const block = el("section");
