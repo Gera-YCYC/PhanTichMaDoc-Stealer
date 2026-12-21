@@ -41,7 +41,11 @@
         <details id="history-group" open>
           <summary>Lịch sử</summary>
           <label for="history-filter">Tìm theo tên mẫu hoặc mã lượt</label>
-          <input id="history-filter" type="search" autocomplete="off" aria-controls="history" />
+          <input id="history-filter" type="search" autocomplete="off" aria-controls="history unfinished-list" />
+          <details id="unfinished-group" hidden>
+            <summary></summary>
+            <div id="unfinished-list"></div>
+          </details>
           <div id="history"></div>
         </details>
       </aside>
@@ -64,5 +68,12 @@
         <section id="panel"></section>
       </article>
     </main>
+    <dialog id="journal-dialog" aria-labelledby="journal-title">
+      <form method="dialog">
+        <h2 id="journal-title">Nhật ký điều tra</h2>
+        <button autofocus>Đóng</button>
+      </form>
+      <div id="journal-content" role="status"></div>
+    </dialog>
   </body>
 </html>

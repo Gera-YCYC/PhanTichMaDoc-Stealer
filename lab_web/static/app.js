@@ -88,9 +88,20 @@ async function bootstrap() {
 function historyView() {
   const h = $("#history");
   const query = $("#history-filter").value.trim().toLowerCase();
+  const matches = row => [row.run, row.sample || ""].some(value => value.toLowerCase().includes(query));
+  const pending = init.unfinished.filter(matches);
+  const group = $("#unfinished-group");
+  group.hidden = !pending.length;
+  if (query) group.open = true;
+  group.querySelector("summary").textContent = "Chưa có báo cáo cuối · " + pending.length;
+  $("#unfinished-list").replaceChildren(...pending.map(row => {
+    const entry = button(row.sample || "Cần kiểm tra nhật ký", () => openJournal(row.run));
+    entry.append(el("small", row.run));
+    return entry;
+  }));
   h.replaceChildren();
   for (const r of init.history) {
-    if (query && ![r.run, r.sample].some(value => value.toLowerCase().includes(query))) continue;
+    if (!matches(r)) continue;
     const b = button(
       r.sample,
       () => load(r.run),
@@ -99,9 +110,64 @@ function historyView() {
     b.append(el("small", r.run));
     h.append(b);
   }
-  if (!init.history.length)
+  if (!init.history.length && !pending.length && !query)
     h.append("Chưa có lượt phân tích mẫu thật trên máy.");
-  else if (!h.childElementCount) h.append("Chưa tìm thấy lượt phù hợp.");
+  else if (!h.childElementCount && !pending.length) h.append("Chưa tìm thấy lượt phù hợp.");
+}
+
+async function openJournal(run) {
+  const dialog = $("#journal-dialog");
+  const details = el("div");
+  $("#journal-content").replaceChildren(el("div", run, "overline"), details);
+  if (!dialog.open) dialog.showModal();
+  details.textContent = "Đang kiểm tra chuỗi sự kiện…";
+  const refresh = button("Đọc lại nhật ký", () => openJournal(run));
+  let data;
+  try {
+    data = await api("unfinished/" + run);
+  } catch (error) {
+    details.replaceChildren(el("p", error.message), refresh);
+    return;
+  }
+  if (!dialog.open || !details.isConnected) return;
+  if (data.has_report) {
+    details.replaceChildren(el("p", "Lượt này đã có báo cáo."), button("Mở báo cáo", async () => {
+      dialog.close();
+      await bootstrap();
+      await load(run);
+    }));
+    return;
+  }
+  const time = new Date(data.last_at).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"});
+  const last = [data.step && "Bước " + data.step, data.phase, data.event].filter(Boolean).join(" · ");
+  details.replaceChildren(
+    el("h3", data.sample),
+    el("p", data.active_here ? "Web đang theo dõi lượt này." : "Chưa có báo cáo cuối để chấm.", "journal-notice"),
+    el("small", "Sự kiện cuối lúc " + time + " (UTC+7)"),
+    el("strong", last),
+  );
+  const tools = el("details");
+  const ok = data.calls.filter(row => row.status === "ok").length;
+  const errors = data.calls.filter(row => row.status === "error").length;
+  const missing = data.calls.length - ok - errors;
+  tools.append(el("summary", data.calls.length + " lần gọi công cụ · " + ok + " thành công · " +
+    errors + " lỗi" + (missing ? " · " + missing + " chưa có kết quả" : "")));
+  for (const call of data.calls) {
+    const status = call.status === "ok" ? "Thành công" : call.status === "error" ? "Lỗi" : "Chưa có kết quả";
+    const line = el("div");
+    line.append(el("code", call.step + " · " + call.tool), el("span", status, call.status === "ok" ? "muted" : "journal-notice"));
+    tools.append(line);
+  }
+  details.append(
+    el("p", "Mô hình · " + data.requests + " yêu cầu · " + data.responses + " phản hồi"),
+    tools,
+  );
+  if (data.proposed || data.reviewed)
+    details.append(el("p", "Nhận định · " + data.proposed + " đề xuất · " + data.reviewed + " kết quả duyệt"));
+  details.append(el("small", "Đã kiểm tra chuỗi băm của " + data.events + " sự kiện. Các số liệu chỉ tính đến thời điểm ghi cuối."));
+  if (data.partial) details.append(el("p", "Dòng cuối đang ghi dở, đã bỏ qua dòng này.", "journal-notice"));
+  if (!data.bound) details.append(el("p", "Nhật ký cũ chỉ đối chiếu được tên tệp, SHA-256 và thời điểm mở lượt.", "journal-notice"));
+  details.append(refresh);
 }
 function showMetrics(verdict, metrics) {
   $("#metrics").replaceChildren(
@@ -3089,9 +3155,17 @@ async function poll() {
         if (job.kind === "analyze") history.replaceState(null, "", "#run=" + job.run);
         await load(job.run);
       } else if (old.kind === "analyze") {
+        followInvestigation();
         $("#title").textContent = "Lượt điều tra đã dừng";
-        $("#metrics").replaceChildren();
+        $("#run").textContent = job.run || "";
+        $("#meta").textContent = job.sample || "";
         $("#banner").textContent = job.error || "Chưa có báo cáo của lượt này.";
+        const panel = $("#panel");
+        if (job.run && init.unfinished.some(entry => entry.run === job.run)) {
+          const run = job.run;
+          panel.append(button("Xem tiến độ đã ghi", () => openJournal(run)));
+        }
+        for (const line of [...job.lines].reverse()) panel.append(el("div", line, "card"));
       } else await render();
     }
     if (job.active && view === "log" && job.kind === "analyze") {
@@ -3200,6 +3274,11 @@ try {
         updateMeta();
       }
       await load(match.run, true);
+    } else if (init.unfinished.some(entry => entry.run === runId)) {
+      $("#history-filter").value = runId;
+      historyView();
+      await render();
+      await openJournal(runId);
     } else if (runId) {
       await render();
       $("#banner").textContent = "Máy này thiếu nhật ký của lượt được liên kết. Chọn một lượt trong Lịch sử.";

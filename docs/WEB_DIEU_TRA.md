@@ -65,6 +65,14 @@ Cả 30 câu đề xuất của lượt này trùng lượt Python đầu tiên 
 5. Mở **YARA** để xem kết quả quét tệp gốc sau verdict hoặc chạy lại quá trình tạo luật trên bộ phát triển. Mở từng lượt để xem các lần thử, số báo nhầm và nội dung bộ luật đã cố định. Chỉ số TPR dùng mẫu phát triển. Tập sạch giữ riêng dùng đánh giá FPR sau khi đã cố định luật.
 6. Mở **Gán nhãn** để đánh giá những điểm tìm kiếm có đủ ngữ cảnh. Chỉ chọn nhãn khi đã đọc dòng nguồn. Kết thúc demo, đợi tác vụ hiện hành hoàn tất rồi bấm **Tắt lab** ở đầu trang. Chờ PowerShell xác nhận VM và model đã dừng. Nếu đã ngắt cửa sổ bằng Ctrl+C, mở PowerShell ở thư mục dự án và chạy `.\scripts\Stop-Lab.ps1` để dừng và kiểm lại cả hai.
 
+### Kiểm tra khi một lượt thiếu báo cáo cuối
+
+Mở **Lịch sử → Chưa có báo cáo cuối**, chọn mã lượt hoặc nhập vài ký tự cuối của mã vào ô tìm kiếm. Khi tác vụ trên web vừa dừng giữa chừng, có thể bấm thẳng **Xem tiến độ đã ghi**. Bấm vào số lần gọi công cụ để xem kết quả từng bước. **Đọc lại nhật ký** kiểm tra lại tệp ngay lúc bấm. Nếu lúc đó đã có báo cáo, chọn **Mở báo cáo**.
+
+Ví dụ trên máy lab, lượt Python 2024 kết thúc bằng `1f81d848` ghi nhận 185 sự kiện tới 10:29:58 ngày 21/12/2026 (UTC+7). Ở bước 3, `decompile_python` báo lỗi. Bước 4, `disassemble_python` thành công. Cả lượt ghi 17 lần gọi công cụ, gồm 16 thành công và 1 lỗi. Mô hình có 31 yêu cầu và 30 phản hồi. Bước 49 là mã bước cuối đã ghi, thuộc giai đoạn duyệt nhận định. Nhật ký có 9 đề xuất và 8 kết quả duyệt. Nguyên nhân thiếu phản hồi cuối vẫn chưa rõ.
+
+Web kiểm tra chuỗi băm trên các dòng đã ghi trọn vẹn và đối chiếu tên tệp, SHA-256 cùng mã lượt nếu phiên bản đó có ghi. Khi chỉ có nhật ký, cửa sổ hiển thị tiến độ tại sự kiện cuối. Một nhật ký cũ có thể thuộc tiến trình chạy ngoài phiên web hiện tại. Việc chấm, duyệt dữ liệu học và hiển thị verdict cần hồ sơ đầy đủ. Khi đo ba lượt liên tiếp, lượt thiếu sự kiện kết thúc vẫn chiếm một lần thử và phép đo tạm để trống.
+
 ### Máy nào làm gì?
 
 | Thành phần | Trách nhiệm |

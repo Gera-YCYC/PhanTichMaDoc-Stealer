@@ -13,6 +13,7 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from . import unfinished
 from .cases import ROOT, case, directory, history, read, samples
 from stealer_agent.transport import OllamaClient, ToolClient
 from stealer_agent.telemetry import available_memory_bytes
@@ -89,14 +90,10 @@ def health():
 
 def live_progress(run, sample):
     """Count dispatched requests from the current job only, ignoring an unfinished last line."""
-    from stealer_agent.journal import verified_entries
-
-    raw = (directory(run) / "events.jsonl").read_bytes()
-    lines = raw[:raw.rfind(b"\n") + 1].splitlines()
-    if not lines:
+    entries, _ = unfinished.snapshot(directory(run) / "events.jsonl")
+    first = next(entries, None)
+    if not first:
         return None
-    entries = verified_entries(lines)
-    first = next(entries)
     if first["event"] != "run_started" or first["sample"] != sample:
         raise ValueError("Nhật ký không khớp với mẫu đang chạy.")
     started = datetime.fromisoformat(first["timestamp"])
@@ -434,6 +431,13 @@ class Handler(BaseHTTPRequestHandler):
                     with LOCK:
                         JOB.update(active=False)
         else:
+            if p.startswith("/api/unfinished/"):
+                run = p.removeprefix("/api/unfinished/")
+                progress = unfinished.summary(run)
+                with LOCK:
+                    progress["active_here"] = bool(JOB["active"] and JOB.get("kind") == "analyze"
+                                                   and JOB.get("run") == run)
+                return self.reply(200, progress)
             if p.startswith("/api/qwen-reviews/"):
                 from training.review_queue import read_queue
                 return self.reply(200, read_queue(p.removeprefix("/api/qwen-reviews/")))
@@ -479,6 +483,7 @@ class Handler(BaseHTTPRequestHandler):
                             for k, v in samples().items()
                         },
                         "history": history(),
+                        "unfinished": unfinished.listing(),
                     },
                 )
             if p == "/api/health":
