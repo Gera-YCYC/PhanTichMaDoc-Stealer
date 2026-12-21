@@ -31,7 +31,9 @@ def started(path):
     return first
 
 
-def selected(base, anchor, registered):
+def selected(base, anchor, registered, *, limit=3):
+    if limit not in (3, 6):
+        raise ValueError("Chọn ba hoặc sáu lượt liên tiếp.")
     if not isinstance(anchor, str) or not RUN.fullmatch(anchor):
         raise ValueError("Mã lượt không hợp lệ.")
     first = started(base / anchor / "events.jsonl")
@@ -44,7 +46,7 @@ def selected(base, anchor, registered):
     for folder in sorted(base.iterdir(), key=lambda p: p.name):
         if not RUN.fullmatch(folder.name) or folder.name[:15] < anchor[:15]:
             continue
-        if len(attempts) >= 3 and folder.name[:15] > attempts[-1][1].parent.name[:15]:
+        if len(attempts) >= limit and folder.name[:15] > attempts[-1][1].parent.name[:15]:
             break
         if folder.is_symlink() or not folder.is_dir():
             raise ValueError("Thư mục nhật ký không hợp lệ.")
@@ -55,7 +57,7 @@ def selected(base, anchor, registered):
             continue
         if entry["sample"] == name or entry["config"].get("expected_sample_sha256") == sample_hash:
             attempts.append((order, path))
-    paths = [path for _, path in sorted(attempts)[:3]]
+    paths = [path for _, path in sorted(attempts)[:limit]]
     if not paths or paths[0].parent.name != anchor:
         raise ValueError("Thứ tự lượt trong lịch sử không khớp.")
     return sample_hash, paths

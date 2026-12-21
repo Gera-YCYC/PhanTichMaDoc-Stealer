@@ -109,6 +109,35 @@ Trong 38 lần tìm đã lưu, 6 lần dùng bản mới. Sáu ý Python đã đ
 
 **Thử ở lần điều tra tiếp theo.** Khởi động lab bằng quy trình đồng bộ VM của nhóm. Trên web chọn **Cách chọn đoạn mã → Kết hợp bản gốc và bản 10.000 tệp**. Khi dùng CLI thêm `--consensus-ranker` vào lệnh điều tra. Mỗi lượt dùng một chế độ. Xem **Nhật ký** để so dòng của hai bản và lựa chọn thực tế. Với mã Python/C# đã trích, nhật ký gốc lưu `ranker_comparison` và `retrieval_model_sha256`. Nhánh bytecode dùng cách tìm cũ. Các lần đo cần lưu lại cùng phiên bản mã, mô hình, tệp, ngân sách và cấu hình ngoài tùy chọn xếp hạng.
 
+<a id="sau-luot"></a>
+### 4.2. Đo tác động lên báo cáo qua sáu lần điều tra
+
+Phép đo này kiểm tra câu hỏi khó hơn việc chọn đúng dòng. Khi dùng cùng tệp, cùng Qwen, cùng ngân sách, bản kết hợp có giúp báo cáo giữ thêm nhận định đúng hay gây mất ý từng có?
+
+1. Chốt mã nguồn, phiên bản mô hình, VM, công cụ và tệp đáp án có nguồn độc lập cho từng mẫu. Giữ chế độ ẩn tên mẫu. Đồng bộ cả hai bộ trọng số trước khi bắt đầu. Lưu mã lượt đầu ngay khi chạy và giữ nhật ký của tất cả lần thử.
+2. Trên cùng tệp, chạy ba lượt **Xếp hạng gốc trong VM**, sau đó ba lượt **Kết hợp bản gốc và bản 10.000 tệp**. Mỗi lượt bắt đầu từ cuộc điều tra mới. Sử dụng cùng đường khởi chạy và cấu hình cho cả sáu. Tệp khác xen giữa được tách theo SHA-256. Một lượt dừng sớm vẫn chiếm vị trí của nó trong chuỗi.
+3. Mở lần đầu trong **Lịch sử → Chấm báo cáo → So sánh bản gốc và bản kết hợp trên cùng tệp → Kiểm tra sáu lượt**. Mở **Tra mã lượt và nguồn chấm** để kiểm mã kết thúc nhật ký, phiên bản mã nguồn và các tệp khác lượt đầu.
+4. Đối chiếu từng báo cáo cuối trong **Chấm báo cáo**. Dùng cùng một tệp đáp án cho cả sáu lượt, đánh dấu nhận định đúng, sai, bịa, kiểm dẫn chứng, chỉ ra các ý thiếu và lưu phiếu. Sau khi lưu đủ, quay về lượt đầu và kiểm lại. Từng thành viên cần kiểm tra độc lập theo phân công. Chỉ số phần mềm dựa trên bản phiếu đã lưu.
+5. Lặp lại cho mỗi tệp của đợt đánh giá. Khi đổi phiên bản hoặc gián đoạn, giữ kết quả đợt cũ kèm nguyên nhân và ghi mốc bắt đầu đợt mới trước khi chạy lại.
+
+**Cách đọc số liệu.** Cột Qwen ghi số phản hồi trên số yêu cầu. Cột Tìm mã ở bản kết hợp ghi số lần dùng bản 10.000 tệp trên số truy vấn mã nguồn thành công. Bảng chi phí dùng trung bình mỗi lượt. RAM là đỉnh của tiến trình, VRAM là số đo cho mô hình sau lượt. Ô thiếu số đo hiện dấu gạch ngang. Độ ổn định bằng số nhận định trùng cả ba lượt chia cho số nhận định khác nhau trong ba lượt. Kết luận đối chiếu với nhãn đã biết theo SHA-256 khi có.
+
+Bảng chất lượng cần sáu phiếu cuối có cùng mã băm đáp án. Precision, Recall, F1, tỷ lệ bịa, tỷ lệ dẫn chứng và verdict được tính từng lượt rồi lấy trung bình trong mỗi nhóm ba lượt. Tỷ lệ bao phủ đáp án tính trên các mục của tệp đáp án. Một câu có thể khớp nhiều mục. Bảng tần suất cho biết từng mục xuất hiện trong bao nhiêu báo cáo ở mỗi chế độ. Ví dụ, 1/3 lên 3/3 cho thấy một mục xuất hiện đều đặn hơn trên chính tệp đang đo.
+
+**Đọc lại bằng PowerShell trên máy có nhật ký.** Lệnh dưới kiểm tra mốc Python ngày 20/12. Mở bộ nhật ký cũ để kiểm tra cách hệ thống phát hiện đợt đo thiếu điều kiện.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.ranker_trials 20261220T194939_0453aef6
+```
+
+| Mã lượt | Chế độ | Phản hồi / yêu cầu Qwen | Lượt tìm mã | Trạng thái |
+|---|---|---:|---:|---|
+| `20261220T194939_0453aef6` | Gốc | 59/59 | 12 | Hoàn tất, 465,43 giây |
+| `20261221T003700_fa49d93a` | Gốc | 62/62 | 12 | Hoàn tất, 517,92 giây |
+| `20261221T032403_1f81d848` | Gốc | 30/31 | 12 | Thiếu sự kiện kết thúc |
+
+Lượt thứ ba khác lượt đầu ở `claim_qualifiers.py`, `evidence_cards.py` và `grounding.py`. Đây là ba lượt gốc, một lượt thiếu kết thúc và mã nguồn đã thay đổi. Phép so sánh sáu lượt còn chờ dữ liệu mới. [Mã kiểm tra](../../../eval/ranker_trials.py) · [Kiểm tra tính ổn định](../../../eval/consecutive_runs.py)
+
 ## 5. Cách kiểm tra trước lớp
 
 Từ thư mục gốc dự án, với Python 3.11 của dự án, mở PowerShell và chạy lệnh sau. Chế độ mặc định đọc bộ dữ liệu số đã khóa, huấn luyện lại và so trọng số, quá trình giảm loss, số lượng tệp và các chỉ số với biên nhận.

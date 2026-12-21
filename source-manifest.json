@@ -2031,8 +2031,8 @@
   },
   {
     "path": "docs/CONG_VIEC_CON_LAI.md",
-    "bytes": 55371,
-    "sha256": "2d71c68b3a7c87fe5b218922b8a896e48fcfe08a05ae4a26fd69aa0296aebde4"
+    "bytes": 55895,
+    "sha256": "37fe8d6ad8ee99f278124bac9643cc79cc007c3cfd8b211b4481102f95150855"
   },
   {
     "path": "docs/DATASET.md",
@@ -2231,8 +2231,8 @@
   },
   {
     "path": "docs/PROJECT_GOAL.md",
-    "bytes": 37236,
-    "sha256": "e21f4b122e5cac69480df0f6cdd3ac6b04ad74570ace191d6fe9200a31a69bb2"
+    "bytes": 37728,
+    "sha256": "0530eced244d01fe9c6d3fc03ed2b2e89f3bd39c0da1ee26c6a1ed4c92c52d47"
   },
   {
     "path": "docs/PUBLISH_STATUS.md",
@@ -2901,8 +2901,8 @@
   },
   {
     "path": "eval/consecutive_runs.py",
-    "bytes": 12577,
-    "sha256": "e289ed98e3b38efe687d2379f34d72e501ab59692e1c7bd7f7bfe913298db348"
+    "bytes": 12697,
+    "sha256": "66386214157947c7be532ce3765e281c6c4aa5647c2a67cc4dda686c8b2c1760"
   },
   {
     "path": "eval/corpora/cpython-class-sites-v1.json",
@@ -3566,8 +3566,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 39998,
-    "sha256": "de63fb9e7620fb8c0d329d34c0e0637b79dcbb5b22f140c72e604a2a6fa0d9c1"
+    "bytes": 40241,
+    "sha256": "e548f092ed64fd787daada055b3b6744af7eb7a735dad056677704dfb19b9370"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3626,8 +3626,8 @@
   },
   {
     "path": "lab_web/static/repeatability.js",
-    "bytes": 4864,
-    "sha256": "6e36af13ec58d79eb5630a838dfafc5eed104b124e242fada05707797f5427ac"
+    "bytes": 11079,
+    "sha256": "9723219520ccbe8d034047493caebfcc6bd9c0b27053dcc39b6428cd968d8da0"
   },
   {
     "path": "lab_web/static/source-window.js",
@@ -3636,8 +3636,8 @@
   },
   {
     "path": "lab_web/static/styles.css",
-    "bytes": 10535,
-    "sha256": "a4bfc2b547996b0331716731ac016fbdc8edbe92bdbc5b157975e8c35c5252b0"
+    "bytes": 10664,
+    "sha256": "8bbd07462fdaf6c0ab3b80565242341bed7106daea610e7774fcb45b71c2805c"
   },
   {
     "path": "lab_web/uri_review.py",
@@ -3661,8 +3661,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 26367,
-    "sha256": "fb3416337f2e4b40837d8d85e6c5b8c88c352d941c474189e11e32e12fc50859"
+    "bytes": 26914,
+    "sha256": "cc01266c57850e62558c31bb8e5b0f62186544d847861fdfef04b89e73cc64e9"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -5501,8 +5501,8 @@
   },
   {
     "path": "BIEU_DO_THONG_SO_DU_AN.md",
-    "bytes": 26902,
-    "sha256": "69b6998396e6c4ebe931390f80bf106d1da30a389433b69fdbd7e73cd351b0a5"
+    "bytes": 27455,
+    "sha256": "5a8f6acf8d01d37af3a2ed9a9259f62e5f4e61d1a8526172498b012afc50bb18"
   },
   {
     "path": "Demo-Buoi-8.cmd",
@@ -5936,8 +5936,8 @@
   },
   {
     "path": "training/experiments/source-ranker-10k/README.md",
-    "bytes": 16813,
-    "sha256": "ca13720ae8db87b6e94f54098eed6e969ab41021a76a0c272932d521d075f4b4"
+    "bytes": 21046,
+    "sha256": "789673be1fa46d3a06e670315ad38e5deb4ccbd262f2f7559118828955915fa3"
   },
   {
     "path": "training/experiments/source-ranker-10k/loss.json",
@@ -5993,5 +5993,15 @@
     "path": "vm_tools/operation_selection.py",
     "bytes": 3069,
     "sha256": "26ad846c19b4ab5aabe65c2592cdfebb571155f689e8309fdaac61488e9f0b95"
+  },
+  {
+    "path": "eval/ranker_trials.py",
+    "bytes": 11611,
+    "sha256": "9334b99f775d181939c79f971aa442e3c6392219e8cb47498ed3359b0a0ccfd4"
+  },
+  {
+    "path": "tests/test_ranker_trials.py",
+    "bytes": 4492,
+    "sha256": "9f472448fe90b2b755f1a236628a58b3dc0dc441d8ad8199b0426563a22f0e90"
   }
 ]

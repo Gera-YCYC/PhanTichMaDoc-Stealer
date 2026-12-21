@@ -189,6 +189,13 @@ select {
   color: #c0e991;
   font-weight: 600;
 }
+#ranker-trials [aria-live] > strong {
+  display: block;
+  margin-top: 16px;
+}
+#ranker-trials .ref {
+  overflow-wrap: anywhere;
+}
 #ranker-comparison td,
 #ranker-comparison thead th:not(:first-child) {
   text-align: right;

@@ -10,6 +10,8 @@
 2. Chạy ba lượt liên tiếp trên mỗi tệp ở chế độ gốc, rồi ba lượt ở chế độ kết hợp. Lưu cả lượt lỗi và mọi lần thử lại. Với mỗi lần tìm, kiểm tra dòng được chọn, nội dung Qwen nhận và trích dẫn xuất hiện trong báo cáo.
 3. Hai người đối chiếu độc lập với đáp án đã chốt trước khi xem kết quả. Ghi ý tăng và mất, Recall, Precision, F1, verdict, độ ổn định, thời gian, token và tài nguyên. Tách riêng bộ phát triển khỏi bộ nghiệm thu.
 
+**Người phụ trách đánh giá** mở lượt đầu trong **Chấm báo cáo → So sánh bản gốc và bản kết hợp trên cùng tệp** để kiểm tra chuỗi. Lượt có lỗi vẫn tính vào sáu vị trí. Cần lưu mã lượt và nguyên nhân, sau đó đăng ký mốc đo mới trước khi chạy lại. Sau khi mọi người chấm, đối chiếu tần suất từng ý, cả các ý giảm. [Hướng dẫn đọc số liệu](../training/experiments/source-ranker-10k/README.md#sau-luot)
+
 | Thành viên phụ trách | Việc tiếp theo trên bản demo | Cách kiểm tra |
 |---|---|---|
 | Python | Rà 9 mục thiếu dòng, bắt đầu từ A01 từng có ở bản trước. Xem A05 và A29 đang nằm rải rác. Rà thêm A32 và A34 đã đủ dòng. | Mở **Bỏ sót 13 mục**. Đối chiếu C6, C10, C13 và hai vị trí A20, A21 sau khi chạy lại. |

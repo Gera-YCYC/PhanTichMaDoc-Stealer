@@ -57,6 +57,108 @@ function display(parent, data, {el, openReportClaim, history}) {
   parent.append(group);
 }
 
+function trialsTable(parent, el, headings, rows) {
+  const frame = el("div", undefined, "table-wrap");
+  const table = el("table");
+  const head = table.createTHead().insertRow();
+  for (const label of headings) head.append(el("th", label));
+  const body = table.createTBody();
+  for (const [name, ...values] of rows) {
+    const row = body.insertRow();
+    row.append(el("th", name));
+    for (const value of values) row.insertCell().textContent = value ?? "—";
+  }
+  frame.append(table);
+  parent.append(frame);
+}
+
+function showTrials(parent, data, el) {
+  parent.replaceChildren();
+  const modes = {baseline: "Gốc", consensus: "Kết hợp", other: "Khác"};
+  const number = value => value == null ? "—" : value.toLocaleString("vi-VN", {maximumFractionDigits: 2});
+  const percent = value => value == null ? "—" : number(100 * value) + "%";
+  const attempts = data.attempts.map((row, index) => {
+    const finished = row.status.startsWith("completed");
+    const status = finished ? row.verdict : row.status === "no_terminal_event" ? "Thiếu kết thúc" : "Dừng sớm";
+    const search = row.mode === "consensus" ? row.switched + "/" + row.searches : row.searches;
+    const fields = [modes[row.mode], status, row.responses + "/" + row.requests, search,
+      number(row.cost.elapsed_s), row.grade ? "Đã chấm" : finished ? "Chờ chấm" : "—"];
+    return [index + 1, ...fields];
+  });
+  parent.append(el("strong", data.measurements ? "Đủ điều kiện so sánh" : "Chưa thể so sánh"));
+  for (const reason of data.reasons) parent.append(el("p", reason));
+  trialsTable(parent, el, ["Lượt", "Chế độ", "Kết quả", "Qwen", "Tìm mã", "Giây", "Phiếu cuối"], attempts);
+  parent.append(el("small", "Qwen hiển thị số phản hồi trên số yêu cầu. Ở chế độ kết hợp, Tìm mã ghi số lần chọn bản 10.000 tệp trên tổng lượt tìm mã thành công."));
+  const source = el("details");
+  source.append(el("summary", "Tra mã lượt và nguồn chấm"));
+  data.attempts.forEach((row, index) => {
+    const ref = el("div", undefined, "ref");
+    ref.append(el("strong", (index + 1) + ". " + row.run),
+      el("small", "Mã nguồn · " + (row.code || "Chưa ghi")),
+      el("small", "Nhật ký · " + (row.journal_tip || "Thiếu kết thúc")));
+    const changes = row.changes_from_first;
+    if (changes?.count) {
+      ref.append(el("p", changes.count + " tệp khác lượt đầu"));
+      for (const file of changes.modules) ref.append(el("div", file));
+    }
+    for (const issue of row.issues) ref.append(el("p", issue));
+    if (row.grade) ref.append(el("small", "Đáp án · " + row.grade.reference + " · Phiếu lần " + row.grade.revision));
+    source.append(ref);
+  });
+  parent.append(source);
+  if (!data.measurements) return;
+  const {baseline, consensus} = data.measurements;
+  const table = [];
+  for (const [key, title] of [["elapsed_s", "Thời gian (giây)"], ["tool_calls", "Lượt gọi công cụ"],
+    ["tool_errors", "Lỗi công cụ"], ["model_calls", "Lượt gọi Qwen"], ["prompt_tokens", "Token đầu vào"],
+    ["completion_tokens", "Token sinh"], ["host_peak_rss_bytes", "RAM đỉnh tiến trình (MiB)"],
+    ["model_vram_bytes_after_run", "VRAM model sau lượt (MiB)"], ["api_cost_usd", "Chi phí API (USD)"]]) {
+    const show = row => row.cost[key] == null ? "—" : number(row.cost[key] / (key.includes("bytes") ? 1048576 : 1));
+    table.push([title, show(baseline), show(consensus)]);
+  }
+  const stability = row => percent(row.stability.ratio) + " · " + row.stability.common + "/" + row.stability.union;
+  table.push(["Ổn định nhận định", stability(baseline), stability(consensus)]);
+  if (data.expected) {
+    table.push(["Kết luận đúng theo danh mục", baseline.verdict_correct + "/3", consensus.verdict_correct + "/3"]);
+  }
+  parent.append(el("p", "Chi phí tính trung bình mỗi lượt. Độ ổn định là tỷ lệ nhận định trùng trong cả ba lần trên tổng số nhận định khác nhau."));
+  if (data.scores) {
+    for (const [key, label] of [["precision", "Precision"], ["recall", "Recall theo phiếu"], ["f1", "F1"],
+      ["grounding_rate", "Có dẫn chứng"], ["hallucination_rate", "Bịa"], ["coverage", "Bao phủ đáp án"],
+      ["verdict_accuracy", "Kết luận đúng theo phiếu"], ["missed", "Số ý bỏ sót"]]) {
+      const show = key === "missed" ? number : percent;
+      table.push([label, show(data.scores.baseline[key]), show(data.scores.consensus[key])]);
+    }
+    parent.append(el("p", "Điểm là trung bình ba phiếu cuối của mỗi chế độ, cùng một bản đáp án đã lưu."));
+  }
+  trialsTable(parent, el, ["Tiêu chí", "Gốc", "Kết hợp"], table);
+  if (data.grading) parent.append(el("p", data.grading + " Cần sáu phiếu cuối với cùng một tệp đáp án để so điểm."));
+  if (data.changes?.length) {
+    parent.append(el("p", "Các ý có số lần được ghi nhận khác nhau giữa hai chế độ"));
+    trialsTable(parent, el, ["Mục đáp án", "Gốc", "Kết hợp"],
+      data.changes.map(row => [row.unit, row.before + "/3", row.after + "/3"]));
+  }
+}
+
+function trialPanel(panel, run, {el, api}) {
+  const block = el("details", undefined, "card");
+  block.id = "ranker-trials";
+  const button = el("button", "Kiểm tra sáu lượt");
+  const output = el("div");
+  output.setAttribute("aria-live", "polite");
+  button.type = "button";
+  block.append(el("summary", "So sánh bản gốc và bản kết hợp trên cùng tệp"),
+    el("p", "Mở báo cáo đầu tiên của đợt đo. Hệ thống kiểm tra ba lượt gốc rồi ba lượt kết hợp liên tiếp, kể cả lần dừng sớm. Điểm lấy từ các phiếu đã lưu."), button, output);
+  button.onclick = async () => {
+    button.disabled = true;
+    output.textContent = "Đang kiểm tra nhật ký và phiếu chấm…";
+    try { showTrials(output, await api("ranker-trials/" + run), el); }
+    catch (err) { output.textContent = err.message; }
+    finally { button.disabled = false; }
+  };
+  panel.append(block);
+}
+
 export function liveSeries(panel, run, helpers) {
   const {el, api} = helpers;
   const block = el("details", undefined, "card");
@@ -73,6 +175,7 @@ export function liveSeries(panel, run, helpers) {
     finally { button.disabled = false; }
   };
   panel.append(block);
+  trialPanel(panel, run, helpers);
 }
 
 export function publishedSeries(panel, studies, helpers) {

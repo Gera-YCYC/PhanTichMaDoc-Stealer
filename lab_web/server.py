@@ -446,6 +446,10 @@ class Handler(BaseHTTPRequestHandler):
             if p.startswith("/api/qwen-reviews/"):
                 from training.review_queue import read_queue
                 return self.reply(200, read_queue(p.removeprefix("/api/qwen-reviews/")))
+            ranker_match = re.fullmatch(r"/api/ranker-trials/(\d{8}T\d{6}_[a-f0-9]{8})", p)
+            if ranker_match:
+                from eval.ranker_trials import study
+                return self.reply(200, study(ranker_match.group(1)))
             repeat_match = re.fullmatch(r"/api/repeat-series/(\d{8}T\d{6}_[a-f0-9]{8})", p)
             if repeat_match:
                 from eval.consecutive_runs import series, web_result

@@ -85,6 +85,8 @@ xychart-beta
 
 **Tiến độ tìm chứng cứ.** Tính lại 38 lượt tìm cố định của đợt 20/12, bản gốc đủ dòng cho 62/76 ý, bản 10.000 tệp đạt 66/76 và bản kết hợp đạt 70/76. Bản kết hợp tìm thêm 5 ý Python và 3 ý .NET, giữ đủ các ý cũ. Phép đo này dừng ở đầu ra công cụ. Vẫn cần chấm lại báo cáo của các lượt chạy đầy đủ để xác nhận thay đổi Recall, verdict và độ ổn định. [Bảng so sánh](training/experiments/source-ranker-10k/README.md#ket-hop)
 
+**Đối chiếu sáu lượt trên cùng tệp.** Mốc Python `20261220T194939_0453aef6` có hai báo cáo hoàn tất, lượt thứ ba chỉ có 30/31 phản hồi và khác ba tệp nguồn. Mốc Gomorrah `20261220T182556_70f6ec2f` có một lượt. Đã kiểm tra điều kiện so sánh trong tab Chấm báo cáo. Điểm tác động của bộ xếp hạng lên báo cáo vẫn để mở cho đến khi có đủ sáu lượt cùng điều kiện và phiếu chấm. [Phép đo](training/experiments/source-ranker-10k/README.md#sau-luot)
+
 **Kiểm lại ngày 21/12.** Sau khi áp thêm bộ kiểm tra chi tiết vào 93 câu đã duyệt, còn 88 câu đúng trên phiếu kỹ thuật ngày 20/12. Có 44/76 mục đối chiếu, F1 tính lại 73,33%. Đợt 14/12 vẫn có 2 câu thiếu căn cứ. Đây là phép thử trên đầu ra cũ, chưa đo verdict và độ ổn định của bản mới. [Cách tính và giới hạn](docs/TOOLS.md#kiem-chi-tiet)
 
 **Ngày 20/12, ba lượt tự điều tra hoàn tất và verdict đúng 1/3.** ASP.NET được nhận diện đúng. PythonStealer và Gomorrah vẫn thiếu chứng cứ nối dữ liệu thu thập với đầu vào gửi. Đợt kiểm lời gọi .NET giữ đúng 44 mục như đợt ghi tệp, giảm một lỗi sau gộp và tăng F1 từ 71,54% lên 72,13%. [Biên nhận ba lượt](deliverables/real-demo-evidence/web-field-20261220.json) · [Phiếu 101 câu](deliverables/real-demo-evidence/web-field-review.json)
