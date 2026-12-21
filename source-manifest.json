@@ -3566,8 +3566,8 @@
   },
   {
     "path": "lab_web/server.py",
-    "bytes": 40241,
-    "sha256": "e548f092ed64fd787daada055b3b6744af7eb7a735dad056677704dfb19b9370"
+    "bytes": 40500,
+    "sha256": "2f718cbfe4f82c1c5183e03e73265343c669164d2d4271e8d5d9f1b1b2be5732"
   },
   {
     "path": "lab_web/source_window.py",
@@ -3591,8 +3591,8 @@
   },
   {
     "path": "lab_web/static/grading.js",
-    "bytes": 14142,
-    "sha256": "3ee1f7d0af7daabd4e74ef052f50bf323e47d3c0963265f59d1aa48d21d0197a"
+    "bytes": 18495,
+    "sha256": "355da1c595cebb609db0dda05277a0d2ee477e2a38a6510ed0abc46adb4564eb"
   },
   {
     "path": "lab_web/static/guard-audit.js",
@@ -3626,8 +3626,8 @@
   },
   {
     "path": "lab_web/static/repeatability.js",
-    "bytes": 11079,
-    "sha256": "9723219520ccbe8d034047493caebfcc6bd9c0b27053dcc39b6428cd968d8da0"
+    "bytes": 11735,
+    "sha256": "0e072090bf8d90b54cafc1a8a90e986d857f64bee0c68dd011a183336e01bf65"
   },
   {
     "path": "lab_web/static/source-window.js",
@@ -3661,8 +3661,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 26914,
-    "sha256": "cc01266c57850e62558c31bb8e5b0f62186544d847861fdfef04b89e73cc64e9"
+    "bytes": 27310,
+    "sha256": "0aa1133971037d9a106c29cd5562210923a2c8f3ceafcbe372d5d4ff2a3e7b42"
   },
   {
     "path": "requirements-dev.lock.txt",
@@ -5601,8 +5601,8 @@
   },
   {
     "path": "docs/DOI_CHIEU_LOI_GOI.md",
-    "bytes": 20671,
-    "sha256": "ed2e1a5068feee86259b1181f8b07e3302f4c91bc71b0b54a3d6bba595fa437f"
+    "bytes": 23611,
+    "sha256": "1cf96aa595860ef988a9039ae0fdf8f35d2c5afdee862dfdb4cc73cb2298f783"
   },
   {
     "path": "docs/DO_PHU_THAO_TAC.md",
@@ -5936,8 +5936,8 @@
   },
   {
     "path": "training/experiments/source-ranker-10k/README.md",
-    "bytes": 21046,
-    "sha256": "789673be1fa46d3a06e670315ad38e5deb4ccbd262f2f7559118828955915fa3"
+    "bytes": 21704,
+    "sha256": "63b754ff1888e7210bc7309fcbb48aa50e073e7a25ca6a9a0730df8dfe7dfb21"
   },
   {
     "path": "training/experiments/source-ranker-10k/loss.json",
@@ -5996,12 +5996,22 @@
   },
   {
     "path": "eval/ranker_trials.py",
-    "bytes": 11611,
-    "sha256": "9334b99f775d181939c79f971aa442e3c6392219e8cb47498ed3359b0a0ccfd4"
+    "bytes": 13313,
+    "sha256": "36d20c54aa258d480cea5dab443ba9a14e6d0512937e38c0239756eaf991408d"
   },
   {
     "path": "tests/test_ranker_trials.py",
-    "bytes": 4492,
-    "sha256": "9f472448fe90b2b755f1a236628a58b3dc0dc441d8ad8199b0426563a22f0e90"
+    "bytes": 6964,
+    "sha256": "59026071a7e4fed94fa71d5b30d1fe443fcad8fe744490573bd6df652b7cffa3"
+  },
+  {
+    "path": "eval/review_effect.py",
+    "bytes": 4502,
+    "sha256": "1fcdd3cbe261199d7686d351f8d8d4d48ae984ad69c95cfa9023b5c1ecea3e9f"
+  },
+  {
+    "path": "tests/test_review_effect.py",
+    "bytes": 3047,
+    "sha256": "3b520d39970816489e2ef5967167ecfa3344eb64cd01d6da63f808c1fab71977"
   }
 ]

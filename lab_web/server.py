@@ -446,6 +446,10 @@ class Handler(BaseHTTPRequestHandler):
             if p.startswith("/api/qwen-reviews/"):
                 from training.review_queue import read_queue
                 return self.reply(200, read_queue(p.removeprefix("/api/qwen-reviews/")))
+            review_match = re.fullmatch(r"/api/review-effect/(\d{8}T\d{6}_[a-f0-9]{8})", p)
+            if review_match:
+                from eval.review_effect import review_effect
+                return self.reply(200, review_effect(review_match.group(1)))
             ranker_match = re.fullmatch(r"/api/ranker-trials/(\d{8}T\d{6}_[a-f0-9]{8})", p)
             if ranker_match:
                 from eval.ranker_trials import study

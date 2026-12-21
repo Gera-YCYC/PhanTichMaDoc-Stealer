@@ -89,6 +89,9 @@ function showTrials(parent, data, el) {
   for (const reason of data.reasons) parent.append(el("p", reason));
   trialsTable(parent, el, ["Lượt", "Chế độ", "Kết quả", "Qwen", "Tìm mã", "Giây", "Phiếu cuối"], attempts);
   parent.append(el("small", "Qwen hiển thị số phản hồi trên số yêu cầu. Ở chế độ kết hợp, Tìm mã ghi số lần chọn bản 10.000 tệp trên tổng lượt tìm mã thành công."));
+  if (data.attempts.some(row => row.standalone_checks)) {
+    parent.append(el("p", "Một số nhật ký cũ ghi riêng lần Qwen duyệt nhận định. Mở phần tra mã lượt để xem tổng số lần gọi."));
+  }
   const source = el("details");
   source.append(el("summary", "Tra mã lượt và nguồn chấm"));
   data.attempts.forEach((row, index) => {
@@ -96,6 +99,13 @@ function showTrials(parent, data, el) {
     ref.append(el("strong", (index + 1) + ". " + row.run),
       el("small", "Mã nguồn · " + (row.code || "Chưa ghi")),
       el("small", "Nhật ký · " + (row.journal_tip || "Thiếu kết thúc")));
+    if (row.standalone_checks) {
+      ref.append(el("p", row.responses + " phản hồi và " + row.standalone_checks + " lần duyệt ghi riêng."));
+    }
+    if (row.cost.model_calls != null) {
+      ref.append(el("small", "Tổng số lần gọi Qwen · " + number(row.cost.model_calls) +
+        " · Token đầu vào " + number(row.cost.prompt_tokens) + " · Token sinh " + number(row.cost.completion_tokens)));
+    }
     const changes = row.changes_from_first;
     if (changes?.count) {
       ref.append(el("p", changes.count + " tệp khác lượt đầu"));

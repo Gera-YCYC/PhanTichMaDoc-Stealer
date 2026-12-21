@@ -19,6 +19,7 @@ ORDER = ("baseline",) * 3 + ("consensus",) * 3
 COSTS = ("elapsed_s", "tool_calls", "tool_errors", "model_calls", "prompt_tokens", "completion_tokens",
          "host_peak_rss_bytes", "model_vram_bytes_after_run", "api_cost_usd")
 SCORES = ("precision", "recall", "f1", "grounding_rate", "hallucination_rate", "verdict_accuracy")
+TOKEN_FIELDS = ("prompt_tokens", "completion_tokens")
 
 
 def search_choice(request, raw, combined):
@@ -37,6 +38,18 @@ def search_choice(request, raw, combined):
     return "deployed"
 
 
+def count_inference(counts, event):
+    counts["model_calls"] += 1
+    for key in TOKEN_FIELDS:
+        value = event["metrics"].get(key)
+        if value is None:
+            counts[key] = None
+        else:
+            require(type(value) is int and value >= 0, "Số token trong nhật ký không hợp lệ.")
+            if counts[key] is not None:
+                counts[key] += value
+
+
 def trace(path, row):
     """Compute comparable settings and costs from the exact snapshot measured for stability."""
     with path.open("rb") as stream:
@@ -51,6 +64,7 @@ def trace(path, row):
         files, pending, selections, counts = {}, {}, Counter(), Counter()
         inference = []
         responses = []
+        semantic_reply = None
         terminal = None
         for event in events:
             kind = event["event"]
@@ -70,11 +84,23 @@ def trace(path, row):
                     if choice:
                         selections[choice] += 1
             elif kind == "model_request":
-                inference.append((event["step"], event["phase"]))
+                inference.append((event["step"], event.get("phase")))
             elif kind == "model_response":
-                responses.append((event["step"], event["phase"]))
-                for field in ("prompt_tokens", "completion_tokens"):
-                    counts[field] += event["metrics"].get(field, 0)
+                responses.append((event["step"], event.get("phase")))
+                count_inference(counts, event)
+                if event.get("phase") == "legacy_semantic_review":
+                    semantic_reply = (event["sequence"], event["response"], event["metrics"])
+            elif kind == "local_semantic_check":
+                # Current reviewers log the same reply twice. Early journals only wrote the check.
+                if semantic_reply is not None:
+                    require(semantic_reply == (event["sequence"] - 1, event["response"], event["metrics"]),
+                            "Kết quả duyệt khác phản hồi mô hình.")
+                    semantic_reply = None
+                else:
+                    require(responses and all(phase is None for _, phase in responses),
+                            "Lần duyệt thiếu phản hồi mô hình tương ứng.")
+                    counts["standalone_checks"] += 1
+                    count_inference(counts, event)
             elif kind == "run_finished":
                 terminal = event
 
@@ -83,6 +109,8 @@ def trace(path, row):
             "Nhật ký thay đổi trong lúc kiểm tra. Hãy đọc lại.")
     checkpoint = files.pop(WEIGHTS, None)
     errors = []
+    if any(not phase for _, phase in inference + responses):
+        errors.append("Nhật ký thiếu tên giai đoạn gọi mô hình.")
     if selections["unknown"]:
         errors.append("Có kết quả tìm không khớp bộ xếp hạng gốc.")
     if files.get("vm_tools/code_ranker.json") != BASELINE_SHA or checkpoint != (CANDIDATE_SHA if combined else None):
@@ -94,14 +122,17 @@ def trace(path, row):
         recorded = terminal["result"]["metrics"]
         if pending or not inference or inference != responses:
             errors.append("Yêu cầu và phản hồi chưa khớp theo từng bước.")
-        for key, event in (("model_calls", "model_response"), ("tool_calls", "action_dispatched"),
+        for key, event in (("model_calls", "model_calls"), ("tool_calls", "action_dispatched"),
                            ("prompt_tokens", "prompt_tokens"), ("completion_tokens", "completion_tokens")):
-            require(recorded[key] == counts[event], "Tổng số lần gọi hoặc token khác nhật ký.")
+            value = recorded.get(key)
+            if key in TOKEN_FIELDS and (value is None or counts[event] is None):
+                continue
+            require(type(value) is int and value == counts[event], "Tổng số lần gọi hoặc token khác nhật ký.")
         for key in COSTS:
             value = recorded.get(key)
             require(value is None or type(value) in (int, float) and isfinite(value) and value >= 0,
                     "Số liệu chi phí không hợp lệ.")
-            metrics[key] = value
+            metrics[key] = None if key in TOKEN_FIELDS and counts[key] is None else value
         if any(metrics[key] is None for key in COSTS[:6]):
             errors.append("Thiếu số liệu thời gian, công cụ hoặc token.")
         if not selections and mode != "other":
@@ -109,7 +140,8 @@ def trace(path, row):
     return {"mode": mode, "settings": digest(config), "code": digest(files) if files else None,
             "manifest": files, "issues": errors,
             "searches": sum(selections.values()), "switched": selections["candidate"], "cost": metrics,
-            "requests": counts["model_request"], "responses": counts["model_response"]}
+            "requests": counts["model_request"], "responses": counts["model_response"],
+            "standalone_checks": counts["standalone_checks"]}
 
 
 def graded(row, expected):

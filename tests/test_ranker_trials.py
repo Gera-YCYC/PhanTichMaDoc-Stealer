@@ -3,9 +3,56 @@ from copy import deepcopy
 
 import pytest
 
-from eval.consecutive_runs import PUBLIC, read
-from eval.ranker_trials import COSTS, SCORES, code_changes, compare_trials, search_choice
+from eval.consecutive_runs import PUBLIC, digest, read
+from eval.ranker_trials import COSTS, SCORES, code_changes, compare_trials, search_choice, trace
+from stealer_agent.journal import Journal
 from stealer_agent.ranker_policy import BASELINE_SHA, CANDIDATE_SHA
+
+
+def review_journal(tmp_path, *, legacy, calls=2, prompt=12, review_reply="ok", incoming=5):
+    journal = Journal(tmp_path / "review")
+    journal.append("run_started", config={})
+    phase = {} if legacy else {"phase": "react"}
+    journal.append("model_request", step=1, **phase)
+    journal.append("model_response", step=1, metrics={"prompt_tokens": incoming, "completion_tokens": 3}, **phase)
+    review = {"prompt_tokens": 7, "completion_tokens": 2}
+    if not legacy:
+        journal.append("model_request", step=2, phase="legacy_semantic_review")
+        journal.append("model_response", step=2, phase="legacy_semantic_review", response="ok", metrics=review)
+    journal.append("local_semantic_check", response=review_reply, metrics=review)
+    totals = dict(model_calls=calls, tool_calls=0, tool_errors=0, elapsed_s=1, prompt_tokens=prompt, completion_tokens=5)
+    last = journal.append("run_finished", result={"metrics": totals})
+    return trace(journal.path, {"journal_tip": last["sha256"], "config": digest({}), "status": "completed"})
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_semantic_review_counts_once_in_both_journal_formats(tmp_path, legacy):
+    result = review_journal(tmp_path, legacy=legacy)
+    assert result["standalone_checks"] == int(legacy)
+    assert result["requests"] == result["responses"] == (1 if legacy else 2)
+    assert result["cost"]["model_calls"] == 2
+    assert result["cost"]["prompt_tokens"] == 12
+    assert result["cost"]["completion_tokens"] == 5
+    assert any("thiếu tên giai đoạn" in issue for issue in result["issues"]) == legacy
+
+
+@pytest.mark.parametrize("legacy, change", [
+    (True, {"prompt": 5}), (True, {"calls": 1}), (False, {"calls": 3}), (False, {"prompt": 19}),
+])
+def test_mismatched_review_totals_are_rejected(tmp_path, legacy, change):
+    with pytest.raises(ValueError, match="Tổng số"):
+        review_journal(tmp_path, legacy=legacy, **change)
+
+
+def test_review_has_to_match_the_recorded_model_reply(tmp_path):
+    with pytest.raises(ValueError, match="Kết quả duyệt"):
+        review_journal(tmp_path, legacy=False, review_reply="different")
+
+
+def test_missing_usage_is_not_counted_as_zero(tmp_path):
+    result = review_journal(tmp_path, legacy=False, incoming=None, prompt=None)
+    assert result["cost"]["prompt_tokens"] is None
+    assert any("Thiếu số liệu" in issue for issue in result["issues"])
 
 
 def comparison_rows():

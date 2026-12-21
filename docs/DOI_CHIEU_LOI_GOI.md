@@ -19,6 +19,25 @@ Cả ba báo cáo dùng cùng phiên bản mã, model và VM, cấu hình chỉ 
 - **Gomorrah.** C44 và C45 trùng nội dung, vị trí và trích dẫn với hai câu bị loại trước đây. Lượt mới giữ cả hai ở vai trò chứng cứ về đối số. Hai câu này hỗ trợ xác định dữ liệu đi vào lời gọi. Vẫn thiếu chứng cứ về kết quả thực thi. Còn 16 mục, gồm 8 mục thiếu dòng và 8 mục đã có đủ dòng khi hỏi. C13 suy diễn thư mục làm việc.
 - **Kiểm tra sau khi chạy.** C6 của cả hai lượt Python nhầm tên biến với tên tệp nguồn. Khi áp kiểm tra bổ sung lên các câu đã giữ, cả hai lượt bớt một câu sai, giữ đủ 23 ý. F1 tính lại là 75,41% và 76,67%. Đây là thử nghiệm hồi cứu trên chính các báo cáo dùng để tìm lỗi. C10 vẫn nhầm thư mục với tệp. [Mã kiểm tra](../stealer_agent/copy_source.py)
 
+<a id="tu-duyet"></a>
+### Xem lại những câu bị loại và thay đổi kết luận
+
+Trên máy có nhật ký, mở **Lịch sử**, tìm mã lượt rồi chọn **Chấm báo cáo → Câu nào bị loại khi tự duyệt? → Đối chiếu hai báo cáo**. Bấm mã câu để đến bản nháp và mở trích dẫn. Phần này đọc lại hai báo cáo và kiểm tra chúng với nhật ký gốc. Có thể dùng khi mở web bằng `-HistoryOnly`.
+
+| Lượt | Câu đúng bị loại | Câu thiếu căn cứ bị loại | Kết luận trước → sau |
+|---|---|---|---|
+| Python `20261220T194939_0453aef6` | C2 | C11, C38 | suspicious → suspicious |
+| Python `20261221T003700_fa49d93a` | C7 | C11, C13, C38 | suspicious → suspicious |
+| .NET `20261220T182556_70f6ec2f` | 0 | C4 | malicious → suspicious |
+
+**Vì sao mất hai câu đúng mà số ý khớp vẫn bằng trước?** Bảng chấm kỹ thuật ghi nhận C2 của lượt Python đầu có bốn ý A20, A24, A25 và A26. Các câu giữ lại vẫn bao phủ cả bốn ý. C7 của lượt Python thứ hai đúng nhưng nằm ngoài danh mục 36 ý. Nhóm cần người chấm độc lập kiểm tra lại từng trường hợp. [Biên nhận đối chiếu](../deliverables/real-demo-evidence/demo-review.json)
+
+**Cách trình bày lượt .NET.** Mở lượt cuối trong bảng, chỉ vào kết luận trước và sau. Báo cáo nháp đề xuất `malicious`. Bước kiểm tra căn cứ cho kết luận ghi thiếu `data_link_claim_ids` và hạ mức còn `suspicious`. Hệ thống cần bằng chứng nối dữ liệu đã thu thập với dữ liệu đưa đi. C4 bị loại ở bước rà nội dung từng câu. Nhật ký ghi hai quyết định riêng. [Điều kiện kiểm chứng](../stealer_agent/verdict_support.py)
+
+**Khi chấm theo nhóm.** Lưu cả phiếu **Câu thô trước duyệt** và **Báo cáo cuối** với cùng một tệp đáp án rồi bấm đối chiếu lại. Bảng hiện điểm từng phiếu và các mục đáp án mất sau duyệt. Một mục còn được câu khác hỗ trợ vẫn được tính là đã phủ. Nếu hai phiếu chấm khác nhau trên câu giữ lại, hệ thống chỉ ra câu cần rà trước khi so điểm. Mục bị loại trên web lấy từ dữ liệu thật của lượt đang mở. Nhãn trong bảng ví dụ lấy từ đợt chấm kỹ thuật riêng.
+
+Trên máy lab có thể kiểm lại từng lượt bằng lệnh `python -m eval.review_effect 20261220T182556_70f6ec2f`. Lúc kiểm kê có 112 lượt hoàn tất, 2.424 câu nháp và 2.184 câu giữ lại. Có 82 lượt loại ít nhất một câu. Các lượt này dùng nhiều phiên bản và mẫu khác nhau. Chưa có cặp phiếu trước và sau đủ điều kiện so điểm trong kho chấm trên web. [Mã đối chiếu](../eval/review_effect.py)
+
 ### Độ ổn định trên chín lần thử Python
 
 Bắt đầu từ `20261220T173258_8e6805e6`, trượt từng lượt đến `20261221T032403_1f81d848`. Có bảy bộ ba, mỗi cặp bộ ba liền nhau dùng chung hai lượt. Hai bộ đầu gặp lượt dừng sớm. Bốn bộ tiếp theo có tỷ lệ giao/hợp lần lượt 33/56 (58,93%), 39/52 (75%), 33/58 (56,90%) và 31/57 (54,39%). Bộ cuối gặp lượt thiếu sự kiện kết thúc và đổi mã nguồn. Cả bốn bộ chấm được đều dưới 80%. Hành vi so theo nội dung câu, IOC theo giá trị và ATT&CK theo mã kỹ thuật. Cùng ý nhưng diễn đạt khác có thể làm giảm điểm ổn định. [Cách tính](../eval/stability.py)

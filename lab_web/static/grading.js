@@ -22,7 +22,84 @@ function annotations(form) {
       ({claim_key, kind, actual, reviewer, truth_reference}))};
 }
 
-export async function renderGrading(panel, record, helpers) {
+function reviewPanel(parent, form, {api, el}, openDraft) {
+  const run = form.run_id;
+  const box = el("details", undefined, "card");
+  box.id = "review-effect";
+  const check = el("button", "Đối chiếu hai báo cáo");
+  check.type = "button";
+  const output = el("div");
+  output.setAttribute("aria-live", "polite");
+  box.append(el("summary", "Câu nào bị loại khi tự duyệt?"), check, output);
+  parent.append(box);
+
+  function claimButton(key, label) {
+    const button = el("button", label ? key + " · " + label : key);
+    button.type = "button";
+    button.onclick = () => openDraft(key);
+    output.append(button);
+  }
+
+  function display(data) {
+    if (data.journal_tip !== form.journal_tip || data.run !== run) {
+      throw Error("Nhật ký đã thay đổi. Hãy mở lại báo cáo.");
+    }
+    output.replaceChildren(el("h3", data.draft + " câu nháp · Giữ " + data.kept + " · Loại " + data.removed.length),
+      el("p", "Kết luận trước và sau duyệt · " + data.verdicts.join(" → ")));
+    if (data.missing_link) {
+      output.append(el("p", "Báo cáo thiếu chứng cứ nối dữ liệu thu thập với thao tác gửi." +
+        (data.verdict_limited ? " Hệ thống đã hạ mức kết luận khi kiểm tra chuỗi chứng cứ." : "")));
+    }
+    const dirty = ["raw", "final"].some(stage => drafts.get(run + "/" + stage)?.dirty);
+    const comparison = dirty ? null : data.comparison;
+    if (data.removed.length) {
+      output.append(el("p", "Chọn mã câu để mở bản nháp và xem trích dẫn."));
+      const labels = {correct:"Đúng", incorrect:"Sai", unsupported:"Thiếu căn cứ"};
+      for (const key of data.removed) claimButton(key, labels[comparison?.labels[key]]);
+    }
+    if (dirty) {
+      output.append(el("p", "Còn chỉnh sửa chưa lưu. Lưu cả hai phiếu rồi đối chiếu lại để xem điểm."));
+      return;
+    }
+    if (data.pending) {
+      output.append(el("p", data.pending));
+      for (const key of data.conflicts) claimButton(key, "Rà lại");
+      return;
+    }
+    const table = el("table");
+    const head = table.createTHead().insertRow();
+    for (const title of ["Theo phiếu", "Trước", "Sau"]) head.append(el("th", title));
+    const body = table.createTBody();
+    const row = (title, values) => {
+      const line = body.insertRow();
+      line.append(el("th", title));
+      for (const value of values) line.insertCell().textContent = value;
+    };
+    const percent = value => value == null ? "—" : value.toLocaleString("vi-VN", {style:"percent", maximumFractionDigits:2});
+    for (const [key, name] of [["precision","Precision"], ["recall","Recall"], ["f1","F1"],
+      ["hallucination_rate","Tỉ lệ bịa"], ["grounding_rate","Có dẫn chứng"]]) {
+      row(name, comparison.metrics.map(metrics => percent(metrics[key])));
+    }
+    row("Mục có trong báo cáo", comparison.covered.map(n => n + "/" + comparison.total));
+    const frame = el("div", undefined, "table-wrap");
+    frame.append(table);
+    output.append(frame, el("small", "Bản phiếu trước / sau · " + data.revisions.join(" / ") +
+      " · SHA-256 đáp án " + comparison.reference));
+    const lost = Object.entries(comparison.lost);
+    output.append(el("p", "Số mục đáp án bị mất sau duyệt · " + lost.length));
+    for (const [unit, key] of lost) claimButton(key, "Mất " + unit);
+  }
+  check.onclick = async () => {
+    check.disabled = true;
+    output.textContent = "Đang kiểm tra nhật ký và hai phiếu đã lưu…";
+    try { display(await api("review-effect/" + run)); }
+    catch (err) { output.textContent = err.message; }
+    finally { check.disabled = false; }
+  };
+  return () => output.replaceChildren();
+}
+
+export async function renderGrading(panel, record, helpers, focusClaim = null) {
   const {api, el, refs, history} = helpers;
   const run = record.run;
   const root = el("section");
@@ -53,6 +130,18 @@ export async function renderGrading(panel, record, helpers) {
     } catch (err) { root.append(el("p",err.message)); return; }
   }
   const form = draft.saved.form, edits = draft.edits;
+  const clearReview = reviewPanel(root, form, helpers, key => {
+    if (stage === "raw") {
+      select.value = key;
+      showClaim();
+      select.focus();
+      select.scrollIntoView({block:"center"});
+    } else {
+      stages.set(run, "raw");
+      panel.replaceChildren();
+      renderGrading(panel, record, helpers, key).catch(err => panel.append(el("p", err.message)));
+    }
+  });
   const fields = el("fieldset"), status = el("p"), result = el("div");
   status.setAttribute("role","status");
   root.append(fields, status, result);
@@ -62,7 +151,7 @@ export async function renderGrading(panel, record, helpers) {
     status.textContent = complete + "/" + form.claims.length + " câu đã điền đủ · " +
       (draft.dirty ? "Có sửa đổi chưa lưu" : (draft.saved.revision ? "Đã lưu bản " + draft.saved.revision : "Phiếu mới"));
   }
-  function changed() { draft.dirty = true; result.replaceChildren(); updateStatus(); }
+  function changed() { draft.dirty = true; result.replaceChildren(); clearReview(); updateStatus(); }
   function field(parent, title, obj, name, options) {
     const label = el("label", title);
     const input = el(options ? "select" : "textarea");
@@ -127,6 +216,7 @@ export async function renderGrading(panel, record, helpers) {
     field(claim,"Dẫn chứng hỗ trợ câu",a,"grounded",[["","Chưa kiểm"],["true","Có"],["false","Không"]]);
   }
   select.onchange = showClaim;
+  if (focusClaim) select.value = focusClaim;
   showClaim();
   const manual = el("div"), omissions = el("div"), attach = el("div");
   fields.append(attach,manual);
@@ -202,7 +292,7 @@ export async function renderGrading(panel, record, helpers) {
     fields.disabled = true;
     try {
       const saved = await api("grade-sheet", {run,stage,revision:draft.saved.revision,tip:form.journal_tip,edits});
-      draft.saved = saved; draft.dirty = false; updateStatus(); showScore();
+      draft.saved = saved; draft.dirty = false; clearReview(); updateStatus(); showScore();
     } finally { fields.disabled = false; }
   });
   action(fields,"Đọc lại phiếu trên máy",async ()=>{
@@ -257,4 +347,8 @@ export async function renderGrading(panel, record, helpers) {
     } finally { gather.disabled=false; for (const s of selects) s.disabled=false; }
   });
   batch.append(outcome); root.append(batch);
+  if (focusClaim) {
+    select.focus();
+    select.scrollIntoView({block:"center"});
+  }
 }

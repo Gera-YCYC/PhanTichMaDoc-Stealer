@@ -124,6 +124,8 @@ Phép đo này kiểm tra câu hỏi khó hơn việc chọn đúng dòng. Khi d
 
 Bảng chất lượng cần sáu phiếu cuối có cùng mã băm đáp án. Precision, Recall, F1, tỷ lệ bịa, tỷ lệ dẫn chứng và verdict được tính từng lượt rồi lấy trung bình trong mỗi nhóm ba lượt. Tỷ lệ bao phủ đáp án tính trên các mục của tệp đáp án. Một câu có thể khớp nhiều mục. Bảng tần suất cho biết từng mục xuất hiện trong bao nhiêu báo cáo ở mỗi chế độ. Ví dụ, 1/3 lên 3/3 cho thấy một mục xuất hiện đều đặn hơn trên chính tệp đang đo.
 
+**Đối chiếu số lần gọi Qwen.** Trong **Tra mã lượt và nguồn chấm**, mỗi báo cáo hoàn tất có tổng số lần gọi và token. Ví dụ, lượt `20261127T160346_4685a56a` ghi 16/16 phản hồi và thêm một lần duyệt nhận định riêng. Báo cáo ghi tổng cộng 17 lần gọi, 55.694 token đầu vào và 1.785 token sinh. Nhật ký này thiếu tên giai đoạn nên chỉ dùng để tra cứu. Với định dạng mới, nếu đã có phản hồi ở giai đoạn `legacy_semantic_review`, hệ thống đối chiếu nội dung và chi phí của dòng duyệt kế tiếp rồi chỉ tính một lần.
+
 **Đọc lại bằng PowerShell trên máy có nhật ký.** Lệnh dưới kiểm tra mốc Python ngày 20/12. Mở bộ nhật ký cũ để kiểm tra cách hệ thống phát hiện đợt đo thiếu điều kiện.
 
 ```powershell
