@@ -2,6 +2,8 @@
 
 ## Ưu tiên sau đối chiếu ngày 21/12
 
+Đã đối chiếu 38 truy vấn cố định trong VM. Cần kiểm lại bốn mục .NET bị mất dòng và ưu tiên hai mục báo cáo cũ đã nêu đúng. Trong 32 mục bỏ sót của đợt 20/12, rà riêng 12 mục đã có đủ dòng trong một yêu cầu gửi Qwen và ba mục mất khi duyệt. Nếu thử fine-tune, nhóm cần duyệt dữ liệu cho đúng tác vụ và so sánh với Qwen3 8B gốc trên tập giữ riêng. [Kết quả trong VM](../training/experiments/source-ranker-10k/README.md#vm) · [Số câu sai và thiếu căn cứ từng bước](../training/README.md)
+
 Người phụ trách đánh giá cần khóa tập tệp mới và nhãn trước khi đọc đầu ra. Kiểm lại bốn dạng suy diễn và các câu có quan hệ gián tiếp hoặc nhiều dòng. Người phụ trách tích hợp so sánh hai bộ xếp hạng khi giữ cùng cách tìm, cùng mô hình và cùng ngân sách. Ghi riêng số lần tìm đúng, số câu loại nhầm, số mục bỏ sót, verdict và thời gian. [Ba đợt đã chấm lại](TOOLS.md#kiem-chi-tiet) · [Mô hình thử nghiệm](../training/experiments/source-ranker-10k/README.md)
 
 **Đối chiếu 32 mục còn thiếu.** Bản web khớp 44/76 mục. Người phụ trách Python rà 14 mục, kiểm A20 và A21 trong lần chạy tự chọn mới. Phép thử cố định đã có đủ trích dẫn cho cả hai. Kiểm tiếp các nhánh có thể bỏ qua ghi tệp hoặc thay đổi tệp trước khi nén. Ghi rõ điều kiện còn thiếu khi chỉ thấy quan hệ đường dẫn. Người phụ trách .NET rà 18 mục. Qwen đã tự tìm và chọn hai lời gọi vào C44, C45 nhưng bộ lọc cũ loại cả hai. Đã kiểm lại bản sửa trên nhật ký gốc. Kiểm tra tiếp hai ý trong báo cáo sau khi chạy lại từ đầu. Người phụ trách tích hợp đo ba lần trên cùng phiên bản từng tệp, ghi cả lượt dừng. Người chấm độc lập có sáu phiếu trống cho ba lượt mới. [Mã lượt, kết quả và lệnh kiểm lại](DOI_CHIEU_LOI_GOI.md)

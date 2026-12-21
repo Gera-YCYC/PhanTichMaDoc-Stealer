@@ -6,6 +6,22 @@
 
 Ngày 27/11/2026, nhóm bổ sung yêu cầu “thầy xem Git phải thấy train như thế nào”, nhưng chưa rõ fine-tune chính SLM hay ML phụ trợ. [DECISION_LOG](DECISION_LOG.md) ghi phạm vi chưa xác nhận. Ranker được xây để xử lý lỗi truy xuất thật; không tự coi nó thay yêu cầu fine-tune SLM. Các mục QLoRA bên dưới vẫn là **quy trình và code ứng viên**.
 
+## Qwen có cần fine-tune để bớt suy diễn?
+
+Đợt 20/12 về đối số lời gọi dùng **Qwen3 8B**. Mỗi câu được xếp vào đúng, sai hoặc thiếu căn cứ. Tỷ lệ bịa tính bằng số câu thiếu căn cứ chia cho tổng số câu ở từng bước. Một câu có thể dẫn đúng số dòng nhưng diễn giải quá mức, như Gomorrah C13 tự gán một đường dẫn cho thư mục làm việc hiện tại. [Phiếu chấm kỹ thuật](../deliverables/real-demo-evidence/web-field-review.json) · [Cách mở C13](../docs/TOOLS.md#kiem-chi-tiet)
+
+| Giai đoạn trên ba tệp phát triển | Đúng | Sai | Thiếu căn cứ | Tỷ lệ bịa |
+|---|---:|---:|---:|---:|
+| Bản nháp của agent | 93 | 3 | 5 | 5/101 = 4,95% |
+| Báo cáo sau duyệt trong lần chạy gốc | 88 | 3 | 2 | 2/93 = 2,15% |
+| Kiểm tra thêm trên chính báo cáo đã chấm | 88 | 0 | 0 | 0/88 = 0% |
+
+Nhóm xây bộ lọc bổ sung sau khi xem các lỗi trên. Khi áp dụng cho báo cáo ngày 14/12, vẫn còn 2/74 câu thiếu căn cứ. Cần đo lại trên tệp mới có đáp án độc lập. [Đối chiếu ba đợt](../deliverables/real-demo-evidence/claim-qualifiers.json)
+
+**Vì sao cần theo dõi cả recall?** Trên hai tệp có bộ đáp án, số ý đúng giảm từ 47/76 trong bản nháp xuống 44/76 sau duyệt. Trong 32 mục bỏ sót, có 14 mục thiếu dòng ngay từ lúc truy xuất, 12 mục đã đủ dòng trong cùng một yêu cầu gửi Qwen, 2 mục bị chia qua nhiều yêu cầu, 1 mục chưa được chuyển cho Qwen và 3 mục mất khi duyệt. Cần kiểm tra cả cách chọn dòng, cách chuyển ngữ cảnh và quyết định duyệt. [So sánh hai bộ xếp hạng trên VM](experiments/source-ranker-10k/README.md#vm)
+
+**Khi nào nên thử tinh chỉnh?** Nếu Qwen vẫn suy diễn trên các tình huống đã có đủ ngữ cảnh, nhóm có thể thử huấn luyện để phân biệt điều đã xác minh và điều còn thiếu. Người đọc cần duyệt cả ví dụ đủ căn cứ và ví dụ phải trả lời “chưa đủ bằng chứng”. Dùng cùng dữ liệu đầu vào, bộ lọc và ngân sách cho Qwen gốc và bản tinh chỉnh. Chấm trên các họ mẫu giữ riêng, kiểm cả số câu sai, bịa, bỏ sót, kết luận toàn tệp và số câu đúng bị loại. [Quy trình duyệt dữ liệu](DATASET_PROTOCOL.md)
+
 ## Giảng viên nên xem gì?
 
 1. [MODEL_CARD](MODEL_CARD.md): nguồn base model, cấu hình suy luận đã dùng, trách nhiệm upstream/nhóm.
@@ -29,6 +45,8 @@ Ngày 27/11/2026, nhóm bổ sung yêu cầu “thầy xem Git phải thấy tra
 Không tự lấy nhật ký inference, unit-test fixtures hoặc ví dụ trong file đề xuất làm training evidence.
 
 ## Hướng dự kiến nếu GV yêu cầu fine-tune SLM
+
+**Cấu hình QLoRA bên dưới dành cho Qwen2.5 Coder 7B ở mốc buổi 4.** Phiên bản chạy đợt 20/12 là Qwen3 8B. Muốn đo tác động của tinh chỉnh trên bản đang dùng, cần chọn đúng bản nền Qwen3 8B, kiểm mẫu hội thoại và chuẩn bị bộ dữ liệu đã duyệt. Lần kiểm tra ngày 21/12 dừng tại bước dữ liệu vì thiếu `private/training-data/train.jsonl`. 10.000 tệp mã nguồn dùng cho mô hình xếp hạng chỉ có nhãn vị trí lời gọi hàm.
 
 Mục tiêu hẹp: học trả JSON action hợp lệ, chọn công cụ từ observation, trích citation đúng và biết trả inconclusive. Không huấn luyện mô hình viết/chạy stealer. Nhãn phải do người phân tích kiểm chứng; raw output hiện có có claim sai nên không được tự biến thành đáp án.
 

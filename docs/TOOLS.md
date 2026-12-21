@@ -181,6 +181,8 @@ Một từ khóa có thể nằm trong câu lệnh gọi hàm, khai báo hoặc 
 
 Trên web mở **Gán nhãn → Xem cách train và kết quả trước/sau**. Qwen3 8B dùng trọng số có sẵn. Nhóm huấn luyện mô hình phụ trợ xếp hạng chứng cứ. [Màn hình thực nghiệm](../lab_web/ranker_study.py)
 
+Kiểm tra riêng công cụ tìm chứng cứ bằng `python -m eval.ranker_vm_study`. Trong 38 lần tìm, 10 lần trả về tập dòng khác khi đổi bộ xếp hạng. Bản thử có đủ dòng cho thêm 5 mục Python, tăng 3 và mất 4 mục .NET. Xem trường `first_complete` để biết bước đầu tiên thu đủ dòng của từng mục. [Giải thích và lệnh kiểm tra trong VM](../training/experiments/source-ranker-10k/README.md#vm)
+
 <a id="kiem-chi-tiet"></a>
 ### Vì sao trích đúng dòng vẫn có thể bịa?
 

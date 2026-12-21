@@ -63,7 +63,26 @@ So với bản VM, 23 truy vấn chuyển từ sai sang đúng và 11 chuyển t
 
 **Giới hạn.** Các tệp kiểm thử thuộc EF Core và scikit-learn. Mỗi truy vấn được chọn đều có lời gọi thật và ít nhất một vị trí gây nhiễu. Phép đo chưa bao gồm truy vấn không có lời gọi, bytecode do pycdas tạo hay lỗi dịch ngược. Nhãn do cây cú pháp cung cấp, không xác định hành vi lúc chạy. Biên nhận đánh dấu `candidate_deployed=false`. Các lượt phân tích VM trước đây dùng bộ xếp hạng đã triển khai. Muốn đánh giá tác động lên nhận định cuối, cần đối chiếu hai bản trên cùng bộ mẫu lab và cùng ngân sách.
 
-## 4. Cách kiểm tra trước lớp
+<a id="vm"></a>
+
+## 4. Đổi bộ xếp hạng giúp tìm thêm bằng chứng nào trong VM?
+
+Ngày 21/12, nhóm chạy lại 38 lượt tìm từ đợt web 20/12 trong VM cô lập. Hai bộ xếp hạng dùng cùng dữ liệu phân tích tĩnh đã lưu, câu tìm kiếm, tùy chọn kiểm tra, giới hạn hai vị trí và cách mở rộng ngữ cảnh. Các trang đọc cố định được giữ ở đúng bước cũ. Bản đang dùng tái lập đúng cả 38 lượt theo số kết quả, vị trí, khoảng dòng và mã băm nội dung. [Kết quả từng bước](../../../deliverables/real-demo-evidence/ranker-vm-10k.json) · [Mã chấm](../../../eval/ranker_vm_study.py) · [Phép đo trong VM](../../../eval/ranker_vm_worker.py)
+
+Một mục tính là **đủ dòng** khi tất cả các dòng trong đáp án đã xuất hiện tính đến bước đang xét, kể cả khi nằm ở nhiều lượt tìm. Có 10/38 lượt trả về tập dòng khác sau khi thay trọng số.
+
+| Tệp | Lượt tìm | Đổi tập dòng | Đủ dòng với bản VM | Đủ dòng với bản mới | Thêm / mất |
+|---|---:|---:|---:|---:|---:|
+| PythonStealer 2024 | 12 | 4 | 30/36 | 35/36 | +5 / 0 |
+| Gomorrah .NET | 15 | 4 | 32/40 | 31/40 | +3 / −4 |
+| ASP.NET Compiler | 11 | 2 | Chưa có bộ đáp án | Chưa có bộ đáp án | — |
+| Tổng | 38 | 10 | 62/76 | 66/76 | +8 / −4 |
+
+Bản mới bổ sung đủ dòng cho PY24-A10 đến A14. Gomorrah mất bốn mục, gồm hai mục báo cáo cũ từng nêu đúng. Vì vậy VM vẫn dùng bộ xếp hạng cũ. Số 66/76 đo dữ liệu công cụ đã trả về. Qwen có thể chỉ nhận một phần trong số đó. Recall của báo cáo gốc là 44/76, cần một lần điều tra mới để đo lại.
+
+Chạy `python -m eval.ranker_vm_study` từ Git để tính lại bảng từ các khoảng dòng. Thêm `--verify-private` trên máy lab để đối chiếu với nhật ký gốc. Khi VM của dự án đang chạy và còn các bản ghi chứng cứ gốc, dùng `--replay-vm` để so lại cả hai bộ xếp hạng. Lệnh chỉ đọc các bản ghi phân tích và tính thứ hạng trong bộ nhớ. [Giới hạn khi diễn giải](../../README.md)
+
+## 5. Cách kiểm tra trước lớp
 
 Từ thư mục gốc dự án, với Python 3.11 của dự án, mở PowerShell và chạy lệnh sau. Chế độ mặc định đọc bộ dữ liệu số đã khóa, huấn luyện lại và so trọng số, quá trình giảm loss, số lượng tệp và các chỉ số với biên nhận.
 

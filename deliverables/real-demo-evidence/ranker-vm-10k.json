@@ -1,0 +1,2427 @@
+{
+  "scope": "Frozen search replay on development data. No agent run, new verdict or recall measurement.",
+  "batch_sha256": "573629b77eefc2232c0b23a55c79de6057c2d7f71b0200f4e82413c8183f0ca3",
+  "review_sha256": "cfcf28de3704be941086bbbe7beaa7e776ae9cbbd87e39f762989cc20db09826",
+  "deployed_sha256": "030347e4b6d2662df8d68a5424918b835115d2738eb35e1ebb9575216a3d09fd",
+  "candidate_sha256": "f36a54dfd3e44eb25a0577133efceb8f012125e7e722455dee9dd1210816300e",
+  "worker_sha256": "7b8990a94698c08487c603e5c1fb9f8f38fc4086a60e8c0152f9033c3bb0001e",
+  "code": {
+    "code_search.py": "fecd076ad89e021b1075add9db689abd22d50d6783c83f7f7ad779fbe47e9ab9",
+    "context_worker.py": "d91eee3b63918294dd79ac9ea4916eeb60b1dd854b1ff295d78d9c1648b7ae09",
+    "syntax_context.py": "52ff1c776de19f79b3f8f200a23f3e845a84d1290c09bb7928b48bee96bb6918",
+    "operation_selection.py": "26ad846c19b4ab5aabe65c2592cdfebb571155f689e8309fdaac61488e9f0b95"
+  },
+  "observations_sha256": "00e3740de6d2736da0040104be1c50a90f57d8bc51c961d1efedb897442ecd8a",
+  "cases": {
+    "aspnet": {
+      "run": "20261220T142117_3c458052",
+      "total_lines": 979,
+      "fixed": [
+        {
+          "step": 2,
+          "ranges": [
+            [
+              1,
+              30
+            ]
+          ]
+        },
+        {
+          "step": 5,
+          "ranges": [
+            [
+              629,
+              665
+            ]
+          ]
+        },
+        {
+          "step": 8,
+          "ranges": [
+            [
+              802,
+              838
+            ]
+          ]
+        },
+        {
+          "step": 11,
+          "ranges": [
+            [
+              728,
+              766
+            ]
+          ]
+        },
+        {
+          "step": 14,
+          "ranges": [
+            [
+              303,
+              332
+            ]
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "step": 3,
+          "query_sha256": "98292e581fe6b561cf1187e106e3dfb6829b2e12c7878323b1329ecb724cb099",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 4,
+          "query_sha256": "6fed242b914c8b0d4faf33e9bc9f4f4f38c8a95a2a58c7d91a4c0c752b49cfb2",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 6,
+          "query_sha256": "6e4261695ad1aa36aac75303151674266d135fc12c26f8dc64bba0546d4238f2",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 7,
+          "query_sha256": "a5bf635758e751e5a062fac37359906a087c8731e5c6ecf31b70da1334363632",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 9,
+          "query_sha256": "f80e981d20c27238fd50054cd4d99dc0c41720670255d66a169fd131a51aeed3",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 10,
+          "query_sha256": "c109b0baaa1fffadad0e5d2040ab1839d15a56e4fa7f50d8b9f14d3f3302df4b",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 12,
+          "query_sha256": "ae4f2f4bb17b9472f5927e1a91f5dcb3b6bc2be168c251c070017a02fe47cdad",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 13,
+          "query_sha256": "5ae2039b6a5a8e6312376934e3e33aaccb25395ead6ee0965ed3340cb4bdb02a",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 15,
+          "query_sha256": "e1a3c1da3559f47bd1b44f98a03ae583c860af90b5f3e9bc8ea6bdc0b5c60286",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 16,
+          "query_sha256": "644a9716b372026aaa1f3e0653fcb1e7bdc5604b1dc5aed949fa4e7835cbe9c8",
+          "options": {},
+          "deployed": {
+            "hits": 30,
+            "anchors": [
+              285,
+              349
+            ],
+            "ranges": [
+              [
+                263,
+                303
+              ],
+              [
+                336,
+                362
+              ],
+              [
+                389,
+                393
+              ]
+            ],
+            "rows_sha256": "ecad8415bd01e4e6007f29a9baf6cdb7ae07c43fc0b09e2e35bfa755fedab897"
+          },
+          "candidate": {
+            "hits": 30,
+            "anchors": [
+              414,
+              853
+            ],
+            "ranges": [
+              [
+                396,
+                432
+              ],
+              [
+                836,
+                870
+              ]
+            ],
+            "rows_sha256": "505e1a940f4c70750e0dbacbee8498cedddea50171dc0fd945a89518ef10ca06"
+          }
+        },
+        {
+          "step": 17,
+          "query_sha256": "1064b897f345b2417a972271a68610f48795b6e88a4f30193e17b1130db49c89",
+          "options": {},
+          "deployed": {
+            "hits": 9,
+            "anchors": [
+              841,
+              391
+            ],
+            "ranges": [
+              [
+                362,
+                406
+              ],
+              [
+                824,
+                859
+              ]
+            ],
+            "rows_sha256": "f11b774bb619bc8b146758f6f36b29577b79ca0d55ae3784ca0f67b739bbf6f2"
+          },
+          "candidate": {
+            "hits": 9,
+            "anchors": [
+              391,
+              850
+            ],
+            "ranges": [
+              [
+                362,
+                406
+              ],
+              [
+                833,
+                868
+              ]
+            ],
+            "rows_sha256": "a373e049a92a3230adfd9f94d0766dfe156e583e903f9d6924663d9f167d4667"
+          }
+        }
+      ]
+    },
+    "python": {
+      "run": "20261220T142726_7fb6bbe1",
+      "total_lines": 338,
+      "fixed": [
+        {
+          "step": 5,
+          "ranges": [
+            [
+              1,
+              19
+            ]
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "step": 6,
+          "query_sha256": "cdfbc38622aa09e0e72cb555d34693f2481200a5ed9802dc5ae7006a42956293",
+          "options": {
+            "verify_row_use": true
+          },
+          "deployed": {
+            "hits": 8,
+            "anchors": [
+              73,
+              144
+            ],
+            "ranges": [
+              [
+                9,
+                9
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                58,
+                87
+              ],
+              [
+                89,
+                89
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                129,
+                159
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                286
+              ],
+              [
+                289,
+                304
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "abb6f2832116e08f9cda6dc28782eb53bf2a439ac16948903eb5cb57f765b878"
+          },
+          "candidate": {
+            "hits": 8,
+            "anchors": [
+              144,
+              172
+            ],
+            "ranges": [
+              [
+                9,
+                9
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                69,
+                75
+              ],
+              [
+                129,
+                187
+              ]
+            ],
+            "rows_sha256": "6b8dbd998acfbd361e5f5e34d5277ea322a778add383aff3da7fa9ff6f37b076"
+          }
+        },
+        {
+          "step": 7,
+          "query_sha256": "26d8a787f636d022f95db63ee0f572d2590cbe0ff5b63badf9f9b23d7343371c",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              323,
+              82
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                67,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ],
+            "rows_sha256": "59798326cd22d057b1c87805bd6a6c641094bfb4e40bbc632ddaa117d5ff0747"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              323,
+              82
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                67,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ],
+            "rows_sha256": "59798326cd22d057b1c87805bd6a6c641094bfb4e40bbc632ddaa117d5ff0747"
+          }
+        },
+        {
+          "step": 8,
+          "query_sha256": "27ce1d1bf4270020e1799f12e647f5cbabda2b9eafd7202c43012a539986916b",
+          "options": {},
+          "deployed": {
+            "hits": 7,
+            "anchors": [
+              113,
+              323
+            ],
+            "ranges": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                93
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                100,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ],
+            "rows_sha256": "c285821bab476cd3e30dfbbb398bff595c5e68b535916c2548284bcd27e858d9"
+          },
+          "candidate": {
+            "hits": 7,
+            "anchors": [
+              109,
+              323
+            ],
+            "ranges": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                93
+              ],
+              [
+                96,
+                123
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                305,
+                338
+              ]
+            ],
+            "rows_sha256": "914f2bb21a182eb0815abda4dc7de2416d933f6fb1964e4f38017d102da7bf17"
+          }
+        },
+        {
+          "step": 9,
+          "query_sha256": "3d51e989e47681ab3affc2fb5f890a8bc7e61305fffe3d920d41a25b0af18976",
+          "options": {},
+          "deployed": {
+            "hits": 1,
+            "anchors": [
+              109
+            ],
+            "ranges": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ],
+            "rows_sha256": "84ff7a4986548582ca5aa70687df1833ece8bfbd0a783e04097d1bbab1ec612a"
+          },
+          "candidate": {
+            "hits": 1,
+            "anchors": [
+              109
+            ],
+            "ranges": [
+              [
+                14,
+                14
+              ],
+              [
+                78,
+                79
+              ],
+              [
+                82,
+                127
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                313,
+                328
+              ]
+            ],
+            "rows_sha256": "84ff7a4986548582ca5aa70687df1833ece8bfbd0a783e04097d1bbab1ec612a"
+          }
+        },
+        {
+          "step": 10,
+          "query_sha256": "bb1f962be8c9d70cc4e7eedefd4c5fec723478950cd90af41810fefec59f0786",
+          "options": {
+            "verify_staging": true
+          },
+          "deployed": {
+            "hits": 6,
+            "anchors": [
+              308,
+              116
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                27,
+                45
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                131
+              ],
+              [
+                262,
+                267
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                292,
+                292
+              ],
+              [
+                294,
+                294
+              ],
+              [
+                296,
+                321
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "9b24d8f85ec8bce0159e23296589bc1b0a72c19ca49fa489bf5542d15a2c9955"
+          },
+          "candidate": {
+            "hits": 6,
+            "anchors": [
+              312,
+              116
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                27,
+                45
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                131
+              ],
+              [
+                262,
+                267
+              ],
+              [
+                276,
+                286
+              ],
+              [
+                292,
+                292
+              ],
+              [
+                294,
+                294
+              ],
+              [
+                298,
+                325
+              ]
+            ],
+            "rows_sha256": "8da86ea830f61d072b66843fd45dec5b2a9f306d2dd4ae019475d065d5efa145"
+          }
+        },
+        {
+          "step": 11,
+          "query_sha256": "646367e54d02ec8be08212dc589e66da3d326e22b2cf17d6dccfb069073c1a0d",
+          "options": {
+            "verify_result_at": 299
+          },
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              299,
+              134
+            ],
+            "ranges": [
+              [
+                9,
+                10
+              ],
+              [
+                52,
+                66
+              ],
+              [
+                69,
+                75
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                154
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                312
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "d3a6be68842fc605c379947a5ff435e8bd44f9dbefaa394e2ffc41723d059d50"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              299,
+              134
+            ],
+            "ranges": [
+              [
+                9,
+                10
+              ],
+              [
+                52,
+                66
+              ],
+              [
+                69,
+                75
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                154
+              ],
+              [
+                276,
+                276
+              ],
+              [
+                278,
+                279
+              ],
+              [
+                286,
+                312
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "d3a6be68842fc605c379947a5ff435e8bd44f9dbefaa394e2ffc41723d059d50"
+          }
+        },
+        {
+          "step": 12,
+          "query_sha256": "c2c75e5bafe4bd4c709a41250ef99f9d9fab335137cdc5d9e19d6b3b6ef97264",
+          "options": {},
+          "deployed": {
+            "hits": 3,
+            "anchors": [
+              273,
+              124
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                111,
+                137
+              ],
+              [
+                247,
+                290
+              ],
+              [
+                298,
+                313
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "21351555b625d03c11f9c2e90528ea51a3fb562eba2a1fc4f5a849460d66bb5c"
+          },
+          "candidate": {
+            "hits": 3,
+            "anchors": [
+              273,
+              129
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                114,
+                114
+              ],
+              [
+                116,
+                142
+              ],
+              [
+                247,
+                290
+              ],
+              [
+                298,
+                313
+              ],
+              [
+                315,
+                315
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "70ff51c96ac65db89b029c32e4cfd9b05e9d19832b15dfb8247ad1e217794f15"
+          }
+        },
+        {
+          "step": 13,
+          "query_sha256": "c109b0baaa1fffadad0e5d2040ab1839d15a56e4fa7f50d8b9f14d3f3302df4b",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 14,
+          "query_sha256": "6751dd31bff757178a5ddf85071166d31278faa1f8ba0b3ae1cdc29b12fd13ba",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              257
+            ],
+            "ranges": [
+              [
+                9,
+                10
+              ],
+              [
+                233,
+                275
+              ],
+              [
+                295,
+                310
+              ]
+            ],
+            "rows_sha256": "578b8068e590990b1be76d2e1df31bc560240bbd4e6537916d29cea3927640e6"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              257
+            ],
+            "ranges": [
+              [
+                9,
+                10
+              ],
+              [
+                233,
+                275
+              ],
+              [
+                295,
+                310
+              ]
+            ],
+            "rows_sha256": "578b8068e590990b1be76d2e1df31bc560240bbd4e6537916d29cea3927640e6"
+          }
+        },
+        {
+          "step": 15,
+          "query_sha256": "591d02956956bbe1a0f7433c7b983b8474f2e0c93a81a6072ddce0aa0e9f0d21",
+          "options": {},
+          "deployed": {
+            "hits": 1,
+            "anchors": [
+              279
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                131
+              ],
+              [
+                261,
+                297
+              ],
+              [
+                305,
+                320
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "a4edb522bef55014a28134b032c9ee2664d6c4433d6fd43a18eed82de4b2acd1"
+          },
+          "candidate": {
+            "hits": 1,
+            "anchors": [
+              279
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                131
+              ],
+              [
+                261,
+                297
+              ],
+              [
+                305,
+                320
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "a4edb522bef55014a28134b032c9ee2664d6c4433d6fd43a18eed82de4b2acd1"
+          }
+        },
+        {
+          "step": 16,
+          "query_sha256": "e1a3c1da3559f47bd1b44f98a03ae583c860af90b5f3e9bc8ea6bdc0b5c60286",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 17,
+          "query_sha256": "9926d09053579c8955a279634c64da1f70db26feb68ca36e698950fb3479e72a",
+          "options": {},
+          "deployed": {
+            "hits": 1,
+            "anchors": [
+              279
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                131
+              ],
+              [
+                261,
+                297
+              ],
+              [
+                305,
+                320
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "a4edb522bef55014a28134b032c9ee2664d6c4433d6fd43a18eed82de4b2acd1"
+          },
+          "candidate": {
+            "hits": 1,
+            "anchors": [
+              279
+            ],
+            "ranges": [
+              [
+                10,
+                10
+              ],
+              [
+                82,
+                82
+              ],
+              [
+                96,
+                96
+              ],
+              [
+                98,
+                98
+              ],
+              [
+                102,
+                103
+              ],
+              [
+                116,
+                131
+              ],
+              [
+                261,
+                297
+              ],
+              [
+                305,
+                320
+              ],
+              [
+                323,
+                323
+              ]
+            ],
+            "rows_sha256": "a4edb522bef55014a28134b032c9ee2664d6c4433d6fd43a18eed82de4b2acd1"
+          }
+        }
+      ]
+    },
+    "gomorrah": {
+      "run": "20261220T143647_99332a09",
+      "total_lines": 5008,
+      "fixed": [
+        {
+          "step": 2,
+          "ranges": [
+            [
+              1,
+              36
+            ]
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "step": 3,
+          "query_sha256": "98292e581fe6b561cf1187e106e3dfb6829b2e12c7878323b1329ecb724cb099",
+          "options": {},
+          "deployed": {
+            "hits": 13,
+            "anchors": [
+              4253,
+              4306
+            ],
+            "ranges": [
+              [
+                3530,
+                3545
+              ],
+              [
+                4240,
+                4267
+              ],
+              [
+                4284,
+                4320
+              ]
+            ],
+            "rows_sha256": "58d7216ea842af54f2b6589ae3ec5ae405826c45c5e1d4b455aefb4444c93fe4"
+          },
+          "candidate": {
+            "hits": 13,
+            "anchors": [
+              3577,
+              3603
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3518,
+                3533
+              ],
+              [
+                3560,
+                3620
+              ],
+              [
+                3645,
+                3669
+              ]
+            ],
+            "rows_sha256": "fcbd0c7fcae0d7938c8d037d97d0553a2a1fe175f88603c45626d412c39a4ba1"
+          }
+        },
+        {
+          "step": 4,
+          "query_sha256": "caf2861621951a1d4b86f1280da7046e5780bd36391fb8d9c7f0b918b6dab19a",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              3530,
+              3671
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3515,
+                3545
+              ],
+              [
+                3652,
+                3652
+              ],
+              [
+                3654,
+                3695
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "3e97c41d13cc9d400e3a61a53f2c806d9d9a4cd77a0a55a00b3090961c396a26"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              3530,
+              3671
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3515,
+                3545
+              ],
+              [
+                3652,
+                3652
+              ],
+              [
+                3654,
+                3695
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "3e97c41d13cc9d400e3a61a53f2c806d9d9a4cd77a0a55a00b3090961c396a26"
+          }
+        },
+        {
+          "step": 5,
+          "query_sha256": "a5bf635758e751e5a062fac37359906a087c8731e5c6ecf31b70da1334363632",
+          "options": {},
+          "deployed": {
+            "hits": 5,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "ranges": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ],
+            "rows_sha256": "1a21bce3ad0a693b046792a4d07cabfb37cd8e8cbe21d8d352e216f7eed77320"
+          },
+          "candidate": {
+            "hits": 5,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "ranges": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ],
+            "rows_sha256": "1a21bce3ad0a693b046792a4d07cabfb37cd8e8cbe21d8d352e216f7eed77320"
+          }
+        },
+        {
+          "step": 6,
+          "query_sha256": "6fed242b914c8b0d4faf33e9bc9f4f4f38c8a95a2a58c7d91a4c0c752b49cfb2",
+          "options": {},
+          "deployed": {
+            "hits": 4,
+            "anchors": [
+              3513,
+              3490
+            ],
+            "ranges": [
+              [
+                3479,
+                3527
+              ],
+              [
+                4724,
+                4759
+              ]
+            ],
+            "rows_sha256": "dbaa07c594ea9516d8908ef5e494d6edb683e20eab608501cc5763aa7a0b68fd"
+          },
+          "candidate": {
+            "hits": 4,
+            "anchors": [
+              3490,
+              3517
+            ],
+            "ranges": [
+              [
+                3479,
+                3534
+              ],
+              [
+                4169,
+                4204
+              ]
+            ],
+            "rows_sha256": "d9a3fb9fad275144d940381923a2fc9115dbe612e926b4de3e8466d9606e0e71"
+          }
+        },
+        {
+          "step": 7,
+          "query_sha256": "f80e981d20c27238fd50054cd4d99dc0c41720670255d66a169fd131a51aeed3",
+          "options": {},
+          "deployed": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "candidate": {
+            "hits": 0,
+            "anchors": [],
+            "ranges": [],
+            "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        {
+          "step": 8,
+          "query_sha256": "4e25f7da070e4ee8e1b038a603c93635fb619c092758739cdfa9760c59619e9b",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "ranges": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ],
+            "rows_sha256": "1a21bce3ad0a693b046792a4d07cabfb37cd8e8cbe21d8d352e216f7eed77320"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              4099,
+              4890
+            ],
+            "ranges": [
+              [
+                4057,
+                4072
+              ],
+              [
+                4082,
+                4082
+              ],
+              [
+                4084,
+                4114
+              ],
+              [
+                4803,
+                4818
+              ],
+              [
+                4874,
+                4906
+              ],
+              [
+                4908,
+                4908
+              ]
+            ],
+            "rows_sha256": "1a21bce3ad0a693b046792a4d07cabfb37cd8e8cbe21d8d352e216f7eed77320"
+          }
+        },
+        {
+          "step": 9,
+          "query_sha256": "ae4f2f4bb17b9472f5927e1a91f5dcb3b6bc2be168c251c070017a02fe47cdad",
+          "options": {},
+          "deployed": {
+            "hits": 22,
+            "anchors": [
+              3711,
+              3760
+            ],
+            "ranges": [
+              [
+                3696,
+                3729
+              ],
+              [
+                3745,
+                3778
+              ],
+              [
+                4092,
+                4101
+              ]
+            ],
+            "rows_sha256": "2c19d71bad49ad560cc81e4b79fec02f642b9c7be03b556ef592c5f60014e073"
+          },
+          "candidate": {
+            "hits": 22,
+            "anchors": [
+              3711,
+              3760
+            ],
+            "ranges": [
+              [
+                3696,
+                3729
+              ],
+              [
+                3745,
+                3778
+              ],
+              [
+                4092,
+                4101
+              ]
+            ],
+            "rows_sha256": "2c19d71bad49ad560cc81e4b79fec02f642b9c7be03b556ef592c5f60014e073"
+          }
+        },
+        {
+          "step": 10,
+          "query_sha256": "6e4261695ad1aa36aac75303151674266d135fc12c26f8dc64bba0546d4238f2",
+          "options": {},
+          "deployed": {
+            "hits": 12,
+            "anchors": [
+              2459,
+              597
+            ],
+            "ranges": [
+              [
+                589,
+                606
+              ],
+              [
+                2444,
+                2473
+              ],
+              [
+                3492,
+                3507
+              ]
+            ],
+            "rows_sha256": "77796cb5a05ec72676fa7ec64ba287b09a010bee613797486f2b78a352d2242f"
+          },
+          "candidate": {
+            "hits": 12,
+            "anchors": [
+              1838,
+              1952
+            ],
+            "ranges": [
+              [
+                1824,
+                1853
+              ],
+              [
+                1936,
+                1969
+              ]
+            ],
+            "rows_sha256": "91e4f29ffbe7cfb91cc2d6d423f778c18cbab5dd7ddea24b2203069de18f503d"
+          }
+        },
+        {
+          "step": 11,
+          "query_sha256": "19ed41334bc11b3ed567708d6468c38be5f149cf03a0213399311e73ad161466",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              3528,
+              3593
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3513,
+                3543
+              ],
+              [
+                3574,
+                3574
+              ],
+              [
+                3576,
+                3617
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "98abf6f57f61bbfc690068f8d275106d32c4bb568a707ed8208a9aad1aac0311"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              3528,
+              3593
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3513,
+                3543
+              ],
+              [
+                3574,
+                3574
+              ],
+              [
+                3576,
+                3617
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "98abf6f57f61bbfc690068f8d275106d32c4bb568a707ed8208a9aad1aac0311"
+          }
+        },
+        {
+          "step": 12,
+          "query_sha256": "5ae2039b6a5a8e6312376934e3e33aaccb25395ead6ee0965ed3340cb4bdb02a",
+          "options": {},
+          "deployed": {
+            "hits": 13,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "ranges": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ],
+            "rows_sha256": "bc3cf5489d66da7e8c3ee4afb938014f933c0d00f49fe9b8b2d647c9783d45a7"
+          },
+          "candidate": {
+            "hits": 13,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "ranges": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ],
+            "rows_sha256": "bc3cf5489d66da7e8c3ee4afb938014f933c0d00f49fe9b8b2d647c9783d45a7"
+          }
+        },
+        {
+          "step": 13,
+          "query_sha256": "65da1d274045b03ba0258fe12884a3247b2a7a6cde063343330caf218d48c412",
+          "options": {},
+          "deployed": {
+            "hits": 4,
+            "anchors": [
+              3514,
+              3491
+            ],
+            "ranges": [
+              [
+                3480,
+                3528
+              ],
+              [
+                4724,
+                4759
+              ]
+            ],
+            "rows_sha256": "f4ddbe41ead23771aad91c0f9f8088cd143fb1622c9e62f394acb7e2cccb6abc"
+          },
+          "candidate": {
+            "hits": 4,
+            "anchors": [
+              3501
+            ],
+            "ranges": [
+              [
+                2454,
+                2466
+              ],
+              [
+                2468,
+                2489
+              ],
+              [
+                3483,
+                3519
+              ]
+            ],
+            "rows_sha256": "32e09209b2afcff290130c97cbf9da58df32b65cd0b9cbec16b05eed66b8fb10"
+          }
+        },
+        {
+          "step": 14,
+          "query_sha256": "cdfbc38622aa09e0e72cb555d34693f2481200a5ed9802dc5ae7006a42956293",
+          "options": {},
+          "deployed": {
+            "hits": 18,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "ranges": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ],
+            "rows_sha256": "bc3cf5489d66da7e8c3ee4afb938014f933c0d00f49fe9b8b2d647c9783d45a7"
+          },
+          "candidate": {
+            "hits": 18,
+            "anchors": [
+              1070,
+              1118
+            ],
+            "ranges": [
+              [
+                793,
+                828
+              ],
+              [
+                1054,
+                1086
+              ],
+              [
+                1102,
+                1134
+              ]
+            ],
+            "rows_sha256": "bc3cf5489d66da7e8c3ee4afb938014f933c0d00f49fe9b8b2d647c9783d45a7"
+          }
+        },
+        {
+          "step": 15,
+          "query_sha256": "272badd1605c4f98c0c7c3d7ab7bf10eaa57a1b5bffe56a80577ef0ec204c5df",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              3526,
+              3645
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3511,
+                3541
+              ],
+              [
+                3626,
+                3626
+              ],
+              [
+                3628,
+                3669
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "f2616d03ca53579ec576c7be028c95f23cf93c2a9a54c8da1504e955e76936fb"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              3526,
+              3645
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3511,
+                3541
+              ],
+              [
+                3626,
+                3626
+              ],
+              [
+                3628,
+                3669
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "f2616d03ca53579ec576c7be028c95f23cf93c2a9a54c8da1504e955e76936fb"
+          }
+        },
+        {
+          "step": 16,
+          "query_sha256": "ba508f33b9f6b7a85ad2dc2aefcc4474711f0d33a996707b4f2e936c71b64fb0",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              3524,
+              3619
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3508,
+                3539
+              ],
+              [
+                3600,
+                3600
+              ],
+              [
+                3602,
+                3643
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "fe6470acf5aa81ba534061f6abf47f6cc60ae0c41201a1e2e105c3f4c9a7596c"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              3524,
+              3619
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3508,
+                3539
+              ],
+              [
+                3600,
+                3600
+              ],
+              [
+                3602,
+                3643
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "fe6470acf5aa81ba534061f6abf47f6cc60ae0c41201a1e2e105c3f4c9a7596c"
+          }
+        },
+        {
+          "step": 17,
+          "query_sha256": "364b5461ed59f2c1a5e6ab11c61cdbd85030671f15ccb5c7ae0b19f0bc5b9983",
+          "options": {},
+          "deployed": {
+            "hits": 2,
+            "anchors": [
+              3522,
+              3567
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3507,
+                3538
+              ],
+              [
+                3550,
+                3591
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "66fea88e4fe18c87fee82537f420a26eb904ca56b08031e4d8fbf016b6034bbd"
+          },
+          "candidate": {
+            "hits": 2,
+            "anchors": [
+              3522,
+              3567
+            ],
+            "ranges": [
+              [
+                15,
+                15
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                3456,
+                3471
+              ],
+              [
+                3507,
+                3538
+              ],
+              [
+                3550,
+                3591
+              ],
+              [
+                4154,
+                4167
+              ]
+            ],
+            "rows_sha256": "66fea88e4fe18c87fee82537f420a26eb904ca56b08031e4d8fbf016b6034bbd"
+          }
+        }
+      ]
+    }
+  },
+  "summary": {
+    "aspnet": {
+      "searches": 11,
+      "empty": 9,
+      "changed_anchors": 2,
+      "changed_windows": 2
+    },
+    "python": {
+      "searches": 12,
+      "empty": 2,
+      "changed_anchors": 4,
+      "changed_windows": 4,
+      "deployed": {
+        "found": 30,
+        "unique_rows": 253,
+        "first_complete": {
+          "PY24-A02": 6,
+          "PY24-A03": 6,
+          "PY24-A04": 6,
+          "PY24-A05": 6,
+          "PY24-A06": 6,
+          "PY24-A07": 6,
+          "PY24-A08": 6,
+          "PY24-A09": 6,
+          "PY24-A18": 7,
+          "PY24-A19": 7,
+          "PY24-A21": 7,
+          "PY24-A35": 7,
+          "PY24-A15": 8,
+          "PY24-A16": 8,
+          "PY24-A17": 8,
+          "PY24-A22": 8,
+          "PY24-A23": 8,
+          "PY24-A24": 8,
+          "PY24-A25": 8,
+          "PY24-A27": 8,
+          "PY24-A29": 8,
+          "PY24-A20": 9,
+          "PY24-A26": 9,
+          "PY24-A30": 10,
+          "PY24-A01": 11,
+          "PY24-A28": 11,
+          "PY24-A36": 12,
+          "PY24-A32": 14,
+          "PY24-A33": 14,
+          "PY24-A34": 14
+        }
+      },
+      "candidate": {
+        "found": 35,
+        "unique_rows": 281,
+        "first_complete": {
+          "PY24-A04": 6,
+          "PY24-A05": 6,
+          "PY24-A06": 6,
+          "PY24-A07": 6,
+          "PY24-A08": 6,
+          "PY24-A09": 6,
+          "PY24-A10": 6,
+          "PY24-A11": 6,
+          "PY24-A12": 6,
+          "PY24-A13": 6,
+          "PY24-A14": 6,
+          "PY24-A18": 7,
+          "PY24-A19": 7,
+          "PY24-A21": 7,
+          "PY24-A35": 7,
+          "PY24-A20": 8,
+          "PY24-A22": 8,
+          "PY24-A23": 8,
+          "PY24-A24": 8,
+          "PY24-A25": 8,
+          "PY24-A26": 8,
+          "PY24-A27": 8,
+          "PY24-A15": 9,
+          "PY24-A29": 9,
+          "PY24-A16": 10,
+          "PY24-A17": 10,
+          "PY24-A30": 10,
+          "PY24-A01": 11,
+          "PY24-A02": 11,
+          "PY24-A03": 11,
+          "PY24-A28": 11,
+          "PY24-A36": 12,
+          "PY24-A32": 14,
+          "PY24-A33": 14,
+          "PY24-A34": 14
+        }
+      },
+      "total": 36,
+      "gained": [
+        "PY24-A10",
+        "PY24-A11",
+        "PY24-A12",
+        "PY24-A13",
+        "PY24-A14"
+      ],
+      "lost": [],
+      "lost_previously_reported": [],
+      "earlier": [
+        "PY24-A20",
+        "PY24-A26"
+      ],
+      "later": [
+        "PY24-A02",
+        "PY24-A03",
+        "PY24-A15",
+        "PY24-A16",
+        "PY24-A17",
+        "PY24-A29"
+      ]
+    },
+    "gomorrah": {
+      "searches": 15,
+      "empty": 1,
+      "changed_anchors": 4,
+      "changed_windows": 4,
+      "deployed": {
+        "found": 32,
+        "unique_rows": 696,
+        "first_complete": {
+          "late-one-upload": 3,
+          "late-one-ascii": 3,
+          "late-two-upload": 3,
+          "late-two-ascii": 3,
+          "cc-upload": 4,
+          "cc-ascii": 4,
+          "screen-upload": 4,
+          "screen-ascii": 4,
+          "screen-fragment": 4,
+          "passwords-upload": 11,
+          "passwords-ascii": 11,
+          "emails-upload": 11,
+          "emails-ascii": 11,
+          "opera-open": 12,
+          "opera-table": 12,
+          "opera-origin_url": 12,
+          "opera-username_value": 12,
+          "opera-password_value": 12,
+          "opera-decrypt-call": 12,
+          "opera-account": 12,
+          "chrome-open": 12,
+          "chrome-table": 12,
+          "chrome-origin_url": 12,
+          "chrome-username_value": 12,
+          "chrome-password_value": 12,
+          "chrome-decrypt-call": 12,
+          "chrome-account": 12,
+          "decrypt-declaration": 12,
+          "browser-attack": 12,
+          "info-upload": 15,
+          "info-ascii": 15,
+          "logs-fragment": 17
+        }
+      },
+      "candidate": {
+        "found": 31,
+        "unique_rows": 682,
+        "first_complete": {
+          "passwords-upload": 3,
+          "passwords-ascii": 3,
+          "emails-upload": 3,
+          "emails-ascii": 3,
+          "cc-upload": 3,
+          "cc-ascii": 3,
+          "logs-fragment": 3,
+          "screen-upload": 4,
+          "screen-ascii": 4,
+          "screen-fragment": 4,
+          "capture": 6,
+          "save-capture": 6,
+          "screen-attack": 6,
+          "opera-open": 12,
+          "opera-table": 12,
+          "opera-origin_url": 12,
+          "opera-username_value": 12,
+          "opera-password_value": 12,
+          "opera-decrypt-call": 12,
+          "opera-account": 12,
+          "chrome-open": 12,
+          "chrome-table": 12,
+          "chrome-origin_url": 12,
+          "chrome-username_value": 12,
+          "chrome-password_value": 12,
+          "chrome-decrypt-call": 12,
+          "chrome-account": 12,
+          "decrypt-declaration": 12,
+          "browser-attack": 12,
+          "info-upload": 15,
+          "info-ascii": 15
+        }
+      },
+      "total": 40,
+      "gained": [
+        "capture",
+        "save-capture",
+        "screen-attack"
+      ],
+      "lost": [
+        "late-one-ascii",
+        "late-one-upload",
+        "late-two-ascii",
+        "late-two-upload"
+      ],
+      "lost_previously_reported": [
+        "late-one-ascii",
+        "late-two-upload"
+      ],
+      "earlier": [
+        "cc-ascii",
+        "cc-upload",
+        "emails-ascii",
+        "emails-upload",
+        "logs-fragment",
+        "passwords-ascii",
+        "passwords-upload"
+      ],
+      "later": []
+    }
+  }
+}
