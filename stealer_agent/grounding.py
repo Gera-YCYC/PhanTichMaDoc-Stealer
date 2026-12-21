@@ -6,6 +6,7 @@ import re
 from jsonschema import Draft202012Validator
 
 from .contracts import ATTACK, REPORT_SCHEMA
+from .claim_qualifiers import NOTES, unsupported_detail
 from .indicator_candidates import source_expression
 from .module_scope import literal_citations_only, literal_scope
 from .operation_assertions import field_arguments
@@ -99,7 +100,7 @@ def citation_errors(claim: dict, evidence: dict, sample_sha256: str) -> list[str
     return errors
 
 
-def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
+def validate_report(raw: dict, evidence: dict, sample_sha256: str, *, check_details=True) -> dict:
     Draft202012Validator(REPORT_SCHEMA).validate(raw)
     accepted, rejected, seen = [], [], set()
     arguments = field_arguments(evidence, sample_sha256)
@@ -144,7 +145,10 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str) -> dict:
             errors.append('value_is_reserved_for_literal_ioc')
         if claim['kind']!='attack' and claim['technique_id']:
             errors.append('technique_id_requires_an_attack_claim')
-        if errors:
+        detail = unsupported_detail(claim) if check_details and not errors else None
+        if detail:
+            rejected.append({"claim": claim, "reasons": [detail], "review_note": NOTES[detail]})
+        elif errors:
             rejected.append({"claim": claim, "reasons": sorted(set(errors))})
         else:
             accepted.append(claim)

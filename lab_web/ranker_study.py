@@ -2,6 +2,8 @@
 from time import perf_counter
 from uuid import uuid4
 from collections import Counter, defaultdict
+import subprocess
+import sys
 
 from stealer_agent.journal import dump_json, utc_now
 from training.call_ranking import DATA, DEPLOYED, ORIGINAL, PLAN, RESULT, ROOT
@@ -9,6 +11,46 @@ from training.call_ranking import digest, ensure, equivalent, experiment, read, 
 from training.call_windows import OUT as WINDOWS, summarize as window_scores
 
 PIP_COMMIT = "ef78c129b1a966dbbbdb8ebfffc43723e89110d1"
+
+
+def source_study():
+    """Verify the published result independently of the small interactive experiment."""
+    from training.source_ranker import OUT, PLAN as source_plan, DATA as numeric_rows, sha_file
+
+    status = read(ROOT / "training/status.json")["source_ranker_experiment"]
+    receipt = OUT / "receipt.json"
+    ensure(sha_file(receipt) == status["receipt_sha256"], "Biên nhận 10.000 tệp khác bản đã chốt.")
+    study = read(receipt)
+    inputs = [(source_plan, "plan_sha256"), (numeric_rows, "rows_sha256"), (DEPLOYED, "deployed_sha256"),
+              (OUT / "model.json", "model_sha256"), (OUT / "loss.json", "loss_sha256")]
+    ensure(all(sha_file(path) == study[key] for path, key in inputs),
+           "Dữ liệu hoặc trọng số của thí nghiệm 10.000 tệp đã thay đổi.")
+    ensure(all(sha_file(ROOT / name) == value for name, value in study["source_sha256"].items()),
+           "Mã huấn luyện khác phiên bản dùng cho biên nhận.")
+    return study
+
+
+def verify_source_training():
+    """Run the same locked, offline CPU reproduction as the command documented for the team."""
+    study = source_study()
+    started = utc_now()
+    start = perf_counter()
+    try:
+        result = subprocess.run(
+            [sys.executable, "-m", "training.source_ranker"], cwd=ROOT, timeout=900,
+            capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("Quá 15 phút khi train lại. Chưa thể xác nhận kết quả.") from exc
+    ensure(result.returncode == 0, "Train lại chưa khớp. Chạy python -m training.source_ranker để xem chi tiết.")
+    ensure(study == source_study(), "Hồ sơ thay đổi trong khi huấn luyện.")
+    run = uuid4().hex
+    record = {"run": run, "started_at": started, "seconds": round(perf_counter() - start, 2),
+              "command": "python -m training.source_ranker", "matches_published": True,
+              "receipt_sha256": read(ROOT / "training/status.json")["source_ranker_experiment"]["receipt_sha256"],
+              "test": study["metrics"]["test"]["all"], "qwen_weights_updated": False, "candidate_deployed": False}
+    dump_json(ROOT / "private/web-source-ranker" / run / "verification.json", record)
+    return record
 
 
 def public_study():
@@ -32,7 +74,11 @@ def public_study():
                         "score":data["by_source"][key], "trials":trials})
         held.extend(trials)
     ensure(equivalent(summarize(held), data["clean_test"]), "Điểm gộp không khớp.")
-    return {"sources":sources, "test":data["clean_test"], "windows":window_scores(read(WINDOWS)),
+    try:
+        source_result = source_study()
+    except (ValueError, OSError, KeyError, TypeError):
+        source_result = None
+    return {"source_study": source_result, "sources":sources, "test":data["clean_test"], "windows":window_scores(read(WINDOWS)),
             "original_train":data["original_training_rows"],
             "extra_train":data["additional_training_rows"], "test_rows":data["test_rows"],
             "epochs":data["fit"]["epochs"], "line_overlap":data["shared_query_and_line_hashes"]}

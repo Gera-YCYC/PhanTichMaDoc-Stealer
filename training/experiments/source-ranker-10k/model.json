@@ -1,0 +1,39 @@
+{
+  "kind": "logistic-code-reference-ranker",
+  "feature_version": "code-reference-features/1",
+  "features": [
+    "query_in_code",
+    "query_in_literal",
+    "call_on_line",
+    "assignment_on_line",
+    "opcode_use",
+    "opcode_import",
+    "table_entry",
+    "declaration",
+    "comment",
+    "calls_nearby",
+    "opcodes_nearby",
+    "query_count_nearby",
+    "import_context"
+  ],
+  "weights": [
+    0.005389953696127435,
+    -0.7286912152770563,
+    2.3051726756873663,
+    0.27704791902658493,
+    0.0,
+    0.0,
+    -0.12162220120438928,
+    -1.284198027109402,
+    -0.46629371627118305,
+    0.2295362806387092,
+    0.0,
+    -0.40102955534599216,
+    0.0
+  ],
+  "bias": -1.2560718145945238,
+  "dataset_sha256": "9755098457ddf44f8530c1e467d393f8bee7577d8e4a969df851f1f45d35fc14",
+  "run_id": "source-ranker-10k",
+  "not_a_malware_classifier": true,
+  "slm_weights_updated": false
+}

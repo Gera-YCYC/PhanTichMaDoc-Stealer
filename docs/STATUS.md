@@ -1,4 +1,6 @@
-# Trạng thái sản phẩm ngày 20/12/2026
+# Trạng thái sản phẩm ngày 21/12/2026
+
+**Kiểm chứng nhận định và huấn luyện.** Bộ lọc bổ sung đã chạy trên báo cáo lưu của ba đợt. Đợt 20/12 về lời gọi còn 88 câu đúng, loại 3 câu sai và 2 câu thiếu căn cứ. Cần chạy lại toàn trình và chấm trên mẫu giữ riêng. Giao diện Gán nhãn đã hỗ trợ chạy lại thí nghiệm 10.000 tệp bằng CPU, đối chiếu 917/1.000 truy vấn đúng. VM đang dùng bộ xếp hạng cũ. Qwen3 8B dùng trọng số của nhà phát hành. [Phép đo trên nhật ký](TOOLS.md#kiem-chi-tiet) · [Hồ sơ train](../training/experiments/source-ranker-10k/README.md)
 
 **Kiểm hai thao tác MIME trên PythonStealer.** VM gọi công cụ 34 lượt trên hai mẫu theo 27 truy vấn cũ. Qwen3 8B duyệt 23 thao tác Python và 26 thao tác .NET. A20 và A21 đã đủ dòng dẫn chứng trong phép kiểm này. Mối liên hệ từ chuỗi thư đến đối số gửi có căn cứ. Việc tệp còn trong thư mục lúc nén vẫn bỏ ngỏ. Đã kiểm ba nút C1, C20, C43 trên web ở hai chiều rộng 1280 và 390 px. [Đối chiếu](DOI_CHIEU_LOI_GOI.md#kiểm-lại-hai-thao-tác-xử-lý-thư-trên-pythonstealer) · [Biên nhận](../deliverables/real-demo-evidence/archive-operations-20261220.json)
 

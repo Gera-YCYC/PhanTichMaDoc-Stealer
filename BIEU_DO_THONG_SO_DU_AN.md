@@ -81,6 +81,8 @@ xychart-beta
 <a id="tien-do"></a>
 ### 4.1. Bảng đánh giá tiến độ các tiêu chí chưa đạt và thiếu
 
+**Kiểm lại ngày 21/12.** Sau khi áp thêm bộ kiểm tra chi tiết vào 93 câu đã duyệt, còn 88 câu đúng trên phiếu kỹ thuật ngày 20/12. Có 44/76 mục đối chiếu, F1 tính lại 73,33%. Đợt 14/12 vẫn có 2 câu thiếu căn cứ. Đây là phép thử trên đầu ra cũ, chưa đo verdict và độ ổn định của bản mới. [Cách tính và giới hạn](docs/TOOLS.md#kiem-chi-tiet)
+
 **Ngày 20/12, ba lượt tự điều tra hoàn tất và verdict đúng 1/3.** ASP.NET được nhận diện đúng. PythonStealer và Gomorrah vẫn thiếu chứng cứ nối dữ liệu thu thập với đầu vào gửi. Đợt kiểm lời gọi .NET giữ đúng 44 mục như đợt ghi tệp, giảm một lỗi sau gộp và tăng F1 từ 71,54% lên 72,13%. [Biên nhận ba lượt](deliverables/real-demo-evidence/web-field-20261220.json) · [Phiếu 101 câu](deliverables/real-demo-evidence/web-field-review.json)
 
 Đợt ghi tệp trước đó có một lần ASP.NET dừng khi nạp model. Khi tính cả lần dừng này, đợt ghi tệp đúng 0/3 theo lần đầu và 1/3 khi chạy lại. [Biên nhận cả lần dừng](deliverables/real-demo-evidence/web-writer-20261220.json)

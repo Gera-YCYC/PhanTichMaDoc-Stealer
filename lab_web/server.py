@@ -340,6 +340,7 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/dotnet-supplement",
                 "/api/field-review",
                 "/api/train-ranker",
+                "/api/verify-source-training",
                 "/api/train-feedback",
                 "/api/uri-review",
             ):
@@ -417,13 +418,15 @@ class Handler(BaseHTTPRequestHandler):
                 from .review import label
 
                 return self.reply(200, label(data))
-            if p in ("/api/train-ranker", "/api/train-feedback"):
-                from .ranker_study import train_candidate, train_feedback
+            if p in ("/api/train-ranker", "/api/train-feedback", "/api/verify-source-training"):
+                from .ranker_study import train_candidate, train_feedback, verify_source_training
                 if data:
                     raise ValueError("Thực nghiệm dùng cấu hình đã chốt.")
+                actions = {"/api/train-ranker": train_candidate, "/api/train-feedback": train_feedback,
+                           "/api/verify-source-training": verify_source_training}
                 reserve("train-ranker")
                 try:
-                    return self.reply(200, train_candidate() if p == "/api/train-ranker" else train_feedback())
+                    return self.reply(200, actions[p]())
                 finally:
                     with LOCK:
                         JOB.update(active=False)
@@ -521,6 +524,8 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.archive_operations import dashboard as archive_dashboard
                 from eval.archive_technique import PUBLIC as technique_file, dashboard as technique_dashboard
                 from eval.web_v5_review import FIELD_REVIEW, REVIEW, WRITER_REVIEW, checked_review, reference_breakdown
+                from eval.qualifier_audit import OUT as qualifier_file, audit as qualifier_audit
+                from stealer_agent.claim_qualifiers import NOTES as qualifier_notes
                 from eval.injection_suite_eval import published_studies
                 from eval.credential_read_study import comparison as read_comparison
                 from eval.source_program_study import PUBLIC as program_file, verify as verify_programs
@@ -536,6 +541,18 @@ class Handler(BaseHTTPRequestHandler):
                 field_review = checked_review(field=True) if FIELD_REVIEW.is_file() else None
                 if field_review:
                     field_review["final_by_kind"] = reference_breakdown(field_review)
+                    if qualifier_file.is_file():
+                        cohorts = qualifier_audit()["cohorts"]
+                        field_review["detail_audit"] = {
+                            "notes": qualifier_notes,
+                            "removed": cohorts[FIELD_REVIEW.name]["removed"],
+                            "comparisons": [
+                                {"label": label, "before": cohorts[path.name]["before"],
+                                 "after": cohorts[path.name]["after"]}
+                                for label, path in (("14/12", REVIEW), ("20/12 · Ghi tệp", WRITER_REVIEW),
+                                                    ("20/12 · Lời gọi", FIELD_REVIEW))
+                            ],
+                        }
                     if technique_file.is_file():
                         field_review["archive_technique"] = technique_dashboard(read(technique_file))
                     if ARCHIVE_PUBLIC.is_file():

@@ -1,6 +1,8 @@
 # Goal và điều kiện nghiệm thu
 
-## Mục tiêu đang thực hiện ngày 20/12/2026
+## Mục tiêu đang thực hiện ngày 21/12/2026
+
+**Ưu tiên kiểm chứng.** Chấm lại các nhận định với bộ kiểm tra chi tiết mới trên tệp giữ riêng, đo cả số câu đúng bị loại và số ý bỏ sót. So sánh cùng ngân sách giữa bộ xếp hạng trong VM và ứng viên 10.000 tệp. Giữ kết quả truy xuất riêng với điểm của toàn báo cáo. Xác nhận với giảng viên về phạm vi huấn luyện SLM. [Thực nghiệm trên báo cáo lưu](TOOLS.md#kiem-chi-tiet) · [Dữ liệu huấn luyện](../training/experiments/source-ranker-10k/README.md)
 
 Hoàn thành agent ReAct phân tích tĩnh stealer .NET và PyInstaller bằng SLM cục bộ theo 12 ảnh môn học và đề xuất gốc. Mốc 4 và 6 đã có nhật ký. Mốc 8 yêu cầu bảng đo có nguồn cho từng tiêu chí ở bản nghiệm thu. Kho làm việc hiện tại là [repo nhóm](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer). Nhóm lưu mã nguồn, hướng dẫn kỹ thuật, dữ liệu huấn luyện đã lọc và biên nhận tổng hợp trên Git. Mẫu, khóa, dữ liệu VM và nhật ký thô ở môi trường lab riêng.
 

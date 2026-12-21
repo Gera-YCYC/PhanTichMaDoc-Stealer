@@ -236,7 +236,7 @@ Do not accept a claim merely because an operation ID is present."""
 
 def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, api_guidance=True,
                        operation_review=False, technique_review=False, card_selector=select_cards, flow_review=False,
-                       recover_sends=False, named_readers=False, archive_review=True):
+                       recover_sends=False, named_readers=False, archive_review=True, check_details=True):
     """call_model(messages, schema, phase, evidence_records) owns telemetry/exposure logs."""
     cards = card_selector(evidence, max_cards=max_cards)
     from .module_scope import literal_scope, scope_note
@@ -367,7 +367,7 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
         prior_claim_count = len(claims)
         review(evidence, digest, call_model, journal, claims, accepted, rejected, proposals=proposals)
     raw, checked = finalize_claims(evidence, digest, claims, accepted, rejected, call_model, journal,
-                                   review_roles=flow_review, named_readers=named_readers,
+                                   review_roles=flow_review, named_readers=named_readers, check_details=check_details,
                                    send_candidates=selected_operations if recover_sends and flow_review else None)
     checked['report_method'] = 'evidence-cards/11' if operation_review else 'evidence-cards/10'
     if technique_review:
@@ -400,7 +400,7 @@ def create_card_report(evidence, digest, call_model, journal, *, max_cards=10, a
 
 
 def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, journal, *, review_roles=False,
-                    send_candidates=None, named_readers=False):
+                    send_candidates=None, named_readers=False, check_details=True):
     """Apply citation checks and synthesize the verdict from all retained behaviors."""
     limitations = ['Static code excerpts only; sample execution was not observed.',
                   'Bounded retrieval is incomplete; absence of a finding does not establish benignness.',
@@ -408,7 +408,11 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
     raw = {'verdict': 'inconclusive', 'verdict_claim_ids': [], 'claims': claims, 'limitations': limitations}
     # Persist drafts before synthesis so a later resource/transport failure loses no candidates.
     dump_json(journal.directory / 'report.card-candidates.json', raw)
-    checked = validate_report({**raw, 'claims': accepted}, evidence, digest)
+    checked = validate_report({**raw, 'claims': accepted}, evidence, digest, check_details=check_details)
+    for item in checked['rejected_claims']:
+        if item.get('review_note'):
+            journal.append('claim_detail_rejected', claim_id=item['claim']['id'],
+                           reasons=item['reasons'], note=item['review_note'])
     rejected = [*rejected, *checked['rejected_claims']]
     accepted = checked['claims']
     from .operation_assertions import catch_context_ids
@@ -464,7 +468,7 @@ def finalize_claims(evidence, digest, claims, accepted, rejected, call_model, jo
         support = {key: synthesis[key] for key in SUPPORT_KEYS}
         verdict = {key: synthesis[key] for key in ('verdict', 'verdict_claim_ids')}
     raw.update(verdict)
-    checked = validate_report({**raw, 'claims': accepted}, evidence, digest)
+    checked = validate_report({**raw, 'claims': accepted}, evidence, digest, check_details=check_details)
     if review_roles:
         from .role_evidence import screen
         if read_review:

@@ -14,6 +14,32 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
       const {total, claims, unsupported_rate} = review.scores[stage];
       return [name, total, claims.correct, claims.incorrect, claims.unsupported, percent(unsupported_rate)];
     }), section);
+  if (review.detail_audit) {
+    const audit = review.detail_audit;
+    const block = el("details", undefined, "card");
+    block.id = "detail-audit";
+    block.append(el("summary", "Thử bộ lọc mới trên các nhận định đã chấm"),
+      el("p", "Nhóm áp dụng thêm bốn kiểm tra sau bước tự duyệt. Các đợt dùng lại ba tệp phát triển. " +
+        "Bảng này chấm lại câu đã lưu, chưa đo lại kết luận của agent."));
+    const counts = results => [results.claims.correct, results.claims.incorrect, results.claims.unsupported].join(" / ");
+    table(["Đợt", "Đúng / Sai / Bịa trước", "Đúng / Sai / Bịa sau", "F1 trước", "F1 sau", "Ý bị mất"],
+      audit.comparisons.map(({label, before, after}) => [
+        label, counts(before), counts(after), percent(before.atomic.f1), percent(after.atomic.f1),
+        Object.values(after.lost_units).flat().join(", ") || "0",
+      ]), block);
+    block.append(el("p", "Đợt 20/12 về đối số lời gọi. Bấm mã câu để xem trích dẫn gốc trên máy có nhật ký."));
+    const changes = [];
+    for (const [key, items] of Object.entries(audit.removed)) {
+      const {run, claims} = review.cases[key];
+      for (const item of items) {
+        const row = claims.find(c => c.signature === item.signature && c.id === item.id);
+        const id = local.has(run) ? button(item.id, () => openReportClaim(run, item.id)) : item.id;
+        changes.push([names[key], id, labels[row.label], audit.notes[item.reason]]);
+      }
+    }
+    table(["Tệp", "Câu", "Nhãn gốc", "Lý do loại khi thử lại"], changes, block);
+    section.append(block);
+  }
   section.append(el("h3", "Độ bao phủ trên hai mẫu stealer"),
     el("p", "Mỗi mục đáp án chỉ được tính một lần. Một câu có thể nêu đúng thao tác và suy diễn thêm về kết quả."));
   table(["Giai đoạn", "Đúng", "Sai", "Thiếu căn cứ", "Bỏ sót", "Precision", "Recall", "F1"],

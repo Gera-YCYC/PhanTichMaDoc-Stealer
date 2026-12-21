@@ -1,5 +1,84 @@
 let localRun = null;
 let pending = null;
+let sourcePending = null;
+let verification = null;
+
+function renderSourceStudy(panel, study, el, api, historyOnly) {
+  const box = el("section", undefined, "card");
+  box.id = "source-ranking";
+  box.append(el("h3", "Xếp hạng lời gọi hàm trên 10.000 tệp mã nguồn"));
+  panel.append(box);
+  if (!study) {
+    box.append(el("p", "Chưa xác minh được hồ sơ 10.000 tệp. Kiểm tra dữ liệu và mã huấn luyện trong Git."));
+    return;
+  }
+  const number = value => value.toLocaleString("vi-VN", { maximumFractionDigits: 4 });
+  const {train, validation, test} = study.splits;
+  const overall = study.metrics.test.all;
+  const correct = overall.scores.candidate.hits;
+  box.append(el("p", number(train.languages.csharp) + " tệp C# và " + number(train.languages.python) +
+    " tệp Python cung cấp " + number(train.rows) + " vị trí huấn luyện. Nhóm dành riêng " +
+    number(validation.files) + " tệp xác thực và " + number(test.files) + " tệp kiểm thử theo dự án."),
+    el("strong", number(correct) + "/" + number(overall.queries) + " truy vấn có lời gọi đúng ở vị trí đầu"),
+    el("p", "Mỗi tệp kiểm thử có một truy vấn. So với bản VM, bản thử nghiệm tìm đúng thêm " +
+      overall.rescued + " trường hợp và xếp sai thêm " + overall.regressed + " trường hợp."));
+  const frame = el("div", undefined, "table-wrap");
+  const table = el("table");
+  const head = table.createTHead().insertRow();
+  for (const label of ["Cách xếp hạng", "C#", "Python", "Tổng đúng", "Top-1"]) head.append(el("th", label));
+  const body = table.createTBody();
+  for (const [key, title] of [["source_order", "Thứ tự dòng"], ["deployed", "Bản trong VM"],
+                              ["candidate", "Bản thử nghiệm"]]) {
+    const row = body.insertRow();
+    row.append(el("th", title));
+    for (const split of ["csharp", "python", "all"]) {
+      const group = study.metrics.test[split];
+      row.insertCell().textContent = number(group.scores[key].hits) + "/" + number(group.queries);
+    }
+    row.insertCell().textContent = number(overall.scores[key].top1_all * 100) + "%";
+  }
+  frame.append(table);
+  const info = el("details");
+  info.append(el("summary", "Dữ liệu, tham số và cách chạy lại"),
+    el("p", "Hồi quy logistic trên CPU · " + study.fit.epochs + " bước · tốc độ học " +
+      number(study.fit.learning_rate) + " · L2 " + number(study.fit.l2) + ". Loss từ " +
+      number(study.train_loss_start) + " xuống " + number(study.train_loss_end) + "."),
+    el("p", "Tập kiểm thử gồm EF Core và scikit-learn. Nhãn lấy từ cây cú pháp. Điểm Top-1 đo khả năng tìm dòng gọi hàm."),
+    el("code", "python -m training.source_ranker"),
+    el("p", "Hồ sơ trong training/experiments/source-ranker-10k/"),
+    el("small", "SHA-256 dữ liệu · " + study.rows_sha256));
+  box.append(frame, el("p", "Bộ xếp hạng này đang thử nghiệm. Qwen3 8B dùng trọng số gốc."), info);
+  if (historyOnly) return;
+  const start = el("button", "Train lại và kiểm tra 10.000 tệp");
+  const status = el("p");
+  status.setAttribute("role", "status");
+  const show = () => {
+    if (!verification) return;
+    status.replaceChildren(el("strong", "Đã khớp trọng số, loss, số tệp và điểm kiểm thử. "),
+      document.createTextNode("Thời gian " + number(verification.seconds) + " giây. Biên nhận tại "),
+      el("code", "private/web-source-ranker/" + verification.run + "/verification.json"));
+  };
+  const observe = async task => {
+    start.disabled = true;
+    status.textContent = "Đang huấn luyện trên CPU và đối chiếu với biên nhận trong Git…";
+    try {
+      verification = await task;
+      show();
+    } catch (err) {
+      status.textContent = err.message;
+    } finally {
+      start.disabled = false;
+    }
+  };
+  start.onclick = () => {
+    verification = null;
+    sourcePending ??= api("verify-source-training", {}).finally(() => {sourcePending = null;});
+    return observe(sourcePending);
+  };
+  box.append(start, status);
+  if (sourcePending) observe(sourcePending);
+  else show();
+}
 
 export function renderFeedbackTraining(panel, state, el, api, historyOnly, sampleSha) {
   const box = el("section", undefined, "card");
@@ -43,9 +122,10 @@ export function renderFeedbackTraining(panel, state, el, api, historyOnly, sampl
 }
 
 export function renderRankerStudy(panel, study, el, api, historyOnly) {
+  renderSourceStudy(panel, study.source_study, el, api, historyOnly);
   const section = el("section", undefined, "card");
   section.id = "call-ranking";
-  section.append(el("h3", "Ranker có tìm đúng lời gọi hàm?"),
+  section.append(el("h3", "Thí nghiệm nhỏ trên " + (study.original_train + study.extra_train) + " vị trí"),
     el("p", "Thí nghiệm CPU dùng " + study.original_train + " vị trí train ban đầu và " +
       study.extra_train + " vị trí từ hai tệp nguồn sạch. Parser xác định dòng có lời gọi mang đúng tên đang tìm. " +
       "Hai tệp khác được giữ riêng để chấm, với " + study.test_rows + " vị trí khớp từ khóa."));

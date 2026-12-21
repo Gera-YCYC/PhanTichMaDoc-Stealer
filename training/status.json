@@ -19,6 +19,15 @@
   "auxiliary_dataset_records": 117,
   "auxiliary_human_reviewers": [],
   "ranker_reproduction": "ranker-reproduction.json",
+  "source_ranker_experiment": {
+    "receipt": "experiments/source-ranker-10k/receipt.json",
+    "receipt_sha256": "d0b153b76ded25331c6e98ba42001f20be1a0e4fb34810d86810a2801af4b8e5",
+    "training_files": 10000,
+    "validation_files": 200,
+    "test_files": 1000,
+    "candidate_deployed": false,
+    "slm_weight_updates": false
+  },
   "end_to_end_ranker_comparison": "../deliverables/real-demo-evidence/agenttesla-ranker-ablation.json",
   "completed_training_runs_scope": "Original deployed training experiment. Reproductions on the identical corpus are tracked separately."
 }

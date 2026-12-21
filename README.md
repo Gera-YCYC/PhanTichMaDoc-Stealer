@@ -1,6 +1,8 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
-[Kịch bản demo buổi 8 · 6 phút 40 giây](docs/KICH_BAN_DEMO_BUOI_8.md) · [Mở đúng nhật ký Python trên máy lab](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1)
+[Kịch bản demo buổi 8 · 6 phút 40 giây](docs/KICH_BAN_DEMO_BUOI_8.md) · [Lượt Python đã chấm ngày 20/12](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1) · [Lượt Python demo ngày 21/12](http://127.0.0.1:4180/#run=20261221T003700_fa49d93a)
+
+**Kiểm chứng ngày 21/12.** Vào **Gán nhãn → Train lại và kiểm tra 10.000 tệp** để huấn luyện bộ xếp hạng trên CPU. Bản thử nghiệm tìm đúng lời gọi ở vị trí đầu cho 917/1.000 truy vấn. Qwen3 8B dùng trọng số gốc. Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET → Thử bộ lọc mới trên các nhận định đã chấm** để xem các câu bị loại khi chấm lại và mở trích dẫn. [Cách train và chia dữ liệu](training/experiments/source-ranker-10k/README.md) · [Phép thử và giới hạn](docs/TOOLS.md#kiem-chi-tiet)
 
 **Đợt web mới nhất ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất ba lượt với 51 lần gọi công cụ. Agent nhận diện đúng ASP.NET Compiler. PythonStealer và Gomorrah còn thiếu bằng chứng nối dữ liệu thu thập với đầu vào gửi nên giữ mức nghi vấn. Kết luận đúng **1/3**. Trên 76 mục của hai mẫu stealer, agent khớp **44 mục**, precision **95,65%**, recall **57,89%** và F1 **72,13%**. Cả 93 câu có trích dẫn khớp dòng, trong đó 88 câu đúng theo rà soát kỹ thuật. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do)
 
@@ -20,13 +22,15 @@ Sản phẩm là một **agent ReAct phân tích tĩnh**. Ví dụ, khi phát hi
 
 ## Công nghệ, thành phần và luồng chạy
 
+[Tra 15 công cụ của VM, cách đọc nhật ký ReAct và ví dụ PythonStealer 2024, Gomorrah .NET](docs/TOOLS.md)
+
 | Thành phần | Chạy ở đâu | Vai trò và mã nguồn |
 |---|---|---|
 | Web cục bộ | Máy Windows, trình duyệt tại `127.0.0.1:4180` | Giao diện HTML/CSS/JavaScript, máy chủ HTTP bằng Python. Chọn mẫu, chạy điều tra, xem nhật ký, bản đồ, hỏi đáp, chấm và xem hồ sơ train. [lab_web](lab_web/) |
 | Agent ReAct | Python 3.11 trên Windows | Bộ điều phối giới hạn công cụ theo mẫu và ngân sách bước. Qwen chọn trong các hành động hợp lệ. Agent ghi yêu cầu, phản hồi, lệnh gửi VM, kết quả và câu bị giữ/loại. [stealer_agent](stealer_agent/) |
 | SLM cục bộ | Ollama trên Windows, `127.0.0.1:11435` | Web dùng **Qwen3 8B**. CLI mặc định dùng **Qwen2.5-Coder 7B** trong Release. Hai model đáp ứng mức 7B của hướng 6. Kho D trên máy phát triển chỉ có Qwen2.5 1.5B nên các lượt web dùng kho Qwen3 trên C. [Cấu hình web](config/host.web.example.json) · [Cấu hình CLI](config/host.example.json) |
 | Phòng lab | Ubuntu 24.04 trong VMware Workstation, mạng host-only | VM giữ mẫu và chạy công cụ. pefile nhận dạng PE, ILSpy đọc mã .NET, pyinstxtractor tháo gói Python, pycdc/pycdas đọc mã hoặc bytecode, YARA quét tệp. Có thêm DIE, FLOSS và bộ phân tích cú pháp. [vm_tools](vm_tools/) · [Kiến trúc](docs/KIEN_TRUC.md) |
-| Huấn luyện và đánh giá | Bộ huấn luyện trên CPU, bộ xếp hạng triển khai trong VM | Nhóm đã train bộ xếp hạng chứng cứ bằng hồi quy logistic, 300 bước, 117 vị trí mã chia 70 train / 42 validation / 5 test. Git có dữ liệu, mã train, loss và trọng số. Qwen dùng trọng số có sẵn. [Thực nghiệm huấn luyện](training/RANKER_EXPERIMENT.md) · [Phiếu chấm](eval/README.md) |
+| Huấn luyện và đánh giá | Bộ huấn luyện trên CPU, bộ xếp hạng trong VM | Bản VM dùng hồi quy logistic, 300 bước, 117 vị trí mã chia 70 train / 42 validation / 5 test. Bản thử nghiệm mới train trên 45.671 vị trí thuộc 10.000 tệp. [Bản VM](training/RANKER_EXPERIMENT.md) · [Bản thử nghiệm](training/experiments/source-ranker-10k/README.md) · [Phiếu chấm](eval/README.md) |
 
 Một lượt chạy đi từ **chọn tệp trong VM → kiểm SHA-256 → Qwen chọn công cụ → VM trả kết quả có vị trí nguồn → agent điều tra tiếp hoặc dừng → duyệt nhận định và lưu báo cáo**. Windows chỉ chuyển đặc trưng và trích đoạn cần thiết cho model. Mẫu được giữ trong VM cô lập và chỉ đọc tĩnh. Kết quả YARA, kết luận của agent và nhãn dùng để chấm được ghi riêng. [Mở một lượt thật theo từng bước](docs/BA_MAU_CUNG_PHIEN_BAN.md)
 

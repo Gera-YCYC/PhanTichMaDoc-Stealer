@@ -1,0 +1,197 @@
+{
+  "rows_sha256": "9755098457ddf44f8530c1e467d393f8bee7577d8e4a969df851f1f45d35fc14",
+  "task": "Rank call sites among ambiguous occurrences of an identifier",
+  "feature_version": "code-reference-features/1",
+  "features": [
+    "query_in_code",
+    "query_in_literal",
+    "call_on_line",
+    "assignment_on_line",
+    "opcode_use",
+    "opcode_import",
+    "table_entry",
+    "declaration",
+    "comment",
+    "calls_nearby",
+    "opcodes_nearby",
+    "query_count_nearby",
+    "import_context"
+  ],
+  "parser_versions": {
+    "tree-sitter": "0.25.2",
+    "tree-sitter-python": "0.25.0",
+    "tree-sitter-c-sharp": "0.23.5"
+  },
+  "fit": {
+    "epochs": 300,
+    "learning_rate": 0.3,
+    "l2": 0.01
+  },
+  "sources": [
+    {
+      "name": "efcore",
+      "split": "test",
+      "language": "csharp",
+      "revision": "e017dc125bef2f604f85befd8ff27544a5a67c38",
+      "page": "https://github.com/dotnet/efcore/tree/e017dc125bef2f604f85befd8ff27544a5a67c38",
+      "url": "https://codeload.github.com/dotnet/efcore/tar.gz/e017dc125bef2f604f85befd8ff27544a5a67c38",
+      "bytes": 8341148,
+      "sha256": "c0083bd75ef0c8bab4f4f881df8796052d33cfae1fe616d7eab7c30cfc9fd719",
+      "quota": 500
+    },
+    {
+      "name": "scikit-learn",
+      "split": "test",
+      "language": "python",
+      "revision": "1.6.1",
+      "page": "https://pypi.org/project/scikit-learn/1.6.1/",
+      "url": "https://files.pythonhosted.org/packages/9e/a5/4ae3b3a0755f7b35a280ac90b28817d1f380318973cff14075ab41ef50d9/scikit_learn-1.6.1.tar.gz",
+      "bytes": 7068312,
+      "sha256": "b4fc2525eca2c69a59260f583c56a7557c6ccdf8deafdba6e060f94c1c59738e",
+      "quota": 500
+    },
+    {
+      "name": "pytest",
+      "split": "validation",
+      "language": "python",
+      "revision": "8.3.5",
+      "page": "https://pypi.org/project/pytest/8.3.5/",
+      "url": "https://files.pythonhosted.org/packages/ae/3c/c9d525a414d506893f0cd8a8d0de7706446213181570cdbd766691164e40/pytest-8.3.5.tar.gz",
+      "bytes": 1450891,
+      "sha256": "f4efe70cc14e511565ac476b57c279e12a855b11f48f212af1080ef2263d3845",
+      "quota": 100
+    },
+    {
+      "name": "sdk",
+      "split": "validation",
+      "language": "csharp",
+      "revision": "e9d13cbe7e8c1d52ce276a8655f52a87e1017c46",
+      "page": "https://github.com/dotnet/sdk/tree/e9d13cbe7e8c1d52ce276a8655f52a87e1017c46",
+      "url": "https://codeload.github.com/dotnet/sdk/tar.gz/e9d13cbe7e8c1d52ce276a8655f52a87e1017c46",
+      "bytes": 16326558,
+      "sha256": "93df2c014904bf4e7bb6bf3b4e8e69c4f68eea6e0efc4840fa7c724b31c26121",
+      "quota": 100
+    },
+    {
+      "name": "django",
+      "split": "train",
+      "language": "python",
+      "revision": "5.2.1",
+      "page": "https://pypi.org/project/django/5.2.1/",
+      "url": "https://files.pythonhosted.org/packages/ac/10/0d546258772b8f31398e67c85e52c66ebc2b13a647193c3eef8ee433f1a8/django-5.2.1.tar.gz",
+      "bytes": 10818735,
+      "sha256": "57fe1f1b59462caed092c80b3dd324fd92161b620d59a9ba9181c34746c97284",
+      "quota": 1500
+    },
+    {
+      "name": "sympy",
+      "split": "train",
+      "language": "python",
+      "revision": "1.14.0",
+      "page": "https://pypi.org/project/sympy/1.14.0/",
+      "url": "https://files.pythonhosted.org/packages/83/d3/803453b36afefb7c2bb238361cd4ae6125a569b4db67cd9e79846ba2d68c/sympy-1.14.0.tar.gz",
+      "bytes": 7793921,
+      "sha256": "d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517",
+      "quota": 1200
+    },
+    {
+      "name": "pandas",
+      "split": "train",
+      "language": "python",
+      "revision": "2.2.3",
+      "page": "https://pypi.org/project/pandas/2.2.3/",
+      "url": "https://files.pythonhosted.org/packages/9c/d6/9f8431bacc2e19dca897724cd097b1bb224a6ad5433784a44b587c7c13af/pandas-2.2.3.tar.gz",
+      "bytes": 4399213,
+      "sha256": "4f18ba62b61d7e192368b84517265a99b4d7ee8912f8708660fb4a366cc82667",
+      "quota": 1100
+    },
+    {
+      "name": "sqlalchemy",
+      "split": "train",
+      "language": "python",
+      "revision": "2.0.40",
+      "page": "https://pypi.org/project/sqlalchemy/2.0.40/",
+      "url": "https://files.pythonhosted.org/packages/68/c3/3f2bfa5e4dcd9938405fe2fab5b6ab94a9248a4f9536ea2fd497da20525f/sqlalchemy-2.0.40.tar.gz",
+      "bytes": 9664299,
+      "sha256": "d827099289c64589418ebbcaead0145cd19f4e3e8a93919a0100247af245fa00",
+      "quota": 450
+    },
+    {
+      "name": "networkx",
+      "split": "train",
+      "language": "python",
+      "revision": "3.4.2",
+      "page": "https://pypi.org/project/networkx/3.4.2/",
+      "url": "https://files.pythonhosted.org/packages/fd/1d/06475e1cd5264c0b870ea2cc6fdb3e37177c1e565c43f56ff17a10e3937f/networkx-3.4.2.tar.gz",
+      "bytes": 2151368,
+      "sha256": "307c3669428c5362aab27c8a1260aa8f47c4e91d3891f48be0141738d8d053e1",
+      "quota": 450
+    },
+    {
+      "name": "sphinx",
+      "split": "train",
+      "language": "python",
+      "revision": "8.2.3",
+      "page": "https://pypi.org/project/sphinx/8.2.3/",
+      "url": "https://files.pythonhosted.org/packages/38/ad/4360e50ed56cb483667b8e6dadf2d3fda62359593faabbe749a27c4eaca6/sphinx-8.2.3.tar.gz",
+      "bytes": 8321876,
+      "sha256": "398ad29dee7f63a75888314e9424d40f52ce5a6a87ae88e7071e80af296ec348",
+      "quota": 300
+    },
+    {
+      "name": "roslyn",
+      "split": "train",
+      "language": "csharp",
+      "revision": "e091728607ca0fc9efca55ccfb3e59259c6b5a0a",
+      "page": "https://github.com/dotnet/roslyn/tree/e091728607ca0fc9efca55ccfb3e59259c6b5a0a",
+      "url": "https://codeload.github.com/dotnet/roslyn/tar.gz/e091728607ca0fc9efca55ccfb3e59259c6b5a0a",
+      "bytes": 48889517,
+      "sha256": "6bca93036741be94c516ed7e6c8c8a8e11cbde8c2f8478d4f79eef66861669c6",
+      "quota": 2000
+    },
+    {
+      "name": "orleans",
+      "split": "train",
+      "language": "csharp",
+      "revision": "71b58f43e0530c5650f01d38c58fd5679762f61e",
+      "page": "https://github.com/dotnet/orleans/tree/71b58f43e0530c5650f01d38c58fd5679762f61e",
+      "url": "https://codeload.github.com/dotnet/orleans/tar.gz/71b58f43e0530c5650f01d38c58fd5679762f61e",
+      "bytes": 1820026,
+      "sha256": "6926bb81749236ce16118cfed06bc06da499b3430b489ffee24949bd82cd4df4",
+      "quota": 1000
+    },
+    {
+      "name": "msbuild",
+      "split": "train",
+      "language": "csharp",
+      "revision": "195e7f5a3a8e51c37d83cd9e54cb99dc3fc69c22",
+      "page": "https://github.com/dotnet/msbuild/tree/195e7f5a3a8e51c37d83cd9e54cb99dc3fc69c22",
+      "url": "https://codeload.github.com/dotnet/msbuild/tar.gz/195e7f5a3a8e51c37d83cd9e54cb99dc3fc69c22",
+      "bytes": 7313980,
+      "sha256": "f785f94fca94bef9e59bf7837182245118e4cac8d80ee7561fb173888e636f0f",
+      "quota": 850
+    },
+    {
+      "name": "extensions",
+      "split": "train",
+      "language": "csharp",
+      "revision": "b31f7e964180e45b9b0855f24b91de024e0a438f",
+      "page": "https://github.com/dotnet/extensions/tree/b31f7e964180e45b9b0855f24b91de024e0a438f",
+      "url": "https://codeload.github.com/dotnet/extensions/tar.gz/b31f7e964180e45b9b0855f24b91de024e0a438f",
+      "bytes": 1755761,
+      "sha256": "c75995718c2b1f30a079d584a531d1857098da72a03f43922c9cbe19bb023d1f",
+      "quota": 350
+    },
+    {
+      "name": "wpf",
+      "split": "train",
+      "language": "csharp",
+      "revision": "239f8da8fbf8cf2a6cd0c793f0d02679bf4ccf6a",
+      "page": "https://github.com/dotnet/wpf/tree/239f8da8fbf8cf2a6cd0c793f0d02679bf4ccf6a",
+      "url": "https://codeload.github.com/dotnet/wpf/tar.gz/239f8da8fbf8cf2a6cd0c793f0d02679bf4ccf6a",
+      "bytes": 19412291,
+      "sha256": "6bc6fdaff6210af5b5f56e511082a459503313e6ca21a52cd7d7c90a98db8e1f",
+      "quota": 800
+    }
+  ]
+}

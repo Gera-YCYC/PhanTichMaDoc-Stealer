@@ -1,0 +1,227 @@
+{
+  "scope": "Retrospective filter on development claims; overlapping cases, no new model call or verdict",
+  "filter_sha256": "f52cc468a174cd72afc9ac60b01c1eff2aeade7c8d108651f0ae75d44c2ab171",
+  "cohorts": {
+    "web-component-v5-review.json": {
+      "review_sha256": "d1964fdc6645de16c25b4d0bb5236f7af823bcc1652c486dafaf64765a901857",
+      "removed": {
+        "aspnet": [
+          {
+            "id": "C1",
+            "signature": "430daf3c87464e26fd80325ac904e2f63d0f19e202581c5ec016541564bcdca6",
+            "reason": "unverified_message_role"
+          }
+        ],
+        "python": [
+          {
+            "id": "C6",
+            "signature": "911d553eb6b96bd201a8db04b8626c924f2172df07328f52d392436bba93e4bc",
+            "reason": "unverified_sql_table"
+          },
+          {
+            "id": "C7",
+            "signature": "9039e2e0964b3589b8b70d1413e733ac396680eee3b0f5dc5bb1f5d446bd6065",
+            "reason": "unverified_sql_table"
+          }
+        ],
+        "gomorrah": [
+          {
+            "id": "C13",
+            "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+            "reason": "unverified_current_directory"
+          }
+        ]
+      },
+      "before": {
+        "claims": {
+          "correct": 72,
+          "incorrect": 3,
+          "unsupported": 3
+        },
+        "total": 78,
+        "unsupported_rate": 0.038461538461538464,
+        "atomic": {
+          "correct": 39,
+          "incorrect": 1,
+          "unsupported": 3,
+          "missed": 37,
+          "precision": 0.9069767441860465,
+          "recall": 0.5131578947368421,
+          "f1": 0.6554621848739496
+        },
+        "inherited": 52
+      },
+      "after": {
+        "claims": {
+          "correct": 72,
+          "incorrect": 0,
+          "unsupported": 2
+        },
+        "total": 74,
+        "unsupported_rate": 0.02702702702702703,
+        "atomic": {
+          "correct": 39,
+          "incorrect": 0,
+          "unsupported": 2,
+          "missed": 37,
+          "precision": 0.9512195121951219,
+          "recall": 0.5131578947368421,
+          "f1": 0.6666666666666666
+        },
+        "lost_units": {
+          "python": [],
+          "gomorrah": []
+        }
+      }
+    },
+    "web-writer-review.json": {
+      "review_sha256": "5a9ddbfa89a59e33a40ab1d7ff91dc5732ceece4a39c9b985fe64f28793fab32",
+      "removed": {
+        "aspnet": [
+          {
+            "id": "C1",
+            "signature": "430daf3c87464e26fd80325ac904e2f63d0f19e202581c5ec016541564bcdca6",
+            "reason": "unverified_message_role"
+          }
+        ],
+        "python": [
+          {
+            "id": "C6",
+            "signature": "911d553eb6b96bd201a8db04b8626c924f2172df07328f52d392436bba93e4bc",
+            "reason": "unverified_sql_table"
+          },
+          {
+            "id": "C7",
+            "signature": "9039e2e0964b3589b8b70d1413e733ac396680eee3b0f5dc5bb1f5d446bd6065",
+            "reason": "unverified_sql_table"
+          }
+        ],
+        "gomorrah": [
+          {
+            "id": "C13",
+            "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+            "reason": "unverified_current_directory"
+          }
+        ]
+      },
+      "before": {
+        "claims": {
+          "correct": 82,
+          "incorrect": 4,
+          "unsupported": 1
+        },
+        "total": 87,
+        "unsupported_rate": 0.011494252873563218,
+        "atomic": {
+          "correct": 44,
+          "incorrect": 2,
+          "unsupported": 1,
+          "missed": 32,
+          "precision": 0.9361702127659575,
+          "recall": 0.5789473684210527,
+          "f1": 0.7154471544715447
+        },
+        "inherited": 60
+      },
+      "after": {
+        "claims": {
+          "correct": 82,
+          "incorrect": 1,
+          "unsupported": 0
+        },
+        "total": 83,
+        "unsupported_rate": 0.0,
+        "atomic": {
+          "correct": 44,
+          "incorrect": 1,
+          "unsupported": 0,
+          "missed": 32,
+          "precision": 0.9777777777777777,
+          "recall": 0.5789473684210527,
+          "f1": 0.7272727272727273
+        },
+        "lost_units": {
+          "python": [],
+          "gomorrah": []
+        }
+      }
+    },
+    "web-field-review.json": {
+      "review_sha256": "cfcf28de3704be941086bbbe7beaa7e776ae9cbbd87e39f762989cc20db09826",
+      "removed": {
+        "aspnet": [
+          {
+            "id": "C3",
+            "signature": "7eede3ad4912ff46625438136ba2b1e651a0b829dff910e640fc41b91e98bfe2",
+            "reason": "unverified_output_source"
+          },
+          {
+            "id": "C5",
+            "signature": "430daf3c87464e26fd80325ac904e2f63d0f19e202581c5ec016541564bcdca6",
+            "reason": "unverified_message_role"
+          }
+        ],
+        "python": [
+          {
+            "id": "C6",
+            "signature": "911d553eb6b96bd201a8db04b8626c924f2172df07328f52d392436bba93e4bc",
+            "reason": "unverified_sql_table"
+          },
+          {
+            "id": "C7",
+            "signature": "9039e2e0964b3589b8b70d1413e733ac396680eee3b0f5dc5bb1f5d446bd6065",
+            "reason": "unverified_sql_table"
+          }
+        ],
+        "gomorrah": [
+          {
+            "id": "C13",
+            "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+            "reason": "unverified_current_directory"
+          }
+        ]
+      },
+      "before": {
+        "claims": {
+          "correct": 88,
+          "incorrect": 3,
+          "unsupported": 2
+        },
+        "total": 93,
+        "unsupported_rate": 0.021505376344086023,
+        "atomic": {
+          "correct": 44,
+          "incorrect": 1,
+          "unsupported": 1,
+          "missed": 32,
+          "precision": 0.9565217391304348,
+          "recall": 0.5789473684210527,
+          "f1": 0.7213114754098361
+        },
+        "inherited": 80
+      },
+      "after": {
+        "claims": {
+          "correct": 88,
+          "incorrect": 0,
+          "unsupported": 0
+        },
+        "total": 88,
+        "unsupported_rate": 0.0,
+        "atomic": {
+          "correct": 44,
+          "incorrect": 0,
+          "unsupported": 0,
+          "missed": 32,
+          "precision": 1.0,
+          "recall": 0.5789473684210527,
+          "f1": 0.7333333333333333
+        },
+        "lost_units": {
+          "python": [],
+          "gomorrah": []
+        }
+      }
+    }
+  }
+}

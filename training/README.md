@@ -1,5 +1,7 @@
 # Hồ sơ huấn luyện: trạng thái thực và cách tái lập
 
+[Thí nghiệm 10.000 tệp mã nguồn C# và Python](experiments/source-ranker-10k/README.md) dùng 45.671 vị trí để huấn luyện. Trên 1.000 tệp kiểm thử, bản mới xếp đúng dòng đầu 917 lần, bản VM 905 lần. [Trọng số ứng viên](experiments/source-ranker-10k/model.json) · [Biên nhận](experiments/source-ranker-10k/receipt.json)
+
 **Hiện tại: đã train một mô hình ML phụ trợ xếp hạng chứng cứ; CHƯA fine-tune SLM.** [Thực nghiệm ranker](RANKER_EXPERIMENT.md) có corpus numeric, split theo mẫu, optimizer, loss 300 bước, checkpoint và số đo thật. Qwen vẫn dùng trọng số upstream. Không có adapter/epoch/loss SLM của nhóm. [Trạng thái máy đọc được](status.json).
 
 Ngày 27/11/2026, nhóm bổ sung yêu cầu “thầy xem Git phải thấy train như thế nào”, nhưng chưa rõ fine-tune chính SLM hay ML phụ trợ. [DECISION_LOG](DECISION_LOG.md) ghi phạm vi chưa xác nhận. Ranker được xây để xử lý lỗi truy xuất thật; không tự coi nó thay yêu cầu fine-tune SLM. Các mục QLoRA bên dưới vẫn là **quy trình và code ứng viên**.

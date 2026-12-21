@@ -37,6 +37,8 @@ def replay_card_decisions(case, references):
             max_cards=cfg["max_report_cards"], operation_review=cfg["review_operations"],
             # The frozen field cohort predates the separate archive review request.
             archive_review=False,
+            # Replay the historical prompts exactly. New filters change the verdict input.
+            check_details=False,
             technique_review=cfg["review_techniques"], flow_review=cfg["review_transfer_evidence"],
             recover_sends=cfg.get("recover_send_citations", True), named_readers=any(
                 e["event"] == "observation" and e["model_visible"]["tool"] == "decompile_dotnet" for e in log),
