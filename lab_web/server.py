@@ -308,6 +308,9 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/grade-sheet":
                 from .grading import save_sheet
                 return self.reply(200, save_sheet(data))
+            if p == "/api/qwen-reviews":
+                from training.review_queue import save
+                return self.reply(200, save(data))
             if p == "/api/source-window":
                 from .source_window import lookup
                 return self.reply(200, lookup(data))
@@ -431,6 +434,9 @@ class Handler(BaseHTTPRequestHandler):
                     with LOCK:
                         JOB.update(active=False)
         else:
+            if p.startswith("/api/qwen-reviews/"):
+                from training.review_queue import read_queue
+                return self.reply(200, read_queue(p.removeprefix("/api/qwen-reviews/")))
             repeat_match = re.fullmatch(r"/api/repeat-series/(\d{8}T\d{6}_[a-f0-9]{8})", p)
             if repeat_match:
                 from eval.consecutive_runs import series, web_result
@@ -439,7 +445,7 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 from .grading import load_sheet
                 return self.reply(200, load_sheet(*match.groups()))
-            if p in ("/", "/app.js", "/cohort-review.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/source-window.js", "/credential-read.js", "/styles.css",
+            if p in ("/", "/app.js", "/cohort-review.js", "/grading.js", "/guard-audit.js", "/ranker-study.js", "/qwen-reviews.js", "/source-window.js", "/credential-read.js", "/styles.css",
                      "/reference.html", "/reference-entry.js", "/reference.js", "/ember-capa.js", "/repeatability.js"):
                 name = "index.html" if p == "/" else p[1:]
                 mime = {
@@ -448,6 +454,7 @@ class Handler(BaseHTTPRequestHandler):
                     "cohort-review.js": "application/javascript",
                     "guard-audit.js": "application/javascript",
                     "ranker-study.js": "application/javascript",
+                    "qwen-reviews.js": "application/javascript",
                     "grading.js": "application/javascript",
                     "repeatability.js": "application/javascript",
                     "reference.html":"text/html",
@@ -489,7 +496,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, yara_history())
             if p == "/api/training":
                 from .ranker_study import public_study, feedback_status
-                return self.reply(200, {**training_record(), "call_study":public_study(), "feedback":feedback_status()})
+                from training.review_inventory import RECEIPT, published
+                return self.reply(200, {**training_record(), "call_study":public_study(), "feedback":feedback_status(),
+                                        "qwen_inventory": published() if RECEIPT.is_file() else None})
             if p == "/api/ranker-feedback":
                 from .ranker_study import feedback_status
                 return self.reply(200, feedback_status())

@@ -1,0 +1,30 @@
+{
+  "status": "candidate_not_gpu_validated_not_trained",
+  "task": "card_review",
+  "base_model_id": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "base_model_local_dir": "private/hf-Qwen3-8B",
+  "data_dir": "private/qwen-review-data",
+  "output_root": "private/training-runs",
+  "seed": 42,
+  "max_seq_length": 4096,
+  "epochs": 1,
+  "learning_rate": 0.0001,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "quantization": "nf4_double_quant_fp16_compute",
+  "logging_steps": 1,
+  "test_set_used_in_trainer": false
+}

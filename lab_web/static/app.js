@@ -5,6 +5,7 @@ import { renderReadComparison, renderReadReview, renderNamedReaders, renderScope
 import { renderGrading } from "./grading.js";
 import { sourceWindow, sectionStudy } from "./source-window.js";
 import { renderRankerStudy, renderFeedbackTraining } from "./ranker-study.js";
+import { renderQwenReviews } from "./qwen-reviews.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, txt, cls) => {
@@ -2438,6 +2439,7 @@ async function render() {
   if (view === "labels") {
     const train = await api("training");
     if (version !== renderVersion) return;
+    renderQwenReviews(panel, record, init.history, el, api, train.qwen_inventory);
     panel.append(el("h2", "Huấn luyện bộ xếp hạng chứng cứ"));
     renderRankerStudy(panel, train.call_study, el, api, init.history_only);
     renderFeedbackTraining(panel, train.feedback, el, api, init.history_only, record?.sha);

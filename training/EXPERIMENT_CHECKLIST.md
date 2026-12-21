@@ -1,6 +1,6 @@
 # Bằng chứng của một run huấn luyện thực
 
-Chưa có run huấn luyện hoàn tất. Không điền log minh họa như số đo thật.
+Qwen3 8B đã kiểm tra định dạng với tokenizer trên nhật ký gốc. Cần huấn luyện thật để ghi các chỉ số và tệp dưới đây. [Biên nhận kiểm kê](qwen3-review-inventory.json)
 
 | Artifact | Nội dung |
 |---|---|

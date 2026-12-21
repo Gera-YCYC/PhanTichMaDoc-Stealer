@@ -1,5 +1,7 @@
 # Trạng thái sản phẩm ngày 21/12/2026
 
+**Dữ liệu duyệt cho Qwen3 8B.** Trong 99 lượt hoàn tất, 88 lượt có yêu cầu kiểm chứng phù hợp. Có 1.044 cặp hỏi–đáp, 131 cặp cần rà dữ liệu, còn 675 yêu cầu khác nhau từ 11 tệp sau khi gộp trùng. Nhóm đã kiểm tra độ dài bằng tokenizer và thử giao diện hai người duyệt trên kho tạm. Số phiếu thật được xác nhận tại mốc này là 0. Qwen vẫn dùng trọng số gốc. [Đối chiếu sai, thiếu căn cứ và loại nhầm](../training/README.md#qwen3)
+
 **So sánh trên 38 lượt tìm trong VM.** Bản 10.000 tệp tìm đủ dòng cho 35/36 mục Python và 31/40 mục .NET. Bản đang dùng đạt 30/36 và 32/40. Hai mục .NET đã báo cáo đúng trước đây bị mất dòng khi đổi trọng số. Nhóm giữ bản đang dùng. Phép thử dùng lại truy vấn cũ. Recall của báo cáo gốc vẫn là 44/76. [Kết quả và cách kiểm tra](../training/experiments/source-ranker-10k/README.md#vm) · [Đánh giá lỗi suy diễn của Qwen](../training/README.md)
 
 **Kiểm chứng nhận định và huấn luyện.** Bộ lọc bổ sung đã chạy trên báo cáo lưu của ba đợt. Đợt 20/12 về lời gọi còn 88 câu đúng, loại 3 câu sai và 2 câu thiếu căn cứ. Cần chạy lại toàn trình và chấm trên mẫu giữ riêng. Giao diện Gán nhãn đã hỗ trợ chạy lại thí nghiệm 10.000 tệp bằng CPU, đối chiếu 917/1.000 truy vấn đúng. VM đang dùng bộ xếp hạng cũ. Qwen3 8B dùng trọng số của nhà phát hành. [Phép đo trên nhật ký](TOOLS.md#kiem-chi-tiet) · [Hồ sơ train](../training/experiments/source-ranker-10k/README.md)

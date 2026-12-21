@@ -384,6 +384,23 @@ textarea {
 .card summary {
   overflow-wrap: anywhere;
 }
+#qwen-reviews {
+  padding: 14px;
+  border: 1px solid #415354;
+  border-radius: 9px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+#qwen-reviews > summary {
+  color: #c4ef85;
+  cursor: pointer;
+  font-weight: 600;
+}
+#qwen-reviews > select { width: 100%; }
+#qwen-reviews .line { margin: 10px 0; }
+#qwen-reviews .line input { max-width: 100%; }
+#qwen-reviews pre { max-height: 340px; overflow: auto; }
+#qwen-reviews [role="status"]:not(:empty) { margin-top: 12px; color: #f1cb92; }
 #live {
   font-size: 13px;
   overflow-wrap: anywhere;

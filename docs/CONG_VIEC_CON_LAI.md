@@ -2,6 +2,8 @@
 
 ## Ưu tiên sau đối chiếu ngày 21/12
 
+**Người đánh giá và người kiểm tra chéo** chốt họ mẫu, tách tập độc lập và duyệt trên máy lab ở **Gán nhãn → Duyệt bằng chứng cho Qwen3 8B**. Mỗi phiếu cần hai người xác nhận cùng phiên bản. **Người phụ trách mô hình** kiểm tra bản xuất và thử tài nguyên GPU trước khi huấn luyện. So số câu sai, thiếu căn cứ, loại nhầm và recall trên cùng tập giữ riêng. 675 yêu cầu có thể xem xét, 0 đáp án đã duyệt tại mốc kiểm kê. [Hướng dẫn](../training/DATASET_PROTOCOL.md#qwen3)
+
 Đã đối chiếu 38 truy vấn cố định trong VM. Cần kiểm lại bốn mục .NET bị mất dòng và ưu tiên hai mục báo cáo cũ đã nêu đúng. Trong 32 mục bỏ sót của đợt 20/12, rà riêng 12 mục đã có đủ dòng trong một yêu cầu gửi Qwen và ba mục mất khi duyệt. Nếu thử fine-tune, nhóm cần duyệt dữ liệu cho đúng tác vụ và so sánh với Qwen3 8B gốc trên tập giữ riêng. [Kết quả trong VM](../training/experiments/source-ranker-10k/README.md#vm) · [Số câu sai và thiếu căn cứ từng bước](../training/README.md)
 
 Người phụ trách đánh giá cần khóa tập tệp mới và nhãn trước khi đọc đầu ra. Kiểm lại bốn dạng suy diễn và các câu có quan hệ gián tiếp hoặc nhiều dòng. Người phụ trách tích hợp so sánh hai bộ xếp hạng khi giữ cùng cách tìm, cùng mô hình và cùng ngân sách. Ghi riêng số lần tìm đúng, số câu loại nhầm, số mục bỏ sót, verdict và thời gian. [Ba đợt đã chấm lại](TOOLS.md#kiem-chi-tiet) · [Mô hình thử nghiệm](../training/experiments/source-ranker-10k/README.md)

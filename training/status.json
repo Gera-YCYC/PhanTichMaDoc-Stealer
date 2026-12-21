@@ -10,6 +10,15 @@
   "dataset_validator_tests_are_training_evidence": false,
   "candidate_training_code": "train_lora.py",
   "candidate_config": "configs/qlora.example.json",
+  "qwen3_review": {
+    "task": "card_review",
+    "config": "configs/qwen3-review.json",
+    "tokenizer_inventory": "qwen3-review-inventory.json",
+    "tokenizer_replay_verified": true,
+    "training_performed": false,
+    "baseline_graders": "development_technical_review",
+    "reviewed_corpus_at_inventory": 0
+  },
   "next_gate": "Improve full-agent analysis, independently evaluate annotations and clarify whether lecturer requires SLM fine-tuning",
   "slm_weight_updates": false,
   "slm_finetuned": false,

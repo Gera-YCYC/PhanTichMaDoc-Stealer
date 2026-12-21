@@ -183,6 +183,8 @@ Trên web mở **Gán nhãn → Xem cách train và kết quả trước/sau**. 
 
 Kiểm tra riêng công cụ tìm chứng cứ bằng `python -m eval.ranker_vm_study`. Trong 38 lần tìm, 10 lần trả về tập dòng khác khi đổi bộ xếp hạng. Bản thử có đủ dòng cho thêm 5 mục Python, tăng 3 và mất 4 mục .NET. Xem trường `first_complete` để biết bước đầu tiên thu đủ dòng của từng mục. [Giải thích và lệnh kiểm tra trong VM](../training/experiments/source-ranker-10k/README.md#vm)
 
+**Duyệt bằng chứng cho Qwen3 8B.** Trong tab **Gán nhãn**, mở mục đầu tiên để đọc câu, các dòng công cụ và dữ liệu cú pháp đã gửi cho Qwen. Phiếu chứa đáp án của người đọc và phiên bản được duyệt. Dùng `python -m training.review_inventory --published` để kiểm lại các quyết định giữ sai hoặc loại đúng trong nhóm 42 câu ngày 20/12. [Cách duyệt và xuất dữ liệu cục bộ](../training/DATASET_PROTOCOL.md#qwen3)
+
 <a id="kiem-chi-tiet"></a>
 ### Vì sao trích đúng dòng vẫn có thể bịa?
 

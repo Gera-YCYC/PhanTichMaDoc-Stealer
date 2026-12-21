@@ -17,6 +17,7 @@ def validate_records(splits):
         raise ValueError('Three nonempty reviewed splits are required')
     ids=set()
     owners={key:{} for key in ('sample','family','prompt')}
+    task = None
     summary={}
     for split,rows in splits.items():
         samples=set()
@@ -34,7 +35,7 @@ def validate_records(splits):
             reviewers=review.get('reviewers',[])
             if (review.get('approved') is not True or review.get('redacted') is not True or
                 review.get('synthetic') is not False or not isinstance(reviewers,list) or
-                len({x.strip() for x in reviewers if isinstance(x,str) and x.strip()})<2):
+                len({x.strip().casefold() for x in reviewers if isinstance(x,str) and x.strip()})<2):
                 raise ValueError('Two human reviewers, redaction and non-synthetic provenance are required')
             evidence=row.get('source_evidence',[])
             if not evidence:
@@ -54,16 +55,24 @@ def validate_records(splits):
                 raise ValueError('Feature record too large')
             if SECRET.search(encoded) or re.search(r'(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}',encoded):
                 raise ValueError('Credential-shaped content; review/redact before training')
-            validate_action(row['completion'])
+            kind = row.get('task', 'react')
+            if kind not in ('react', 'card_review') or task is not None and kind != task:
+                raise ValueError('Expected one consistent training task')
+            task = kind
+            if task == 'card_review':
+                from training.review_cards import check_review_record
+                check_review_record(row)
+            else:
+                validate_action(row['completion'])
             prompt=hashlib.sha256(json.dumps(messages,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
-            for category,value in (('sample',sample),('family',family),('prompt',prompt)):
+            for category,value in (('sample',sample),('family',family.strip().casefold()),('prompt',prompt)):
                 previous=owners[category].setdefault(value,split)
                 if previous!=split:
                     raise ValueError('Cross-split leakage: '+category)
             samples.add(sample)
             families.add(family)
         summary[split]={'records':len(rows),'samples':len(samples),'families':len(families)}
-    return {'status':'mechanical_checks_passed','splits':summary,
+    return {'status':'mechanical_checks_passed','splits':summary,'task':task,
             'limits':'Metadata/schema/exact-leakage checks, not proof of human review or semantic correctness'}
 
 

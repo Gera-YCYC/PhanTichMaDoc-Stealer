@@ -44,7 +44,46 @@ Nhóm xây bộ lọc bổ sung sau khi xem các lỗi trên. Khi áp dụng cho
 
 Không tự lấy nhật ký inference, unit-test fixtures hoặc ví dụ trong file đề xuất làm training evidence.
 
-## Hướng dự kiến nếu GV yêu cầu fine-tune SLM
+<a id="qwen3"></a>
+
+## Chuẩn bị fine-tune Qwen3 8B để duyệt nhận định
+
+Mục tiêu của tác vụ `card_review` là kiểm tra **toàn bộ nội dung của một câu** dựa trên các dòng công cụ đã trả. Đầu ra gồm `supported` và một lý do ngắn ở `reason`. Nhóm đã kiểm tra định dạng hội thoại và tạo giao diện duyệt. Ngày 21/12 có **0 đáp án được hai người xác nhận**, Qwen3 vẫn dùng trọng số gốc. [Cấu hình Qwen3](configs/qwen3-review.json) · [Kiểm kê](qwen3-review-inventory.json)
+
+| Kết quả trên máy lab ngày 21/12 | Số lượng |
+|---|---:|
+| Lượt Qwen3 hoàn tất trên 12 tệp | 99 |
+| Lượt có yêu cầu đúng dạng kiểm chứng và có lớp chặn | 88 |
+| Lần kiểm chứng khớp nguồn trích và phản hồi | 1.044 |
+| Tạm ẩn vì cần rà lại dữ liệu | 131 |
+| Lượt có thể mở phiếu | 913 |
+| Yêu cầu khác nhau sau khi gộp theo mã băm của thông điệp | 675 trên 11 tệp |
+
+Trong đợt 20/12 về đối số lời gọi, 42/101 nhận định nháp đi qua bước duyệt này. Những nhận định còn lại đi qua các bước khác. Số liệu đối chiếu dưới đây dùng phiếu kỹ thuật trên tập phát triển. Câu bị ẩn trong giao diện vẫn tính vào kiểm kê lịch sử.
+
+| Tệp | Yêu cầu | Mở được | Giữ câu sai | Giữ câu thiếu căn cứ | Loại câu đúng |
+|---|---:|---:|---:|---:|---:|
+| ASP.NET Compiler | 9 | 8 | 1 | 1 | 0 |
+| PythonStealer 2024 | 13 | 10 | 2 | 0 | 2 |
+| Gomorrah .NET | 20 | 18 | 0 | 1 | 1 |
+| Tổng | 42 | 36 | 3 | 2 | 3 |
+
+Từ bản clone, dùng `python -m training.review_inventory --published` để đếm lại ba loại lỗi từ phiếu đã lưu và xem kiểm kê. Trên máy có nhật ký, mở **Gán nhãn → Duyệt bằng chứng cho Qwen3 8B**. Chọn đúng lượt và câu, đọc trích dẫn rồi ghi nhận xét. Dữ liệu duyệt được lưu cục bộ. [Thao tác chi tiết, phân tập và xuất JSONL](DATASET_PROTOCOL.md#qwen3)
+
+### Kiểm tra độ dài trước khi huấn luyện
+
+Nhóm dùng tokenizer tại phiên bản đã khóa của Qwen3 8B, tắt chế độ suy nghĩ theo cấu hình web. Chỉ phần trả lời được tính loss khi train. Lần đo dùng trả lời cũ để thử cách ghép thông điệp và giới hạn token. Đáp án huấn luyện do người đọc ghi và xác nhận riêng. Cả 1.044 cặp có độ dài từ 824 đến 3.330 token. Giới hạn 512 loại toàn bộ, 3.072 loại một cặp. Cấu hình thử dùng 4.096, vẫn kiểm lại từng cặp khi đưa đáp án đã duyệt vào. [Mã kiểm kê](review_inventory.py)
+
+Trên máy giữ nhật ký gốc và có uv, chạy các lệnh sau tại thư mục gốc. Lệnh đầu tải ba tệp cấu hình và tokenizer vào `private/qwen3-review-tokenizer`. Lệnh sau kiểm lại tại chỗ. Nếu đã có lượt phân tích mới, bỏ `--verify-private` để xem số liệu hiện tại thay vì đối chiếu với mốc 21/12.
+
+```powershell
+uv run --no-project --isolated --python 3.11 --with transformers==4.57.1 --with jsonschema==4.23.0 --with jinja2==3.1.6 python -m training.review_inventory --fetch-tokenizer
+uv run --offline --no-project --isolated --python 3.11 --with transformers==4.57.1 --with jsonschema==4.23.0 --with jinja2==3.1.6 python -m training.review_inventory --verify-private
+```
+
+Sau khi xuất dữ liệu đã duyệt, kiểm tra bằng `python training/train_lora.py --config training/configs/qwen3-review.json --validate-only`. Chế độ này kiểm lại phân tập, mã băm, phiếu, phiên bản và nguồn trên máy lab. Khi đủ dữ liệu, bản nền Safetensors đúng phiên bản, tokenizer và môi trường CUDA, lệnh huấn luyện là `python training/train_lora.py --config training/configs/qwen3-review.json --execute`. Thư mục bản nền `private/hf-Qwen3-8B` cần có `UPSTREAM_PROVENANCE.json` ghi `model_id` và `revision` trùng `base_model_id` và `base_revision`. Hiện chưa đo mức VRAM cần cho cập nhật trọng số. [Hồ sơ cần lưu](EXPERIMENT_CHECKLIST.md)
+
+## Cấu hình lịch sử cho tác vụ chọn hành động
 
 **Cấu hình QLoRA bên dưới dành cho Qwen2.5 Coder 7B ở mốc buổi 4.** Phiên bản chạy đợt 20/12 là Qwen3 8B. Muốn đo tác động của tinh chỉnh trên bản đang dùng, cần chọn đúng bản nền Qwen3 8B, kiểm mẫu hội thoại và chuẩn bị bộ dữ liệu đã duyệt. Lần kiểm tra ngày 21/12 dừng tại bước dữ liệu vì thiếu `private/training-data/train.jsonl`. 10.000 tệp mã nguồn dùng cho mô hình xếp hạng chỉ có nhãn vị trí lời gọi hàm.
 

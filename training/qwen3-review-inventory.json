@@ -1,0 +1,103 @@
+{
+  "scope": "Local VM journal inventory and tokenizer dry run only. No annotations or updates.",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30"
+  },
+  "input_digest": "acb5f134ad381fc9ac05b835a236b5951782a2da159bf3b97cbf496bff0bbe0c",
+  "limits": {
+    "old": 512,
+    "intermediate": 3072,
+    "candidate": 4096
+  },
+  "counts": {
+    "runs": 99,
+    "with_cards": 88,
+    "requests": 1044,
+    "over_old_limit": 1044,
+    "over_3072": 1,
+    "over_candidate_limit": 0,
+    "withheld": 131,
+    "visible": 913,
+    "samples": 12,
+    "visible_samples": 11,
+    "distinct_visible_prompts": 675,
+    "min_tokens": 824,
+    "max_tokens": 3330
+  },
+  "field": {
+    "python": {
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "requests": 13,
+      "visible": 10,
+      "prompt_min": 1274,
+      "prompt_max": 2145,
+      "full_max": 2237
+    },
+    "gomorrah": {
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "requests": 20,
+      "visible": 18,
+      "prompt_min": 1151,
+      "prompt_max": 2157,
+      "full_max": 2212
+    },
+    "aspnet": {
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "requests": 9,
+      "visible": 8,
+      "prompt_min": 906,
+      "prompt_max": 1137,
+      "full_max": 1213
+    }
+  },
+  "review_digest": "c214b21686c8123cb9eb7169fb9c4282a2d88bfb47052b225e8446dd012b68b4",
+  "training_performed": false
+}

@@ -33,10 +33,11 @@ def inventory(directory):
 
 
 def encode_record(row,tokenizer,max_length):
-    prefix=tokenizer.apply_chat_template(row['prompt_messages'],tokenize=True,add_generation_prompt=True)
+    options = {'enable_thinking': False} if row.get('task') == 'card_review' else {}
+    prefix=tokenizer.apply_chat_template(row['prompt_messages'],tokenize=True,add_generation_prompt=True,**options)
     full=tokenizer.apply_chat_template(row['prompt_messages']+[{
         'role':'assistant','content':json.dumps(row['completion'],ensure_ascii=False)}],
-        tokenize=True,add_generation_prompt=False)
+        tokenize=True,add_generation_prompt=False,**options)
     if full[:len(prefix)]!=prefix or len(full)<=len(prefix):
         raise ValueError('Chat template does not align response-only labels')
     if len(full)>max_length:
@@ -55,6 +56,11 @@ def main():
     config=json.loads(args.config.read_text(encoding='utf-8'))
     try:
         splits,validation=load_and_validate(ROOT/config['data_dir'])
+        if validation['task'] != config.get('task', 'react'):
+            raise ValueError('Data and training configuration must use the same task')
+        if validation['task'] == 'card_review':
+            from training.export_reviews import verify_export
+            verify_export(ROOT/config['data_dir'], splits)
     except Exception as exc:
         print(json.dumps({'status':'data_not_ready','training_performed':False,'reason':str(exc)}))
         return 2
@@ -68,7 +74,8 @@ def main():
     if not provenance.is_file():
         raise ValueError('Record model_id and exact upstream revision in UPSTREAM_PROVENANCE.json first')
     origin=json.loads(provenance.read_text())
-    if origin.get('model_id')!=config['base_model_id'] or not origin.get('revision'):
+    if (origin.get('model_id')!=config['base_model_id'] or not origin.get('revision')
+            or config.get('base_revision', origin['revision']) != origin['revision']):
         raise ValueError('Base provenance mismatch')
     os.environ['HF_HUB_OFFLINE']='1'
     os.environ['TRANSFORMERS_OFFLINE']='1'
@@ -97,6 +104,8 @@ def main():
         tokenizer=AutoTokenizer.from_pretrained(base,local_files_only=True,trust_remote_code=False)
         if tokenizer.pad_token_id is None:
             tokenizer.pad_token=tokenizer.eos_token
+        encoded = {name: [encode_record(r,tokenizer,config['max_seq_length']) for r in splits[name]]
+                   for name in ('train', 'validation')}
         model=AutoModelForCausalLM.from_pretrained(base,local_files_only=True,trust_remote_code=False,
             device_map={'':0},torch_dtype=torch.float16,quantization_config=BitsAndBytesConfig(
             load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,
@@ -108,7 +117,7 @@ def main():
             target_modules=config['target_modules'],bias='none'))
         class Records(torch.utils.data.Dataset):
             def __init__(self,rows):
-                self.rows=[encode_record(r,tokenizer,config['max_seq_length']) for r in rows]
+                self.rows=rows
             def __len__(self):
                 return len(self.rows)
             def __getitem__(self,index):
@@ -124,8 +133,8 @@ def main():
             gradient_checkpointing=True,fp16=True,logging_steps=config['logging_steps'],
             eval_strategy='epoch',save_strategy='epoch',report_to='none',push_to_hub=False,
             seed=config['seed'],data_seed=config['seed'])
-        trainer=Trainer(model=model,args=arguments,train_dataset=Records(splits['train']),
-            eval_dataset=Records(splits['validation']),data_collator=collate,processing_class=tokenizer)
+        trainer=Trainer(model=model,args=arguments,train_dataset=Records(encoded['train']),
+            eval_dataset=Records(encoded['validation']),data_collator=collate,processing_class=tokenizer)
         result=trainer.train()
         trainer.save_state()
         model.save_pretrained(output/'adapter',safe_serialization=True)
