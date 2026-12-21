@@ -124,4 +124,18 @@ def test_inventory_recounts_both_types_of_review_errors():
     assert sum(r["accepted_unsupported"] for r in fields) == 2
     assert sum(r["accepted_incorrect"] for r in fields) == 3
     assert sum(r["rejected_correct"] for r in fields) == 3
+    assert study["sentence_counts"]["raw"] == {"correct": 93, "incorrect": 3, "unsupported": 5}
+    assert study["sentence_counts"]["final"] == {"correct": 88, "incorrect": 3, "unsupported": 2}
     assert study["counts"]["max_tokens"] <= study["limit"]
+
+
+def test_correcting_only_review_decisions_cannot_recover_all_draft_items():
+    # Python C1 adds one unique item. Two other wrongly rejected sentences add none.
+    # Gomorrah C44 and C45 went through a different review and must stay rejected.
+    coverage = published()["review_coverage"]
+    assert coverage["reference_items"] == 76
+    assert coverage["reported"] == 44
+    assert coverage["if_card_decisions_matched_grades"] == 45
+    assert coverage["all_draft_items"] == 47
+    assert coverage["required_for_recall_70"] == 54
+    assert sum(coverage["gaps"].values()) == 32

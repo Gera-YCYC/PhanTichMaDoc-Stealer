@@ -20,6 +20,35 @@ export function renderQwenReviews(panel, record, history, el, api, published) {
         total("rejected_correct") + " câu đúng theo phiếu kỹ thuật của nhóm."),
       el("small", "Đã kiểm tra định dạng đến " + counts.max_tokens.toLocaleString("vi-VN") +
         " token mỗi cặp. Qwen3 vẫn dùng trọng số gốc."));
+    const coverage = published.review_coverage;
+    if (coverage) {
+      const {raw, final} = published.sentence_counts;
+      const unsupportedRate = counts => {
+        const size = counts.correct + counts.incorrect + counts.unsupported;
+        const rate = (counts.unsupported / size).toLocaleString("vi-VN", {style: "percent", maximumFractionDigits: 2});
+        return counts.unsupported + "/" + size + " câu (" + rate + ")";
+      };
+      const gaps = coverage.gaps;
+      const fraction = count => count + "/" + coverage.reference_items;
+      inventory.append(
+        el("h3", "Bao nhiêu câu thiếu căn cứ?"),
+        el("p", "Tính trên toàn bộ ba tệp ngày 20/12, bản nháp có " + unsupportedRate(raw) +
+          " thiếu căn cứ. Sau duyệt còn " + unsupportedRate(final) + ", trong mục tiêu tối đa 5%. " +
+          "Nhóm chấm riêng " + final.incorrect + " câu sai. Đây là kết quả tự chấm trên tập phát triển."),
+        el("h3", "Nếu chỉ sửa bước duyệt, nhóm lấy lại được bao nhiêu ý?"),
+        el("p", "Trên Python 2024 và Gomorrah .NET, báo cáo khớp " + fraction(coverage.reported) +
+          " ý. Mục tiêu Recall 70% cần ít nhất " + fraction(coverage.required_for_recall_70) + " ý."),
+        el("p", "Giả sử cả " + total("requests") + " quyết định duyệt đều khớp phiếu chấm kỹ thuật, báo cáo sẽ khớp " +
+          fraction(coverage.if_card_decisions_matched_grades) + " ý. Đây là phép tính trên bản nháp cũ. Nhóm chưa chạy fine-tune."),
+        el("p", "Toàn bộ bản nháp chỉ đề cập " + fraction(coverage.all_draft_items) +
+          " ý có thể đối chiếu, kể cả ý nằm trong câu sai một phần. Mỗi ý được tính một lần trên từng tệp."),
+        el("small", "Trong " + (coverage.reference_items - coverage.reported) + " ý bị bỏ sót, " +
+          gaps.missing_from_retrieval + " thiếu dòng khi tìm kiếm, " + gaps.in_one_request +
+          " đã có đủ dòng trong một yêu cầu, " + gaps.split_across_requests +
+          " bị tách qua nhiều yêu cầu, " + gaps.retrieved_but_not_in_requests +
+          " chưa được chuyển cho Qwen và " + gaps.lost_at_review + " bị mất lúc duyệt.")
+      );
+    }
     root.append(inventory);
   }
   const runs = history.filter(row => row.model === "qwen3:8b" && row.status.startsWith("completed"));

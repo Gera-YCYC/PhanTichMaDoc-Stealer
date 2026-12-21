@@ -70,6 +70,21 @@ Trong đợt 20/12 về đối số lời gọi, 42/101 nhận định nháp đi
 
 Từ bản clone, dùng `python -m training.review_inventory --published` để đếm lại ba loại lỗi từ phiếu đã lưu và xem kiểm kê. Trên máy có nhật ký, mở **Gán nhãn → Duyệt bằng chứng cho Qwen3 8B**. Chọn đúng lượt và câu, đọc trích dẫn rồi ghi nhận xét. Dữ liệu duyệt được lưu cục bộ. [Thao tác chi tiết, phân tập và xuất JSONL](DATASET_PROTOCOL.md#qwen3)
 
+### Nếu chỉ sửa bước duyệt của Qwen thì sao?
+
+Trong tab **Gán nhãn → Duyệt bằng chứng cho Qwen3 8B → Kiểm kê ngày 21/12**, nhóm tính lại đợt 20/12 trên cùng bản nháp. Lệnh `python -m training.review_inventory --published` trả kết quả ở mục `review_coverage`. Đây là phép đối chiếu trên tập phát triển. Trọng số Qwen vẫn ở phiên bản gốc.
+
+| Phạm vi | Số ý khớp trên Python 2024 và Gomorrah .NET |
+|---|---:|
+| Báo cáo đã lưu | 44/76 (57,89%) |
+| Giả sử cả 42 quyết định ở bước `card_review` đều khớp nhãn kỹ thuật, các bước khác giữ nguyên | 45/76 (59,21%) |
+| Tất cả ý có trong bản nháp, kể cả ý đúng nằm trong câu sai một phần | 47/76 (61,84%) |
+| Mức tối thiểu để đạt Recall 70% | 54/76 |
+
+**Tại sao sửa ba câu đúng bị loại chỉ lấy lại một ý?** Câu C1 của Python có hai ý. Báo cáo đã có ý A19 ở nơi khác nên chỉ lấy lại A20. Hai câu còn lại được chấm đúng nhưng không thêm mục mới trong đáp án. Hai ý khác trong bản nháp của Gomorrah xuất hiện ở C2 và C4 trong câu thiếu căn cứ, còn C44 và C45 thuộc bước duyệt khác. Mỗi mục được tính một lần trên từng tệp. Tệp sạch ASP.NET chỉ tham gia bảng chấm câu. [Phiếu chấm đợt 20/12](../deliverables/real-demo-evidence/web-field-review.json)
+
+Với bản nháp này, nhóm cần tìm ít nhất bảy ý ngoài những gì đã viết để chạm mục tiêu Recall. Khi đánh giá một bản tinh chỉnh, cần đo riêng số câu thiếu căn cứ được giữ, số câu đúng bị loại và số ý khớp trong báo cáo. Phép tính trên chỉ thay quyết định giữ hoặc loại câu, chưa đo tác động của huấn luyện lên cách tạo câu và tìm chứng cứ.
+
 ### Kiểm tra độ dài trước khi huấn luyện
 
 Nhóm dùng tokenizer tại phiên bản đã khóa của Qwen3 8B, tắt chế độ suy nghĩ theo cấu hình web. Chỉ phần trả lời được tính loss khi train. Lần đo dùng trả lời cũ để thử cách ghép thông điệp và giới hạn token. Đáp án huấn luyện do người đọc ghi và xác nhận riêng. Cả 1.044 cặp có độ dài từ 824 đến 3.330 token. Giới hạn 512 loại toàn bộ, 3.072 loại một cặp. Cấu hình thử dùng 4.096, vẫn kiểm lại từng cặp khi đưa đáp án đã duyệt vào. [Mã kiểm kê](review_inventory.py)

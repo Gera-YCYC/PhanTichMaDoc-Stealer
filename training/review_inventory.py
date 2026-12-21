@@ -94,6 +94,43 @@ def collect(tok):
             "field": subset, "review_digest": digest(review), "training_performed": False}
 
 
+def review_coverage(review, field):
+    """Change only the recorded card decisions. Keep the drafts and other checks fixed."""
+    current = set()
+    hypothetical = set()
+    draft = set()
+    gaps = Counter()
+    for name, case in review["cases"].items():
+        # The clean control is graded by sentence, without a reference checklist.
+        if "atomic" not in review["scores"][name]["final"]:
+            continue
+        ids = set(field[name]["claim_ids"])
+        for claim in case["claims"]:
+            # Two sentences can support one reference item. Scope identifiers to each file.
+            units = {(name, unit) for unit in claim["units"]}
+            draft.update(units)
+            if claim["kept"]:
+                current.update(units)
+            keep = claim["label"] == "correct" if claim["id"] in ids else claim["kept"]
+            if keep:
+                hypothetical.update(units)
+        gaps.update({reason: len(items) for reason, items in case["gaps"].items()})
+
+    actual = review["scores"]["final"]["atomic"]
+    total = actual["correct"] + actual["missed"]
+    require(len(current) == actual["correct"] and gaps.total() == actual["missed"]
+            and len(draft) == review["scores"]["raw"]["atomic"]["correct"],
+            "Coverage differs from the reviewed cohort")
+    return {
+        "reference_items": total,
+        "reported": len(current),
+        "if_card_decisions_matched_grades": len(hypothetical),
+        "all_draft_items": len(draft),
+        "required_for_recall_70": (7 * total + 9) // 10,
+        "gaps": dict(gaps),
+    }
+
+
 def published():
     """Recount the decisions against the published development review, including rejected correct claims."""
     data = read(RECEIPT)
@@ -115,7 +152,11 @@ def published():
                         "accepted_incorrect": sum(claims[c]["kept"] and claims[c]["label"] == "incorrect" for c in ids),
                         "accepted_unsupported": sum(claims[c]["kept"] and claims[c]["label"] == "unsupported" for c in ids),
                         "rejected_correct": sum(not claims[c]["kept"] and claims[c]["label"] == "correct" for c in ids)}
-    return {"counts": counts, "decisions": result, "limit": config["max_seq_length"]}
+    sentences = {stage: score_rows["claims"] for stage, score_rows in review["scores"].items()
+                 if stage in ("raw", "final")}
+    return {"counts": counts, "decisions": result, "limit": config["max_seq_length"],
+            "sentence_counts": sentences,
+            "review_coverage": review_coverage(review, data["field"])}
 
 
 if __name__ == "__main__":
