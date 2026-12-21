@@ -5,7 +5,7 @@ Khi đọc lại cùng một vị trí, agent có thể bỏ qua chỗ khác li�
 ## Demo trên Windows
 
 1. Mở PowerShell trong thư mục dự án và chạy `.\scripts\Start-Web.ps1`. Truy cập `http://127.0.0.1:4180`. Máy Windows chạy web và Qwen3 8B. VM host-only giữ tệp và chạy công cụ phân tích tĩnh.
-2. Chọn **Mercurial (.NET)**, đánh dấu **Ưu tiên vị trí mới khi tìm trùng**, rồi bấm **Chạy điều tra**. Trong **Nhật ký**, ghi mã lượt và theo dõi hành động kế tiếp sau mỗi quan sát. Vị trí được đổi phụ thuộc vào kết quả tìm thực tế.
+2. Chọn **Mercurial (.NET)**, mở **Cách chọn đoạn mã → Ưu tiên vị trí mới khi tìm trùng**, rồi bấm **Chạy điều tra**. Trong **Nhật ký**, ghi mã lượt và theo dõi hành động kế tiếp sau mỗi quan sát. Vị trí được đổi phụ thuộc vào kết quả tìm thực tế.
 3. Để trình bày một trường hợp đã kiểm, chọn lượt `20261128T152419_f2c063dd` trong lịch sử trên máy lab. Mở **Bản đồ chứng cứ → Xử lý dữ liệu → Ghi ra tệp → Các lần agent kiểm tra liên kết**. Tại bước 9, mở dòng 668, rồi bấm **Đối chiếu với dòng 812 ở bước 8**. Trình duyệt lấy dòng cũ từ đúng lần VM trả kết quả. Liên kết này vẫn ở trạng thái *Cần kiểm tra thêm*.
 4. Mở **Đánh giá**, lần lượt chọn PythonStealer, Gomorrah và Mercurial để xem mục nào agent đã bỏ sót. Với Mercurial, mở **Ảnh hưởng tới báo cáo cuối trên Mercurial** và bấm mã lượt để mở các nhận định của lượt đó. Máy chỉ có bản Git xem được các bảng số liệu. Muốn bấm xem trích dẫn cần có nhật ký của lượt tương ứng trên máy.
 5. Khi lượt đã kết thúc, bấm **Tắt lab**. Lệnh và nút trong bản đồ chỉ yêu cầu VM đọc tĩnh. Mẫu ở trong VM suốt buổi demo.

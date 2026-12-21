@@ -35,7 +35,12 @@
         </details>
         <button type="button" id="vm-check" hidden disabled>Kiểm tra nhanh trong VM</button>
         <div id="vm-result" role="status" hidden></div>
-        <label><input id="fresh-context" type="checkbox" /> Ưu tiên vị trí mới khi tìm trùng</label>
+        <label for="search-mode">Cách chọn đoạn mã</label>
+        <select id="search-mode" disabled>
+          <option value="default">Xếp hạng gốc trong VM</option>
+          <option value="consensus">Kết hợp bản gốc và bản 10.000 tệp</option>
+          <option value="fresh">Ưu tiên vị trí mới khi tìm trùng</option>
+        </select>
         <button id="start" class="primary" disabled>▷　Chạy điều tra</button>
         <p id="live" role="status"></p>
         <details id="history-group" open>

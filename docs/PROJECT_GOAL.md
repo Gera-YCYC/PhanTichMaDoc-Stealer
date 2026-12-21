@@ -6,6 +6,8 @@
 
 Hoàn thành agent ReAct phân tích tĩnh stealer .NET và PyInstaller bằng SLM cục bộ theo 12 ảnh môn học và đề xuất gốc. Mốc 4 và 6 đã có nhật ký. Mốc 8 yêu cầu bảng đo có nguồn cho từng tiêu chí ở bản nghiệm thu. Kho làm việc hiện tại là [repo nhóm](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer). Nhóm lưu mã nguồn, hướng dẫn kỹ thuật, dữ liệu huấn luyện đã lọc và biên nhận tổng hợp trên Git. Mẫu, khóa, dữ liệu VM và nhật ký thô ở môi trường lab riêng.
 
+**So sánh hai cách chạy agent.** Nhóm đã tích hợp lựa chọn kết hợp hai bộ xếp hạng vào CLI, web, nhật ký và gói đồng bộ công cụ VM. Tính lại truy vấn đợt 20/12 cho 62/76 ý đủ dòng với bản gốc, 66/76 khi chỉ dùng bản 10.000 tệp và 70/76 khi kết hợp. Mục tiêu tiếp theo là so sánh bản gốc và bản kết hợp trên ba lượt liên tiếp mỗi chế độ cho mỗi tệp, giữ cùng ngân sách. Chấm riêng ý đúng, sai, bịa, bỏ sót, verdict, độ ổn định và chi phí. [Phép đo truy xuất](../training/experiments/source-ranker-10k/README.md#ket-hop)
+
 **Lượt demo ngày 21/12.** Hai lượt Python có A20, A21 và thiếu A01. Gomorrah giữ được C44, C45 về đối số. Tính mỗi tệp một lần khớp 47/76 ý, thiếu 7 để đạt Recall 70%. Cả ba lượt kết luận đáng nghi, lệch nhãn tham chiếu. Độ ổn định Python ở bốn bộ ba đủ điều kiện từ 54,39% đến 75%. Ưu tiên 17 mục thiếu dòng truy xuất và 10 mục đã đủ dòng trong một yêu cầu, kiểm riêng 2 mục nằm ở nhiều yêu cầu. [Kết quả và giới hạn](DOI_CHIEU_LOI_GOI.md#demo-21)
 
 **Đợt ba tệp ngày 20/12.** Qwen tự tìm và chọn được hai quan hệ đối số, nhưng bộ kiểm tra trích dẫn cũ loại C44 và C45. Đợt này có cả tệp sạch, đúng 1/3 verdict, khớp 44/76 ý, F1 72,13%. [Bằng chứng và lệnh kiểm lại](DOI_CHIEU_LOI_GOI.md)

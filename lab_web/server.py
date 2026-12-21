@@ -120,9 +120,11 @@ def reserve(kind):
         JOB.update(kind=kind, active=True, lines=[], run=None, error=None)
 
 
-def start(kind, sample, fresh_context=False):
+def start(kind, sample, fresh_context=False, consensus_ranker=False):
     if type(fresh_context) is not bool or (fresh_context and kind != "analyze"):
         raise ValueError("Chế độ tìm thêm chỉ áp dụng cho lượt điều tra.")
+    if type(consensus_ranker) is not bool or (consensus_ranker and (kind != "analyze" or fresh_context)):
+        raise ValueError("Chọn một chế độ xếp hạng cho lượt điều tra.")
     if sample not in samples() or kind not in ("analyze", "yara"):
         raise ValueError("Lựa chọn không hợp lệ.")
     key = token()
@@ -147,6 +149,8 @@ def start(kind, sample, fresh_context=False):
                 ]
                 if fresh_context:
                     args.append("--fresh-context")
+                if consensus_ranker:
+                    args.append("--consensus-ranker")
             else:
                 args = [
                     "-m",
@@ -369,7 +373,8 @@ class Handler(BaseHTTPRequestHandler):
                     with LOCK:
                         JOB["active"] = False
             if p in ("/api/analyze", "/api/yara"):
-                start(p.rsplit("/", 1)[1], data.get("sample"), data.get("fresh_context", False))
+                start(p.rsplit("/", 1)[1], data.get("sample"), data.get("fresh_context", False),
+                      data.get("consensus_ranker", False))
                 return self.reply(202, {"accepted": True})
             if p == "/api/dotnet-supplement":
                 from .dotnet_supplement import generate

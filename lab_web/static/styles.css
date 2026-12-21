@@ -185,6 +185,15 @@ select {
 .table-wrap th {
   color: #bbd7ad;
 }
+#ranker-comparison td:last-child {
+  color: #c0e991;
+  font-weight: 600;
+}
+#ranker-comparison td,
+#ranker-comparison thead th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
 article {
   min-width: 0;
   padding: clamp(20px, 3vw, 44px);
@@ -448,6 +457,10 @@ textarea {
   }
 }
 @media (max-width: 650px) {
+  #ranker-comparison :is(td, th) {
+    font-size: 0.875rem;
+    padding: 8px 3px;
+  }
   main {
     display: block;
   }

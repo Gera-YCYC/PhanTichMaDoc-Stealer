@@ -90,6 +90,10 @@ Trong hai lượt minh họa, mô hình thấy tên trung tính `case.bin`. Ph�
 
 ### 2.4. Tìm chứng cứ và kiểm tra đường nối
 
+**Chế độ chọn đoạn mã.** Bản gốc xếp các vị trí khớp từ khóa theo mô hình đang dùng trong VM. Chế độ ưu tiên vị trí mới tìm thêm khi vị trí thứ hai lặp lại. Chế độ kết hợp chấm cùng truy vấn bằng hai bộ trọng số đã kiểm SHA-256. Nếu hai danh sách khác nhau, cùng chọn ít nhất một dòng và bản 10.000 tệp có số vị trí bằng hoặc lớn hơn bản gốc, VM dùng trọn kết quả mới. Các tìm kiếm trên bytecode giữ cách chọn cũ. Người chạy chọn chế độ trên web hoặc qua tham số CLI. Qwen chọn truy vấn từ các lựa chọn của lần điều tra.
+
+Mở **Nhật ký** tại bước `search_evidence` để xem hai danh sách dòng và bản được chọn. Bộ điều khiển kiểm mã chứng cứ, mã băm đầu ra, truy vấn, các vị trí đã trả, lựa chọn và trọng số. Nhật ký gốc giữ bảng so sánh, mô hình nhận ngữ cảnh đã chọn. Khi kiểm thử trên dữ liệu lưu, dùng `python -m eval.ranker_consensus`. [Giao thức và số liệu](../training/experiments/source-ranker-10k/README.md#ket-hop)
+
 **`read_evidence`** nhận `evidence_id` và tùy chọn `page` tính từ 0. Với nguồn ILSpy thành công, có thể chọn `field_call_line` để tra dòng liên quan thay cho trang. Mỗi yêu cầu chỉ chọn một cách đọc. Ví dụ thật ở bước 5 của ASP.NET Compiler `20261220T142117_3c458052` mở trang 21. [Kho chứng cứ](../vm_tools/evidence.py) · [Đọc dòng .NET](../vm_tools/field_call.py)
 
 **`search_evidence`** nhận `evidence_id` và `query` dài 3–80 ký tự. Kho tìm chuỗi trên toàn bộ bản ghi, trả `hit_count`, tối đa hai cụm vị trí ban đầu và các dòng có số thứ tự. Bộ phân tích cú pháp có thể bổ sung dòng liên quan. Trường `raw.tool` và `raw.backend` chỉ nguồn tạo chứng cứ. Muốn đếm lần tìm kiếm, đọc `observation.action`. [Tìm kiếm và xếp hạng](../vm_tools/code_search.py)

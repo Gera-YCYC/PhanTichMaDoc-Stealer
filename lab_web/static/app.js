@@ -3121,7 +3121,8 @@ async function render() {
 async function launch(kind) {
   $("#banner").textContent = "";
   const options = {sample: $("#sample").value};
-  if (kind === "analyze" && $("#fresh-context").checked) options.fresh_context = true;
+  if (kind === "analyze" && $("#search-mode").value === "fresh") options.fresh_context = true;
+  if (kind === "analyze" && $("#search-mode").value === "consensus") options.consensus_ranker = true;
   await api(kind, options);
   if (kind === "analyze") {
     followInvestigation();
@@ -3143,6 +3144,7 @@ async function poll() {
     $("#close-lab").disabled = job.active;
     if (job.active && job.kind === "analyze") $("#sample").value = job.sample;
     $("#sample").disabled = job.active;
+    $("#search-mode").disabled = init.history_only || job.active;
     const canStart = !job.active && !init.history_only && Boolean($("#sample").value);
     $("#start").disabled = !canStart;
     $("#vm-check").disabled = !canStart || $("#vm-check").dataset.pending === "1";

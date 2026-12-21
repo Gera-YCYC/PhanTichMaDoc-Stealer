@@ -1,0 +1,196 @@
+{
+  "scope": "Retrospective selection on development searches. No new agent run or verdict.",
+  "inputs": {
+    "vm_sha256": "213ccf790181bd04696fb662759c81402189619af92d46052781256c5a0e9845",
+    "vectors_sha256": "9755098457ddf44f8530c1e467d393f8bee7577d8e4a969df851f1f45d35fc14",
+    "deployed_sha256": "030347e4b6d2662df8d68a5424918b835115d2738eb35e1ebb9575216a3d09fd",
+    "candidate_sha256": "f36a54dfd3e44eb25a0577133efceb8f012125e7e722455dee9dd1210816300e",
+    "policy_sha256": "6c91c952d4ef3d20188dbbe92b3626df2c28a58ae7157749ab051007cd5c7734",
+    "evaluation_sha256": "8c140f396f26198381a299dcefff6a3520f9823d8942394fac36b3fbb1d6be24"
+  },
+  "clean": {
+    "validation": {
+      "queries": 200,
+      "candidate_selected": 21,
+      "scores": {
+        "deployed": {
+          "first": 179,
+          "either": 188,
+          "gained": 0,
+          "lost": 0
+        },
+        "candidate": {
+          "first": 183,
+          "either": 189,
+          "gained": 5,
+          "lost": 1
+        },
+        "consensus": {
+          "first": 181,
+          "either": 188,
+          "gained": 3,
+          "lost": 1
+        }
+      }
+    },
+    "test": {
+      "queries": 1000,
+      "candidate_selected": 111,
+      "scores": {
+        "deployed": {
+          "first": 905,
+          "either": 946,
+          "gained": 0,
+          "lost": 0
+        },
+        "candidate": {
+          "first": 917,
+          "either": 950,
+          "gained": 23,
+          "lost": 11
+        },
+        "consensus": {
+          "first": 914,
+          "either": 949,
+          "gained": 13,
+          "lost": 4
+        }
+      }
+    }
+  },
+  "cases": {
+    "aspnet": {
+      "run": "20261220T142117_3c458052",
+      "searches": 11,
+      "candidate_steps": [
+        17
+      ],
+      "changed_windows": 1
+    },
+    "python": {
+      "run": "20261220T142726_7fb6bbe1",
+      "searches": 12,
+      "candidate_steps": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "changed_windows": 4,
+      "total": 36,
+      "scores": {
+        "deployed": {
+          "found": 30,
+          "unique_rows": 253
+        },
+        "candidate": {
+          "found": 35,
+          "unique_rows": 281,
+          "gained": [
+            "PY24-A10",
+            "PY24-A11",
+            "PY24-A12",
+            "PY24-A13",
+            "PY24-A14"
+          ],
+          "lost": [],
+          "lost_previously_reported": [],
+          "earlier": [
+            "PY24-A20",
+            "PY24-A26"
+          ],
+          "later": [
+            "PY24-A02",
+            "PY24-A03",
+            "PY24-A15",
+            "PY24-A16",
+            "PY24-A17",
+            "PY24-A29"
+          ]
+        },
+        "consensus": {
+          "found": 35,
+          "unique_rows": 281,
+          "gained": [
+            "PY24-A10",
+            "PY24-A11",
+            "PY24-A12",
+            "PY24-A13",
+            "PY24-A14"
+          ],
+          "lost": [],
+          "lost_previously_reported": [],
+          "earlier": [
+            "PY24-A20",
+            "PY24-A26"
+          ],
+          "later": [
+            "PY24-A02",
+            "PY24-A03",
+            "PY24-A15",
+            "PY24-A16",
+            "PY24-A17",
+            "PY24-A29"
+          ]
+        }
+      }
+    },
+    "gomorrah": {
+      "run": "20261220T143647_99332a09",
+      "searches": 15,
+      "candidate_steps": [
+        6
+      ],
+      "changed_windows": 1,
+      "total": 40,
+      "scores": {
+        "deployed": {
+          "found": 32,
+          "unique_rows": 696
+        },
+        "candidate": {
+          "found": 31,
+          "unique_rows": 682,
+          "gained": [
+            "capture",
+            "save-capture",
+            "screen-attack"
+          ],
+          "lost": [
+            "late-one-ascii",
+            "late-one-upload",
+            "late-two-ascii",
+            "late-two-upload"
+          ],
+          "lost_previously_reported": [
+            "late-one-ascii",
+            "late-two-upload"
+          ],
+          "earlier": [
+            "cc-ascii",
+            "cc-upload",
+            "emails-ascii",
+            "emails-upload",
+            "logs-fragment",
+            "passwords-ascii",
+            "passwords-upload"
+          ],
+          "later": []
+        },
+        "consensus": {
+          "found": 35,
+          "unique_rows": 732,
+          "gained": [
+            "capture",
+            "save-capture",
+            "screen-attack"
+          ],
+          "lost": [],
+          "lost_previously_reported": [],
+          "earlier": [],
+          "later": []
+        }
+      }
+    }
+  }
+}

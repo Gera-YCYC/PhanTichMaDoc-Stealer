@@ -32,8 +32,9 @@ def check(repo, secret_roots):
         legacy_hashes={r['path']:r['sha256'] for r in json.loads(git('show',':docs/legacy-source-manifest.json'))['files']}
     # Literal FAKE/TEST markers in the original benign simulation and its reports, reviewed
     # by fingerprint. Only exact preserved files may retain them; no broad skip.
+    webhook_fixture='4d20f45c802bc87af0a873fa14cd77c36b968c358c900f9dd7e8d8121123b849'
     legacy_fake_markers={
-        '4d20f45c802bc87af0a873fa14cd77c36b968c358c900f9dd7e8d8121123b849',
+        webhook_fixture,
         '2178094d9daf912b94c9790e15081be462e59ab78d5c1df4ccd549b9013ebc21',
         'a097fbabd842450464a6b426a7ded1869bf8e7e80f57f7ebbb5df43dfe5423c5',
     }
@@ -63,6 +64,10 @@ def check(repo, secret_roots):
         audit_marker = b'123456789:' + b'FAKE_REVIEW_TOKEN_NOT_A_REAL_SECRET'
         if matches:
             if name == 'audit/review_checks.py' and all(m == audit_marker for m in matches):
+                synthetic_markers.append(name)
+            # The redaction test reuses exactly one reviewed, synthetic legacy URL.
+            elif (name == 'tests/test_coursework_alignment.py' and len(matches) == 1
+                  and hashlib.sha256(matches[0]).hexdigest() == webhook_fixture):
                 synthetic_markers.append(name)
             elif (name.startswith('legacy/initial-version/') and
                   hashlib.sha256(data).hexdigest()==legacy_hashes.get(name) and

@@ -31,6 +31,7 @@
   "source_ranker_experiment": {
     "receipt": "experiments/source-ranker-10k/receipt.json",
     "receipt_sha256": "d0b153b76ded25331c6e98ba42001f20be1a0e4fb34810d86810a2801af4b8e5",
+    "consensus_receipt_sha256": "18073a6a86d0b96aed607c46063fec401b4995cd3f780c796bacbe7d28554a89",
     "training_files": 10000,
     "validation_files": 200,
     "test_files": 1000,

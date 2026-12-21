@@ -4,6 +4,8 @@
 
 [Kịch bản demo buổi 8 · 6 phút 40 giây](docs/KICH_BAN_DEMO_BUOI_8.md) · [Lượt Python đã chấm ngày 20/12](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1) · [Lượt Python demo ngày 21/12](http://127.0.0.1:4180/#run=20261221T003700_fa49d93a)
 
+**Thử cách chọn chứng cứ kết hợp.** Trên web, mở **Gán nhãn → So sánh ba cách chọn chứng cứ**. Khi tính lại 38 lần tìm trong nhật ký đợt 20/12, cách kết hợp tìm đủ dòng cho 70/76 ý, tăng 8 ý so với bản gốc. Muốn đo tác động lên báo cáo, chọn **Cách chọn đoạn mã → Kết hợp bản gốc và bản 10.000 tệp** khi chạy lượt mới. Chế độ mặc định là bản gốc. [Điều kiện chọn và cách kiểm chứng](training/experiments/source-ranker-10k/README.md#ket-hop)
+
 **Kiểm chứng ngày 21/12.** Vào **Gán nhãn → Train lại và kiểm tra 10.000 tệp** để huấn luyện bộ xếp hạng trên CPU. Bản thử nghiệm tìm đúng lời gọi ở vị trí đầu cho 917/1.000 truy vấn. Qwen3 8B dùng trọng số gốc. Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET → Thử bộ lọc mới trên các nhận định đã chấm** để xem các câu bị loại khi chấm lại và mở trích dẫn. [Cách train và chia dữ liệu](training/experiments/source-ranker-10k/README.md) · [Phép thử và giới hạn](docs/TOOLS.md#kiem-chi-tiet)
 
 **Đợt ba tệp ngày 20/12/2026.** Qwen3 8B và VM đã hoàn tất ba lượt với 51 lần gọi công cụ. Agent nhận diện đúng ASP.NET Compiler. PythonStealer và Gomorrah còn thiếu bằng chứng nối dữ liệu thu thập với đầu vào gửi nên giữ mức nghi vấn. Kết luận đúng **1/3**. Trên 76 mục của hai mẫu stealer, agent khớp **44 mục**, precision **95,65%**, recall **57,89%** và F1 **72,13%**. Cả 93 câu có trích dẫn khớp dòng, trong đó 88 câu đúng theo rà soát kỹ thuật. [Bảng 4.1](BIEU_DO_THONG_SO_DU_AN.md#tien-do)

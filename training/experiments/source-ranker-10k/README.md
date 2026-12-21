@@ -82,6 +82,33 @@ Bản mới bổ sung đủ dòng cho PY24-A10 đến A14. Gomorrah mất bốn 
 
 Chạy `python -m eval.ranker_vm_study` từ Git để tính lại bảng từ các khoảng dòng. Thêm `--verify-private` trên máy lab để đối chiếu với nhật ký gốc. Khi VM của dự án đang chạy và còn các bản ghi chứng cứ gốc, dùng `--replay-vm` để so lại cả hai bộ xếp hạng. Lệnh chỉ đọc các bản ghi phân tích và tính thứ hạng trong bộ nhớ. [Giới hạn khi diễn giải](../../README.md)
 
+<a id="ket-hop"></a>
+### 4.1. Khi nào nên dùng kết quả của bản 10.000 tệp?
+
+Hai bộ xếp hạng đọc cùng một truy vấn trên cùng nguồn. Mỗi bản chọn tối đa hai dòng trung tâm cách nhau hơn 18 dòng. Bộ điều khiển ưu tiên bản gốc. Nó lấy trọn bộ kết quả từ bản 10.000 tệp khi hai danh sách khác nhau, có ít nhất một dòng chung và bản mới đưa ra ít nhất bằng số vị trí của bản gốc. Nếu hai bản chọn lại cùng hai dòng theo thứ tự khác, thứ tự của bản mới được dùng. Hàm chọn chỉ nhận hai danh sách số dòng. [Quy tắc chọn](../../../stealer_agent/ranker_policy.py) · [Tìm trong VM](../../../vm_tools/evidence.py)
+
+Ví dụ, bản gốc chọn dòng 1 và 23, bản mới chọn 1 và 45. Hai bên cùng chọn dòng 1, nên kết quả cuối lấy 1 và 45. Nếu bản mới chỉ trả dòng 1, hệ thống giữ 1 và 23. Phần tìm ban đầu có ngân sách 5.200 ký tự gồm cả phần dự trù cho mỗi dòng. VM chỉ mở rộng ngữ cảnh cú pháp cho bộ được chọn. Chi phí tính điểm tăng vì phải chạy cả hai bộ xếp hạng.
+
+| Cách chọn | Đúng ngay dòng đầu trên 1.000 truy vấn sạch | Có lời gọi trong các vị trí đã chọn | Python đủ dòng | .NET đủ dòng | Tổng | Thêm / mất so với gốc |
+|---|---:|---:|---:|---:|---:|---:|
+| Gốc | 905 | 946 | 30/36 | 32/40 | 62/76 | — |
+| 10.000 tệp | 917 | 950 | 35/36 | 31/40 | 66/76 | +8 / −4 |
+| Kết hợp | 914 | 949 | 35/36 | 35/40 | 70/76 | +8 / 0 |
+
+Trên 200 tệp xác thực, ba cách lần lượt đúng 179, 183, 181 ở dòng đầu. Trên 1.000 tệp kiểm thử, bản kết hợp chọn kết quả mới 111 lần, sửa được 13 truy vấn và làm sai thêm 4 truy vấn từng đúng ở dòng đầu. Nhóm chọn quy tắc sau khi đã xem kết quả hai bản trên dữ liệu phát triển. Cần giữ riêng một bộ mới để kiểm tra khả năng tổng quát.
+
+| Đợt 20/12 | Bước dùng bản 10.000 tệp | Số dòng riêng biệt khi so với gốc | Các ý mới đủ dòng |
+|---|---|---|---|
+| Python 2024 | 6, 8, 10, 12 | 253 → 281 | PY24-A10 đến PY24-A14 |
+| Gomorrah .NET | 6 | 696 → 732 | capture, save-capture, screen-attack |
+| ASP.NET Compiler | 17 | Chỉ đối chứng | Chưa có đáp án từng ý |
+
+Trong 38 lần tìm đã lưu, 6 lần dùng bản mới. Sáu ý Python đã đủ dòng ở bản gốc xuất hiện muộn hơn khi kết hợp. Nếu agent dừng sớm hoặc thay đổi câu hỏi, độ phủ có thể khác. Con số 70/76 (92,11%) đo các dòng mà công cụ trả về trên các truy vấn đã chốt. Qwen còn phải đọc đúng, trích dẫn, vượt bước kiểm tra và giữ ý đó trong báo cáo. Điểm Recall đã chấm của đợt 20/12 vẫn là 44/76. [Biên nhận đã lọc](../../../deliverables/real-demo-evidence/ranker-consensus.json) · [Mã tính lại](../../../eval/ranker_consensus.py)
+
+**Kiểm tra từ bản sao Git.** Dùng `python -m eval.ranker_consensus` để kiểm lại trọng số, tập dữ liệu, các dòng đã lưu và cả ba cách chọn. Trên máy lab có nhật ký gốc, dùng thêm `--verify-private`. Lệnh `python -m eval.demo_review --verify-private` so khớp nguồn, trang cố định, câu tìm, tùy chọn, vị trí và mã băm dòng trả về với ba lượt demo. Khi so tổng độ phủ, các lần tìm có thể đổi thứ tự. Lượt .NET trùng cả 15/15 lần, ba ý nêu trên nằm trong tám ý thiếu dòng. Hai lượt Python có mã băm đầu ra khác và chỉ trùng 7/12 lần. Điểm demo vẫn là 47/76 ý, mỗi tệp tính một lần.
+
+**Thử ở lần điều tra tiếp theo.** Khởi động lab bằng quy trình đồng bộ VM của nhóm. Trên web chọn **Cách chọn đoạn mã → Kết hợp bản gốc và bản 10.000 tệp**. Khi dùng CLI thêm `--consensus-ranker` vào lệnh điều tra. Mỗi lượt dùng một chế độ. Xem **Nhật ký** để so dòng của hai bản và lựa chọn thực tế. Với mã Python/C# đã trích, nhật ký gốc lưu `ranker_comparison` và `retrieval_model_sha256`. Nhánh bytecode dùng cách tìm cũ. Các lần đo cần lưu lại cùng phiên bản mã, mô hình, tệp, ngân sách và cấu hình ngoài tùy chọn xếp hạng.
+
 ## 5. Cách kiểm tra trước lớp
 
 Từ thư mục gốc dự án, với Python 3.11 của dự án, mở PowerShell và chạy lệnh sau. Chế độ mặc định đọc bộ dữ liệu số đã khóa, huấn luyện lại và so trọng số, quá trình giảm loss, số lượng tệp và các chỉ số với biên nhận.

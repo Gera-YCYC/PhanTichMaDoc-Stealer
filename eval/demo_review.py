@@ -208,6 +208,40 @@ def published(*, private=False):
     return evaluate(read(OUT), private=private)
 
 
+def compare_searches():
+    """Check which demo searches can be compared to the earlier VM experiment."""
+    from eval.ranker_consensus import replay
+    from eval.ranker_vm_study import audit, session_plan, source_study
+    from stealer_agent.journal import canonical
+
+    def signatures(case):
+        # Ignore chronology only when comparing cumulative retrieval coverage.
+        return Counter(canonical({k: v for k, v in row.items() if k != "step"}) for row in case["searches"])
+
+    study = source_study()
+    combined = replay(audit(private=True))
+    review = read(FIELD_REVIEW)
+    original, saved = session_plan(review, study)
+    results = {}
+    for run, case in read(OUT)["cases"].items():
+        name = "gomorrah" if run == DOTNET else "python"
+        plan, current = session_plan({"cases": {name: case}}, study)
+        before, after = original["cases"][name], plan["cases"][name]
+        same_source = all(before[k] == after[k] for k in ("sample_sha256", "output_sha256"))
+        old, new = signatures(saved[name]), signatures(current[name])
+        comparable = same_source and old == new and saved[name]["fixed"] == current[name]["fixed"]
+        row = {"same_source": same_source, "identical_searches": sum((old & new).values()),
+               "searches": sum(new.values()), "same_retrieval_set": comparable}
+        if comparable:
+            missing = set(case["gaps"]["missing_from_retrieval"])
+            baseline = set(review["cases"][name]["gaps"]["missing_from_retrieval"])
+            require(missing == baseline, "Demo and original retrieval gaps differ")
+            gained = combined[name]["scores"]["consensus"]["gained"]
+            row["overlap_with_gained"] = sorted(missing.intersection(gained))
+        results[run] = row
+    return results
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-private", action="store_true")
@@ -216,3 +250,7 @@ if __name__ == "__main__":
     for report in result["reports"]:
         print(report["run"], json.dumps(report["final"]["atomic"]), report["final"]["claims"])
     print(result["incomplete"], "no_terminal_event, stability unavailable")
+    if args.verify_private:
+        print("Archived retrieval overlap only. Report scores unchanged.")
+        for run, comparison in compare_searches().items():
+            print(run, json.dumps(comparison))

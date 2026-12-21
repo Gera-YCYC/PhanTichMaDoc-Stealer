@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from hashlib import sha256
 from vm_tools.code_search import structural_features
+from stealer_agent.ranker_policy import verify_selection
 from stealer_agent.investigation import CODE, checked_argument, excerpt, ledger
 from stealer_agent.result_evidence import checked_flow
 from stealer_agent.staging_evidence import checked_path
@@ -146,6 +147,23 @@ def query_label(query):
     if query is None:
         return None
     return query if isinstance(query, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_ .(]{0,79}", query) else "⟦đã ẩn⟧"
+
+
+def ranker_note(arguments, raw):
+    """Read the choice from the VM reply bound to this particular request."""
+    requested = arguments.get("consensus_ranker", False)
+    if not requested and "ranker_comparison" not in raw:
+        return ""
+    if requested is not True or raw.get("evidence_id") != arguments.get("evidence_id"):
+        raise ValueError("Lượt so sánh khác nguồn yêu cầu.")
+    if raw.get("status") != "ok":
+        return ""
+    if raw.get("search_query") != arguments.get("query"):
+        raise ValueError("Truy vấn xếp hạng khác với lệnh đã gửi.")
+    selection = verify_selection(raw)
+    ranker = "10.000 tệp" if selection["selected"] == "candidate" else "gốc"
+    return (f" · Chọn bản {ranker} · Dòng bản gốc {selection['deployed']}"
+            f" · Dòng bản 10.000 tệp {selection['candidate']}")
 
 
 def trace_search(attempts, event):
@@ -317,13 +335,16 @@ def source(run, fingerprint):
                 if o.get("tool") in CODE and o.get("status") == "ok":
                     for ref in review_anchors(e["raw"], o):
                         anchors[ref["fact"]] = ref
-                action = dispatched.pop(e.get("step"), o["tool"])
+                request = dispatched.pop(e.get("step"), {})
+                action = request.get("action", o["tool"])
                 if "action" in e and e["action"] != action:
                     raise ValueError("Công cụ trong quan sát khác hành động đã gửi VM.")
                 source = f" · nguồn {o['tool']}" if action != o["tool"] else ""
                 desc = f"{action} · {o['status']}{source} · {o['backend']} · {len(o.get('lines', []))} dòng"
+                if action == "search_evidence":
+                    desc += ranker_note(request.get("arguments", {}), raw)
             elif kind == "action_dispatched":
-                dispatched[e["step"]] = e["action"]
+                dispatched[e["step"]] = e
                 desc = e["action"]
             elif kind == "flow_review_inventory":
                 desc = f"Đối chiếu đường truyền · {len(e['routes'])} đề xuất"

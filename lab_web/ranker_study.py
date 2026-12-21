@@ -30,6 +30,18 @@ def source_study():
     return study
 
 
+def consensus_study(study):
+    """Only serve the checked receipt. Reproduction runs separately from the web request."""
+    from eval.ranker_consensus import OUTPUT, provenance
+
+    status = read(ROOT / "training/status.json")["source_ranker_experiment"]
+    ensure(digest(OUTPUT.read_bytes()) == status["consensus_receipt_sha256"],
+           "Biên nhận so sánh ba cách chọn chứng cứ đã thay đổi.")
+    result = read(OUTPUT)
+    ensure(result["inputs"] == provenance(study), "Cần tính lại kết quả với phiên bản hiện tại.")
+    return {"clean": result["clean"], "cases": result["cases"]}
+
+
 def verify_source_training():
     """Run the same locked, offline CPU reproduction as the command documented for the team."""
     study = source_study()
@@ -78,7 +90,12 @@ def public_study():
         source_result = source_study()
     except (ValueError, OSError, KeyError, TypeError):
         source_result = None
-    return {"source_study": source_result, "sources":sources, "test":data["clean_test"], "windows":window_scores(read(WINDOWS)),
+    try:
+        comparison = consensus_study(source_result) if source_result else None
+    except (ValueError, OSError, KeyError, TypeError, ImportError):
+        comparison = None
+    return {"source_study": source_result, "consensus": comparison,
+            "sources":sources, "test":data["clean_test"], "windows":window_scores(read(WINDOWS)),
             "original_train":data["original_training_rows"],
             "extra_train":data["additional_training_rows"], "test_rows":data["test_rows"],
             "epochs":data["fit"]["epochs"], "line_overlap":data["shared_query_and_line_hashes"]}

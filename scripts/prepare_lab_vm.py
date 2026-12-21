@@ -9,10 +9,13 @@ import shutil
 import hashlib
 import socket
 import subprocess
+import sys
 import tarfile
 import pycdlib
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.sync_vm import runtime_files
 ASSETS = ROOT / "private/lab-assets"
 VM = ROOT / "private/lab-vm"
 if VM.exists() and any(VM.iterdir()):
@@ -50,9 +53,8 @@ config["isolation_attestation"].update(host_only_network=True, no_default_gatewa
 
 payload = VM / "payload.tar"
 with tarfile.open(payload, "w") as tar:
-    for folder in ("stealer_agent", "vm_tools"):
-        for path in [*(ROOT / folder).glob("*.py"), *(ROOT / folder).glob("code_ranker.json")]:
-            tar.add(path, arcname=str(path.relative_to(ROOT)).replace("\\", "/"))
+    for path in runtime_files():
+        tar.add(path, arcname=path.relative_to(ROOT).as_posix())
     for item in asset_lock["assets"]:
         if item["path"].startswith("wheels/"):
             path=ASSETS/item["path"]

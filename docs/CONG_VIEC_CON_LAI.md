@@ -4,6 +4,12 @@
 
 **Bản demo đã chấm kỹ thuật 139 câu nháp trên hai tệp.** Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Hai lượt Python cùng khớp 23/36, Gomorrah khớp 24/40. Cần thêm 7 ý đúng để đạt 54/76. Ba báo cáo đều xếp mẫu ở mức đáng nghi, nhãn đối chiếu là độc. Bốn bộ ba Python chấm được đều dưới ngưỡng ổn định 80%. [Chi tiết từng lượt](DOI_CHIEU_LOI_GOI.md#demo-21)
 
+**Trước khi đo lại Recall.** Bản kết hợp đã tìm đủ dòng cho 70/76 ý khi áp dụng vào 38 lần tìm cố định của đợt 20/12. Với lượt .NET demo, 15/15 lần tìm trùng khớp, ưu tiên kiểm ba ý `capture`, `save-capture`, `screen-attack`. Với hai lượt Python, chỉ 7/12 lần tìm khớp toàn bộ các trường. Cần đo mới cả 9 ý thiếu dòng. [So sánh và kiểm tra](../training/experiments/source-ranker-10k/README.md#ket-hop)
+
+1. Người phụ trách tích hợp kiểm tra mã và trọng số trên VM trùng máy chủ. Chốt ba tệp gồm hai mẫu phân tích và đối chứng lành. Ghi hash, phiên bản Qwen, cấu hình và số bước cho từng lượt.
+2. Chạy ba lượt liên tiếp trên mỗi tệp ở chế độ gốc, rồi ba lượt ở chế độ kết hợp. Lưu cả lượt lỗi và mọi lần thử lại. Với mỗi lần tìm, kiểm tra dòng được chọn, nội dung Qwen nhận và trích dẫn xuất hiện trong báo cáo.
+3. Hai người đối chiếu độc lập với đáp án đã chốt trước khi xem kết quả. Ghi ý tăng và mất, Recall, Precision, F1, verdict, độ ổn định, thời gian, token và tài nguyên. Tách riêng bộ phát triển khỏi bộ nghiệm thu.
+
 | Thành viên phụ trách | Việc tiếp theo trên bản demo | Cách kiểm tra |
 |---|---|---|
 | Python | Rà 9 mục thiếu dòng, bắt đầu từ A01 từng có ở bản trước. Xem A05 và A29 đang nằm rải rác. Rà thêm A32 và A34 đã đủ dòng. | Mở **Bỏ sót 13 mục**. Đối chiếu C6, C10, C13 và hai vị trí A20, A21 sau khi chạy lại. |

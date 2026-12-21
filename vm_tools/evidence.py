@@ -7,6 +7,7 @@ import uuid
 from pathlib import Path
 
 from stealer_agent.journal import canonical, dump_json, utc_now
+from stealer_agent.ranker_policy import BASELINE_SHA, SOURCE_TOOLS, candidate_model, choose
 from .code_search import load_model, navigation_pages, select_contexts
 
 
@@ -71,13 +72,28 @@ class EvidenceStore:
                 break
         return result
 
-    def search(self, eid: str, digest: str, query: str, *, occurrence_order=False, previous_anchors=()) -> dict:
+    def search(self, eid: str, digest: str, query: str, *, occurrence_order=False, previous_anchors=(),
+               consensus_ranker=False) -> dict:
         record = self.get(eid, digest)
         code = record['tool'] in {'decompile_dotnet','decompile_python','disassemble_python','python_ast','decode_python_literals'}
         model = load_model() if code and not occurrence_order else None
         selected, groups, hit_count = select_contexts(record, query, model, max_contexts=2,
                                                       previous_anchors=previous_anchors)
         result = {k: v for k, v in record.items() if k != 'lines'}
+        if consensus_ranker:
+            if (record["tool"] not in SOURCE_TOOLS or occurrence_order or previous_anchors
+                    or not model or model["sha256"] != BASELINE_SHA):
+                raise ValueError("Consensus requires the original source ranker and a code search")
+            trial = candidate_model(Path(__file__).resolve().parents[1])
+            other_rows, other_groups, other_hits = select_contexts(record, query, trial, max_contexts=2)
+            if other_hits != hit_count:
+                raise ValueError("Rankers did not see the same candidate locations")
+            deployed = [g["anchor_line"] for g in groups]
+            candidate = [g["anchor_line"] for g in other_groups]
+            choice = choose(deployed, candidate)
+            result["ranker_comparison"] = {"deployed": deployed, "candidate": candidate, "selected": choice}
+            if choice == "candidate":
+                selected, groups, model = other_rows, other_groups, trial
         if code and not hit_count:
             if eid not in self.page_hints:
                 self.page_hints[eid] = navigation_pages(self._pages(record),

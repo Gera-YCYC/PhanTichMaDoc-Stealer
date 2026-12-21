@@ -21,6 +21,8 @@ def main() -> int:
     parser.add_argument("--fresh-context", action="store_true",
                         help="Keep the best-ranked hit and try a new second location on repeated VM search anchors")
     parser.add_argument("--occurrence-order", action="store_true", help="Use source order in VM code searches for a ranker ablation")
+    parser.add_argument("--consensus-ranker", action="store_true",
+                        help="Try the 10k source ranker only when both rankers agree on a location")
     parser.add_argument("--with-yara", action="store_true", help="Rescan the registered sample with the frozen project rules after analysis")
     parser.add_argument("--measure-resources", action="store_true", help="Sample host-wide available RAM and NVIDIA memory during each analysis run")
     args = parser.parse_args()
@@ -34,6 +36,10 @@ def main() -> int:
         config['fresh_context'] = True
     if args.occurrence_order:
         config['occurrence_order'] = True
+    if args.consensus_ranker:
+        config['consensus_ranker'] = True
+    if config.get("consensus_ranker") and (config.get("fresh_context") or config.get("occurrence_order")):
+        parser.error("Choose one ranking mode for this comparison")
     if args.public_demo:
         from .demo_samples import registry
         entry = registry(Path(__file__).resolve().parents[1]).get(args.sample)

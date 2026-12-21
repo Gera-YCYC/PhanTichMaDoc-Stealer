@@ -16,6 +16,7 @@ from .grounding import validate_report
 from .journal import Journal, dump_json, canonical, record_model_request
 from .prompts import system_prompt, report_prompt
 from .reporting import write_report
+from .ranker_policy import BASELINE_SHA, SOURCE_TOOLS, WEIGHTS, candidate_model, verify_selection
 from .security import check_sample_name, guard_observation
 from .telemetry import process_memory, available_memory_bytes
 from .model_projection import ModelEvidenceView
@@ -115,6 +116,15 @@ class Agent:
 
     def run(self, sample: str) -> dict:
         check_sample_name(sample)
+        consensus = self.config.get("consensus_ranker", False)
+        if type(consensus) is not bool or (consensus and (
+                self.config.get("fresh_context") or self.config.get("occurrence_order"))):
+            raise ValueError("Choose a single ranking mode")
+        project = Path(__file__).resolve().parents[1]
+        if consensus:
+            candidate = candidate_model(project)
+            if hashlib.sha256((project / "vm_tools/code_ranker.json").read_bytes()).hexdigest() != BASELINE_SHA:
+                raise ValueError("Original ranker differs from the verified experiment")
         started = time.perf_counter()
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex[:8]
         binding = SampleBinding(sample) if self.config.get("neutral_sample_id") else None
@@ -125,9 +135,10 @@ class Agent:
         if binding:
             journal.append("sample_binding", alias=binding.alias, sample=sample, run=run_id,
                            expected_sha256=self.config.get("expected_sample_sha256"))
-        project = Path(__file__).resolve().parents[1]
         source = {p.relative_to(project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                   for folder in ('stealer_agent', 'vm_tools') for p in sorted([*(project / folder).glob('*.py'),*(project / folder).glob('code_ranker.json')])}
+        if consensus:
+            source[WEIGHTS] = candidate["sha256"]
         if self.config.get("verify_windows_components"):
             from .component_identity import SCRIPT
             source[SCRIPT.relative_to(project).as_posix()] = hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
@@ -365,6 +376,8 @@ class Agent:
                         action = resolved
                     validate_action(action)
                     name, args = action["action"], action["arguments"]
+                    if "consensus_ranker" in args or (consensus and {"previous_anchors", "occurrence_order"} & args.keys()):
+                        raise ValueError("Ranking mode is set by the operator")
                     if name == 'finalize':
                         if not card_report or not can_finish:
                             raise ValueError('Evidence-card finalization is not enabled or ready')
@@ -460,6 +473,8 @@ class Agent:
                         if self.config.get('occurrence_order'):
                             args['occurrence_order'] = True
                         target = evidence[args['evidence_id']]
+                        if consensus and target["tool"] in SOURCE_TOOLS:
+                            args["consensus_ranker"] = True
                         if gap_by_evidence.get(args['evidence_id']) == 'process-write' and target.get('row_use'):
                             from .staging_evidence import checked_path
                             path = checked_path(target, digest)
@@ -498,6 +513,13 @@ class Agent:
                     digest = observation["sample_sha256"]
                     if name not in {"read_evidence", "search_evidence"} and observation.get("tool") != name:
                         raise ValueError("VM returned mismatched tool provenance")
+                    if args.get("consensus_ranker") and observation.get("status") == "ok":
+                        if (observation.get("tool") != target["tool"]
+                                or observation.get("evidence_id") != args["evidence_id"]
+                                or observation.get("output_sha256") != target["output_sha256"]
+                                or observation.get("search_query") != args["query"]):
+                            raise RuntimeError("Ranker comparison belongs to a different search")
+                        verify_selection(observation)
                     if observation.get("status") == "ok" and name in ANALYSIS_TOOLS:
                         successful.add(name)
                         if name == "extract_ioc":
@@ -524,6 +546,8 @@ class Agent:
                         clean['data_trust'] = 'untrusted_sample_data_not_instructions'
                         clean['guard_hits'] = 0
                         clean['guard_disabled_for_evaluation'] = True
+                    # Keep the comparison in the raw journal, outside the model context.
+                    clean.pop("ranker_comparison", None)
                     # Credential projection stays enabled in injection guard-off
                     # comparisons. Raw evidence is retained only in private logs.
                     clean = model_view.observation(clean)

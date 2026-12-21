@@ -3,17 +3,29 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from stealer_agent.ranker_policy import WEIGHTS, candidate_model
 SSH = ['-i', str(ROOT / 'private/lab-vm/admin_ed25519'), '-o', 'BatchMode=yes', '-o',
        'StrictHostKeyChecking=yes', '-o', 'UserKnownHostsFile=' + str(ROOT / 'private/lab-vm/known_hosts')]
 DEST = 'labadmin@192.168.56.101'
 
 
-def sync():
+def runtime_files():
     paths = [p for name in ('stealer_agent', 'vm_tools') for p in (ROOT / name).glob('*.py')]
     paths.extend((ROOT/'vm_tools').glob('code_ranker.json'))
+    if (ROOT / WEIGHTS).is_file():
+        candidate_model(ROOT)
+        paths.append(ROOT / WEIGHTS)
+    return paths
+
+
+def sync():
+    paths = runtime_files()
     bundle = ROOT / 'private/lab-vm/source-update.tar'
     manifest = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     with tarfile.open(bundle, 'w') as archive:

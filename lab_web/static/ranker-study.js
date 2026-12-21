@@ -3,7 +3,62 @@ let pending = null;
 let sourcePending = null;
 let verification = null;
 
-function renderSourceStudy(panel, study, el, api, historyOnly) {
+function renderConsensus(box, comparison, el) {
+  const section = el("section");
+  section.id = "ranker-comparison";
+  box.append(section);
+  section.append(el("h4", "So sánh ba cách chọn chứng cứ"));
+  if (!comparison) {
+    section.append(el("p", "Chưa xác minh được biên nhận. Chạy python -m eval.ranker_consensus để kiểm tra."));
+    return;
+  }
+  const {python, gomorrah} = comparison.cases;
+  const test = comparison.clean.test;
+  const cases = Object.values(comparison.cases);
+  const searches = cases.reduce((n, c) => n + c.searches, 0);
+  const switched = cases.reduce((n, c) => n + c.candidate_steps.length, 0);
+  const total = python.total + gomorrah.total;
+  const number = n => n.toLocaleString("vi-VN");
+  section.append(el("p", "Hàng đầu đo khả năng tìm lời gọi hàm trong mã nguồn sạch. Với dữ liệu lab ngày 20/12, một ý được tính khi công cụ đã trả về đủ các dòng tham chiếu, kể cả qua nhiều lần tìm."));
+  const frame = el("div", undefined, "table-wrap");
+  const table = el("table");
+  const head = table.createTHead().insertRow();
+  for (const title of ["Tiêu chí", "Gốc", "10.000 tệp", "Kết hợp"]) {
+    head.append(el("th", title));
+  }
+  const body = table.createTBody();
+  const metric = (label, value) => {
+    const row = body.insertRow();
+    row.append(el("th", label));
+    for (const mode of ["deployed", "candidate", "consensus"]) {
+      row.insertCell().textContent = value(mode, python.scores[mode], gomorrah.scores[mode]);
+    }
+  };
+  metric("Đúng dòng đầu", mode => number(test.scores[mode].first) + "/" + number(test.queries));
+  metric("Python 2024", mode => python.scores[mode].found + "/" + python.total);
+  metric("Gomorrah .NET", mode => gomorrah.scores[mode].found + "/" + gomorrah.total);
+  metric("Tổng đủ dòng", (mode, py, net) => (py.found + net.found) + "/" + total);
+  metric("Thêm / mất", (mode, py, net) => mode === "deployed" ? "—" :
+    "+" + (py.gained.length + net.gained.length) + " / " + (py.lost.length + net.lost.length));
+  frame.append(table);
+  const detail = el("details");
+  detail.append(el("summary", "Những lượt đổi cách chọn và số dòng cần đọc"),
+    el("p", "Hệ thống dùng kết quả của bản 10.000 tệp khi hai danh sách khác nhau, có ít nhất một dòng chung và bản mới trả về số vị trí bằng hoặc nhiều hơn bản gốc."));
+  for (const [name, title] of [["python", "Python 2024"], ["gomorrah", "Gomorrah .NET"], ["aspnet", "ASP.NET Compiler"]]) {
+    const item = comparison.cases[name];
+    const steps = item.candidate_steps.join(", ");
+    const info = item.scores ? ". Số dòng riêng biệt từ " + item.scores.deployed.unique_rows + " lên " +
+      item.scores.consensus.unique_rows + ". Thêm " + item.scores.consensus.gained.join(", ") + "." :
+      ". Tệp đối chứng này chưa có danh sách ý cần tìm.";
+    detail.append(el("p", title + " · Bước " + steps + info));
+  }
+  detail.append(el("code", "python -m eval.ranker_consensus"));
+  section.append(frame, el("p", "Khi tính lại từ " + searches + " lượt tìm đã lưu, cách kết hợp dùng bản 10.000 tệp ở " +
+    switched + " lượt. Điểm Recall của báo cáo còn phụ thuộc vào những ý Qwen đọc được và giữ lại. Cần chạy lại agent để đo."),
+    detail, el("p", "Để thử trong lab, chọn Cách chọn đoạn mã → Kết hợp bản gốc và bản 10.000 tệp. Mở Nhật ký để xem quyết định ở mỗi lần tìm."));
+}
+
+function renderSourceStudy(panel, study, comparison, el, api, historyOnly) {
   const box = el("section", undefined, "card");
   box.id = "source-ranking";
   box.append(el("h3", "Xếp hạng lời gọi hàm trên 10.000 tệp mã nguồn"));
@@ -48,6 +103,7 @@ function renderSourceStudy(panel, study, el, api, historyOnly) {
     el("p", "Hồ sơ trong training/experiments/source-ranker-10k/"),
     el("small", "SHA-256 dữ liệu · " + study.rows_sha256));
   box.append(frame, el("p", "Bộ xếp hạng này đang thử nghiệm. Qwen3 8B dùng trọng số gốc."), info);
+  renderConsensus(box, comparison, el);
   if (historyOnly) return;
   const start = el("button", "Train lại và kiểm tra 10.000 tệp");
   const status = el("p");
@@ -122,7 +178,7 @@ export function renderFeedbackTraining(panel, state, el, api, historyOnly, sampl
 }
 
 export function renderRankerStudy(panel, study, el, api, historyOnly) {
-  renderSourceStudy(panel, study.source_study, el, api, historyOnly);
+  renderSourceStudy(panel, study.source_study, study.consensus, el, api, historyOnly);
   const section = el("section", undefined, "card");
   section.id = "call-ranking";
   section.append(el("h3", "Thí nghiệm nhỏ trên " + (study.original_train + study.extra_train) + " vị trí"),
