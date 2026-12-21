@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator
 
 from .contracts import ATTACK, REPORT_SCHEMA
 from .claim_qualifiers import NOTES, unsupported_detail
+from . import copy_source
 from .indicator_candidates import source_expression
 from .module_scope import literal_citations_only, literal_scope
 from .operation_assertions import field_arguments
@@ -148,6 +149,8 @@ def validate_report(raw: dict, evidence: dict, sample_sha256: str, *, check_deta
         detail = unsupported_detail(claim) if check_details and not errors else None
         if detail:
             rejected.append({"claim": claim, "reasons": [detail], "review_note": NOTES[detail]})
+        elif check_details and not errors and copy_source.contradicts_copy_source(claim):
+            rejected.append({"claim": claim, "reasons": [copy_source.REASON], "review_note": copy_source.NOTE})
         elif errors:
             rejected.append({"claim": claim, "reasons": sorted(set(errors))})
         else:

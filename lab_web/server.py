@@ -529,6 +529,7 @@ class Handler(BaseHTTPRequestHandler):
                 from eval.vm_input_runs import PUBLIC as intake_file, score as score_inputs
                 from eval.aspnet_claims import PUBLIC as aspnet_file, verify as verify_aspnet
                 from eval.consecutive_runs import read_examples
+                from eval.demo_review import OUT as demo_file, published as demo_review
                 from eval.named_reader_study import PUBLIC as named_file, published as named_result
                 from eval.gomorrah_scope import PUBLIC as scope_file, published as scope_result
                 from eval.web_integration import dashboard_batches
@@ -600,6 +601,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(
                     200,
                     {
+                        "demo_review": demo_review() if demo_file.is_file() else None,
                         "rubric": {
                             k: rubric[k]
                             for k in (

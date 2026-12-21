@@ -1,4 +1,4 @@
-import { renderCohortReview, renderOperationWindow } from "./cohort-review.js";
+import { renderCohortReview, renderDemoReview, renderOperationWindow } from "./cohort-review.js";
 import { renderGuardAudit } from "./guard-audit.js";
 import { renderEmberStudy } from "./ember-capa.js";
 import { renderReadComparison, renderReadReview, renderNamedReaders, renderScopeStudy } from "./credential-read.js";
@@ -1026,6 +1026,7 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   const reports = cohorts[sample];
   const selector = el("select");
   const label = el("label", "Mẫu dùng để đối chiếu");
+  if (data.demo_review) selector.add(new Option("Demo · Python 2024 và Gomorrah .NET", "demo-review"));
   for (const key of Object.keys(cohorts)) {
     selector.add(new Option(names[key], key));
   }
@@ -1046,6 +1047,11 @@ function renderEvaluation(panel, data, sample = evaluationSample) {
   selector.className = "evaluation-sample";
   label.append(selector);
   panel.append(label);
+  if (sample === "demo-review" && data.demo_review) {
+    renderDemoReview(panel, data.demo_review, {el, table, button, percent, history: init.history, openReportClaim,
+      selectedRun: record?.run});
+    return;
+  }
   if (sample === "operation-window") {
     renderOperationWindow(panel, data.operation_window, {el, table, names, report: data.writer_review});
     return;
@@ -3254,7 +3260,12 @@ try {
   if (!request && !renderVersion) {
     const runId = new URLSearchParams(location.hash.slice(1)).get("run");
     const match = init.history.find(entry => entry.run === runId);
-    if (location.hash === "#new" && !init.history_only) {
+    if (location.hash === "#demo-review") {
+      $("#title").textContent = "Đối chiếu báo cáo demo";
+      evaluationSample = "demo-review";
+      view = "evaluation";
+      await render();
+    } else if (location.hash === "#new" && !init.history_only) {
       $("#history-group").open = false;
       $("#title").textContent = "Điều tra mới";
       $("#meta").textContent = "Chọn mẫu trong VM rồi bấm Chạy điều tra để bắt đầu.";

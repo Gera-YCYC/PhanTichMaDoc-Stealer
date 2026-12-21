@@ -2,13 +2,22 @@
 
 ## Ưu tiên sau đối chiếu ngày 21/12
 
+**Bản demo đã chấm kỹ thuật 139 câu nháp trên hai tệp.** Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Hai lượt Python cùng khớp 23/36, Gomorrah khớp 24/40. Cần thêm 7 ý đúng để đạt 54/76. Ba báo cáo đều xếp mẫu ở mức đáng nghi, nhãn đối chiếu là độc. Bốn bộ ba Python chấm được đều dưới ngưỡng ổn định 80%. [Chi tiết từng lượt](DOI_CHIEU_LOI_GOI.md#demo-21)
+
+| Thành viên phụ trách | Việc tiếp theo trên bản demo | Cách kiểm tra |
+|---|---|---|
+| Python | Rà 9 mục thiếu dòng, bắt đầu từ A01 từng có ở bản trước. Xem A05 và A29 đang nằm rải rác. Rà thêm A32 và A34 đã đủ dòng. | Mở **Bỏ sót 13 mục**. Đối chiếu C6, C10, C13 và hai vị trí A20, A21 sau khi chạy lại. |
+| .NET | Rà 8 mục thiếu dòng và 8 mục có đủ dòng nhưng thiếu trong báo cáo. Kiểm câu C13 về thư mục làm việc. | Mở **Bỏ sót 16 mục**. Xác nhận giữ C44, C45 và đánh giá riêng căn cứ cho kết luận cuối. |
+| Tích hợp | Chạy đủ ba lượt liên tiếp cho từng tệp trên một bản nghiệm thu, có đối chứng lành cùng phiên bản. Rà lỗi khi lượt mới nhất dừng trước báo cáo. | Ghi đủ mã lượt, trạng thái, phiên bản, điểm ổn định và các câu đúng bị bộ lọc loại nhầm. |
+| Đánh giá | Chấm độc lập sáu phiếu demo trong `private/manual-review`, gồm 139 câu nháp và 131 câu giữ. | Gắn nguồn tham chiếu, xác nhận cả ý bỏ sót, so với điểm chấm kỹ thuật sau khi chốt phiếu. |
+
 **Người đánh giá và người kiểm tra chéo** chốt họ mẫu, tách tập độc lập và duyệt trên máy lab ở **Gán nhãn → Duyệt bằng chứng cho Qwen3 8B**. Mỗi phiếu cần hai người xác nhận cùng phiên bản. **Người phụ trách mô hình** kiểm tra bản xuất và thử tài nguyên GPU trước khi huấn luyện. So số câu sai, thiếu căn cứ, loại nhầm và recall trên cùng tập giữ riêng. 675 yêu cầu có thể xem xét, 0 đáp án đã duyệt tại mốc kiểm kê. [Hướng dẫn](../training/DATASET_PROTOCOL.md#qwen3)
 
 Đã đối chiếu 38 truy vấn cố định trong VM. Cần kiểm lại bốn mục .NET bị mất dòng và ưu tiên hai mục báo cáo cũ đã nêu đúng. Trong 32 mục bỏ sót của đợt 20/12, rà riêng 12 mục đã có đủ dòng trong một yêu cầu gửi Qwen và ba mục mất khi duyệt. Nếu thử fine-tune, nhóm cần duyệt dữ liệu cho đúng tác vụ và so sánh với Qwen3 8B gốc trên tập giữ riêng. [Kết quả trong VM](../training/experiments/source-ranker-10k/README.md#vm) · [Số câu sai và thiếu căn cứ từng bước](../training/README.md)
 
 Người phụ trách đánh giá cần khóa tập tệp mới và nhãn trước khi đọc đầu ra. Kiểm lại bốn dạng suy diễn và các câu có quan hệ gián tiếp hoặc nhiều dòng. Người phụ trách tích hợp so sánh hai bộ xếp hạng khi giữ cùng cách tìm, cùng mô hình và cùng ngân sách. Ghi riêng số lần tìm đúng, số câu loại nhầm, số mục bỏ sót, verdict và thời gian. [Ba đợt đã chấm lại](TOOLS.md#kiem-chi-tiet) · [Mô hình thử nghiệm](../training/experiments/source-ranker-10k/README.md)
 
-**Đối chiếu 32 mục còn thiếu.** Bản web khớp 44/76 mục. Người phụ trách Python rà 14 mục, kiểm A20 và A21 trong lần chạy tự chọn mới. Phép thử cố định đã có đủ trích dẫn cho cả hai. Kiểm tiếp các nhánh có thể bỏ qua ghi tệp hoặc thay đổi tệp trước khi nén. Ghi rõ điều kiện còn thiếu khi chỉ thấy quan hệ đường dẫn. Người phụ trách .NET rà 18 mục. Qwen đã tự tìm và chọn hai lời gọi vào C44, C45 nhưng bộ lọc cũ loại cả hai. Đã kiểm lại bản sửa trên nhật ký gốc. Kiểm tra tiếp hai ý trong báo cáo sau khi chạy lại từ đầu. Người phụ trách tích hợp đo ba lần trên cùng phiên bản từng tệp, ghi cả lượt dừng. Người chấm độc lập có sáu phiếu trống cho ba lượt mới. [Mã lượt, kết quả và lệnh kiểm lại](DOI_CHIEU_LOI_GOI.md)
+**Mốc so sánh ngày 20/12.** Đợt ba tệp khớp 44/76 mục, bỏ sót 14 mục Python và 18 mục Gomorrah. Hai lượt Python tiếp theo và một lượt Gomorrah đã có bằng chứng về bốn ý từng thiếu, đồng thời mất A01. Cần kiểm tiếp việc tệp có mặt khi nén và giữ dấu vết về những nhánh chưa xác định. [Mã lượt, kết quả và lệnh kiểm lại](DOI_CHIEU_LOI_GOI.md)
 
 Đợt 17/12 có 0 cặp hợp lệ. Ngày 20/12 đã đo lại 11 cặp sau khi bổ sung chứng cứ về biểu thức trả về trong AST. Mọi đối chứng đều bỏ ngỏ. Lần tiếp theo cần tệp có kết luận lành hoặc độc được kiểm chứng trước khi chèn câu. Giữ riêng các cặp bỏ ngỏ, ghi rõ mẫu số và giữ tiêu chí loại báo cáo rỗng. Đã xuất 6 phiếu riêng cho đợt lời gọi (101 câu thô, 93 được giữ) và 6 phiếu của đợt ghi tệp trước đó (93 câu thô, 87 được giữ). Tạo lại bằng `python -m eval.run_worksheet export <mã_lượt> --stage raw` và `--stage final` trên máy có nhật ký gốc. Phiếu trống cần người duyệt đối chiếu với bộ đáp án đã chốt.
 

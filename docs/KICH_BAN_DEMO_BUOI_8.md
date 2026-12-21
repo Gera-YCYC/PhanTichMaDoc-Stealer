@@ -20,7 +20,7 @@
 
 ## Tám cảnh trình bày kết quả đã chấm
 
-Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Nếu tiếp tục với lượt vừa chạy, đọc đúng số liệu và chứng cứ đang hiện. Muốn đối chiếu điểm đã chấm, nói rõ “Em xin mở lượt nhóm đã đối chiếu từng nhận định để trình bày bảng điểm.” Mở **Lịch sử**, tìm `7fb6bbe1` hoặc mở [lượt Python ngày 20/12](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1). Lượt cũ này có 17 lần gọi công cụ, 59 lần gọi mô hình, 559 giây. Nếu chỉ đọc kết quả, dùng `.\scripts\Start-Web.ps1 -HistoryOnly` và bỏ qua thao tác train trực tiếp.
+Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Lời thoại dùng lượt `20261221T003700_fa49d93a`. Mở **Lịch sử**, tìm `fa49d93a` hoặc mở [Python 2024 · Lượt 2](http://127.0.0.1:4180/#run=20261221T003700_fa49d93a). Nếu trình bày lượt vừa chạy, đọc số liệu trên màn hình. Khi chuyển sang hồ sơ đã chấm, nói “Em xin mở lượt nhóm đã đối chiếu từng nhận định để trình bày bảng điểm.” Nếu chỉ đọc kết quả, dùng `.\scripts\Start-Web.ps1 -HistoryOnly` và bỏ qua thao tác train trực tiếp.
 
 ## 00:00–00:35 · Câu hỏi điều tra
 
@@ -30,9 +30,9 @@ Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Nếu ti
 
 ## 00:35–01:10 · Máy thật, máy ảo và mô hình
 
-**Thao tác** · Bấm nút trạng thái **Ollama sẵn sàng · VM cô lập** để kiểm tra kết nối. Giữ chuột trên nút để thấy tên model. Chỉ vào **Lịch sử** và bốn số đầu trang. Chỉ đọc tình trạng đang hiển thị.
+**Thao tác** · Khi lab đang chạy, bấm nút trạng thái **Ollama sẵn sàng · VM cô lập** để kiểm tra kết nối. Khi đang xem lịch sử, chỉ vào mã lượt, tên mô hình và bốn số đầu trang.
 
-> Máy thật chạy giao diện, bộ điều phối và Qwen3 8B qua Ollama. Máy ảo cô lập giữ mẫu và chạy các công cụ phân tích tĩnh. Mô hình nhận đặc trưng và trích đoạn đã lọc. Nhóm em không thực thi mẫu. Phần em đang mở là nhật ký của lần điều tra đã hoàn tất. Riêng ca Python mất 559 giây, có 17 lần gọi công cụ và 59 lần gọi mô hình, bao gồm cả viết và kiểm tra báo cáo.
+> Máy thật chạy giao diện, bộ điều phối và Qwen3 8B qua Ollama. Máy ảo cô lập giữ mẫu và chạy các công cụ phân tích tĩnh. Mô hình nhận đặc trưng và trích đoạn đã lọc. Phần em đang mở là nhật ký của lần điều tra đã hoàn tất. Lượt Python này mất khoảng 518 giây, có 17 lần gọi công cụ và 62 lần gọi mô hình, bao gồm cả viết và kiểm tra báo cáo.
 
 ## 01:10–02:00 · Ai quyết định bước tiếp theo?
 
@@ -42,15 +42,15 @@ Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Nếu ti
 
 ## 02:00–03:15 · Vì sao đường nối còn thiếu?
 
-**Thao tác** · **Bản đồ chứng cứ**. Chỉ dòng **7/8 thao tác** và **4/7 đường nối**. Bấm dòng mũi tên **↳ Cần kiểm tra thêm** giữa **Ghi ra tệp** và **Tạo bản nén**. Mở **Đối chiếu đích ghi với thư mục nén**, sau đó **Đối chiếu hai nhánh trả về và điều kiện ghi**. Chọn **Xem đoạn mã đã dẫn** ở trích dẫn đầu và cuối. Dừng ở dòng 137 và 122–124.
+**Thao tác** · **Bản đồ chứng cứ**. Chỉ dòng **7/8 thao tác** và **5/7 đường nối**. Bấm **↳ Cần kiểm tra thêm** giữa **Ghi ra tệp** và **Tạo bản nén**. Mở **Đối chiếu đích ghi với thư mục nén**. Dừng ở phần đối chiếu dòng 299, 308, 123–124 và 279.
 
-> Mỗi ô trên bản đồ là một thao tác. Mỗi mũi tên là một nhận định riêng về đường đi của dữ liệu. Ca này có căn cứ cho bảy trên tám thao tác nhưng mới xác nhận được bốn trên bảy đường nối. Em lấy ví dụ đoạn ghi tệp rồi nén. Đường dẫn ghi nằm trong thư mục mà chương trình dự kiến nén. Tuy nhiên, khi kiểm lại mã từ nhật ký, mình thấy một nhánh có thể trả về None ở dòng 137. Kết quả từ dòng 299 được chuyển vào hàm ghi tại dòng 308. Điều kiện ở dòng 122 sẽ bỏ qua lệnh ghi ở dòng 124 nếu giá trị là None. Vì vậy, mình vẫn cần chứng cứ cho thấy đúng tệp với đúng nội dung còn tồn tại vào lúc nén. Đó là lý do mũi tên này vẫn ghi cần kiểm tra thêm.
+> Mỗi ô trên bản đồ là một thao tác. Mỗi mũi tên là một nhận định riêng về đường đi của dữ liệu. Ca này có căn cứ cho bảy trên tám thao tác và năm trên bảy đường nối. Em lấy ví dụ đoạn ghi tệp rồi nén. Kết quả ở dòng 299 được chuyển vào hàm ghi tại dòng 308. Khi đối chiếu dòng 123 đến 124 với lệnh nén ở dòng 279, agent thấy đường dẫn ghi nằm dưới thư mục dự kiến nén. Vẫn cần chứng cứ cho thấy đúng tệp với đúng nội dung còn tồn tại lúc nén. Vì vậy, đường nối này được đánh dấu cần kiểm tra thêm.
 
 ## 03:15–04:05 · Kiểm lại Python và .NET
 
-**Thao tác** · **Đánh giá → Mẫu dùng để đối chiếu → Ba mẫu chạy cùng bản agent → Đợt kiểm chứng → 20/12 · Đối số tại lời gọi .NET**. Mở **PythonStealer · Kiểm lại hai thao tác xử lý thư**. Chỉ A20, A21 và dòng 103–109. Mở **Gomorrah · Hai câu bị loại ở bước kiểm tra trích dẫn**. Trỏ vào C44, C45. Bấm C44 nếu có thời gian xem nguồn.
+**Thao tác** · Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Chọn **Python 2024 · Lượt 2**, bấm C45 ở hàng **Xem trích dẫn**. Trở về **Đánh giá**, chọn **Gomorrah .NET** rồi bấm C44.
 
-> Nhóm kiểm lại cùng 12 truy vấn Python và tìm thêm hai thao tác đủ căn cứ. Dòng 102 gắn phần đính kèm, dòng 103 chuyển thư thành chuỗi. Đoạn 103 đến 109 cho thấy chuỗi này đi vào lời gọi gửi. Mình vẫn chưa xác nhận nội dung tệp trong thư hay việc thư được giao. Ở nhánh .NET, Qwen đã chọn hai câu về đối số hàm nhưng bộ kiểm trích dẫn loại nhầm. Sau khi sửa, cả hai qua được bước kiểm lại. Điểm tổng vẫn tính trên ba báo cáo gốc.
+> Ở Python, dòng 102 gắn phần đính kèm, dòng 103 chuyển thư thành chuỗi. Đoạn 103 đến 109 cho thấy chuỗi này đi vào lời gọi gửi. Mình vẫn chưa xác nhận được nội dung gốc của tệp hay việc thư được giao. Sang nhánh .NET, hai câu về đối số từng bị bộ kiểm tra trích dẫn loại nhầm ở đợt trước. Báo cáo mới đã giữ cả hai và cho phép xem từng dòng làm căn cứ.
 
 ## 04:05–04:55 · Train trực tiếp trên CPU
 
@@ -66,19 +66,19 @@ Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Nếu ti
 
 ## 05:30–06:40 · Bảng điểm và kết luận
 
-**Thao tác** · Trở về **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET**. Chỉ ba hàng verdict. Dừng tại **Đối chiếu từng nhận định**, rồi **Độ bao phủ trên hai mẫu stealer → Sau tự duyệt**. Giữ bảng trên màn hình ba giây cuối.
+**Thao tác** · Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Chỉ cột Khớp ý và F1. Chọn Python lượt 2, bấm C6. Quay lại tab Đánh giá. Chọn Gomorrah, bấm C45 rồi quay về bảng. [Mở trực tiếp khi web đã chạy](http://127.0.0.1:4180/#demo-review)
 
-> Nhóm dùng hai mẫu công khai thay cho I và J là Gomorrah .NET và PythonStealer đóng gói bằng PyInstaller, cùng một tệp sạch là ASP.NET Compiler. Agent kết luận đúng tệp sạch. Cả hai mẫu độc dừng ở mức nghi vấn nên điểm kết luận là một trên ba. Sau tự duyệt, cả 93 câu đều dẫn được dòng nguồn, nhưng khi đối chiếu nội dung chỉ có 88 câu đúng, ba câu sai và hai câu thiếu căn cứ.
+> Đây là ba lần chạy đã lưu trên hai mẫu công khai. Hai lượt Python tìm đúng cùng 23 ý trên 36. Gomorrah tìm đúng 24 ý trên 40. Tính mỗi tệp một lần, nhóm khớp 47 trên 76 ý. Recall là 61,84%, cần thêm bảy ý để đạt mục tiêu của thầy.
 >
-> Nếu tính theo từng ý trong đáp án của hai stealer, nhóm khớp 44 trên 76 ý. Precision đạt 95,65 phần trăm. Recall là 57,89 phần trăm và F1 là 72,13 phần trăm, còn dưới yêu cầu. Nhóm cần tìm đúng thêm ít nhất mười ý để đạt ngưỡng recall. Ưu tiên tiếp theo là kiểm tra các đường nối còn thiếu, chạy lặp ba lần cùng phiên bản và nhờ người khác chấm độc lập. Qua ca này, thầy có thể mở từng nhận định để xem agent dựa vào đâu và còn thiếu chứng cứ gì. Em cảm ơn thầy.
+> Tại C6, mô hình nhầm tên biến với tên tệp nguồn. Nhóm đã bổ sung kiểm tra và thử lại trên câu đã lưu. Với .NET, C45 cho thấy giá trị được truyền vào hàm. Muốn khẳng định hàm thực hiện thành công cần thêm bằng chứng. Cả ba lượt đều kết luận đáng nghi, trong khi nhãn tham chiếu là độc. Nhóm tính cả ba lượt là chưa đạt về kết luận và vẫn cần chấm độc lập. Em cảm ơn thầy.
 
 ## Khi cần rút xuống 3 phút
 
 - **00:00–00:30** · Dùng câu hỏi mở đầu, chỉ VM, Ollama và mã lượt Python. Nói rõ đang đọc nhật ký thật.
 - **00:30–01:00** · Chỉ bước 3 và 4 trong Nhật ký. Kể lại lần dịch ngược gặp lỗi và chuyển sang bytecode.
-- **01:00–01:55** · Mở mũi tên ghi tệp → nén. Chỉ dòng 137 và 122–124. Giải thích vì sao thao tác có bằng chứng nhưng đường nối còn thiếu.
+- **01:00–01:55** · Mở mũi tên ghi tệp → nén. Chỉ dòng 123–124 và 279. Giải thích vì sao thao tác có bằng chứng nhưng đường nối còn thiếu.
 - **01:55–02:20** · Mở bảng Gộp trong Gán nhãn. Nêu 9/29 và 24/29. Nói đúng tên phần nhóm đã train.
-- **02:20–03:00** · Chốt bằng 1/3 verdict, 44/76 ý, F1 72,13% và mục tiêu cải thiện recall.
+- **02:20–03:00** · Chốt bằng bảng Demo. Khớp 47/76 ý, Recall 61,84%, còn 7 ý để đạt 70%. Kết luận trùng nhãn ở 0/3 lượt.
 
 ## Phiếu nhắc khi vấn đáp
 
@@ -87,9 +87,9 @@ Các mốc dưới đây tính riêng 6 phút 40 giây thuyết trình. Nếu ti
 
 - **Vì sao chọn Qwen3 8B?** Hướng 6 yêu cầu tối thiểu 7B. Qwen3 8B đáp ứng quy mô, chạy cục bộ qua Ollama và đã cho phản hồi có cấu trúc đối chiếu được với VM. Chưa đủ phép so cùng điều kiện để nói 8B tốt hơn 7B trên toàn bài.
 - **I và J ở đâu?** Slide ghi I là .NET 5.632 byte và J là PyInstaller khoảng 8 MB. Nhóm dùng mẫu công khai cùng nền tảng do chưa có bộ gốc. Gomorrah 85.041 byte và PythonStealer 22.183.360 byte. Điểm là kết quả kỹ thuật trên bộ phát triển.
-- **Vì sao precision cao mà kết luận chỉ đúng một mẫu?** Precision tính 44 ý đúng trên 46 ý được nêu theo bộ đáp án. Recall tính 44 ý trên 76 ý cần tìm. Verdict xét riêng từng tệp, hai ca thiếu đường nối thu thập → gửi vẫn bị tính trượt.
+- **Vì sao có cả 1/3 và 0/3?** Đợt 20/12 có một tệp sạch được nhận diện đúng. Bảng Demo gồm hai lượt Python và một lượt Gomorrah, cả ba đều dừng ở mức đáng nghi. Precision đo ý đúng trong các ý được nêu. Verdict chấm riêng kết luận cuối.
 - **Tự duyệt có luôn tốt hơn?** Số câu thiếu căn cứ giảm từ 5/101 xuống 2/93, đồng thời mất ba ý đúng. F1 giảm từ 73,44% xuống 72,13%. Nhóm cần kiểm từng ý trong câu ghép.
-- **Còn tiêu chí nào chưa xong?** Mốc buổi 8 cần sản phẩm hoàn chỉnh và bảng đánh giá. Recall cần ≥70%, F1 ≥75%, mức xuất sắc ≥80%, verdict cần 3/3. Độ ổn định Python đợt cũ là 28/40, tức 70%, mục tiêu ≥80%. Có 0/11 cặp thử câu chèn đổi kết luận, cả 11 đối chứng đều bỏ ngỏ. Cần đối chứng có kết luận xác định.
+- **Còn tiêu chí nào chưa xong?** Recall cần ≥70%, F1 ≥75%, mức xuất sắc ≥80%, verdict phải đúng tất cả mẫu. Độ ổn định ở bốn bộ ba Python đủ điều kiện là 54,39% đến 75%, mục tiêu ≥80%. Có 0/11 cặp thử câu chèn đổi kết luận, cả 11 đối chứng đều bỏ ngỏ. Cần đối chứng có kết luận xác định.
 - **Tại sao có hai số YARA?** Cảnh 7 là lịch sử một lần sửa báo nhầm. Bảng 4.1 tổng hợp phạm vi phát triển 5/5 tệp độc và 0/39 tệp sạch báo nhầm. Khi đọc số phải nêu đúng bộ thử.
 
 **Kết thúc.** Dừng ghi hình rồi bấm **Tắt lab** khi dùng xong. Chờ lab dừng VM và dịch vụ mô hình. Nếu cần ghi lại, mở đúng lượt theo mã.

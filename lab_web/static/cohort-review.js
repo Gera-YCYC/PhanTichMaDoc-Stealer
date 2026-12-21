@@ -200,48 +200,128 @@ export function renderCohortReview(panel, review, {el, table, button, percent, h
   section.append(label, detail);
   function showSample() {
     detail.replaceChildren();
-    const {run, claims} = review.cases[filter.value];
     const scores = review.scores[filter.value].final;
-    const mistakes = claims.filter(c => c.kept && c.label !== "correct");
-    detail.append(el("p", scores.claims.correct + "/" + scores.total + " câu giữ lại được chấm đúng. " +
-      mistakes.length + " câu giữ lại cần sửa hoặc bổ sung căn cứ."));
-    if (!local.has(run)) detail.append(el("p", "Mở trên máy có nhật ký của lượt " + run + " để xem câu gốc."));
-    if (scores.missed) {
-      const gaps = el("details");
-      gaps.append(el("summary", "Bỏ sót " + scores.missed.length + " mục sau tự duyệt"));
-      const groups = {
-        missing_from_retrieval: "Công cụ chưa trả đủ dòng",
-        retrieved_but_not_in_requests: "Đã lấy đủ, thiếu dòng khi hỏi mô hình",
-        in_one_request: "Đủ dòng trong một lần hỏi",
-        split_across_requests: "Dòng nằm rải rác ở nhiều lần hỏi",
-        lost_at_review: "Mất sau tự duyệt",
-      };
-      table(["Vị trí thiếu", "Số mục", "Mã đáp án"], Object.entries(review.cases[filter.value].gaps)
-        .map(([group, ids]) => [groups[group], ids.length, ids.join(" · ")]), gaps);
-      gaps.append(el("p", "Phân nhóm theo dòng đã gửi ở bước tạo nhận định. Mỗi dòng vẫn cần được kiểm tra về ý nghĩa."));
-      detail.append(gaps);
-    }
-    function rows(items, parent) {
-      table(["Câu", "Tự duyệt", "Đánh giá", "Dòng dẫn chứng", "Mục khớp", "Căn cứ chấm"],
-        items.map(c => [
-          local.has(run) ? button(c.id, () => openReportClaim(run, c.id)) : c.id,
-          c.kept ? "Giữ" : "Loại", labels[c.label],
-          c.spans.map(([a, b]) => a === b ? a : a + "–" + b).join(", "),
-          c.units.join(", ") || "—",
-          c.reason || (c.origin === "writer" && "Khớp nguyên câu và dẫn chứng đã chấm ở đợt đối số ghi tệp.") ||
-          (c.origin === "component_v5"
-            ? "Khớp nguyên câu, dữ liệu và dòng nguồn đã chấm ngày 14/12."
-            : "Khớp nguyên văn nhận định, loại, giá trị, vị trí và trích dẫn đã chấm."),
-        ]), parent);
-    }
-    if (mistakes.length) rows(mistakes, detail);
-    const rest = el("details");
-    rest.append(el("summary", "Các câu đúng được giữ và các câu đã loại"));
-    rows(claims.filter(c => !c.kept || c.label === "correct"), rest);
-    detail.append(rest);
+    showCase(detail, review.cases[filter.value], scores, {el, table, local, button, openReportClaim});
   }
   filter.onchange = showSample;
   showSample();
+}
+
+function showCase(detail, {run, claims, gaps: missing}, scores, {el, table, local, button, openReportClaim}) {
+  const labels = {correct: "Đúng", incorrect: "Sai", unsupported: "Thiếu căn cứ"};
+  const mistakes = claims.filter(c => c.kept && c.label !== "correct");
+  detail.append(el("p", scores.claims.correct + "/" + scores.total + " câu giữ lại được chấm đúng. " +
+    mistakes.length + " câu giữ lại cần sửa hoặc bổ sung căn cứ."));
+  if (!local.has(run)) detail.append(el("p", "Mở trên máy có nhật ký của lượt " + run + " để xem câu gốc."));
+  if (scores.missed) {
+    const gaps = el("details");
+    gaps.append(el("summary", "Bỏ sót " + scores.missed.length + " mục sau tự duyệt"));
+    const groups = {
+      missing_from_retrieval: "Công cụ chưa trả đủ dòng",
+      retrieved_but_not_in_requests: "Đã lấy đủ, thiếu dòng khi hỏi mô hình",
+      in_one_request: "Đủ dòng trong một lần hỏi",
+      split_across_requests: "Dòng nằm rải rác ở nhiều lần hỏi",
+      lost_at_review: "Mất sau tự duyệt",
+    };
+    table(["Vị trí thiếu", "Số mục", "Mã đáp án"], Object.entries(missing)
+      .map(([group, ids]) => [groups[group], ids.length, ids.join(" · ")]), gaps);
+    gaps.append(el("p", "Phân nhóm theo dòng đã gửi ở bước tạo nhận định. Mỗi dòng vẫn cần được kiểm tra về ý nghĩa."));
+    detail.append(gaps);
+  }
+  function rows(items, parent) {
+    table(["Câu", "Tự duyệt", "Đánh giá", "Dòng dẫn chứng", "Mục khớp", "Căn cứ chấm"],
+      items.map(c => [
+        local.has(run) ? button(c.id, () => openReportClaim(run, c.id)) : c.id,
+        c.kept ? "Giữ" : "Loại", labels[c.label],
+        c.spans.map(([a, b]) => a === b ? a : a + "–" + b).join(", "),
+        c.units.join(", ") || "—",
+        c.reason || (c.origin === "writer" && "Khớp nguyên câu và dẫn chứng đã chấm ở đợt đối số ghi tệp.") ||
+        (c.origin === "component_v5"
+          ? "Khớp nguyên câu, dữ liệu và dòng nguồn đã chấm ngày 14/12."
+          : "Khớp nguyên văn nhận định, loại, giá trị, vị trí và trích dẫn đã chấm."),
+      ]), parent);
+  }
+  if (mistakes.length) rows(mistakes, detail);
+  const rest = el("details");
+  rest.append(el("summary", "Các câu đúng được giữ và các câu đã loại"));
+  rows(claims.filter(c => !c.kept || c.label === "correct"), rest);
+  detail.append(rest);
+}
+
+export function renderDemoReview(panel, data, controls) {
+  const {el, table, button, percent, history, openReportClaim} = controls;
+  const local = new Set(history.map(item => item.run));
+  const section = el("section");
+  section.id = "demo-review";
+  const {reports, coverage} = data;
+  const titles = ["Python 2024 · Lượt 1", "Python 2024 · Lượt 2", "Gomorrah .NET"];
+  const matched = reports.filter(report => report.expected && report.verdict === report.expected).length;
+  section.append(el("h3", "Khớp " + coverage.matched + "/" + coverage.total + " ý · Recall " +
+    percent(coverage.recall) + " · Cần thêm " + coverage.needed + " ý để đạt 70%"),
+    el("p", "Hai lượt Python khớp cùng tập ý nên chỉ tính tệp này một lần. Kết luận trùng nhãn ở " +
+      matched + "/" + reports.length + " lượt. Đây là kết quả chấm kỹ thuật, chờ kiểm tra độc lập."));
+  table(["Báo cáo", "Khớp ý", "Precision", "Recall", "F1", "Agent", "Tham chiếu"],
+    reports.map((report, index) => {
+      const m = report.final.atomic;
+      return [titles[index], m.correct + "/" + report.reference_count, percent(m.precision),
+        percent(m.recall), percent(m.f1), report.verdict, report.expected ?? "Chưa có"];
+    }), section);
+  const picker = el("select", undefined, "evaluation-sample");
+  const label = el("label", "Xem bằng chứng của lượt");
+  reports.forEach((report, i) => picker.add(new Option(titles[i] + " · " + report.run, report.run)));
+  if (reports.some(r => r.run === controls.selectedRun)) picker.value = controls.selectedRun;
+  const detail = el("div");
+  label.append(picker);
+  section.append(label, detail);
+  function showReport() {
+    const report = reports[picker.selectedIndex];
+    const {metrics, run, final, raw, replay, flagged, baseline, review} = report;
+    const python = report.sample === "python";
+    detail.replaceChildren();
+    detail.append(el("p", metrics.tool_calls + " lần gọi công cụ · " + metrics.tool_errors + " lỗi · " +
+      metrics.model_calls + " lần gọi mô hình · " + Math.round(metrics.elapsed_s) + " giây", "muted"));
+    const note = python
+      ? "Có thêm A20 (đính kèm) và A21 (chuyển thư thành chuỗi), thiếu A01 (đọc tệp cấu hình). " +
+        "Chưa xác nhận tệp vừa ghi có mặt khi nén."
+      : "Hai câu về đối số tại lời gọi từng bị loại nay đã được giữ. Kết quả thực thi hàm vẫn chưa xác định.";
+    detail.append(el("p", "So với đợt đối chiếu ba tệp ngày 20/12, số ý khớp tăng từ " + baseline +
+      " lên " + final.atomic.correct + ". " + note));
+    if (local.has(run)) {
+      const links = el("div", undefined, "evaluation-jump");
+      links.append(el("strong", "Xem trích dẫn"));
+      for (const id of python ? ["C34", "C35", "C44", "C45"] : ["C44", "C45"]) {
+        links.append(button(id, () => openReportClaim(run, id)));
+      }
+      detail.append(links);
+    }
+    const stages = [["Bản nháp", raw], ["Báo cáo gốc", final]];
+    if (flagged.length) stages.push(["Chấm lại sau lọc", replay]);
+    table(["Giai đoạn", "Tổng câu", "Đúng", "Sai", "Thiếu căn cứ", "F1 theo ý"],
+      stages.map(([title, stage]) => [title, stage.total, stage.claims.correct, stage.claims.incorrect,
+        stage.claims.unsupported, percent(stage.atomic.f1)]), detail);
+    if (flagged.length) {
+      detail.append(el("p", "Khi chấm lại, bộ lọc loại " + flagged.join(", ") +
+        " vì câu này nhầm tên biến với tên tệp nguồn. Kết luận ở bảng trên lấy từ lần chạy gốc."));
+    }
+    showCase(detail, {run, claims: review, gaps: report.gaps}, final, {...controls, local});
+  }
+  picker.onchange = showReport;
+  showReport();
+  const windows = el("details", undefined, "card");
+  const valid = data.windows.filter(w => w.score?.ratio != null);
+  const passed = valid.filter(w => w.score.ratio >= 0.8);
+  windows.append(el("summary", "Độ ổn định Python · " + passed.length + "/" + valid.length + " bộ ba đủ điều kiện đạt 80%"),
+    el("p", "Mỗi hàng gồm ba lần thử liên tiếp. Hai hàng liền nhau dùng chung hai lần thử. " +
+      "Điểm bằng số nhận định chung chia số nhận định khác nhau trong cả ba lượt."),
+    el("p", "Lượt " + data.incomplete + " thiếu báo cáo cuối. Hai lượt Python ở trên chưa đủ để chấm bộ ba cuối."));
+  table(["Ba lượt theo thứ tự thời gian", "Chung / Tổng", "Ổn định", "Lý do chưa chấm"],
+    data.windows.map(w => {
+      const runs = el("div");
+      w.runs.forEach(id => runs.append(el("div", id)));
+      return [runs, w.score ? w.score.common + "/" + w.score.union : "—", percent(w.score?.ratio), w.reasons.join(" ") || "—"];
+    }), windows);
+  section.append(windows);
+  panel.append(section);
 }
 
 export function renderOperationWindow(panel, study, {el, table, names, report}) {

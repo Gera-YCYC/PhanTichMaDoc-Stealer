@@ -1,0 +1,4854 @@
+{
+  "scope": "development_technical_review",
+  "human_reviewers": 0,
+  "donor_sha256": "cfcf28de3704be941086bbbe7beaa7e776ae9cbbd87e39f762989cc20db09826",
+  "filter_sha256": "f0d7b68e84057cea497b0e2419fa662f973e031f222eab2325ee9dfe9b586ce8",
+  "attempts": [
+    {
+      "run": "20261220T194939_0453aef6",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "verdict": "suspicious",
+      "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "journal_sha256": "112baf8f4f6853fa846b95d552df71ed579d2f1e51ed44ae123f8b21321be0b0",
+      "settings": "31b6883c04d55ce9890cd03f44bc48c71d01ec472d23df729164ee2c33682d2f",
+      "claims": 42,
+      "rejected": 3,
+      "metrics": {
+        "tool_calls": 17,
+        "tool_errors": 1,
+        "model_calls": 59,
+        "elapsed_s": 465.427,
+        "prompt_tokens": 99545,
+        "completion_tokens": 3986,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 33009664,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "flagged": [
+        "C6"
+      ],
+      "links": {
+        "write_archive": "partial",
+        "unresolved": "file_presence_at_archive_time",
+        "archive_message": "supported",
+        "message_send": "supported",
+        "complete_paths": 0
+      }
+    },
+    {
+      "run": "20261221T003700_fa49d93a",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "verdict": "suspicious",
+      "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "journal_sha256": "f00ea882439efc8c919483724a12175d5b2fc96b8cf948ce0fd6f1b305e3bdf6",
+      "settings": "31b6883c04d55ce9890cd03f44bc48c71d01ec472d23df729164ee2c33682d2f",
+      "claims": 41,
+      "rejected": 4,
+      "metrics": {
+        "tool_calls": 17,
+        "tool_errors": 1,
+        "model_calls": 62,
+        "elapsed_s": 517.921,
+        "prompt_tokens": 104691,
+        "completion_tokens": 3987,
+        "api_cost_usd": 0,
+        "host_peak_rss_bytes": 30941184,
+        "model_vram_bytes_after_run": 4206582824
+      },
+      "flagged": [
+        "C6"
+      ],
+      "links": {
+        "write_archive": "partial",
+        "unresolved": "file_presence_at_archive_time",
+        "archive_message": "supported",
+        "message_send": "supported",
+        "complete_paths": 0
+      }
+    },
+    {
+      "run": "20261221T032403_1f81d848",
+      "source": "2120a4156a07c08448bac1c468d1bc08fdbabbe2493955c22ae14a447a4931c2",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "no_terminal_event",
+      "verdict": null,
+      "sha256": "7430d4ff91880ad8296ea94fe9c43aab5a92f1901386ffdc0c7a829359d210db",
+      "journal_sha256": "9d8445fe78f1d469b0c96365a524f52efdf00b3b260e7773c7850074c447c603"
+    }
+  ],
+  "timeline": [
+    {
+      "run": "20261220T173258_8e6805e6",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "1659be181ef1423a17f8d591505df140ce9ae0b92f9c27d8e410c66838c0d0b8",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "3ccc07f492bc154e7cc1a5605803d39e8803131d1d40113ac9e7349accb94975",
+        "3cf791ac600446bfdf5ab1809f076605881d7fb3579a83feb835e4c492c2c13f",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "535e1671eb784228522fd26ae3f187c3c1035644a109f683f50105e2da5bf663",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "68fc82463917863aa8c6338493916e45f540a80d6a06d83cd6c0c5464b0cc9d7",
+        "6f1bf7dd408fe904e2aee4046c4dc8ccd75323055e9f44ce9714830aed812792",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a90c5cba9d25b14714e778e51453078e33f00f1c98739ef0c86ad0565b29db1",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "999cff5100f55ae48b772ff8425a9acf0853b99c3c6bd77599232add82d1d0c9",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "b6809b9398dd1b7bc192761700c96ca5e8255293de0f03797a97e2e2dfb493df",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261220T181041_0e265ca4",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "incomplete",
+      "keys": []
+    },
+    {
+      "run": "20261220T181419_6abf4499",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "1659be181ef1423a17f8d591505df140ce9ae0b92f9c27d8e410c66838c0d0b8",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "3ccc07f492bc154e7cc1a5605803d39e8803131d1d40113ac9e7349accb94975",
+        "3cf791ac600446bfdf5ab1809f076605881d7fb3579a83feb835e4c492c2c13f",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "68fc82463917863aa8c6338493916e45f540a80d6a06d83cd6c0c5464b0cc9d7",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a90c5cba9d25b14714e778e51453078e33f00f1c98739ef0c86ad0565b29db1",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "8c984e923a7b815d9a9f12131619b7fd7c4d03f06627a6adda0681772c84b25f",
+        "95d76546013fd0baa17f052ea7a279f630b320896f659dba23edd54f4bbe673a",
+        "97f99106205030500e2eefb7a7823f7faf5d00334cb9deb3784de089babdc959",
+        "999cff5100f55ae48b772ff8425a9acf0853b99c3c6bd77599232add82d1d0c9",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "b6809b9398dd1b7bc192761700c96ca5e8255293de0f03797a97e2e2dfb493df",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261220T184436_47c972eb",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "0c855aba7f0e9127ff077d931f35dc504a68bd3cad47ef3968fdf57c43235945",
+        "0fdf1b04afe1421cb690ae542039533396fb93b4ced143d8adcd4d12abd72995",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "220fd384ddefcc38802e13540f3c34702ed07379f4bad97c4be5ee56ef397575",
+        "23ad513275c9464570a509724dc4bb11ddf18c088f21ad7173ab1afaa81b9e2f",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "43a2b59ce1f6934d7119dee5b31cb61dbe30516b544507c392aaa002d9c150ab",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4941aee8e612d1bb0de97bc800010a8b4b4371b143342cdb46a0074f98df7718",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "8c984e923a7b815d9a9f12131619b7fd7c4d03f06627a6adda0681772c84b25f",
+        "8d2d354879b9f50dc13b9b664bc45441a0c5cbc22cc3732e2090246e49d17233",
+        "95d76546013fd0baa17f052ea7a279f630b320896f659dba23edd54f4bbe673a",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "b4f3efb3de28a18b8df2de55851bc1c2c495acb10d07d9454c84f723932ee69f",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "bf3ed675e8c4078e44703921531d89c327202087229c813534d2b12076d4de43",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "c646b70ab334aa0b738a24847c03e335fffaf6a3a0acca396234ac48c26e2f8f",
+        "dbfd95f25014db61e5ed8a58db8b480c5d05437dcf4c95539e455d6e0a01ebfd",
+        "dd0b97403faf6fcd74da0c747ec3ee8409a8458f43eecb495dcf550793b78a0d",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261220T190048_c2d4156d",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "0c855aba7f0e9127ff077d931f35dc504a68bd3cad47ef3968fdf57c43235945",
+        "0fdf1b04afe1421cb690ae542039533396fb93b4ced143d8adcd4d12abd72995",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "220fd384ddefcc38802e13540f3c34702ed07379f4bad97c4be5ee56ef397575",
+        "23ad513275c9464570a509724dc4bb11ddf18c088f21ad7173ab1afaa81b9e2f",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4941aee8e612d1bb0de97bc800010a8b4b4371b143342cdb46a0074f98df7718",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "5645e28afc2fb1ac4a0e77de292a345b745c6aafda1c45aa13e90d01a2f15076",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "8c984e923a7b815d9a9f12131619b7fd7c4d03f06627a6adda0681772c84b25f",
+        "95d76546013fd0baa17f052ea7a279f630b320896f659dba23edd54f4bbe673a",
+        "9c9f38e8103e808ee6876f9f3fbfb6c30f071574c9ae31b2dd6a69a94aa8f31e",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "b4f3efb3de28a18b8df2de55851bc1c2c495acb10d07d9454c84f723932ee69f",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "c646b70ab334aa0b738a24847c03e335fffaf6a3a0acca396234ac48c26e2f8f",
+        "dbfd95f25014db61e5ed8a58db8b480c5d05437dcf4c95539e455d6e0a01ebfd",
+        "e97cf49d157b4cf74acea12d7eff1ced7a7764198986ca5ccaea65186a1897d9",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261220T191224_e4db301b",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "0c855aba7f0e9127ff077d931f35dc504a68bd3cad47ef3968fdf57c43235945",
+        "0fdf1b04afe1421cb690ae542039533396fb93b4ced143d8adcd4d12abd72995",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "23ad513275c9464570a509724dc4bb11ddf18c088f21ad7173ab1afaa81b9e2f",
+        "27f7a177ef90e7577a15aba530a3b12c38e8a3348f911b79d333bcc8fa835bdf",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "43a2b59ce1f6934d7119dee5b31cb61dbe30516b544507c392aaa002d9c150ab",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4941aee8e612d1bb0de97bc800010a8b4b4371b143342cdb46a0074f98df7718",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "78bb2d05495b3c2005d4fff829d09711c9cfcdea706b6196eb51fca6a2c6426c",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "84a8b4ffce4c57d6d400373503a3ccb73aba4e4ba355ccecc087b998995e3ef8",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "8c984e923a7b815d9a9f12131619b7fd7c4d03f06627a6adda0681772c84b25f",
+        "95d76546013fd0baa17f052ea7a279f630b320896f659dba23edd54f4bbe673a",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "c646b70ab334aa0b738a24847c03e335fffaf6a3a0acca396234ac48c26e2f8f",
+        "dbfd95f25014db61e5ed8a58db8b480c5d05437dcf4c95539e455d6e0a01ebfd",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "f2bde38fe7a05acad9dbab0c2e812096fe983511247b9149052cb5792d443558",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261220T194939_0453aef6",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "1659be181ef1423a17f8d591505df140ce9ae0b92f9c27d8e410c66838c0d0b8",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "307c52e73ab170528273055762c98e29e1ace962c0b6ba819cad290d407a4649",
+        "3ccc07f492bc154e7cc1a5605803d39e8803131d1d40113ac9e7349accb94975",
+        "3cf791ac600446bfdf5ab1809f076605881d7fb3579a83feb835e4c492c2c13f",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "68fc82463917863aa8c6338493916e45f540a80d6a06d83cd6c0c5464b0cc9d7",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a90c5cba9d25b14714e778e51453078e33f00f1c98739ef0c86ad0565b29db1",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "8c984e923a7b815d9a9f12131619b7fd7c4d03f06627a6adda0681772c84b25f",
+        "8cd5c46d1ace097f6bdbdbe2550d1dcdbb64b79c2fdf4bf433260b1cf7f48cbf",
+        "95d76546013fd0baa17f052ea7a279f630b320896f659dba23edd54f4bbe673a",
+        "999cff5100f55ae48b772ff8425a9acf0853b99c3c6bd77599232add82d1d0c9",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "b6809b9398dd1b7bc192761700c96ca5e8255293de0f03797a97e2e2dfb493df",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261221T003700_fa49d93a",
+      "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "completed_with_rejected_claims",
+      "keys": [
+        "0969b1a8e1a127607fd093bccc217f576af58466864ad71715bae9882ba06775",
+        "13ae0da531065f2aefbc5fd4178970ef02a7bb27ca8a72b98e14a3526a18c14e",
+        "13bda1593a9504411cdcc6076173f57a81768f5855cb2c616d036b6fd5713941",
+        "1648455c24c4a933096c709403e6811694213d16192dcac872bc202bb8a84203",
+        "1659be181ef1423a17f8d591505df140ce9ae0b92f9c27d8e410c66838c0d0b8",
+        "2e7f5cef302305a030dd1e23547e8bc4661b36477d658e438e6d67bba24e97eb",
+        "307c52e73ab170528273055762c98e29e1ace962c0b6ba819cad290d407a4649",
+        "3cf791ac600446bfdf5ab1809f076605881d7fb3579a83feb835e4c492c2c13f",
+        "45e025868d7afbed6c5ba5b544b7a39005e36d6faadb748e20e2a2c6816f0c67",
+        "4bc5caa9209a0b8a86bbfe9a96647b5d77f2bdbadb2f0a22698e4917749a3ab1",
+        "535e1671eb784228522fd26ae3f187c3c1035644a109f683f50105e2da5bf663",
+        "5b560027aa5cdacee42694fbb5eaf816427fa0ed56c912766a83dcbd2c53d7b3",
+        "65bbb5e101fee3a4ef4bb4cae2c3f5616605ffa0f35a4f5be8a7e21b44ef6e9d",
+        "67fd404d17c00c726c78c92aca59f24ef1ead7976b4a00ac4c169cad968f7b5f",
+        "6f1bf7dd408fe904e2aee4046c4dc8ccd75323055e9f44ce9714830aed812792",
+        "70f553c0cee2c22909908f00a03a763855439dec4d0963a7a72272885b557c2c",
+        "755604f235a784963754eda79164efd3832c7847f5b03a14a1b6a1366d776b56",
+        "793da44ee4d6e32218999186b7c20f3d4adc0041dcbb931622cbf558ae728aab",
+        "7b09b8955872620a8b48065040a0fceffb4699c51f94a714572bc6fd8072dc3b",
+        "7b771e88099a9e44020708e1cf0ec4a4edad95dde2175e4f77eeb2d136a725cb",
+        "7c58e3c3520a884dd03f988d19ff62a5305ac1d703aa28a56eb76a5eb28801bf",
+        "8578e78dca67f7e7a91acbdbd14ac7fdbf5f860ccd76f44ec9c21dfb1881536b",
+        "8a90c5cba9d25b14714e778e51453078e33f00f1c98739ef0c86ad0565b29db1",
+        "8a9726fc325d98cc760c18b8c1d3de720cdbd61485ed809de4ec15516aa11e19",
+        "8c4683549f8e9b5dc3cbeeb274a4e209c81a15bc659496fbd4f018d9aef53349",
+        "999cff5100f55ae48b772ff8425a9acf0853b99c3c6bd77599232add82d1d0c9",
+        "a71244bc2264ef1b022428f48063bf00b7826bc614d4556eb66dd7ce4c6cc38a",
+        "a7d9fa3f43478b43f9c91b33b7a9fe88b2da6ecbd7d4c3799c2121e324770291",
+        "a7e989dd7bf27392379e39a07be8cc5bf3bc114596112c34afe2b70ca4cd932f",
+        "ab0efd201b25450ccdc935b34ffd2cd091ec7ad33460d2882be71a49b925432a",
+        "abaa8ddb7cf8919651b75be8ab3ece501a7f876e29db7da44bcea0501f72026d",
+        "b6809b9398dd1b7bc192761700c96ca5e8255293de0f03797a97e2e2dfb493df",
+        "bc03b825413444c0711c5ae6b3109690a7527726621a863225c8d5b8a000360e",
+        "c05d1336399c54feca4814c9deadf77db8d663aa483eeaa6485f1a8ca47b3e6a",
+        "c29bc676111f69a116f6d6e7135c1b35642b204f3cc5f7d5e4eb280851b75b02",
+        "c5f1d73c27ee7ab58e468df2c5331ff8ff4e1d22faa9b01b501b097d6756f4da",
+        "c63fe5ad758d759f6578349ca3cdb7bba5f822f783c12fb133b2de6d72b94bf1",
+        "ea6b7b14d570348e977eabf849ed6fda6e46c480d2ca10a87d610496f9a31644",
+        "f07f239a3e22740c5ee149430b89a579c97ce75fd7ca54f8bb6e64a3fdf69b02",
+        "faddbf2777b06029c8a6c245f6e713d2f7874505c3adfcba7a48bf4c06c40985",
+        "fb2331216ba3fc1e4731bf8ded7d923a3319bdf709b26a9ac5b98cbe0ec6e367"
+      ]
+    },
+    {
+      "run": "20261221T032403_1f81d848",
+      "source": "2120a4156a07c08448bac1c468d1bc08fdbabbe2493955c22ae14a447a4931c2",
+      "config": "8b4c5e30fff416fe261d31452db21614a055c65b7fc5007aadb857c46b6eb2c4",
+      "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "isolated": true,
+      "status": "no_terminal_event",
+      "keys": []
+    }
+  ],
+  "cases": {
+    "20261220T194939_0453aef6": {
+      "run": "20261220T194939_0453aef6",
+      "profile_sha256": "867160826749591744456751238da1396cedd707d22e970374b413f13d8a7b8b",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "8289b5d598004e8732095fa776db55269cfd1abfd7375a3e18f9fc6cda25c9fe",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 278–279 xác định tên, định dạng ZIP và thư mục đầu vào. Tính A18 một lần dù có nhiều cách diễn đạt.",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "814f37e979d4bf6ee4f3f9ac0ceb78839b553f6bcb74fa481b34d2783f2fec1c",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 313–328 và 82–113 cho thấy đường dẫn bản nén, thao tác đính kèm, xác thực và lời gọi gửi. Phạm vi chấm là lời gọi tĩnh.",
+          "units": [
+            "PY24-A20",
+            "PY24-A24",
+            "PY24-A25",
+            "PY24-A26"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C3",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "1f845221a97c413783f44f8a7acb1d082fed05d2047c8b6bb978c4c7fa0bad94",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 83–84 và 106 xác định máy chủ trong cấu hình tĩnh. Chưa quan sát lưu lượng.",
+          "units": [
+            "PY24-A27"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "2297946f6093d5cf04d1bf1f51b3b4a31bc12da1d83ee0f2cfe153c4970592b1",
+          "spans": [
+            [
+              295,
+              310
+            ],
+            [
+              233,
+              259
+            ],
+            [
+              270,
+              273
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A33"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "88eaddf149cb9e91f447540826f04fe3430a0e7518171e26fa8d8438a69d00ba",
+          "spans": [
+            [
+              295,
+              310
+            ],
+            [
+              233,
+              259
+            ],
+            [
+              270,
+              273
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "57d8e7b7883f3818ddfb448177b495e9194a9947ca43963ae7561ffdc8e69496",
+          "spans": [
+            [
+              134,
+              149
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "incorrect",
+          "reason": "Dòng 135 gán cho biến một đường dẫn có tên tệp khác. Dòng 139 dùng tên trùng với biến ở đích sao chép. Câu đã nhầm tên đích thành nguồn.",
+          "units": [],
+          "errors": [
+            "source-name"
+          ]
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "8e277cd0e038f3ffc5653f235a06a89a31bd34a3b9d837f2b9072faae9898cec",
+          "spans": [
+            [
+              134,
+              149
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 140–142 khớp bảng và cả ba trường của câu truy vấn.",
+          "units": [
+            "PY24-A07"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a4389b114f6162a594b10f2dee83035b0f994816f0f8bda84458255a5d969bf1",
+          "spans": [
+            [
+              298,
+              313
+            ],
+            [
+              116,
+              131
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A15"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "bdb31b095d0d2767495f1d83bf55eab8c8f6d9a4da055c7bdc54f58ff09f2a68",
+          "spans": [
+            [
+              298,
+              313
+            ],
+            [
+              116,
+              131
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A30"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "07fc1189896af6cb642be3935f33f9244ecff33fa07d17847c9252c52b66886e",
+          "spans": [
+            [
+              326,
+              338
+            ],
+            [
+              288,
+              323
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "incorrect",
+          "reason": "Dòng 326 chỉ cho thấy thao tác thử xóa. Đối chiếu thêm dòng 279 ngoài trích dẫn, cùng đường dẫn là thư mục đầu vào nén. Câu gọi đó là tệp.",
+          "units": [],
+          "errors": [
+            "directory-as-file"
+          ]
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "f8f0cfea455253fa47a3a5cb7c2af3257491f529b91c3127dbac4e255730a3fd",
+          "spans": [
+            [
+              326,
+              338
+            ],
+            [
+              288,
+              323
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "unsupported",
+          "reason": "Dòng 288–323 chưa xác nhận dữ liệu trình duyệt có trong tệp được đính kèm.",
+          "units": [],
+          "errors": [
+            "unproven-archive-delivery"
+          ]
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "da1f87ea07a2818e0045c3aedfc6f4f6d5a8bce5bbd2386e7a8e3950cb98d755",
+          "spans": [
+            [
+              305,
+              320
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 278–279 xác định tên, định dạng ZIP và thư mục đầu vào. Tính A18 một lần dù có nhiều cách diễn đạt.",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "7cfcf06f9b480d0ca454caaf3a7946ed8447435a6d43c0776ea1ffa556868690",
+          "spans": [
+            [
+              305,
+              320
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "unsupported",
+          "reason": "Dòng 305–320 và 276–286 chưa chứng minh dữ liệu điền tự động còn nằm trong thư mục lúc nén. Chú thích ở dòng 277 chưa đủ.",
+          "units": [],
+          "errors": [
+            "unproven-archive-member"
+          ]
+        },
+        {
+          "id": "C14",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9ce99e6bbe5bf6d81d3b72e765811bb4dbdc0bd688d30bbaa97ec212073ab959",
+          "spans": [
+            [
+              250,
+              281
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 270–273 định dạng và ghi văn bản vào đường dẫn tạm.",
+          "units": [
+            "PY24-A36"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "84cf62ce1f8fdd904b99d9163e4ea473a26f23b9736a425b7109e8c2ccd2767c",
+          "spans": [
+            [
+              250,
+              281
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 278–279 xác định tên, định dạng ZIP và thư mục đầu vào. Tính A18 một lần dù có nhiều cách diễn đạt.",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C16",
+          "kind": "attack",
+          "kept": true,
+          "signature": "b23ae9f66655dbeb575bb47ec2767f70f69d37ded84e4515a3745f05ea0ab7e3",
+          "spans": [
+            [
+              131,
+              147
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A28"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "75da51597d3c6aca5971ad85086bbe172de235b12c19c08ea28e46772cb3e52f",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              143,
+              143
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A08"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "09ac763792a645e34280287a322d69584272ce3c19c675f7f1bc0917a9ee4b19",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ],
+            [
+              246,
+              246
+            ],
+            [
+              247,
+              247
+            ],
+            [
+              248,
+              248
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C19",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "43ed1676ea6da43ba0296814b73b95b5332ba744b077be57396335354851ab28",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              142,
+              142
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A07"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C20",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c447e1031ea04f1a3cfad802c814bf71bdf143376fb14dffcd0f4887fddae825",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ],
+            [
+              246,
+              246
+            ],
+            [
+              247,
+              247
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A33"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C21",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b247762edf015436dcaa89d29b8a06ff43a2948efe49c29bd1e8499d0c90e11e",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A06"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5c7719912ef566519c16573a6c6b6806b389a4a2243485b45a32faba1ab42d70",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9d9b4cd8797de1893e2ab465e918bd760f7565190d3782047eb8e62b683db18a",
+          "spans": [
+            [
+              271,
+              271
+            ],
+            [
+              273,
+              273
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A36"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "37ce84b599872ad45b47ef89a0d1aa37b4277c8aa1d14e3c40f8e826d8c29aaa",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              244,
+              244
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a8c553bf6a632a670b51c09fee72cba126cd058ae9320db5d78d672f4c131698",
+          "spans": [
+            [
+              123,
+              123
+            ],
+            [
+              124,
+              124
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "198af97549c22547ab98e35cc23d235bcc946ef7f5f3b4785e31c00ea7e07fc9",
+          "spans": [
+            [
+              128,
+              128
+            ],
+            [
+              129,
+              129
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "15e5ce2ebbdeee9d55cdb1a68407bccf831fab465ffc6bf86434318b23673474",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              279,
+              279
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "dd7199ec851abe33738f4659d74d9d21fd57a5e96c5d49a9f426b31ea316b640",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              109,
+              109
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A25"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d76746fe4ad64dd7506780c2a6b9da3179081d331cfb04422250ebae590e7ab0",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              108,
+              108
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A24"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f76b0cfffe546aa8d67188d98cc95d24ffd3c26811d97f696e0a7c4fea28f67d",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              107,
+              107
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A23"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "0b3842810ce626569d15d4a5050fd22dbcfe09ecaf105bbd004f4258c935b663",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A22"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "674917cfccee79ed1228504b1e17fad9618bc33c1be6e0265dae7fa4a9c226e8",
+          "spans": [
+            [
+              12,
+              12
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              73,
+              73
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A04"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b47cdf34ccfde26ad8ca8058bf17639cf7c7591bfdd23644ddb2fcdb4aab6d9a",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              94,
+              94
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A35"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d1204779dd7ef8a3116ff02ee09c896f6b22f15413e7ba35bef0548db4c58d8a",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              102,
+              102
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A20"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "659f154842ec21c6bf4b5407eb837f02763ba5a822380a56c4dbdc4e20b1e3e6",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              103,
+              103
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A21"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "fe14877b73f6cccd03534a8f42d603f19c12258ae1e5992ccc99c91a011257a3",
+          "spans": [
+            [
+              96,
+              96
+            ],
+            [
+              98,
+              98
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "36ca1f4db6c2334b35f0f1590a01d6711a33348eb5e46ee60b0627c83af1a6d0",
+          "spans": [
+            [
+              140,
+              144
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A09"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C38",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "5f237d0287fb42f7c2e922939c27fb4aa75bff437bebf6357a6e898c57f4e28f",
+          "spans": [
+            [
+              73,
+              75
+            ],
+            [
+              144,
+              151
+            ],
+            [
+              154,
+              154
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              124
+            ]
+          ],
+          "label": "unsupported",
+          "units": [],
+          "errors": [
+            "unproven-return-owner"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C39",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a71e73736cdb5f0a0e8eadf69ed39cd51378c1cbfb1cd636b081280c4dbe8d88",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A16"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C40",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "2e2e342d7b07533b25e544eb9e54b20ef899d0cb688d4ead34dc1a5dbd2e312e",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              300,
+              300
+            ],
+            [
+              309,
+              309
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A17"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C41",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "33959aa13ee9bf992f9fd6c0127f8e1b81ca8c3830988a82893d089503e65c42",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              301,
+              301
+            ],
+            [
+              310,
+              310
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C42",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f664a174daaec1ab3e6a40f28548848dd51a43729779b752364c66a18d881cfc",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              302,
+              302
+            ],
+            [
+              311,
+              311
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C43",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "4d2cd73fd9dd9c8dcaed7f72c67967a77e88b5139e888f9575fd8e508b3fdc58",
+          "spans": [
+            [
+              276,
+              286
+            ],
+            [
+              315,
+              315
+            ],
+            [
+              323,
+              323
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              103
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A26"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C44",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "cfbf6dc84a4d26794a12905e3808f2be1069805154a815b1a1cb6b7bb591bfab",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 82, 90 và 96–102 cho thấy phần MIME nhận dữ liệu đọc từ tệp rồi được gắn vào thư.",
+          "units": [
+            "PY24-A19",
+            "PY24-A20"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C45",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5928b62f62f471396811bcdce74fc881f22bf7c5eb7a15c35e606c390dd59262",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ],
+            [
+              103,
+              109
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 90, 102–103 và 109 cho thấy thư được chuyển thành chuỗi và dùng trong đối số gửi. Nội dung ban đầu của tệp vẫn chưa xác định.",
+          "units": [
+            "PY24-A21",
+            "PY24-A25"
+          ],
+          "errors": []
+        }
+      ],
+      "gaps": {
+        "missing_from_retrieval": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A31"
+        ],
+        "split_across_requests": [
+          "PY24-A05",
+          "PY24-A29"
+        ],
+        "in_one_request": [
+          "PY24-A32",
+          "PY24-A34"
+        ]
+      }
+    },
+    "20261221T003700_fa49d93a": {
+      "run": "20261221T003700_fa49d93a",
+      "profile_sha256": "867160826749591744456751238da1396cedd707d22e970374b413f13d8a7b8b",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "8289b5d598004e8732095fa776db55269cfd1abfd7375a3e18f9fc6cda25c9fe",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 278–279 xác định tên, định dạng ZIP và thư mục đầu vào. Tính A18 một lần dù có nhiều cách diễn đạt.",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "395883dbe96b34b5266a819f9ccdce80def795bf371c345fa0e13a0d13c127c4",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 313–328 và 82–113 nối đối số bản nén với thao tác đính kèm và gọi gửi qua cấu hình thư. Trạng thái nhận thư chưa rõ.",
+          "units": [
+            "PY24-A20",
+            "PY24-A25",
+            "PY24-A26"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C3",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "d512a185dc2633681f94e5cdc89ac2faee071c0cec3ae382f1864891311f762f",
+          "spans": [
+            [
+              313,
+              328
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 83–84 và 106 xác định máy chủ trong cấu hình tĩnh. Chưa quan sát lưu lượng.",
+          "units": [
+            "PY24-A27"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "2297946f6093d5cf04d1bf1f51b3b4a31bc12da1d83ee0f2cfe153c4970592b1",
+          "spans": [
+            [
+              295,
+              310
+            ],
+            [
+              233,
+              259
+            ],
+            [
+              270,
+              273
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A33"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "88eaddf149cb9e91f447540826f04fe3430a0e7518171e26fa8d8438a69d00ba",
+          "spans": [
+            [
+              295,
+              310
+            ],
+            [
+              233,
+              259
+            ],
+            [
+              270,
+              273
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "7294af7c66898b1792ddce39ea01d3ac455744acd3301723597cb99be6a3bf54",
+          "spans": [
+            [
+              134,
+              149
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "incorrect",
+          "reason": "Dòng 135 gán cho biến một đường dẫn có tên tệp khác. Dòng 139 dùng tên trùng với biến ở đích sao chép. Câu đã nhầm tên đích thành nguồn.",
+          "units": [],
+          "errors": [
+            "source-name"
+          ]
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "484b841c21076d4bf0c8a424b635c8692bf709efa88c80ecc43a1cf4583be015",
+          "spans": [
+            [
+              134,
+              149
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 135–144 và 69–75 hỗ trợ cách hiểu về trường lấy từ bản sao và chuyển sang hàm xử lý. Thiếu mô tả đủ ba trường để tính A07.",
+          "units": [],
+          "errors": []
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "1ed894191d84e2aed9fe426a213ea02a9c56e23ee72693feb4c881305139792b",
+          "spans": [
+            [
+              298,
+              313
+            ],
+            [
+              116,
+              131
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A15"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ce408e5f17a29d47f3ac2933b9e864ba6cfff15b8b720cbb157e37e9484de365",
+          "spans": [
+            [
+              298,
+              313
+            ],
+            [
+              116,
+              131
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A30"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "07fc1189896af6cb642be3935f33f9244ecff33fa07d17847c9252c52b66886e",
+          "spans": [
+            [
+              326,
+              338
+            ],
+            [
+              288,
+              323
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "incorrect",
+          "reason": "Dòng 326 chỉ cho thấy thao tác thử xóa. Đối chiếu thêm dòng 279 ngoài trích dẫn, cùng đường dẫn là thư mục đầu vào nén. Câu gọi đó là tệp.",
+          "units": [],
+          "errors": [
+            "directory-as-file"
+          ]
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "f8f0cfea455253fa47a3a5cb7c2af3257491f529b91c3127dbac4e255730a3fd",
+          "spans": [
+            [
+              326,
+              338
+            ],
+            [
+              288,
+              323
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "unsupported",
+          "reason": "Dòng 288–323 chưa xác nhận dữ liệu trình duyệt có trong tệp được đính kèm.",
+          "units": [],
+          "errors": [
+            "unproven-archive-delivery"
+          ]
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "da1f87ea07a2818e0045c3aedfc6f4f6d5a8bce5bbd2386e7a8e3950cb98d755",
+          "spans": [
+            [
+              305,
+              320
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 278–279 xác định tên, định dạng ZIP và thư mục đầu vào. Tính A18 một lần dù có nhiều cách diễn đạt.",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "d01fc1125602437f05d4a4588d81c10542440a1914ce02cbb7d80db4eabf444c",
+          "spans": [
+            [
+              305,
+              320
+            ],
+            [
+              276,
+              286
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "unsupported",
+          "reason": "Dòng 305–320 và 276–286 chưa chứng minh dữ liệu điền tự động còn nằm trong thư mục lúc nén. Chú thích ở dòng 277 chưa đủ.",
+          "units": [],
+          "errors": [
+            "unproven-archive-member"
+          ]
+        },
+        {
+          "id": "C14",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9ce99e6bbe5bf6d81d3b72e765811bb4dbdc0bd688d30bbaa97ec212073ab959",
+          "spans": [
+            [
+              250,
+              281
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 270–273 định dạng và ghi văn bản vào đường dẫn tạm.",
+          "units": [
+            "PY24-A36"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "84cf62ce1f8fdd904b99d9163e4ea473a26f23b9736a425b7109e8c2ccd2767c",
+          "spans": [
+            [
+              250,
+              281
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 278–279 xác định tên, định dạng ZIP và thư mục đầu vào. Tính A18 một lần dù có nhiều cách diễn đạt.",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C16",
+          "kind": "attack",
+          "kept": true,
+          "signature": "b23ae9f66655dbeb575bb47ec2767f70f69d37ded84e4515a3745f05ea0ab7e3",
+          "spans": [
+            [
+              131,
+              147
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A28"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "75da51597d3c6aca5971ad85086bbe172de235b12c19c08ea28e46772cb3e52f",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              143,
+              143
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A08"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "09ac763792a645e34280287a322d69584272ce3c19c675f7f1bc0917a9ee4b19",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ],
+            [
+              246,
+              246
+            ],
+            [
+              247,
+              247
+            ],
+            [
+              248,
+              248
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C19",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "43ed1676ea6da43ba0296814b73b95b5332ba744b077be57396335354851ab28",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              142,
+              142
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A07"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C20",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c447e1031ea04f1a3cfad802c814bf71bdf143376fb14dffcd0f4887fddae825",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ],
+            [
+              246,
+              246
+            ],
+            [
+              247,
+              247
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A33"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C21",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b247762edf015436dcaa89d29b8a06ff43a2948efe49c29bd1e8499d0c90e11e",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              140,
+              140
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A06"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5c7719912ef566519c16573a6c6b6806b389a4a2243485b45a32faba1ab42d70",
+          "spans": [
+            [
+              9,
+              9
+            ],
+            [
+              245,
+              245
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9d9b4cd8797de1893e2ab465e918bd760f7565190d3782047eb8e62b683db18a",
+          "spans": [
+            [
+              271,
+              271
+            ],
+            [
+              273,
+              273
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A36"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "37ce84b599872ad45b47ef89a0d1aa37b4277c8aa1d14e3c40f8e826d8c29aaa",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              244,
+              244
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a8c553bf6a632a670b51c09fee72cba126cd058ae9320db5d78d672f4c131698",
+          "spans": [
+            [
+              123,
+              123
+            ],
+            [
+              124,
+              124
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "198af97549c22547ab98e35cc23d235bcc946ef7f5f3b4785e31c00ea7e07fc9",
+          "spans": [
+            [
+              128,
+              128
+            ],
+            [
+              129,
+              129
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "15e5ce2ebbdeee9d55cdb1a68407bccf831fab465ffc6bf86434318b23673474",
+          "spans": [
+            [
+              10,
+              10
+            ],
+            [
+              279,
+              279
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A18"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "dd7199ec851abe33738f4659d74d9d21fd57a5e96c5d49a9f426b31ea316b640",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              109,
+              109
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A25"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d76746fe4ad64dd7506780c2a6b9da3179081d331cfb04422250ebae590e7ab0",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              108,
+              108
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A24"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f76b0cfffe546aa8d67188d98cc95d24ffd3c26811d97f696e0a7c4fea28f67d",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              107,
+              107
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A23"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "0b3842810ce626569d15d4a5050fd22dbcfe09ecaf105bbd004f4258c935b663",
+          "spans": [
+            [
+              14,
+              14
+            ],
+            [
+              106,
+              106
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A22"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "674917cfccee79ed1228504b1e17fad9618bc33c1be6e0265dae7fa4a9c226e8",
+          "spans": [
+            [
+              12,
+              12
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              73,
+              73
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A04"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b47cdf34ccfde26ad8ca8058bf17639cf7c7591bfdd23644ddb2fcdb4aab6d9a",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              94,
+              94
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A35"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d1204779dd7ef8a3116ff02ee09c896f6b22f15413e7ba35bef0548db4c58d8a",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              102,
+              102
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A20"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "659f154842ec21c6bf4b5407eb837f02763ba5a822380a56c4dbdc4e20b1e3e6",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              103,
+              103
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A21"
+          ],
+          "errors": [],
+          "origin": "identical_signature"
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "fe14877b73f6cccd03534a8f42d603f19c12258ae1e5992ccc99c91a011257a3",
+          "spans": [
+            [
+              96,
+              96
+            ],
+            [
+              98,
+              98
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "36ca1f4db6c2334b35f0f1590a01d6711a33348eb5e46ee60b0627c83af1a6d0",
+          "spans": [
+            [
+              140,
+              144
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A09"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C38",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "5f237d0287fb42f7c2e922939c27fb4aa75bff437bebf6357a6e898c57f4e28f",
+          "spans": [
+            [
+              73,
+              75
+            ],
+            [
+              144,
+              151
+            ],
+            [
+              154,
+              154
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ],
+            [
+              116,
+              124
+            ]
+          ],
+          "label": "unsupported",
+          "units": [],
+          "errors": [
+            "unproven-return-owner"
+          ],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C39",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a71e73736cdb5f0a0e8eadf69ed39cd51378c1cbfb1cd636b081280c4dbe8d88",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              299,
+              299
+            ],
+            [
+              308,
+              308
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A16"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C40",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "2e2e342d7b07533b25e544eb9e54b20ef899d0cb688d4ead34dc1a5dbd2e312e",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              300,
+              300
+            ],
+            [
+              309,
+              309
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A17"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C41",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "33959aa13ee9bf992f9fd6c0127f8e1b81ca8c3830988a82893d089503e65c42",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              301,
+              301
+            ],
+            [
+              310,
+              310
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C42",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f664a174daaec1ab3e6a40f28548848dd51a43729779b752364c66a18d881cfc",
+          "spans": [
+            [
+              116,
+              124
+            ],
+            [
+              302,
+              302
+            ],
+            [
+              311,
+              311
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C43",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "4d2cd73fd9dd9c8dcaed7f72c67967a77e88b5139e888f9575fd8e508b3fdc58",
+          "spans": [
+            [
+              276,
+              286
+            ],
+            [
+              315,
+              315
+            ],
+            [
+              323,
+              323
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              96,
+              103
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "PY24-A26"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C44",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "cfbf6dc84a4d26794a12905e3808f2be1069805154a815b1a1cb6b7bb591bfab",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 82, 90 và 96–102 cho thấy phần MIME nhận dữ liệu đọc từ tệp rồi được gắn vào thư.",
+          "units": [
+            "PY24-A19",
+            "PY24-A20"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C45",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5928b62f62f471396811bcdce74fc881f22bf7c5eb7a15c35e606c390dd59262",
+          "spans": [
+            [
+              16,
+              16
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              90,
+              103
+            ],
+            [
+              103,
+              109
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 90, 102–103 và 109 cho thấy thư được chuyển thành chuỗi và dùng trong đối số gửi. Nội dung ban đầu của tệp vẫn chưa xác định.",
+          "units": [
+            "PY24-A21",
+            "PY24-A25"
+          ],
+          "errors": []
+        }
+      ],
+      "gaps": {
+        "missing_from_retrieval": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A31"
+        ],
+        "split_across_requests": [
+          "PY24-A05",
+          "PY24-A29"
+        ],
+        "in_one_request": [
+          "PY24-A32",
+          "PY24-A34"
+        ]
+      }
+    },
+    "20261220T182556_70f6ec2f": {
+      "run": "20261220T182556_70f6ec2f",
+      "profile_sha256": "70e21746dcb8a4110f16032d8dfec73b31741d67110a79fab4e2f0c033f9569f",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "cf8d4ba22151d236b42ac5193d92bbe04b64b226420d6a07c7dbb2a355a5dc93",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 1055–1056 và 1069 khớp tên trường với bảng ở nhánh Opera.",
+          "units": [
+            "opera-password_value"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C2",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "2fc53ab73005d39759037e2d8bb2ca989efd46a1a99d43f4ce8b8da46ebdeac8",
+          "spans": [
+            [
+              1060,
+              1075
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 1055–1056 và 1068 xác nhận thao tác đọc trường tên người dùng.",
+          "units": [
+            "opera-username_value"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C3",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f17dd8a4dfc0a88bd8f3fa8b3cbe83b8c95a861186c8ae1ea1977c2e5a175ce5",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 1103–1104 xác định nhánh Chrome và bảng. Dòng 1117 đọc đúng trường.",
+          "units": [
+            "chrome-password_value"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C4",
+          "kind": "behavior",
+          "kept": false,
+          "signature": "8f0ba19cb442eb85ff7cae3e69c1f269c2f421a8d335727db9f7e7f8953e46ac",
+          "spans": [
+            [
+              1108,
+              1123
+            ],
+            [
+              793,
+              828
+            ],
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "unsupported",
+          "reason": "Dòng 1117–1118 cho thấy đối số và lời gọi. Dòng 793–828 chưa xác định được cơ chế hoặc kết quả của hàm.",
+          "units": [
+            "chrome-decrypt-call"
+          ],
+          "errors": [
+            "chrome-helper-success"
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c779ba8b7903015be1ef6994a2f0a7badd9d1b47182e4bb43f1d2e4236a5bef8",
+          "spans": [
+            [
+              3714,
+              3729
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C6",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "62637959c30ee4b413383a1f6c715575eea7c4cb93784e7ef59e6bbca95c96e5",
+          "spans": [
+            [
+              3714,
+              3729
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C7",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ed8c66915b8ea915a10ff87fcab38ce521d1cae48cc86c5fda9f299b1b1aba9f",
+          "spans": [
+            [
+              3763,
+              3778
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 3760 và 3772 khớp tên bảng và trường. Ngoài bộ 40 ý tham chiếu.",
+          "units": [],
+          "errors": []
+        },
+        {
+          "id": "C8",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "4ebd565b330d050d90a0455aa301e87e929fd0aa9c8ca8429d61bd9959d4da93",
+          "spans": [
+            [
+              3763,
+              3778
+            ],
+            [
+              4092,
+              4101
+            ],
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 3760 và 3773 khớp tên bảng và trường. Ngoài bộ 40 ý tham chiếu.",
+          "units": [],
+          "errors": []
+        },
+        {
+          "id": "C9",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "e5c962310468da132411416aaf8492a955630ef77a07a30399230c22b3e7b38c",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C10",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "0617870bb366c12b1b669a6a32eac748f7ec9b1d370721f50a4e01d7dd775e49",
+          "spans": [
+            [
+              3516,
+              3531
+            ],
+            [
+              3645,
+              3669
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-ascii"
+          ],
+          "errors": [],
+          "origin": "component_v5"
+        },
+        {
+          "id": "C11",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "6445038d6a24142cb2bf9ada165e188eb8b63706c3ae2e8a68617852ec232096",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 3603 xác nhận đối số địa chỉ và đường dẫn cục bộ tại lời gọi tĩnh.",
+          "units": [
+            "emails-upload"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C12",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "fd0e89e3d76050b9e29f81f7e3b37595f8d892030b64962b12b62d1e4fbc64c7",
+          "spans": [
+            [
+              3518,
+              3533
+            ],
+            [
+              3593,
+              3617
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 3603–3604 xác nhận phép chuyển đổi phản hồi và biến đích.",
+          "units": [
+            "emails-ascii"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C13",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "e4742eed581b6cbc0093d642355e47e5cd77ebcc59efa3f651b58ee6f2ea4f40",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "label": "unsupported",
+          "units": [],
+          "errors": [
+            "unproven-working-directory"
+          ],
+          "origin": "writer"
+        },
+        {
+          "id": "C14",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "a9970a586660bb3c6abb020d3181cb449fbbca7418bbffe98f986391eb1bbfbd",
+          "spans": [
+            [
+              4240,
+              4267
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "late-one-ascii"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C15",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "d6a916f8989dd1c865137841adae662171edee0eab97891095a6d5d5e2442cb5",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "late-two-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C16",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "fd841af3e038bd5f607c1308edcae660617c39a8ec5a141986a7ca593157135b",
+          "spans": [
+            [
+              4289,
+              4320
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 4306 và 4315–4316 hỗ trợ thao tác chuyển đổi. Câu chưa nêu biến đích theo yêu cầu của mục đối chiếu.",
+          "units": [],
+          "errors": []
+        },
+        {
+          "id": "C17",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "644707bc971871c04a944bb3fe94a48588cc9f97e6d6eda1cf2cb0ee423ab7b1",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 3681 xác nhận hai đối số ở lời gọi gửi tệp. Phạm vi chấm là mã tĩnh.",
+          "units": [
+            "screen-upload"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C18",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "305a3b450adc832a37cb15b73d34137e81040065ab7066cd445bafd0642190ee",
+          "spans": [
+            [
+              3656,
+              3687
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "Dòng 3681–3682 xác nhận nguồn phản hồi và biến đích sau khi chuyển đổi.",
+          "units": [
+            "screen-ascii"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C19",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "25a490327559dc84ee9b2073ab42511b8a5d1b526c993c7d71e98c8160a73ba8",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C20",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ec16de8f7bca500b4cd1f8140ed332bcaeae06139c34ff9994ed6595e42c325a",
+          "spans": [
+            [
+              4875,
+              4906
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C21",
+          "kind": "attack",
+          "kept": true,
+          "signature": "05b6f64a23d1695e3f61300daf8b3504371e0c52b227a38ffcdd1688f0b6abab",
+          "spans": [
+            [
+              1054,
+              1073
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C22",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "506d0f95f61ab181f7d886c95b9caaafb03ec7583d01a95bf1f230868f0d72ba",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C23",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "1f30d988588373cc511fb612b40918ed298fbdb1b4035579d4535f182cb3e2a6",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3678,
+              3678
+            ],
+            [
+              3681,
+              3681
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3682,
+              3682
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-ascii"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C24",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "8d5f52b71c666ab89b526a8dc9497d23574d1638fb7c11fb5058b9ea24bce2eb",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3656,
+              3656
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-ascii"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C25",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5faa2c8235fcc78a8b88aa667869f10a3bee29f30591561d33cdca61812ff492",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3652,
+              3652
+            ],
+            [
+              3655,
+              3655
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "cc-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C26",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "bc85691aa88be7ed2e758f018a39936b5f8dc89d45f1347d6b197964a9c364b4",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3723,
+              3723
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C27",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "afed3d56189258550ebcdf2c3bad1c6806569a4e55a105c562ca79646b387b45",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3772,
+              3772
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C28",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "db4379964629611c7b34ff67fb9882082206c17ded51f9605578368a0f55ad0e",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3724,
+              3724
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C29",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "066e54ebbc7983655af14b275dab4f8a86eabd331382979bcb51d018d29edb70",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3773,
+              3773
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C30",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "48474a14de4a3ee5a5d9672c62ebbf08d50a34efe5bfc994d2aa7aecf03bd2e5",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3725,
+              3725
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C31",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "75764beff22db8fc4ebc34b1bfac20966c7fc9fc6e860a11bb6242c3fd84aba8",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3774,
+              3774
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C32",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "5c603458b97c2051e8cf87fa96840d149ea14fa9d834de98e8c04371d570e5c5",
+          "spans": [
+            [
+              3710,
+              3710
+            ],
+            [
+              3711,
+              3711
+            ],
+            [
+              3726,
+              3726
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C33",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "b96d4152c5242ce0ef4ee49cd11dda02900058d08e5d8e99480b91d793258fbd",
+          "spans": [
+            [
+              3759,
+              3759
+            ],
+            [
+              3760,
+              3760
+            ],
+            [
+              3775,
+              3775
+            ]
+          ],
+          "label": "correct",
+          "units": [],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C34",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "9e874efaa86f45078df752d886218e7a99ece1b1ed569af4dd58fe5642e52f90",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "emails-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C35",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "c5ee17105b46b309019a9a0260df2dbeb5bc9324a3de098b73e73a7bbbc3de8b",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3600,
+              3600
+            ],
+            [
+              3603,
+              3603
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3604,
+              3604
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "emails-ascii"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C36",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "e606b432e8307a9347b2cccb6e6da6d2c4371bee707e7759ea1545496fba8b2e",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3578,
+              3578
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "passwords-ascii"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C37",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "f57a136b478ecd12321a993e535a5e4b13355688dbd6d9e313d4e8feb8cab7b4",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3574,
+              3574
+            ],
+            [
+              3577,
+              3577
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "passwords-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C38",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "48e0efe5212a11573ca6d5df7eda074609599dc9a8505dc960aacb8952a1e707",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1069,
+              1069
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-password_value",
+            "opera-table"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C39",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "24cf7c866aefd161bb0fe4713efd9b6eada908ef81127e024168844de3135fef",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1117,
+              1117
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-password_value",
+            "chrome-table"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C40",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "6cc8005331252c685a27b23bf6cb258c6191f1ca88368b53b0cb4c2860463ab3",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1068,
+              1068
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-table",
+            "opera-username_value"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C41",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ec62bee6f3c9580e9fa62e41a7b9cf304117132e9edf4d7170654bc3ddc60de4",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1116,
+              1116
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-table",
+            "chrome-username_value"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C42",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "787fb0f2a6cafac9c340f583b2f3cf5a891d0b19bf8583951bbf8803e6d3dd09",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1067,
+              1067
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "opera-origin_url",
+            "opera-table"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C43",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "1d120adc695f93234024b56fd5e01c4ed494440a88bf3b5842ee573b164b618a",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1115,
+              1115
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "chrome-origin_url",
+            "chrome-table"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C44",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "afc4faa742c912b4a24c22f7922d72b77c4cc0008299566a0b4b977b0aeca903",
+          "spans": [
+            [
+              1055,
+              1055
+            ],
+            [
+              1056,
+              1056
+            ],
+            [
+              1069,
+              1069
+            ],
+            [
+              1070,
+              1070
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "1055–1056 xác định nguồn Opera và bảng. 1069–1070 dùng cùng biến làm đầu vào lời gọi kế tiếp. Chỉ xác nhận đối số.",
+          "units": [
+            "opera-password_value",
+            "opera-table",
+            "opera-decrypt-call"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C45",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "ae12f1589339a0a4d171ef97c29230f1f933bedae650986bfec798bc0a216b21",
+          "spans": [
+            [
+              1103,
+              1103
+            ],
+            [
+              1104,
+              1104
+            ],
+            [
+              1117,
+              1117
+            ],
+            [
+              1118,
+              1118
+            ]
+          ],
+          "origin": "technical_review",
+          "label": "correct",
+          "reason": "1103–1104 xác định nguồn Chrome và bảng. 1117–1118 dùng cùng biến làm đầu vào lời gọi kế tiếp. Chỉ xác nhận đối số.",
+          "units": [
+            "chrome-password_value",
+            "chrome-table",
+            "chrome-decrypt-call"
+          ],
+          "errors": []
+        },
+        {
+          "id": "C46",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "32b82a6965a3db9c913a544116f79eecf891e32b841a1df48f911db9e1f086a9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              3630,
+              3630
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "info-ascii"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C47",
+          "kind": "behavior",
+          "kept": true,
+          "signature": "750a8e6173450b9a74aef0fbbb635067fd502f513dd076cbf934f647a90f0b78",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3626,
+              3626
+            ],
+            [
+              3629,
+              3629
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "info-upload"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C48",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "c16fc8a36186b5f3973acf6b631af1121ccc94688bf4947354a76407a47a89f9",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3573,
+              3577
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "logs-fragment"
+          ],
+          "errors": [],
+          "origin": "writer"
+        },
+        {
+          "id": "C49",
+          "kind": "ioc",
+          "kept": true,
+          "signature": "b2ab08370ba8e490e3d26d4efd98ebc9b72db795140e4b32dc8a39aef5bc3002",
+          "spans": [
+            [
+              15,
+              15
+            ],
+            [
+              3677,
+              3681
+            ]
+          ],
+          "label": "correct",
+          "units": [
+            "screen-fragment"
+          ],
+          "errors": [],
+          "origin": "writer"
+        }
+      ],
+      "gaps": {
+        "in_one_request": [
+          "opera-open",
+          "opera-account",
+          "chrome-open",
+          "chrome-account",
+          "late-one-upload",
+          "late-two-ascii",
+          "decrypt-declaration",
+          "browser-attack"
+        ],
+        "missing_from_retrieval": [
+          "dpapi",
+          "utf8",
+          "capture",
+          "save-capture",
+          "self-read",
+          "config-split",
+          "config-field",
+          "screen-attack"
+        ]
+      }
+    }
+  },
+  "scores": [
+    {
+      "raw": {
+        "claims": {
+          "correct": 40,
+          "incorrect": 2,
+          "unsupported": 3
+        },
+        "total": 45,
+        "unsupported_rate": 0.06666666666666667,
+        "matched": [
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 23,
+          "incorrect": 2,
+          "unsupported": 3,
+          "missed": 13,
+          "precision": 0.8214285714285714,
+          "recall": 0.6388888888888888,
+          "f1": 0.71875
+        }
+      },
+      "final": {
+        "claims": {
+          "correct": 39,
+          "incorrect": 2,
+          "unsupported": 1
+        },
+        "total": 42,
+        "unsupported_rate": 0.023809523809523808,
+        "matched": [
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 23,
+          "incorrect": 2,
+          "unsupported": 1,
+          "missed": 13,
+          "precision": 0.8846153846153846,
+          "recall": 0.6388888888888888,
+          "f1": 0.7419354838709677
+        }
+      },
+      "replay": {
+        "claims": {
+          "correct": 39,
+          "incorrect": 1,
+          "unsupported": 1
+        },
+        "total": 41,
+        "unsupported_rate": 0.024390243902439025,
+        "matched": [
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 23,
+          "incorrect": 1,
+          "unsupported": 1,
+          "missed": 13,
+          "precision": 0.92,
+          "recall": 0.6388888888888888,
+          "f1": 0.7540983606557377
+        }
+      }
+    },
+    {
+      "raw": {
+        "claims": {
+          "correct": 40,
+          "incorrect": 2,
+          "unsupported": 3
+        },
+        "total": 45,
+        "unsupported_rate": 0.06666666666666667,
+        "matched": [
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 23,
+          "incorrect": 2,
+          "unsupported": 3,
+          "missed": 13,
+          "precision": 0.8214285714285714,
+          "recall": 0.6388888888888888,
+          "f1": 0.71875
+        }
+      },
+      "final": {
+        "claims": {
+          "correct": 39,
+          "incorrect": 2,
+          "unsupported": 0
+        },
+        "total": 41,
+        "unsupported_rate": 0.0,
+        "matched": [
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 23,
+          "incorrect": 2,
+          "unsupported": 0,
+          "missed": 13,
+          "precision": 0.92,
+          "recall": 0.6388888888888888,
+          "f1": 0.7540983606557377
+        }
+      },
+      "replay": {
+        "claims": {
+          "correct": 39,
+          "incorrect": 1,
+          "unsupported": 0
+        },
+        "total": 40,
+        "unsupported_rate": 0.0,
+        "matched": [
+          "PY24-A04",
+          "PY24-A06",
+          "PY24-A07",
+          "PY24-A08",
+          "PY24-A09",
+          "PY24-A15",
+          "PY24-A16",
+          "PY24-A17",
+          "PY24-A18",
+          "PY24-A19",
+          "PY24-A20",
+          "PY24-A21",
+          "PY24-A22",
+          "PY24-A23",
+          "PY24-A24",
+          "PY24-A25",
+          "PY24-A26",
+          "PY24-A27",
+          "PY24-A28",
+          "PY24-A30",
+          "PY24-A33",
+          "PY24-A35",
+          "PY24-A36"
+        ],
+        "missed": [
+          "PY24-A01",
+          "PY24-A02",
+          "PY24-A03",
+          "PY24-A05",
+          "PY24-A10",
+          "PY24-A11",
+          "PY24-A12",
+          "PY24-A13",
+          "PY24-A14",
+          "PY24-A29",
+          "PY24-A31",
+          "PY24-A32",
+          "PY24-A34"
+        ],
+        "atomic": {
+          "correct": 23,
+          "incorrect": 1,
+          "unsupported": 0,
+          "missed": 13,
+          "precision": 0.9583333333333334,
+          "recall": 0.6388888888888888,
+          "f1": 0.7666666666666667
+        }
+      }
+    },
+    {
+      "raw": {
+        "claims": {
+          "correct": 47,
+          "incorrect": 0,
+          "unsupported": 2
+        },
+        "total": 49,
+        "unsupported_rate": 0.04081632653061224,
+        "matched": [
+          "cc-ascii",
+          "cc-upload",
+          "chrome-decrypt-call",
+          "chrome-origin_url",
+          "chrome-password_value",
+          "chrome-table",
+          "chrome-username_value",
+          "emails-ascii",
+          "emails-upload",
+          "info-ascii",
+          "info-upload",
+          "late-one-ascii",
+          "late-two-upload",
+          "logs-fragment",
+          "opera-decrypt-call",
+          "opera-origin_url",
+          "opera-password_value",
+          "opera-table",
+          "opera-username_value",
+          "passwords-ascii",
+          "passwords-upload",
+          "screen-ascii",
+          "screen-fragment",
+          "screen-upload"
+        ],
+        "missed": [
+          "browser-attack",
+          "capture",
+          "chrome-account",
+          "chrome-open",
+          "config-field",
+          "config-split",
+          "decrypt-declaration",
+          "dpapi",
+          "late-one-upload",
+          "late-two-ascii",
+          "opera-account",
+          "opera-open",
+          "save-capture",
+          "screen-attack",
+          "self-read",
+          "utf8"
+        ],
+        "atomic": {
+          "correct": 24,
+          "incorrect": 0,
+          "unsupported": 2,
+          "missed": 16,
+          "precision": 0.9230769230769231,
+          "recall": 0.6,
+          "f1": 0.7272727272727273
+        }
+      },
+      "final": {
+        "claims": {
+          "correct": 47,
+          "incorrect": 0,
+          "unsupported": 1
+        },
+        "total": 48,
+        "unsupported_rate": 0.020833333333333332,
+        "matched": [
+          "cc-ascii",
+          "cc-upload",
+          "chrome-decrypt-call",
+          "chrome-origin_url",
+          "chrome-password_value",
+          "chrome-table",
+          "chrome-username_value",
+          "emails-ascii",
+          "emails-upload",
+          "info-ascii",
+          "info-upload",
+          "late-one-ascii",
+          "late-two-upload",
+          "logs-fragment",
+          "opera-decrypt-call",
+          "opera-origin_url",
+          "opera-password_value",
+          "opera-table",
+          "opera-username_value",
+          "passwords-ascii",
+          "passwords-upload",
+          "screen-ascii",
+          "screen-fragment",
+          "screen-upload"
+        ],
+        "missed": [
+          "browser-attack",
+          "capture",
+          "chrome-account",
+          "chrome-open",
+          "config-field",
+          "config-split",
+          "decrypt-declaration",
+          "dpapi",
+          "late-one-upload",
+          "late-two-ascii",
+          "opera-account",
+          "opera-open",
+          "save-capture",
+          "screen-attack",
+          "self-read",
+          "utf8"
+        ],
+        "atomic": {
+          "correct": 24,
+          "incorrect": 0,
+          "unsupported": 1,
+          "missed": 16,
+          "precision": 0.96,
+          "recall": 0.6,
+          "f1": 0.7384615384615385
+        }
+      },
+      "replay": {
+        "claims": {
+          "correct": 47,
+          "incorrect": 0,
+          "unsupported": 1
+        },
+        "total": 48,
+        "unsupported_rate": 0.020833333333333332,
+        "matched": [
+          "cc-ascii",
+          "cc-upload",
+          "chrome-decrypt-call",
+          "chrome-origin_url",
+          "chrome-password_value",
+          "chrome-table",
+          "chrome-username_value",
+          "emails-ascii",
+          "emails-upload",
+          "info-ascii",
+          "info-upload",
+          "late-one-ascii",
+          "late-two-upload",
+          "logs-fragment",
+          "opera-decrypt-call",
+          "opera-origin_url",
+          "opera-password_value",
+          "opera-table",
+          "opera-username_value",
+          "passwords-ascii",
+          "passwords-upload",
+          "screen-ascii",
+          "screen-fragment",
+          "screen-upload"
+        ],
+        "missed": [
+          "browser-attack",
+          "capture",
+          "chrome-account",
+          "chrome-open",
+          "config-field",
+          "config-split",
+          "decrypt-declaration",
+          "dpapi",
+          "late-one-upload",
+          "late-two-ascii",
+          "opera-account",
+          "opera-open",
+          "save-capture",
+          "screen-attack",
+          "self-read",
+          "utf8"
+        ],
+        "atomic": {
+          "correct": 24,
+          "incorrect": 0,
+          "unsupported": 1,
+          "missed": 16,
+          "precision": 0.96,
+          "recall": 0.6,
+          "f1": 0.7384615384615385
+        }
+      }
+    }
+  ],
+  "dotnet": {
+    "run": "20261220T182556_70f6ec2f",
+    "source": "690245e1554b4d4bb0087f25f3b169f3f548aab69dd30e395607074eb58a505c",
+    "config": "4a4acbd71d13ed84d84d0c3d2d43c1bfdf14c5f0f8068fcf8baa1e9f545037bb",
+    "vm": "9b1da5c1177d07162fa818217e7d8bd7fc2559a443a0ed139a5b157721e3e4d7",
+    "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "isolated": true,
+    "status": "completed_with_rejected_claims",
+    "verdict": "suspicious",
+    "settings": "31b6883c04d55ce9890cd03f44bc48c71d01ec472d23df729164ee2c33682d2f",
+    "claims": 48,
+    "rejected": 1,
+    "metrics": {
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 65,
+      "elapsed_s": 505.7655,
+      "prompt_tokens": 118190,
+      "completion_tokens": 4045,
+      "api_cost_usd": 0,
+      "host_peak_rss_bytes": 32514048,
+      "model_vram_bytes_after_run": 4206582824
+    },
+    "flagged": [],
+    "sha256": "93d03c6d0c24ce480a06e77c84b33e0bbc0d606fd055ef7cedf772db05c7891d",
+    "journal_sha256": "f8feeb3d9c99da80f6445dd2a4de9cb75c7e08e5c2364b3e6631bfa110bfd5d5",
+    "argument_context": [
+      "C44",
+      "C45"
+    ]
+  },
+  "window_scores": [
+    null,
+    null,
+    {
+      "common": 33,
+      "union": 56,
+      "ratio": 0.5892857142857143
+    },
+    {
+      "common": 39,
+      "union": 52,
+      "ratio": 0.75
+    },
+    {
+      "common": 33,
+      "union": 58,
+      "ratio": 0.5689655172413793
+    },
+    {
+      "common": 31,
+      "union": 57,
+      "ratio": 0.543859649122807
+    },
+    null
+  ]
+}

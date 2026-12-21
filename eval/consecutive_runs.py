@@ -150,7 +150,7 @@ def overlap(sets):
     return {"common": len(common), "union": len(union), "ratio": len(common) / len(union) if union else None}
 
 
-def compare(rows):
+def comparison_reasons(rows):
     if not 1 <= len(rows) <= 3 or len({r["run"] for r in rows}) != len(rows):
         raise ValueError("Cần từ một tới ba lượt khác nhau.")
     reasons = []
@@ -165,6 +165,11 @@ def compare(rows):
         values = {r[key] for r in rows}
         if len(values) > 1 or None in values:
             reasons.append("Khác hoặc thiếu " + label + ".")
+    return reasons
+
+
+def compare(rows):
+    reasons = comparison_reasons(rows)
     if reasons:
         return {"reasons": reasons, "score": None}
     group = {}

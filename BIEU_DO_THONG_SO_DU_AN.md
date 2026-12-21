@@ -1,6 +1,6 @@
 # Biểu Đồ & Thông Số Tổng Hợp Dự Án StealerLab
 
-Cập nhật ngày 20/12/2026. Để trình bày tiến độ, mở [mục 4.1](#tien-do). Các đợt so sánh ngày 14/12 và 20/12 dùng lại ba tệp phát triển ngày 30/11. Các chỉ số theo đáp án 97 mục có bộ mẫu và thời điểm riêng.
+Cập nhật ngày 21/12/2026. Để trình bày tiến độ, mở [mục 4.1](#tien-do). Các đợt so sánh ngày 14/12 và 20/12 dùng lại ba tệp phát triển ngày 30/11. Các chỉ số theo đáp án 97 mục có bộ mẫu và thời điểm riêng.
 
 ---
 
@@ -81,6 +81,8 @@ xychart-beta
 <a id="tien-do"></a>
 ### 4.1. Bảng đánh giá tiến độ các tiêu chí chưa đạt và thiếu
 
+**Demo 21/12 · Hai tệp, ba báo cáo.** Python khớp cùng 23/36 ý ở hai lượt, Gomorrah khớp 24/40. Tính mỗi tệp một lần được 47/76 ý, Recall 61,84%, thiếu 7 ý để đạt 70%. Ba lượt đều kết luận đáng nghi, trong khi cả hai tệp mang nhãn độc. Cả bốn bộ ba Python đủ điều kiện đều dưới 80% ổn định. Điểm dưới đây của đợt 20/12 còn bao gồm một tệp sạch trong phép đo verdict. [Điểm từng lượt và 29 ý bỏ sót](docs/DOI_CHIEU_LOI_GOI.md#demo-21)
+
 **Kiểm lại ngày 21/12.** Sau khi áp thêm bộ kiểm tra chi tiết vào 93 câu đã duyệt, còn 88 câu đúng trên phiếu kỹ thuật ngày 20/12. Có 44/76 mục đối chiếu, F1 tính lại 73,33%. Đợt 14/12 vẫn có 2 câu thiếu căn cứ. Đây là phép thử trên đầu ra cũ, chưa đo verdict và độ ổn định của bản mới. [Cách tính và giới hạn](docs/TOOLS.md#kiem-chi-tiet)
 
 **Ngày 20/12, ba lượt tự điều tra hoàn tất và verdict đúng 1/3.** ASP.NET được nhận diện đúng. PythonStealer và Gomorrah vẫn thiếu chứng cứ nối dữ liệu thu thập với đầu vào gửi. Đợt kiểm lời gọi .NET giữ đúng 44 mục như đợt ghi tệp, giảm một lỗi sau gộp và tăng F1 từ 71,54% lên 72,13%. [Biên nhận ba lượt](deliverables/real-demo-evidence/web-field-20261220.json) · [Phiếu 101 câu](deliverables/real-demo-evidence/web-field-review.json)
@@ -114,7 +116,7 @@ xychart-beta
 
 **Nguồn chấm.** Trong 101 câu, 76 câu khớp nguyên nội dung và chứng cứ với đợt ghi tệp, 6 câu khớp bản 14/12 và 19 câu có đánh giá kỹ thuật mới. Cả bộ đang chờ người chấm độc lập. [Mã đối chiếu](eval/web_v5_review.py)
 
-| Tiêu chí | Số đo đã kiểm tra | Mục tiêu môn học | Việc cần làm để nghiệm thu |
+| Tiêu chí | Số đo đợt ba tệp ngày 20/12 và các phép thử ghi riêng | Mục tiêu môn học | Việc cần làm để nghiệm thu |
 |---|---|---|---|
 | Kết luận độc/lành | 1/3 ở đợt lời gọi | 3/3 | Kiểm tra lại bước nạp model và hai đường nối dữ liệu đến đầu vào gửi. |
 | Precision | 44/46 = 95,65% | ≥80% | Đủ ngưỡng trên hai stealer phát triển. Kiểm lại các lỗi lặp và nhãn trên tập giữ riêng. |

@@ -31,6 +31,18 @@ def claim(**kwargs):
             "technique_id": "", "evidence": [{"evidence_id": EID, "line": 1, "quote": "fixture marker"}], **kwargs}
 
 
+def test_source_variable_does_not_prove_filename_in_final_report():
+    rows = {1: "cache = 'cities.csv'", 2: "shutil.copy(cache, 'cache')"}
+    evidence = {EID: {"status": "ok", "sample_sha256": DIGEST, "tool": "decompile_python", "line_map": rows}}
+    ref = {"evidence_id": EID, "line": 1, "end_line": 2, "quote": "\n".join(rows.values())}
+    candidate = claim(kind="behavior", text="Copies a file named 'cache' to a local folder.", evidence=[ref])
+    raw = report(verdict="suspicious", verdict_claim_ids=["C1"], claims=[candidate])
+    checked = validate_report(raw, evidence, DIGEST)
+    assert checked["rejected_claims"][0]["reasons"] == ["copy_source_name_mismatch"]
+    assert checked["verdict"] == "inconclusive" and not checked["claims"]
+    assert validate_report(raw, evidence, DIGEST, check_details=False)["claims"] == [candidate]
+
+
 def test_grounding_rejects_fabricated_ioc():
     evidence = {EID: {"status": "ok", "sample_sha256": DIGEST, "line_map": {1: "fixture marker"}}}
     raw = report(verdict="malicious", verdict_claim_ids=["C1"],

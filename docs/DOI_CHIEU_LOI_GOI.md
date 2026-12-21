@@ -2,7 +2,32 @@
 
 **Qwen đã tìm thấy và chọn hai câu đúng về lời gọi. Bộ kiểm tra trích dẫn đã loại cả hai.** Lượt chạy qua web dùng mã `9bcaf1e`. Khi kiểm lại bằng bản sửa trên cùng nhật ký, cả hai câu được giữ để người xem kiểm tra đối số. Điểm dưới đây tính theo báo cáo mà người dùng thực sự nhận ở lượt web. [Biên nhận ba lượt](../deliverables/real-demo-evidence/web-field-20261220.json) · [Phiếu kỹ thuật 101 câu](../deliverables/real-demo-evidence/web-field-review.json)
 
-## Mở đúng minh chứng khi trình bày
+<a id="demo-21"></a>
+## Ba lượt demo ngày 21/12 theo giờ Việt Nam
+
+Từ thư mục dự án, chạy `.\scripts\Start-Web.ps1 -HistoryOnly`. Vào **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Chọn mã lượt ở **Xem bằng chứng của lượt**. Trên máy lab, nhấn mã câu để đi đến trích dẫn, kể cả câu đã loại. Máy chỉ có Git hiển thị kết quả, khoảng dòng và căn cứ chấm từ biên nhận đã lọc. [Mở bảng trực tiếp](http://127.0.0.1:4180/#demo-review) · [Biên nhận](../deliverables/real-demo-evidence/demo-review.json)
+
+| Lượt theo mã UTC | Giữ / nháp | Đúng / sai / thiếu căn cứ theo câu giữ | Khớp ý | Precision | Recall | F1 | Công cụ / Qwen | Giây |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Python `20261220T194939_0453aef6` | 42/45 | 39 / 2 / 1 | 23/36 | 88,46% | 63,89% | 74,19% | 17 / 59 | 465,43 |
+| Python `20261221T003700_fa49d93a` | 41/45 | 39 / 2 / 0 | 23/36 | 92,00% | 63,89% | 75,41% | 17 / 62 | 517,92 |
+| Gomorrah `20261220T182556_70f6ec2f` | 48/49 | 47 / 0 / 1 | 24/40 | 96,00% | 60,00% | 73,85% | 17 / 65 | 505,77 |
+
+Cả ba báo cáo dùng cùng phiên bản mã, model và VM, cấu hình chỉ khác mã băm đầu vào. Mỗi câu có thể nói nhiều ý, nhiều câu có thể cùng nói một ý. Bảng đếm câu riêng, tính Precision, Recall và F1 trên các ý phân biệt. Hai lượt Python khớp cùng 23 ý. Ghép một trong hai lượt với Gomorrah được 47/76 ý, cần thêm 7 để đạt 54/76. Cả ba báo cáo đều là `suspicious`, lệch nhãn tham chiếu `malicious`. Tệp sạch thuộc đợt ba tệp ở mục dưới. Tổng cộng 139 câu nháp, 131 câu giữ lại, 0 người chấm độc lập tại thời điểm lập biên nhận.
+
+- **Python.** C34 và C44 hỗ trợ A20 (đính kèm), C35 và C45 hỗ trợ A21 (chuyển thư thành chuỗi). A01 từng được ghi nhận trong đợt ba tệp bị bỏ sót. Tổng tăng một ý. Trong 13 mục còn thiếu, 9 mục thiếu dòng từ công cụ, 2 mục có dòng rải qua nhiều yêu cầu, 2 mục đã có đủ dòng trong một yêu cầu. Đường nối ghi tệp → nén vẫn thiếu căn cứ về sự hiện diện của tệp lúc nén. C13 diễn giải quá mức ở lượt đầu và bị loại ở lượt sau.
+- **Gomorrah.** C44 và C45 trùng nội dung, vị trí và trích dẫn với hai câu bị loại trước đây. Lượt mới giữ cả hai ở vai trò chứng cứ về đối số. Hai câu này hỗ trợ xác định dữ liệu đi vào lời gọi. Vẫn thiếu chứng cứ về kết quả thực thi. Còn 16 mục, gồm 8 mục thiếu dòng và 8 mục đã có đủ dòng khi hỏi. C13 suy diễn thư mục làm việc.
+- **Kiểm tra sau khi chạy.** C6 của cả hai lượt Python nhầm tên biến với tên tệp nguồn. Khi áp kiểm tra bổ sung lên các câu đã giữ, cả hai lượt bớt một câu sai, giữ đủ 23 ý. F1 tính lại là 75,41% và 76,67%. Đây là thử nghiệm hồi cứu trên chính các báo cáo dùng để tìm lỗi. C10 vẫn nhầm thư mục với tệp. [Mã kiểm tra](../stealer_agent/copy_source.py)
+
+### Độ ổn định trên chín lần thử Python
+
+Bắt đầu từ `20261220T173258_8e6805e6`, trượt từng lượt đến `20261221T032403_1f81d848`. Có bảy bộ ba, mỗi cặp bộ ba liền nhau dùng chung hai lượt. Hai bộ đầu gặp lượt dừng sớm. Bốn bộ tiếp theo có tỷ lệ giao/hợp lần lượt 33/56 (58,93%), 39/52 (75%), 33/58 (56,90%) và 31/57 (54,39%). Bộ cuối gặp lượt thiếu sự kiện kết thúc và đổi mã nguồn. Cả bốn bộ chấm được đều dưới 80%. Hành vi so theo nội dung câu, IOC theo giá trị và ATT&CK theo mã kỹ thuật. Cùng ý nhưng diễn đạt khác có thể làm giảm điểm ổn định. [Cách tính](../eval/stability.py)
+
+### Kiểm lại kết quả demo
+
+Trên bản Git, chạy `python -m eval.demo_review` để chấm lại biên nhận. Trên máy lab, thêm `--verify-private` để kiểm chuỗi băm, tệp đầu vào, báo cáo cuối, phiếu cũ, trích dẫn, quyết định giữ và loại, thứ tự lượt cùng kết quả bộ lọc. Sáu phiếu để nhóm tự chấm nằm trong `private/manual-review` với hậu tố `-raw.json` hoặc `-final.json`. Lệnh tạo phiếu khi chưa có là `python -m eval.run_worksheet export <mã_lượt> --stage final`, dùng `raw` cho bản nháp.
+
+## Mở đúng minh chứng của đợt ba tệp ngày 20/12
 
 1. Từ thư mục gốc, chạy `.\scripts\Start-Web.ps1 -HistoryOnly` rồi mở [StealerLab](http://127.0.0.1:4180). Mở **Đánh giá → Ba mẫu chạy cùng bản agent → 20/12 · Đối số tại lời gọi .NET**.
 2. Trong phần **Gomorrah · Hai câu bị loại ở bước kiểm tra trích dẫn**, nhấn **C44** hoặc **C45** trên máy có nhật ký. Kiểm tra mã lượt `20261220T143647_99332a09`. Trên máy chỉ có bản Git, đối chiếu mã câu và số dòng trong bảng.
@@ -82,7 +107,7 @@ Nhóm giữ thứ tự và tham số của 12 truy vấn Python và 15 truy vấ
 
 Qwen trả 21 phản hồi trong 116,846 giây suy luận, dùng 16.123 token vào và 850 token ra. Trên 12 tìm kiếm Python, chỉ lượt tìm thứ hai tăng từ 3 lên 5 thao tác. Hai mục A20 và A21 đều có đủ dòng tham chiếu trong nhận định được duyệt. Bản đồ chuyển cạnh thư → đối số gửi từ `partial` sang `supported`. Cạnh ghi → nén vẫn `partial` nên số đường nối đầy đủ từ đầu đến cuối bằng 0. [Mã đối chiếu hai bản đồ](../eval/archive_operations.py)
 
-Đây là kết quả kiểm tra từng thao tác và liên kết trên truy vấn cố định. Lượt ReAct tự chọn truy vấn có thể đi theo hướng khác. Nhóm dùng báo cáo web gốc để tính điểm 44/76 và F1 72,13% cho tới khi chấm xong lượt mới.
+Đây là kết quả kiểm tra từng thao tác và liên kết trên truy vấn cố định. Điểm 44/76 và F1 72,13% thuộc đợt ba tệp ngày 20/12. [Kết quả ReAct tự chọn truy vấn trong các lượt demo](#demo-21)
 
 ### Mở và kiểm tra lại
 

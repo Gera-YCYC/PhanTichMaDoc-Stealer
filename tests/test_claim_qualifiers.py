@@ -4,6 +4,7 @@ import json
 import pytest
 
 from stealer_agent.claim_qualifiers import unsupported_detail
+from stealer_agent.copy_source import contradicts_copy_source
 from stealer_agent.evidence_cards import create_card_report
 from stealer_agent.journal import Journal, verify_journal
 
@@ -28,6 +29,26 @@ from stealer_agent.journal import Journal, verify_journal
 def test_claim_qualifiers(text, quote, expected):
     claim = {"kind": "behavior", "text": text, "evidence": [{"quote": quote}]}
     assert unsupported_detail(claim) == expected
+
+
+@pytest.mark.parametrize("source, expected", [
+    ("cache = f'{root}/cities.csv'\nshutil.copy(cache, root + '/cache')", True),
+    ("cache = 'cities.csv'\nshutil.copy2(cache, 'cache')", True),
+    ("cache = 'cache'\nshutil.copy(cache, 'cache')", False),
+    ("cache = selected_path\nshutil.copy(cache, 'cache')", False),
+    ("cache = f'{root}/{name}'\nshutil.copy(cache, 'cache')", False),
+    ("cache = 'cities.csv'\nshutil.copy(other, 'cache')", False),
+    ("cache = 'cities.csv'\nif condition:\n    cache = 'cache'\nshutil.copy(cache, 'cache')", False),
+    ("cache = 'cities.csv'\nshutil.copy(cache, 'backup')", False),
+    ("cache = 'cities.csv'\nshutil.copy(cache,", False),
+    ("cache = 'cities.csv'\ndef another():\n    shutil.copy(cache, 'cache')", False),
+])
+def test_copy_check_requires_explicit_assignment_and_destination(source, expected):
+    claim = {"kind": "behavior", "text": "Copies a file named 'cache' to another directory.",
+             "evidence": [{"quote": source}]}
+    assert contradicts_copy_source(claim) is expected
+    claim["text"] = "Copies the source into a file named 'cache'."
+    assert not contradicts_copy_source(claim)
 
 
 def test_same_model_approval_cannot_send_unsupported_detail_to_verdict(tmp_path):

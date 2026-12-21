@@ -1,5 +1,9 @@
 # Công cụ StealerLab và cách kiểm tra một lượt ReAct
 
+**Đọc kết quả mới.** Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Lệnh `python -m eval.demo_review` tính lại điểm từ từng nhãn và so với số liệu lưu. Thêm `--verify-private` trên máy lab để đối chiếu nhật ký gốc. Hệ thống kiểm điều kiện chạy, nhận định, dòng trích, tập ý bỏ sót và bảy bộ ba thử liên tiếp trên Python. [Cách đọc bảng](DOI_CHIEU_LOI_GOI.md#demo-21)
+
+**Kiểm tên tệp sao chép.** Trước bước tổng hợp kết luận, `validate_report` đọc trích dẫn khi một câu nêu rõ tên tệp nguồn. Bộ kiểm tra phân tích cú pháp Python, tìm phép gán và lời gọi sao chép trong cùng đoạn. Khi tên nêu trong câu trùng biến nguồn và tên đích nhưng đường dẫn gán cho biến chỉ ra một tên khác, hệ thống loại câu, lưu lý do `copy_source_name_mismatch` và ghi sự kiện `claim_detail_rejected` trong luồng duyệt. Nếu tên phụ thuộc giá trị lúc chạy hoặc đoạn trích mơ hồ, phép kiểm này bỏ qua. [Bộ kiểm tra](../stealer_agent/copy_source.py) · [Điểm tích hợp](../stealer_agent/grounding.py)
+
 **Agent gọi công cụ ở đâu?** Mở [Agent.run](../stealer_agent/engine.py) để xem cách chọn hành động, [contracts.py](../stealer_agent/contracts.py) để xem tên và đối số hợp lệ, [ToolService.call](../vm_tools/service.py) để xem tác vụ thật trong máy ảo. Trên web, vào **Nhật ký → Model thấy tên mẫu nào? → Ai chọn hành động ở từng bước?** rồi mở **Các hành động được phép**.
 
 Ví dụ dễ trình bày nhất là bước 3 và 4 của PythonStealer 2024. Công cụ phục hồi mã nguồn báo lỗi, bộ điều phối yêu cầu kiểm tra bytecode và Qwen chọn công cụ đọc bytecode ở lượt tiếp theo. Có thể đối chiếu quyết định đó với sự kiện trong VM.
