@@ -3197,8 +3197,9 @@ $("#close-lab").onclick = async () => {
     $("#start").disabled = true;
     $("#close-lab").disabled = true;
     $("#health").textContent = "Đang tắt lab";
-    $("#banner").textContent =
-      "Đã gửi yêu cầu tắt. PowerShell sẽ xác nhận khi VM và Ollama đã dừng.";
+    $("#banner").textContent = init.win10_guest
+      ? "Đang đóng web và Ollama. Trong Win10 ảo, nhấn Ctrl+C ở cửa sổ công cụ rồi tắt máy ảo."
+      : "Đã gửi yêu cầu tắt. PowerShell sẽ xác nhận khi VM và Ollama đã dừng.";
   } catch (error) {
     closing = false;
     fail(error);
@@ -3275,10 +3276,15 @@ try {
       const selection = el("strong");
       selection.id = "selected-file";
       $("#panel").replaceChildren(selection);
-      const placeholder = new Option("Chọn mẫu…", "", true, true);
-      placeholder.disabled = true;
-      $("#sample").prepend(placeholder);
-      $("#sample").value = "";
+      const control = "rich_export_format.py";
+      if (Object.hasOwn(init.samples, control)) {
+        $("#sample").value = control;
+      } else {
+        const placeholder = new Option("Chọn mẫu…", "", true, true);
+        placeholder.disabled = true;
+        $("#sample").prepend(placeholder);
+        $("#sample").value = "";
+      }
       updateMeta();
     } else if (match) {
       $("#history-filter").value = match.run;

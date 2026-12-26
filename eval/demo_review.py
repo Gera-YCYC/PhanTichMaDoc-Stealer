@@ -205,7 +205,19 @@ def evaluate(data, *, private=False):
 
 
 def published(*, private=False):
-    return evaluate(read(OUT), private=private)
+    from eval.demo_grounding import checked_receipt, paired_scores, reviewed_scores
+
+    data = read(OUT)
+    result = evaluate(data, private=private)
+    decisions = checked_receipt(data, private)
+    for report in result["reports"]:
+        run = report["run"]
+        kept = {c["id"]: c for c in data["cases"][run]["claims"] if c["kept"]}
+        units = dict.fromkeys(report["final"]["matched"] + report["final"]["missed"])
+        report["grounding_replay"] = reviewed_scores(decisions[run], kept, units)
+    first, second, dotnet = result["reports"]
+    result["pairs"] = [paired_scores(row, dotnet) for row in (first, second)]
+    return result
 
 
 def compare_searches():
@@ -249,6 +261,9 @@ if __name__ == "__main__":
     result = published(private=args.verify_private)
     for report in result["reports"]:
         print(report["run"], json.dumps(report["final"]["atomic"]), report["final"]["claims"])
+        print("Saved claims with current checks:", report["grounding_replay"]["score"]["atomic"])
+    for pair in result["pairs"]:
+        print("One run per sample:", json.dumps(pair))
     print(result["incomplete"], "no_terminal_event, stability unavailable")
     if args.verify_private:
         print("Archived retrieval overlap only. Report scores unchanged.")

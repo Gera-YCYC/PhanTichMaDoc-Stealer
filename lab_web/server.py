@@ -19,6 +19,7 @@ from stealer_agent.transport import OllamaClient, ToolClient
 from stealer_agent.telemetry import available_memory_bytes
 
 CFG = "config/host.web.example.json"
+TOKEN_FILE = "config/lab.token"
 STATIC = Path(__file__).with_name("static")
 LOCK = threading.Lock()
 JOB = {"active": False, "lines": []}
@@ -62,11 +63,11 @@ def training_record():
 
 
 def token():
-    return (ROOT / "config/lab.token").read_text(encoding="utf-8-sig").strip()
+    return (ROOT / TOKEN_FILE).read_text(encoding="utf-8-sig").strip()
 
 
 def health():
-    cfg = {**read(ROOT / CFG), "timeout_s": 3}
+    cfg = {**read(ROOT / CFG), "timeout_s": 10 if TOKEN_FILE.startswith("private/win10/") else 3}
     result = {"model": cfg["model"], "ollama": False, "vm": False, "tools": [],
               "free_host_bytes": available_memory_bytes(),
               "memory_floor_bytes": cfg.get("minimum_free_ram_mb", 256) * 1024 * 1024}
@@ -491,6 +492,7 @@ class Handler(BaseHTTPRequestHandler):
                         "repeat_series": True,
                         "history_only": getattr(self.server, "history_only", False),
                         "managed_lab": getattr(self.server, "managed_lab", False),
+                        "win10_guest": getattr(self.server, "win10_guest", False),
                         "samples": {
                             k: {"branch": v["branch"], "bytes": v["size_bytes"]}
                             for k, v in samples().items()
@@ -741,21 +743,53 @@ class Handler(BaseHTTPRequestHandler):
         self.handle_method(True)
 
 
+def check_win10():
+    from scripts.win10_lab import source_id
+    from scripts.check_model_store import inspect
+    cfg = read(ROOT / CFG)
+    vm = ToolClient({**cfg, "timeout_s": 15}, token()).inspect()
+    if vm["lab_id"] != source_id(ROOT):
+        raise ValueError("Win10 VM source differs. Rebuild and remount the private CD.")
+    needed = {"identify", "python_ast", "test_yara", "detect_it_easy", "floss", "decompile_dotnet",
+              "unpack_pyinstaller", "decompile_python", "disassemble_python"}
+    missing = sorted(name for name in needed if not vm["tools"].get(name, {}).get("available"))
+    if missing:
+        raise ValueError("Missing VM tools: " + ", ".join(missing))
+    model = OllamaClient(cfg).inspect()
+    store = inspect(ROOT / "private/ollama-models", cfg["model"])
+    if model["digest"] not in store["matching_manifest_digests"]:
+        raise ValueError("Model differs from the project store.")
+    print("Ready: Win10 VM, matching source, local", model["tag"], flush=True)
+
+
 def main():
+    global TOKEN_FILE
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=4180)
     p.add_argument("--history-only", action="store_true")
+    p.add_argument("--win10", action="store_true")
+    p.add_argument("--open-browser", action="store_true")
     p.add_argument(
         "--managed-lab",
         action="store_true",
         help="Launcher will stop its lab after normal server exit",
     )
     args = p.parse_args()
+    if args.win10:
+        if args.history_only:
+            p.error("Choose Win10 or history only")
+        TOKEN_FILE = "private/win10/lab.token"
+        check_win10()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.history_only = args.history_only
     server.managed_lab = args.managed_lab and not args.history_only
+    server.win10_guest = args.win10
     print(f"StealerLab · http://127.0.0.1:{server.server_port}", flush=True)
     try:
+        if args.open_browser:
+            import webbrowser
+            page = "#demo-review" if args.history_only else "#new"
+            webbrowser.open(f"http://127.0.0.1:{server.server_port}/{page}")
         server.serve_forever()
     except KeyboardInterrupt:
         pass

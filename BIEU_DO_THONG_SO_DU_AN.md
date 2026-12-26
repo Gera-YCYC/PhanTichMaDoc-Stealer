@@ -83,6 +83,8 @@ xychart-beta
 
 **Demo 21/12 · Hai tệp, ba báo cáo.** Python khớp cùng 23/36 ý ở hai lượt, Gomorrah khớp 24/40. Tính mỗi tệp một lần được 47/76 ý, Recall 61,84%, thiếu 7 ý để đạt 70%. Ba lượt đều kết luận đáng nghi, trong khi cả hai tệp mang nhãn độc. Cả bốn bộ ba Python đủ điều kiện đều dưới 80% ổn định. Điểm dưới đây của đợt 20/12 còn bao gồm một tệp sạch trong phép đo verdict. [Điểm từng lượt và 29 ý bỏ sót](docs/DOI_CHIEU_LOI_GOI.md#demo-21)
 
+**Rà lại đường dẫn trên ba báo cáo demo.** Khi ghép riêng từng lượt Python với Gomorrah, F1 theo ý tăng từ 74,02% lên 75,81% và từ 74,60% lên 76,42%. Bộ kiểm lọc các câu sai hoặc thiếu căn cứ. Recall giữ ở 47/76, còn thiếu 7 ý. Đây là kết quả hồi cứu. Điểm nghiệm thu cần lượt mới và người chấm độc lập. [Đối chiếu C10 và C27](docs/DOI_CHIEU_LOI_GOI.md#doi-chieu-duong-dan)
+
 **Tiến độ tìm chứng cứ.** Tính lại 38 lượt tìm cố định của đợt 20/12, bản gốc đủ dòng cho 62/76 ý, bản 10.000 tệp đạt 66/76 và bản kết hợp đạt 70/76. Bản kết hợp tìm thêm 5 ý Python và 3 ý .NET, giữ đủ các ý cũ. Phép đo này dừng ở đầu ra công cụ. Vẫn cần chấm lại báo cáo của các lượt chạy đầy đủ để xác nhận thay đổi Recall, verdict và độ ổn định. [Bảng so sánh](training/experiments/source-ranker-10k/README.md#ket-hop)
 
 **Đối chiếu sáu lượt trên cùng tệp.** Mốc Python `20261220T194939_0453aef6` có hai báo cáo hoàn tất, lượt thứ ba chỉ có 30/31 phản hồi và khác ba tệp nguồn. Mốc Gomorrah `20261220T182556_70f6ec2f` có một lượt. Đã kiểm tra điều kiện so sánh trong tab Chấm báo cáo. Điểm tác động của bộ xếp hạng lên báo cáo vẫn để mở cho đến khi có đủ sáu lượt cùng điều kiện và phiếu chấm. [Phép đo](training/experiments/source-ranker-10k/README.md#sau-luot)

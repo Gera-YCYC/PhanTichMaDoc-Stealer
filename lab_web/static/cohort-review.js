@@ -266,6 +266,22 @@ export function renderDemoReview(panel, data, controls) {
       return [titles[index], m.correct + "/" + report.reference_count, percent(m.precision),
         percent(m.recall), percent(m.f1), report.verdict, report.expected ?? "Chưa có"];
     }), section);
+  if (data.pairs?.length) {
+    const pairs = el("details", undefined, "card");
+    pairs.id = "demo-pairs";
+    pairs.append(el("summary", "So sánh điểm gốc và điểm chấm lại trên hai tệp"),
+      el("p", "Mỗi cặp gồm một lượt Python và cùng một lượt .NET. Điểm theo ý tính từ tổng số đúng, sai, thiếu căn cứ và bỏ sót của hai tệp."));
+    const rows = [];
+    for (const [index, pair] of data.pairs.entries()) {
+      for (const [title, marks] of [["Gốc", pair.original], ["Chấm lại", pair.rechecked]]) {
+        rows.push(["Python " + (index + 1) + " + .NET", title, marks.correct, marks.incorrect,
+          marks.unsupported, marks.missed, percent(marks.precision), percent(marks.recall), percent(marks.f1)]);
+      }
+    }
+    table(["Cặp", "Báo cáo", "Đúng", "Sai", "Bịa", "Bỏ sót", "Precision", "Recall", "F1"], rows, pairs);
+    pairs.append(el("small", "Thử nghiệm hồi cứu trên dữ liệu phát triển. Để đo tác động lên kết luận cần chạy lại agent trên tệp giữ riêng."));
+    section.append(pairs);
+  }
   const picker = el("select", undefined, "evaluation-sample");
   const label = el("label", "Xem bằng chứng của lượt");
   reports.forEach((report, i) => picker.add(new Option(titles[i] + " · " + report.run, report.run)));
@@ -295,13 +311,39 @@ export function renderDemoReview(panel, data, controls) {
       detail.append(links);
     }
     const stages = [["Bản nháp", raw], ["Báo cáo gốc", final]];
-    if (flagged.length) stages.push(["Chấm lại sau lọc", replay]);
+    if (flagged.length) stages.push(["Chỉ kiểm tên tệp nguồn", replay]);
+    const checks = report.grounding_replay;
+    if (checks) stages.push(["Kiểm lại với bộ lọc hiện tại", checks.score]);
     table(["Giai đoạn", "Tổng câu", "Đúng", "Sai", "Thiếu căn cứ", "F1 theo ý"],
       stages.map(([title, stage]) => [title, stage.total, stage.claims.correct, stage.claims.incorrect,
         stage.claims.unsupported, percent(stage.atomic.f1)]), detail);
-    if (flagged.length) {
-      detail.append(el("p", "Khi chấm lại, bộ lọc loại " + flagged.join(", ") +
-        " vì câu này nhầm tên biến với tên tệp nguồn. Kết luận ở bảng trên lấy từ lần chạy gốc."));
+    if (checks) {
+      const block = el("div", undefined, "card");
+      block.id = "demo-grounding";
+      block.append(el("h3", "Kiểm lại các câu đã giữ"),
+        el("p", "Chấm lại trên cùng nhật ký. Kết luận ở bảng tổng hợp thuộc lượt chạy gốc."));
+      const jump = (key, label) => local.has(run) ? button(label, () => openReportClaim(run, key)) : el("strong", label);
+      for (const row of checks.rejected) {
+        const item = el("p");
+        item.append(jump(row.id, row.id), " · ");
+        if (row.reasons.includes("unverified_file_type_at_archive_root")) {
+          item.append("Dòng " + row.remove_line + " cho thấy lời gọi thử xóa. Dòng " + row.archive_line +
+            " dùng cùng biểu thức làm thư mục đầu vào khi nén. Chưa đủ căn cứ gọi đối tượng là tệp. ");
+          if (row.archive_claim) item.append(jump(row.archive_claim, row.archive_claim + " · Dòng " + row.archive_line));
+        } else if (row.reasons.includes("copy_source_name_mismatch")) {
+          item.append("Tên biến bị nhầm với tên tệp nguồn.");
+        } else if (row.reasons.includes("unverified_current_directory")) {
+          item.append("Trích dẫn chưa xác định thư mục làm việc hiện tại.");
+        } else {
+          item.append(row.reasons.join(", "));
+        }
+        block.append(item);
+      }
+      if (checks.cited_by_verdict.length) {
+        block.append(el("small", "Kết luận cũ từng dẫn " + checks.cited_by_verdict.join(", ") +
+          ". Cần chạy lại agent để biết kết luận mới."));
+      }
+      detail.append(block);
     }
     showCase(detail, {run, claims: review, gaps: report.gaps}, final, {...controls, local});
   }

@@ -4,10 +4,33 @@ $ErrorActionPreference='Stop'
 if ($ShowVM -and $HistoryOnly) { throw 'ShowVM needs a running lab. Choose one mode.' }
 $root=Split-Path -Parent $PSScriptRoot
 if ($ModelDirectory -and -not $HistoryOnly) { $ModelDirectory=(Resolve-Path -LiteralPath $ModelDirectory).ProviderPath }
+
+function Test-DemoServer($listener) {
+    if ($listener.LocalAddress -ne '127.0.0.1') { return $false }
+    $server = Get-CimInstance Win32_Process -Filter "ProcessId=$($listener.OwningProcess)"
+    $argsPattern = "\s-m lab_web\.server --port $Port --managed-lab$"
+    if ($server.Name -ne 'python.exe' -or $server.CommandLine -notmatch $argsPattern) { return $false }
+
+    # On Windows the venv launcher may delegate the listener to a child Python.
+    $python = Join-Path $root '.venv\Scripts\python.exe'
+    if ($server.ExecutablePath -eq $python) { return $true }
+    $parent = Get-CimInstance Win32_Process -Filter "ProcessId=$($server.ParentProcessId)"
+    return ($parent.ExecutablePath -eq $python -and $parent.CommandLine -match $argsPattern)
+}
+
 Push-Location -LiteralPath $root
 $started=$false
 try {
-    if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
+    $listeners = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
+    if ($listeners.Count -gt 0) {
+        if ($ShowVM -and $listeners.Count -eq 1 -and (Test-DemoServer $listeners[0])) {
+            $url = "http://127.0.0.1:$Port"
+            $job = Invoke-RestMethod "$url/api/job" -TimeoutSec 10 -MaximumRedirection 0
+            if ($job.active -isnot [bool]) { throw 'Cannot verify the running demo.' }
+            Write-Host 'StealerLab dang mo. De quay tu dau, cho luot hien tai xong roi bam Tat lab tren web.'
+            Start-Process "$url/#new"
+            return
+        }
         throw "Port $Port is already in use. Close the existing web session or choose -Port."
     }
     if (-not $HistoryOnly) {

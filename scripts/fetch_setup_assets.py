@@ -6,9 +6,22 @@ import json
 from pathlib import Path
 import shutil
 import urllib.request
+import urllib.error
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+UBUNTU = "noble-server-cloudimg-amd64.vmdk"
+MIRROR = "https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer/releases/download/lab-ubuntu-24.04-win10-v1/"
+
+
+def setup_asset(item, base, verify_only=False):
+    if verify_only or item['path'] != UBUNTU or (base / UBUNTU).exists():
+        return fetch(item, base, verify_only)
+    try:
+        return fetch({**item, 'url': MIRROR + UBUNTU}, base)
+    except (urllib.error.URLError, TimeoutError, ConnectionError):
+        print("Ubuntu mirror unavailable. Trying the pinned Canonical archive.", flush=True)
+        return fetch(item, base)
 
 
 def sha(path):
@@ -52,7 +65,7 @@ def main():
     lock=json.loads((ROOT/'config/setup-assets.lock.json').read_text())
     base=ROOT/'private/lab-assets'
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        for dest in pool.map(lambda item:fetch(item,base,args.verify_only),lock['assets']):
+        for dest in pool.map(lambda item:setup_asset(item,base,args.verify_only),lock['assets']):
             print('Verified '+dest.name,flush=True)
     with zipfile.ZipFile(base/'ilspy-linux.nupkg') as archive:
         candidates=[n for n in archive.namelist() if n.endswith('/ilspycmd')]

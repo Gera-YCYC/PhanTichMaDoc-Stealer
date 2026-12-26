@@ -1,10 +1,14 @@
 # StealerLab · Agent phân tích mã độc stealer .NET và Python
 
+**Máy mới** · [Tải ZIP](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer/releases/download/lab-ubuntu-24.04-win10-v1/StealerLab-Win10-x64.zip) · [Hướng dẫn Windows 10 VM và Ubuntu](docs/CAI_MAY_MOI.md) · [Ảnh Ubuntu gốc và mã kiểm tra](https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer/releases/tag/lab-ubuntu-24.04-win10-v1)
+
 **Đối chiếu các lượt demo ngày 21/12.** Chạy `.\scripts\Start-Web.ps1 -HistoryOnly`, mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Hai lượt Python khớp cùng 23/36 ý, Gomorrah khớp 24/40. Tính một lần mỗi tệp được 47/76 ý, Recall 61,84%. Cả ba lượt kết luận `suspicious` trong khi hai tệp được gán nhãn `malicious`. Nhóm đang chờ chấm độc lập. [Mở bảng trên máy lab](http://127.0.0.1:4180/#demo-review) · [Mã lượt và cách kiểm lại](docs/DOI_CHIEU_LOI_GOI.md#demo-21)
 
 [Kịch bản demo buổi 8 · 6 phút 40 giây](docs/KICH_BAN_DEMO_BUOI_8.md) · [Lượt Python đã chấm ngày 20/12](http://127.0.0.1:4180/#run=20261220T142726_7fb6bbe1) · [Lượt Python demo ngày 21/12](http://127.0.0.1:4180/#run=20261221T003700_fa49d93a)
 
 **Thử cách chọn chứng cứ kết hợp.** Trên web, mở **Gán nhãn → So sánh ba cách chọn chứng cứ**. Khi tính lại 38 lần tìm trong nhật ký đợt 20/12, cách kết hợp tìm đủ dòng cho 70/76 ý, tăng 8 ý so với bản gốc. Muốn đo tác động lên báo cáo, chọn **Cách chọn đoạn mã → Kết hợp bản gốc và bản 10.000 tệp** khi chạy lượt mới. Chế độ mặc định là bản gốc. [Điều kiện chọn và cách kiểm chứng](training/experiments/source-ranker-10k/README.md#ket-hop)
+
+**Kiểm lại các câu đã giữ.** Trong bảng demo, mở **So sánh điểm gốc và điểm chấm lại trên hai tệp**. F1 theo ý khi chấm lại lần lượt đạt 75,81% và 76,42% trên hai cách ghép cùng mẫu. Recall vẫn là 47/76. Chọn Python để đối chiếu C10 ở dòng 326 với C27 ở dòng 279. Hai lượt đều đã dùng C10 làm căn cứ cho kết luận cũ. [Cách đọc kết quả hồi cứu](docs/DOI_CHIEU_LOI_GOI.md#doi-chieu-duong-dan)
 
 **Kiểm tra câu bị loại.** Mở **Chấm báo cáo → Câu nào bị loại khi tự duyệt? → Đối chiếu hai báo cáo**. Bấm mã câu để kiểm tra lại trích dẫn trong bản nháp. Ba lượt demo loại tám câu, trong đó có hai câu đúng theo bảng chấm kỹ thuật. [Xem từng câu và lý do đổi kết luận .NET](docs/DOI_CHIEU_LOI_GOI.md#tu-duyet)
 
@@ -66,82 +70,13 @@ Cùng Qwen3 8B, cùng cấu hình và VM cô lập trong mỗi đợt. Trước 
 <a id="cai-moi"></a>
 ## Cài trên một máy Windows mới
 
-### 1. Chuẩn bị máy và lấy mã nguồn
+[Hướng dẫn từng bước cho cả hai loại VM](docs/CAI_MAY_MOI.md). Máy thật chạy web và Qwen3 8B. Bộ cài mới dùng tệp Rich để kiểm tra kết nối và tạo lượt điều tra đầu tiên.
 
-Dùng Windows 10/11 x64 có bật ảo hóa phần cứng. Máy đã chạy thử có RAM 12 GB và RTX 3050 6 GB. VM được cấu hình 2 vCPU, RAM 2 GB. Nên dành **ít nhất khoảng 35 GB trống** trên ổ đặt dự án cho bản tải, hai model, đĩa VM và snapshot. Máy thật cần Internet để tải bộ cài. VM phân tích dùng mạng riêng.
-
-Cài **Python 3.11 x64 kèm Python Launcher (`py`)**, **Git for Windows**, **Ollama cho Windows**, **VMware Workstation** và bật **OpenSSH Client** trong Windows Optional Features. Chọn thư mục cài mặc định của VMware vì script gọi `vmrun.exe` và `vmware-vdiskmanager.exe` ở đó. Mở PowerShell mới sau khi cài. [Python 3.11 cho Windows](https://www.python.org/downloads/release/python-3119/) · [Git](https://git-scm.com/downloads/win) · [Ollama](https://ollama.com/download/windows) · [VMware Workstation](https://knowledge.broadcom.com/external/article/368734) · [OpenSSH Client](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)
-
-```powershell
-New-Item -ItemType Directory -Force C:\StealerCourse | Out-Null
-Set-Location C:\StealerCourse
-git clone https://github.com/Gera-YCYC/PhanTichMaDoc-Stealer.git
-Set-Location .\PhanTichMaDoc-Stealer
-Set-ExecutionPolicy -Scope Process Bypass
-py -3.11 --version
-Get-Command git, ollama, ssh, scp, ssh-keygen
-Get-Item 'C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe'
-Get-Item 'C:\Program Files (x86)\VMware\VMware Workstation\vmware-vdiskmanager.exe'
-py -3.11 -m venv .venv
-```
-
-Các lệnh bên dưới chạy từ thư mục có `agent_react.py`. Nếu chỉ cần đọc kết quả để họp nhóm, có thể dừng ở môi trường Python, chạy hai lệnh sau rồi mở `http://127.0.0.1:4180` → **Đánh giá**. Chế độ này đọc dữ liệu đã công bố trong Git. Lượt điều tra mới cần làm tiếp các bước 2–4.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-host.txt
-.\scripts\Start-Web.ps1 -HistoryOnly
-```
-
-Nhấn `Ctrl+C` để đóng phiên xem trước khi tiếp tục.
-
-### 2. Tải bộ cài và model 7B
-
-```powershell
-.\scripts\Setup-Team.ps1 -Stage Download
-```
-
-Script tải các công cụ và image Ubuntu theo danh mục khóa SHA-256, ghép model 7B vào `private\ollama-models` và giữ các archive nghiên cứu ở dạng mã hóa trên Windows. Release nhóm có 10 tệp gồm 3 phần model 7B, 5 archive và 2 manifest. Qwen3 8B cho web được chuẩn bị riêng ở bước 4. Đợi dòng **Assets verified** trước khi dựng VM. [Danh mục công cụ và VM](config/setup-assets.lock.json) · [Danh mục tài nguyên Release](config/release-assets.lock.json) · [Xử lý lỗi tải](docs/TEAM_SETUP.md)
-
-### 3. Dựng VM cô lập, chụp snapshot và kiểm môi trường
-
-Trong VMware Workstation, mở **Edit → Virtual Network Editor → Change Settings**. Chọn **VMnet1 / Host-only**, bật host virtual adapter, đặt subnet `192.168.56.0`, mask `255.255.255.0`, adapter Windows `192.168.56.1/24`, tắt DHCP. Guest dùng IP tĩnh `192.168.56.101`. Tắt chia sẻ Internet, NAT và bridge cho mạng này. Chỉ bật một VM StealerLab trên máy tại một thời điểm.
-
-```powershell
-.\scripts\Setup-Team.ps1 -Stage Prepare
-```
-
-Chờ guest khởi động, thường khoảng 1–3 phút. Kiểm từ PowerShell. Nếu SSH chưa sẵn sàng, đợi rồi chạy lại **lệnh kiểm** đến khi thấy `READY`.
-
-```powershell
-ssh -i private/lab-vm/admin_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=private/lab-vm/known_hosts labadmin@192.168.56.101 'test -f /opt/stealer-lab/BOOTSTRAP_READY && echo READY'
-```
-
-```powershell
-.\scripts\Setup-Team.ps1 -Stage Finish
-.\.venv\Scripts\python.exe scripts/verify_lab.py
-```
-
-`Finish` cài công cụ trong guest, tạo snapshot sạch **trước** khi nhập mẫu, kiểm hash mẫu trong VM và bật lab với model 7B. Kiểm kết quả có `source_matches_vm: true`, `default_routes` rỗng, model `qwen2.5-coder:7b` và snapshot `clean-all-tools-offline-before-public-samples`. Mỗi máy tự sinh khóa và token. Khi đã có snapshot hoặc đã nhập mẫu, dùng `Start-Lab.ps1` cho các lần sau. [Khôi phục nếu cài bị ngắt](docs/TEAM_SETUP.md)
-
-### 4. Chuẩn bị Qwen3 8B nếu chạy giao diện điều tra
-
-Ngay sau bước 3, Ollama của dự án đang nghe trên `127.0.0.1:11435` và dùng kho trong thư mục dự án. Chạy các lệnh dưới đây để tải thêm khoảng **5,23 GB** vào chính kho đó, kiểm model rồi tắt phiên 7B trước khi chuyển sang web. Nếu chỉ chạy CLI 7B, chuyển thẳng tới phần dòng lệnh.
-
-```powershell
-$env:PYTHONUTF8 = '1'
-try {
-    .\.venv\Scripts\python.exe scripts/pull_model_candidate.py
-    if ($LASTEXITCODE -ne 0) { throw 'Tải Qwen3 chưa hoàn tất.' }
-    .\.venv\Scripts\python.exe scripts/check_model_store.py --config config/host.web.example.json --store private/ollama-models --verify-blobs
-    if ($LASTEXITCODE -ne 0) { throw 'Kiểm tra tệp model thất bại.' }
-    $models = (Invoke-RestMethod 'http://127.0.0.1:11435/api/tags').models
-    $models | Where-Object name -eq 'qwen3:8b' | Select-Object name, digest, size
-} finally {
-    .\scripts\Stop-Lab.ps1
-}
-```
-
-Digest Qwen3 8B của đợt bàn giao là `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`. Phần quét YARA sau phân tích đối chiếu digest với lượt sinh luật. Nếu tag tải về đã đổi, dùng kho có đúng digest để tái lập. Nếu đã có Qwen3 đúng phiên bản ở ổ khác, có thể bỏ bước tải 8B, tắt lab 7B rồi truyền `-ModelDirectory` cho `Start-Web.ps1`. Đường dẫn phải trỏ vào thư mục chứa `blobs` và `manifests` hoặc `manifests-v2`. [Chọn kho model và kiểm digest](docs/TEAM_SETUP.md)
+| Lựa chọn | Trình chạy |
+|---|---|
+| Xem kết quả đã chấm | `0-Xem-Ket-Qua.cmd` |
+| Máy ảo Windows 10 x64 có sẵn | `1-Cai-Win10.cmd` trên máy thật, gắn ISO và mở `MO-VM.CMD` trong khách, rồi `2-Mo-Win10.cmd` trên máy thật |
+| Ubuntu Server 24.04 | `Setup-Team.ps1` theo ba bước Download, Prepare, Finish. Sau đó dùng `Demo-Buoi-8.cmd` |
 
 <a id="chay-web"></a>
 ## Chạy bằng giao diện web

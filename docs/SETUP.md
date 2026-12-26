@@ -10,20 +10,7 @@ Nếu VM vừa boot, chờ SSH/health sẵn sàng rồi chạy demo. Mỗi lần
 
 ## Cài sang máy mới
 
-**Quy trình mới cho thành viên:** xem [TEAM_SETUP.md](TEAM_SETUP.md). Dùng model thực và archive mẫu mã hóa của Release, khóa asset tại config/release-assets.lock.json và config/setup-assets.lock.json. Các ghi chú dưới đây mô tả cách dựng trước khi có bộ script nhóm, giữ để đối chiếu lịch sử; không dùng làm checklist cài mới.
-
-Gói ZIP là source và tài liệu. Nó không bao gồm VM, model, native tools hoặc malware. **Chưa kiểm chứng quy trình cài mới đầu cuối trên máy thứ hai.** Các script dưới đây là thành phần provisioning đã dùng trên máy hiện tại; cần điều chỉnh đường dẫn/runtime và kiểm lại receipts khi tái dựng.
-
-1. Cài Python 3.11+, VMware Workstation và Ollama từ nguồn chính thức phù hợp máy.
-2. Tạo venv, cài `requirements-host.txt` và `requirements-test.txt`. Thư viện VM dùng `requirements-vm.txt` và native CLI trong danh sách THIRD_PARTY.
-3. Tạo mạng host-only riêng tương ứng host192.168.56.1/guest192.168.56.101. Không áp dụng cấu hình trùng IP vào mạng/VM đang dùng cho việc khác.
-4. `fetch_lab_assets.py` tải Ubuntu image/checksum và ILSpy. `prepare_lab_vm.py` tạo VM/seed/config/key. Script này cần asset wheels và fixture DLL đã được chuẩn bị, không phải one-click installer hoàn chỉnh.
-5. Cài tool trong VM offline bằng asset đã xác minh. `fetch_extension_assets.py` và `install_extensions_vm.py` phục vụ phần pycdc/pycdas/pyinstxtractor/YARA. Tạo snapshot sạch trước import malware, rồi mới bật service bằng `activate_vm.py` trong VM.
-6. Đồng bộ source tin cậy bằng `sync_vm.py`, xác minh source host/VM bằng `verify_lab.py`.
-7. Tải model vào kho riêng trên C bằng `pull_course_model.py` sau khi Ollama loopback sẵn sàng. Kiểm model digest/parameter_count và chạy fixture lành.
-8. Nhập mẫu public bằng các script có allowlist hash. Khóa MalwareBazaar nằm tại `config/malwarebazaar.token`; khóa VM API tại `config/lab.token`. Tạo khóa riêng, không dùng khóa của người khác và không đưa vào Git.
-
-Các URL upstream có thể đổi khả dụng theo thời gian. Receipt ghi đúng version/hash đã dùng, không đảm bảo mirror sẽ tồn tại vĩnh viễn. Binary native chưa được phân phối lại trong gói source.
+Dùng [hướng dẫn cài mới](CAI_MAY_MOI.md) cho Windows 10 VM hoặc Ubuntu 24.04 VM. Bản Windows dùng đĩa công cụ riêng, bản Ubuntu tạo VM bằng ảnh cơ sở. Tệp mẫu lành tính Rich có trong cả hai bản.
 
 ## Khi có lỗi
 

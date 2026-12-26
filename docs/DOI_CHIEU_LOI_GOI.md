@@ -17,7 +17,33 @@ Cả ba báo cáo dùng cùng phiên bản mã, model và VM, cấu hình chỉ 
 
 - **Python.** C34 và C44 hỗ trợ A20 (đính kèm), C35 và C45 hỗ trợ A21 (chuyển thư thành chuỗi). A01 từng được ghi nhận trong đợt ba tệp bị bỏ sót. Tổng tăng một ý. Trong 13 mục còn thiếu, 9 mục thiếu dòng từ công cụ, 2 mục có dòng rải qua nhiều yêu cầu, 2 mục đã có đủ dòng trong một yêu cầu. Đường nối ghi tệp → nén vẫn thiếu căn cứ về sự hiện diện của tệp lúc nén. C13 diễn giải quá mức ở lượt đầu và bị loại ở lượt sau.
 - **Gomorrah.** C44 và C45 trùng nội dung, vị trí và trích dẫn với hai câu bị loại trước đây. Lượt mới giữ cả hai ở vai trò chứng cứ về đối số. Hai câu này hỗ trợ xác định dữ liệu đi vào lời gọi. Vẫn thiếu chứng cứ về kết quả thực thi. Còn 16 mục, gồm 8 mục thiếu dòng và 8 mục đã có đủ dòng khi hỏi. C13 suy diễn thư mục làm việc.
-- **Kiểm tra sau khi chạy.** C6 của cả hai lượt Python nhầm tên biến với tên tệp nguồn. Khi áp kiểm tra bổ sung lên các câu đã giữ, cả hai lượt bớt một câu sai, giữ đủ 23 ý. F1 tính lại là 75,41% và 76,67%. Đây là thử nghiệm hồi cứu trên chính các báo cáo dùng để tìm lỗi. C10 vẫn nhầm thư mục với tệp. [Mã kiểm tra](../stealer_agent/copy_source.py)
+- **Kiểm tra tên tệp nguồn.** C6 của cả hai lượt Python nhầm tên biến với tên tệp nguồn. Khi chỉ áp kiểm tra này lên các câu đã giữ, cả hai lượt bớt một câu sai, giữ đủ 23 ý. F1 tính lại là 75,41% và 76,67%. [Mã kiểm tra](../stealer_agent/copy_source.py)
+
+<a id="doi-chieu-duong-dan"></a>
+### C10 có đủ bằng chứng để gọi đối tượng là tệp?
+
+Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET → Xem bằng chứng của lượt**. Chọn một lượt Python. Tại **Kiểm lại các câu đã giữ**, bấm C10 để kiểm dòng 326. Quay lại bảng và bấm **C27 · Dòng 279** để xem vai trò thứ hai của biểu thức đường dẫn.
+
+Dòng 326 cho thấy một lời gọi thử xóa. C10 còn khẳng định đối tượng là tệp. Ở dòng 279, bộ phân tích Python xác định cùng biểu thức ở vị trí thư mục đầu vào của lệnh nén. Hai vị trí thuộc cùng đầu ra công cụ. Dữ liệu tĩnh chưa xác nhận loại đối tượng tại thời điểm xóa hay kết quả xóa. Bộ kiểm tra giữ C10 trong danh sách cần rà và loại khỏi các câu dùng để lập kết luận.
+
+Hệ thống kiểm tra tên được khẳng định trong câu, trích dẫn, biểu thức đường dẫn đầy đủ, vị trí tham số thư mục và mã băm của nguồn. Khi chỉ trùng tên cuối, khác biến gốc hoặc thiếu dòng kiểm chứng, phép kiểm này bỏ qua. Bộ lọc hiện nhận các câu tiếng Anh mô tả trực tiếp thao tác xóa tệp có tên cụ thể và các biểu thức Python đơn giản. [Mã xử lý](../stealer_agent/path_roles.py) · [Kiểm thử đối chứng](../tests/test_path_roles.py)
+
+### Kết quả trên báo cáo đã lưu
+
+Lấy hai lượt Python, ghép riêng từng lượt với đúng một lượt Gomorrah .NET. Cộng số ý của hai tệp trước khi tính điểm. Mở **So sánh điểm gốc và điểm chấm lại trên hai tệp** để kiểm từng mẫu số.
+
+| Cặp và cách tính | Đúng | Sai | Bịa | Bỏ sót | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Python 1 + .NET, gốc | 47 | 2 | 2 | 29 | 92,16% | 61,84% | 74,02% |
+| Python 1 + .NET, chấm lại | 47 | 0 | 1 | 29 | 97,92% | 61,84% | 75,81% |
+| Python 2 + .NET, gốc | 47 | 2 | 1 | 29 | 94,00% | 61,84% | 74,60% |
+| Python 2 + .NET, chấm lại | 47 | 0 | 0 | 29 | 100,00% | 61,84% | 76,42% |
+
+Trên 131 câu giữ trong ba báo cáo, bộ kiểm hiện tại loại hai lần C6, hai lần C10 của Python và C13 của .NET. C13 suy diễn về thư mục làm việc hiện tại. Bảng chấm kỹ thuật xếp bốn câu đầu vào nhóm sai và câu cuối vào nhóm thiếu căn cứ. Cả 125 câu đã chấm đúng đều còn. Lượt Python đầu còn một câu thiếu căn cứ. F1 tăng nhờ giảm lỗi, Recall còn thiếu 7 ý để đạt 70%.
+
+Hai lượt Python ban đầu đều dùng C6 và C10 làm căn cứ cho verdict. Kết luận của phiên bản mới cần một lượt điều tra mới. Phép thử dùng lại dữ liệu tìm lỗi, cùng một mẫu Python và cùng một lượt .NET. Các điểm này chỉ phản ánh kết quả chấm kỹ thuật hồi cứu. Đợt nghiệm thu cần dữ liệu giữ riêng, chấm độc lập và nhật ký mới.
+
+Trên máy chỉ có Git, chạy `python -m eval.demo_review` để tính lại từ biên nhận. Trên máy có nhật ký, chạy `python -m eval.demo_grounding` để đối chiếu với trích dẫn thật. Biên nhận lưu mã câu, số dòng, mã băm và lý do. [Biên nhận phép thử](../deliverables/real-demo-evidence/demo-grounding.json) · [Mã chấm lại](../eval/demo_grounding.py)
 
 <a id="tu-duyet"></a>
 ### Xem lại những câu bị loại và thay đổi kết luận

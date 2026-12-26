@@ -4,6 +4,8 @@
 
 **Bản demo đã chấm kỹ thuật 139 câu nháp trên hai tệp.** Mở **Đánh giá → Demo · Python 2024 và Gomorrah .NET**. Hai lượt Python cùng khớp 23/36, Gomorrah khớp 24/40. Cần thêm 7 ý đúng để đạt 54/76. Ba báo cáo đều xếp mẫu ở mức đáng nghi, nhãn đối chiếu là độc. Bốn bộ ba Python chấm được đều dưới ngưỡng ổn định 80%. [Chi tiết từng lượt](DOI_CHIEU_LOI_GOI.md#demo-21)
 
+**Đối chiếu C10 trên tệp giữ riêng.** Đã chấm lại hai lượt Python và một lượt .NET với bộ kiểm tra biểu thức đường dẫn. Nhóm phân tích cần đối chứng trường hợp thật sự là tệp, thư mục dùng khi nén và hai đường dẫn trùng tên cuối. Người chấm ghi cả câu đúng bị loại và số ý mất. Nhóm tích hợp chạy lại bước kết luận vì cả hai báo cáo Python cũ đều dẫn C6 và C10. [Phép kiểm và số liệu](DOI_CHIEU_LOI_GOI.md#doi-chieu-duong-dan)
+
 **Trước khi đo lại Recall.** Bản kết hợp đã tìm đủ dòng cho 70/76 ý khi áp dụng vào 38 lần tìm cố định của đợt 20/12. Với lượt .NET demo, 15/15 lần tìm trùng khớp, ưu tiên kiểm ba ý `capture`, `save-capture`, `screen-attack`. Với hai lượt Python, chỉ 7/12 lần tìm khớp toàn bộ các trường. Cần đo mới cả 9 ý thiếu dòng. [So sánh và kiểm tra](../training/experiments/source-ranker-10k/README.md#ket-hop)
 
 1. Người phụ trách tích hợp kiểm tra mã và trọng số trên VM trùng máy chủ. Chốt ba tệp gồm hai mẫu phân tích và đối chứng lành. Ghi hash, phiên bản Qwen, cấu hình và số bước cho từng lượt.

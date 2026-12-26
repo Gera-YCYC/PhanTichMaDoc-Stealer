@@ -58,7 +58,7 @@ def main():
     sync()
     (ROOT/'evidence/local/setup-complete.json').write_text(json.dumps({'snapshot':snapshot,
         'public_samples_present_at_snapshot':False,'service_enabled':True},indent=2))
-    print('VM prepared. Import encrypted public samples next.')
+    print('VM prepared. The Rich source control is available for the first check.')
 
 
 if __name__=='__main__':

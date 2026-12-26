@@ -79,8 +79,12 @@ def build_handler(service: ToolService, config: dict, token: str, isolation: dic
                     raise ValueError("Expected action and arguments")
                 inspect_isolation(config)
                 journal.append("tool_requested", request=request)
+                if config.get("show_progress"):
+                    print("START", ascii(request.get("action"))[:50], flush=True)
                 result = service.call(request["action"], request["arguments"])
                 journal.append("tool_completed", result=result)
+                if config.get("show_progress"):
+                    print(result.get("status", "unknown").upper(), request["action"], flush=True)
                 self.respond(200, result)
             except Exception as exc:
                 journal.append("request_rejected", error=f"{type(exc).__name__}: {exc}")
@@ -91,15 +95,10 @@ def build_handler(service: ToolService, config: dict, token: str, isolation: dic
     return Handler
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="VM-only static tools")
-    parser.add_argument("--config", required=True)
-    args = parser.parse_args()
-    config = json.loads(Path(args.config).read_text(encoding="utf-8-sig"))
+def serve(config, token) -> int:
     host = ipaddress.ip_address(config["bind_host"])
     if host.is_unspecified or host.is_multicast or not (host.is_private or host.is_loopback):
         raise ValueError("Bind only to the explicit host-only VM address")
-    token = os.environ.get(config.get("token_env", "STEALER_LAB_TOKEN"), "")
     if len(token) < 32:
         raise ValueError("Lab bearer token must contain at least 32 characters")
     isolation = inspect_isolation(config)
@@ -116,6 +115,14 @@ def main() -> int:
     finally:
         server.server_close()
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="VM-only static tools")
+    parser.add_argument("--config", required=True)
+    args = parser.parse_args()
+    config = json.loads(Path(args.config).read_text(encoding="utf-8-sig"))
+    return serve(config, os.environ.get(config.get("token_env", "STEALER_LAB_TOKEN"), ""))
 
 
 if __name__ == "__main__":

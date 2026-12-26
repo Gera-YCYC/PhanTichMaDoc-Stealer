@@ -10,11 +10,12 @@ from stealer_agent.transport import OllamaClient, ToolClient
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--config', type=Path, default=Path('config/host.example.json'))
+parser.add_argument('--token-file', choices=['config/lab.token', 'private/win10/lab.token'], default='config/lab.token')
 parser.add_argument('--manifest', nargs='+', help='Verified manifest identities from the selected local store')
 args=parser.parse_args()
 cfg=json.loads((ROOT/args.config).read_text(encoding='utf-8-sig'))
-cfg['timeout_s']=3
-token=(ROOT/'config/lab.token').read_text().strip()
+cfg['timeout_s']=15 if args.token_file == 'private/win10/lab.token' else 3
+token=(ROOT/args.token_file).read_text().strip()
 timeout_seconds = 240  # First GPU discovery may take minutes on a cold drive.
 deadline = time.monotonic() + timeout_seconds
 error=None
